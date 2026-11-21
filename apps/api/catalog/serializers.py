@@ -273,6 +273,20 @@ class ExamContextListSerializer(serializers.ModelSerializer):
     def get_has_rapport(self, obj: ExamContext) -> bool:
         return bool(obj.has_rapport or self._url(obj, "rapport_url"))
 
+    def sujet_disponible(self, obj: ExamContext) -> bool:
+        return (
+            self.get_has_sujet(obj)
+            or self.get_has_sujet_markdown(obj)
+            or self.get_has_sujet_pdf(obj)
+        )
+
+    def rapport_disponible(self, obj: ExamContext) -> bool:
+        return (
+            self.get_has_rapport(obj)
+            or self.get_has_rapport_markdown(obj)
+            or self.get_has_rapport_pdf(obj)
+        )
+
 
 class ExamContextDetailSerializer(ExamContextListSerializer):
     """Détail d'une épreuve. Les copies sont des métadonnées, sans leur corps.

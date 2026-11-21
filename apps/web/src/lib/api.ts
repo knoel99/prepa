@@ -3,6 +3,7 @@ import {
   concoursEffectifs,
   optionsDepuisFacettes,
   parametresCatalogue,
+  parametresFacettes,
   type EtatFiltres,
   type FacettesBrutes,
   type OptionsFiltres,
@@ -112,13 +113,6 @@ const FACETTES_VIDES: OptionsFiltres = {
   annees: [],
   avecCorrige: false,
 };
-
-function parametresFacettes(concours: readonly string[], filiere: readonly string[]): URLSearchParams {
-  const params = new URLSearchParams();
-  for (const valeur of concours) params.append("concours", valeur);
-  for (const valeur of filiere) params.append("filiere", valeur);
-  return params;
-}
 
 export async function lireFacettes(
   concours: readonly string[],

@@ -12,13 +12,10 @@ import {
   lireFamille,
 } from "./banques.ts";
 import {
-  casesDuPanneau,
-  compteAffiche,
   banqueSeule,
   concoursEffectifs,
   etatBanque,
   effacerFiltres,
-  estVueDefaut,
   etatDesFiltres,
   etatFamille,
   hrefFiltres,
@@ -114,7 +111,7 @@ describe("familles de concours", () => {
   });
 });
 
-describe("filtre famille et année par défaut", () => {
+describe("filtre catégorie et session", () => {
   it("lit la famille d'adresse et la réécrit en tête", () => {
     const etat = etatDesFiltres(
       lireFiltres({ famille: "commerce", filiere: "ECG" }),
@@ -136,34 +133,13 @@ describe("filtre famille et année par défaut", () => {
     const params = parametresCatalogue(commerce, 1);
     assert.deepEqual(params?.getAll("concours"), ["BCE", "ECRICOME", "HEC"]);
     assert.equal(params?.has("annee"), false);
-    assert.equal(estVueDefaut(commerce), false);
-    const tags = tagsActifs(commerce, [2026, 2025]);
-    assert.equal(
-      compteAffiche(tags, commerce, "annee"),
-      0,
-      "pas d'année signalée",
-    );
-    assert.deepEqual(casesDuPanneau(commerce, "annee", [2026, 2025]), []);
+    assert.deepEqual(tagsActifs(commerce, [2026, 2025]), []);
   });
 
-  it("une banque choisie lève aussi l'année d'office", () => {
-    const hec: EtatFiltres = { ...etatVide(), concours: ["HEC"] };
-    assert.equal(parametresCatalogue(hec, 1)?.has("annee"), false);
-    const explicite = validerPanneau(hec, "annee", ["2025"], [2026, 2025]);
-    assert.deepEqual(parametresCatalogue(explicite, 1)?.getAll("annee"), [
-      "2025",
-    ]);
-  });
-
-  it("sans famille ni banque, la liste reste en 2026 et la pastille Année allumée", () => {
-    const accueil = etatDesFiltres(lireFiltres({}));
-    assert.equal(parametresCatalogue(accueil, 1)?.get("annee"), "2026");
-    assert.equal(
-      compteAffiche(tagsActifs(accueil, [2026]), accueil, "annee"),
-      1,
-    );
-    const mp = { ...accueil, filiere: ["MP"] };
-    assert.equal(parametresCatalogue(mp, 1)?.get("annee"), "2026");
+  it("une année choisie reste active avec chaque catégorie", () => {
+    const accueil = { ...etatVide(), annees: ["2025"] };
+    const hec = etatBanque(etatFamille(accueil, "commerce"), "HEC");
+    assert.deepEqual(parametresCatalogue(hec, 1)?.getAll("annee"), ["2025"]);
   });
 
   it("famille et banque se croisent ; une banque hors famille ne donne rien", () => {
@@ -196,15 +172,15 @@ describe("filtre famille et année par défaut", () => {
     assert.deepEqual(suivant, {
       ...etatVide(),
       famille: "ingenieurs",
+      annees: ["2024"],
       q: "suites",
       corrige: true,
     });
     assert.equal(etatFamille(suivant, undefined).famille, undefined);
     assert.equal(hrefFiltres(etatFamille(etatVide(), undefined)), "/epreuves");
-    // « Effacer » vide les pastilles mais garde la famille.
+    // « Effacer » retire aussi la catégorie et conserve la recherche.
     assert.deepEqual(effacerFiltres({ ...suivant, concours: ["X-ENS"] }), {
       ...etatVide(),
-      famille: "ingenieurs",
       q: "suites",
     });
   });
@@ -253,15 +229,15 @@ describe("badges de banque (deuxième niveau)", () => {
       ...etatVide(), concours: ["BEL"], filiere: ["AL"],
       matiere: ["Philosophie"], annees: ["2025"],
     };
-    for (const apres of [etatBanque(avant, "INSP"), validerPanneau(avant, "concours", ["INSP"], [2026, 2025])]) {
+    for (const apres of [etatBanque(avant, "INSP"), validerPanneau(avant, "concours", ["INSP"])]) {
       const params = parametresCatalogue(apres, 1);
       assert.deepEqual(params?.getAll("concours"), ["INSP"]);
       assert.equal(params?.has("filiere"), false);
       assert.equal(params?.has("matiere"), false);
-      assert.equal(params?.has("annee"), false);
+      assert.equal(params?.get("annee"), "2025");
     }
     // Valider les mêmes banques conserve le filtre de filière choisi.
-    assert.deepEqual(validerPanneau(avant, "concours", ["bel"], [2026, 2025]).filiere, ["AL"]);
+    assert.deepEqual(validerPanneau(avant, "concours", ["bel"]).filiere, ["AL"]);
   });
 
   it("un badge garde la seule banque, le badge actif la retire", () => {

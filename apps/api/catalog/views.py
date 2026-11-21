@@ -68,6 +68,11 @@ class ExamContextListView(_CachePublicMixin, generics.ListAPIView):
     def get_queryset(self):
         return queryset_catalogue(lire_selection(self.request.query_params))
 
+    def list(self, request, *args, **kwargs):
+        if request.query_params.get("compte") == "1":
+            return Response({"count": self.get_queryset().count()})
+        return super().list(request, *args, **kwargs)
+
 
 class FacettesCatalogueView(_CachePublicMixin, APIView):
     def get(self, request):

@@ -113,9 +113,12 @@ const parcours = {
     verifier("catalogue", "une recherche en cours est conservée en changeant de vue", true);
 
     await mobile.goto(`${WEB}/epreuves?famille=ingenieurs&q=demo&affichage=galerie`, { waitUntil: "networkidle" });
-    await mobile.getByRole("button", { name: /^Filtres/ }).click();
-    await mobile.getByRole("button", { name: /^Année/ }).click();
-    await mobile.getByRole("checkbox", { name: "2024", exact: true }).check();
+    await mobile.getByRole("button", { name: "Session", exact: true }).click();
+    const panneau = mobile.getByRole("dialog");
+    await panneau.getByRole("checkbox", { name: "2024", exact: true }).check();
+    verifier("catalogue", "la session cochée reste en brouillon", !new URL(mobile.url()).searchParams.has("annee"));
+    await panneau.getByRole("button", { name: "Valider la sélection" }).click();
+    await panneau.getByRole("button", { name: "Afficher 1 épreuve", exact: true }).click();
     await mobile.waitForURL((url) => url.searchParams.get("annee") === "2024");
     const filtreActif = mobile.getByRole("link", { name: "Retirer le filtre 2024" });
     await filtreActif.waitFor();
@@ -123,10 +126,31 @@ const parcours = {
     await filtreActif.click();
     await mobile.waitForURL((url) => !url.searchParams.has("annee"));
     verifier("catalogue", "poser et retirer un filtre conserve la galerie", new URL(mobile.url()).searchParams.get("affichage") === "galerie" && await galerie.getByRole("link", { name: /Maths A/ }).count() > 0);
+
+    await mobile.getByRole("button", { name: "Documents", exact: true }).click();
+    await panneau.getByRole("checkbox", { name: "Avec corrigé", exact: true }).check();
+    await panneau.getByRole("checkbox", { name: "Corrigé guidé", exact: true }).check();
+    await mobile.screenshot({ path: join(preuves, "catalogue-documents-mobile.png") });
+    await mobile.keyboard.press("Escape");
+    await panneau.waitFor({ state: "hidden" });
+    verifier("catalogue", "Échap annule le choix de documents", !new URL(mobile.url()).searchParams.has("corrige"));
+    await mobile.getByRole("button", { name: "Documents", exact: true }).click();
+    await panneau.getByRole("checkbox", { name: "Avec corrigé", exact: true }).check();
+    await panneau.getByRole("checkbox", { name: "Corrigé guidé", exact: true }).check();
+    await panneau.getByRole("button", { name: "Valider la sélection" }).click();
+    await panneau.getByRole("button", { name: "Afficher 1 épreuve", exact: true }).click();
+    await mobile.waitForURL((url) => url.searchParams.get("format_corrige") === "guide");
+    await mobile.getByRole("link", { name: "Retirer le filtre Corrigé guidé", exact: true }).waitFor();
+    verifier("catalogue", "le format guidé s’applique et son filtre est visible", await galerie.getByRole("link", { name: /Maths A/ }).count() > 0);
+    await mobile.getByRole("button", { name: /^Filtres/ }).click();
+    await panneau.getByRole("button", { name: "Effacer", exact: true }).click();
+    await panneau.getByRole("button", { name: /^Afficher/ }).click();
+    await mobile.waitForURL((url) => !url.searchParams.has("famille") && !url.searchParams.has("format_corrige"));
+    verifier("catalogue", "Effacer conserve le texte et la galerie", new URL(mobile.url()).searchParams.get("q") === "demo" && new URL(mobile.url()).searchParams.get("affichage") === "galerie");
     await tel.close();
   },
 
-  // Familles de concours (Ingénieurs / Commerce…) et année par défaut levée avec une famille.
+  // Catégories et facettes dépendantes.
   async familles(navigateur) {
     // La démo n'a pas de banque de commerce : une fiche BCE 2025 temporaire, dans la base
     // de cette instance seulement (effacée par nettoyer.sh). Sans URL : rien n'est inventé.
@@ -144,8 +168,6 @@ const parcours = {
       if (await commerce.count()) break;
       await page.waitForTimeout(5000);
     }
-    const anneeDefaut = await page.locator(`a[href="/epreuves/${SLUG_COMMERCE}"]`).count();
-    verifier("familles", "sans famille, la liste reste en 2026 (la fiche 2025 n'y est pas)", anneeDefaut === 0, `${anneeDefaut} lien`);
     verifier("familles", "les onze familles et Tous les concours sont proposés", (await nav.getByRole("link").count()) === 12 && (await commerce.count()) === 1, await nav.innerText());
     verifier("familles", "Enseignement, qui a des épreuves (registre), est proposé", (await nav.getByRole("link", { name: "Enseignement" }).count()) === 1);
     await Promise.all([page.waitForURL(/famille=commerce/), commerce.click()]);
@@ -159,51 +181,26 @@ const parcours = {
     await page.screenshot({ path: join(preuves, "familles-commerce-sans-js.png"), fullPage: true });
     await ctx.close();
 
-    const avecJs = await navigateur.newPage();
-    await avecJs.goto(`${WEB}/epreuves`, { waitUntil: "networkidle" });
-    const annee = await avecJs.locator("button.filtre", { hasText: "Année" }).innerText();
-    verifier("familles", "accueil : la pastille Année signale 2026", /1/.test(annee), annee.replace(/\s+/g, " "));
-    await avecJs.getByRole("navigation", { name: "Famille de concours" }).getByRole("link", { name: "Ingénieurs" }).click();
-    await avecJs.waitForURL(/famille=ingenieurs/);
-    // L'URL change avant le rendu : attendre que la barre marque Ingénieurs.
-    await avecJs
-      .getByRole("navigation", { name: "Famille de concours" })
-      .locator('[aria-current="page"]', { hasText: "Ingénieurs" })
-      .waitFor();
-    const anneeIng = await avecJs.locator("button.filtre", { hasText: "Année" }).innerText();
-    verifier("familles", "avec une famille, la pastille Année n'est plus allumée", !/\d/.test(anneeIng), anneeIng.replace(/\s+/g, " "));
-    // Le registre remplit Ingénieurs au-delà d'une page (80) : chercher la démo par son nom.
-    await avecJs.goto(`${WEB}/epreuves?famille=ingenieurs&q=demo`);
-    const demo2024 = await avecJs.locator('a[href="/epreuves/demo_mp_maths-a_2024"]').count();
-    verifier("familles", "avec JS, Ingénieurs liste aussi la démo 2024 (pas d'année d'office)", demo2024 > 0, `${demo2024} lien(s)`);
-    const hec = await avecJs.locator(`a[href="/epreuves/${SLUG_COMMERCE}"]`).count();
-    verifier("familles", "aucune fiche BCE sous Ingénieurs", hec === 0, `${hec} lien(s)`);
-    await avecJs.waitForTimeout(500); // fin des transitions de couleur (200 ms) avant la capture
-    await avecJs.screenshot({ path: join(preuves, "familles-ingenieurs-avec-js.png"), fullPage: true });
-    await avecJs.goto(`${WEB}/epreuves?famille=ingenieurs&filiere=MP`);
-    const navFiltre = avecJs.getByRole("navigation", { name: "Famille de concours" });
-    verifier("familles", "MP ne masque pas Commerce et Enseignement", (await navFiltre.getByRole("link", { name: "Commerce" }).count()) === 1 && (await navFiltre.getByRole("link", { name: "Enseignement" }).count()) === 1);
-    await navFiltre.getByRole("link", { name: "Enseignement" }).click();
+    const avecJs = await navigateur.newPage({ viewport: { width: 375, height: 800 } });
+    await avecJs.goto(`${WEB}/epreuves?famille=ingenieurs&filiere=MP&annee=2026`, { waitUntil: "networkidle" });
+    await avecJs.getByRole("button", { name: "Ingénieurs", exact: true }).click();
+    const dialogue = avecJs.getByRole("dialog");
+    await dialogue.getByRole("radio", { name: "Enseignement", exact: true }).check();
+    await dialogue.getByRole("button", { name: "Valider la sélection" }).click();
+    await dialogue.getByRole("button", { name: /^Discipline/ }).click();
+    await dialogue.getByRole("checkbox", { name: "Maths", exact: true }).waitFor();
+    verifier("familles", "Enseignement propose ses disciplines, sans MP", await dialogue.getByRole("checkbox", { name: "MP", exact: true }).count() === 0);
+    await avecJs.screenshot({ path: join(preuves, "familles-disciplines.png") });
+    await dialogue.getByRole("button", { name: "Valider la sélection" }).click();
+    await dialogue.getByRole("button", { name: /^Afficher \d/ }).click();
     await avecJs.waitForURL(/famille=enseignement/);
-    verifier("familles", "changer de famille retire l'ancienne filière MP", !new URL(avecJs.url()).searchParams.has("filiere"), avecJs.url());
-    await avecJs.locator(".catalogue__table").waitFor();
-    await avecJs.locator("button.filtre", { hasText: "Filière" }).click();
-    const disciplines = await avecJs.getByRole("checkbox").allTextContents();
-    verifier("familles", "Enseignement propose ses disciplines, sans MP", await avecJs.getByRole("checkbox", { name: "Maths", exact: true }).count() === 1 && await avecJs.getByRole("checkbox", { name: "MP", exact: true }).count() === 0, disciplines.join(" | "));
-    await avecJs.screenshot({ path: join(preuves, "familles-disciplines.png"), fullPage: true });
-    await avecJs.close();
+    const filtre = new URL(avecJs.url()).searchParams;
+    verifier("familles", "changer de catégorie retire MP et conserve 2026", !filtre.has("filiere") && filtre.get("annee") === "2026");
 
-    const tel = await navigateur.newContext({ viewport: { width: 375, height: 800 } });
-    const mobile = await tel.newPage();
-    await mobile.goto(`${WEB}/epreuves?famille=commerce`, { waitUntil: "networkidle" });
-    const visible = await mobile.getByRole("navigation", { name: "Famille de concours" }).isVisible();
-    const { large, vue } = await mobile.evaluate(() => ({
-      large: document.documentElement.scrollWidth,
-      vue: window.innerWidth,
-    }));
-    verifier("familles", "téléphone : familles visibles, sans défilement horizontal", visible && large <= vue, `visible=${visible}, ${large} px pour ${vue}`);
-    await mobile.screenshot({ path: join(preuves, "familles-telephone.png"), fullPage: true });
-    await tel.close();
+    await avecJs.goto(`${WEB}/epreuves?q=demo`);
+    verifier("familles", "toutes les sessions par défaut incluent la démo 2024",
+      await avecJs.locator('a[href="/epreuves/demo_mp_maths-a_2024"]').count() > 0);
+    await avecJs.close();
   },
 
   // Onglets de la fiche : Corrigé IA avec bascule Brut | Guidé, puis Prompt.
@@ -343,9 +340,9 @@ const parcours = {
     await Promise.all([page.waitForURL(/\/epreuves\?/), premiere.click()]);
     const url = new URL(page.url());
     verifier("accueil", "clic tuile → /epreuves?famille=…&concours=…", url.searchParams.has("famille") && url.searchParams.has("concours"), page.url());
-    const actif = page.locator(`.badge-banque[aria-current="page"]`);
-    await actif.first().waitFor({ timeout: 15000 });
-    verifier("accueil", "badge de la banque actif dans le catalogue", (await actif.getAttribute("data-concours")) === nom, `${nom}`);
+    const actif = page.getByRole("link", { name: `Retirer le filtre ${nom}`, exact: true });
+    await actif.waitFor({ timeout: 15000 });
+    verifier("accueil", "la banque choisie apparaît comme filtre actif", await actif.isVisible(), `${nom}`);
     await page.waitForTimeout(250);
     await page.screenshot({ path: join(preuves, "catalogue-badges.png"), fullPage: true });
     await page.close();
@@ -443,11 +440,12 @@ const parcours = {
         verifier("telephoneAccueil", "accès direct aux annales dans le bandeau", await page.getByRole("banner").getByRole("link", { name: "Annales", exact: true }).isVisible());
       }
       if (chemin === "/epreuves") {
-        const banques = page.locator(".barre__banques");
-        const badges = banques.getByRole("navigation", { name: "Banque de concours" });
-        verifier("telephoneAccueil", "banques repliées par défaut", !(await badges.isVisible()));
-        await banques.locator("summary").click();
-        verifier("telephoneAccueil", "les banques s'ouvrent depuis le catalogue", await badges.isVisible());
+        await page.getByRole("button", { name: /^Filtres/ }).click();
+        const panneau = page.getByRole("dialog");
+        const dimensions = await panneau.boundingBox();
+        verifier("telephoneAccueil", "le panneau des filtres occupe tout l’écran à 320 px", dimensions?.width === 320 && dimensions?.height === 800);
+        await page.screenshot({ path: join(preuves, "telephone-panneau-filtres.png") });
+        await panneau.getByRole("button", { name: "Fermer les filtres" }).click();
       }
       const { large, vue } = await page.locator("main").evaluate((contenu) => ({
         large: contenu.scrollWidth,

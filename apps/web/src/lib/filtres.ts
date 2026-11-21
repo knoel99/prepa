@@ -10,12 +10,7 @@ import { filieresAffichees, libelleFiliere } from "./filieres.ts";
 import { libelleMatiere } from "./libelleMatiere.ts";
 import type { EpreuveList } from "./types";
 
-/**
- * Année du catalogue quand l'adresse n'en donne pas, tant qu'aucune famille ni
- * banque n'est choisie (`anneeParDefautActive`). Avec une famille ou une banque,
- * pas d'année d'office : la liste, triée par année décroissante, ouvre sur la
- * dernière session de la sélection, même si elle n'est pas 2026.
- */
+/** Session courante, utilisée pour signaler les rapports à paraître. */
 export const ANNEE_DEFAUT = "2026";
 
 /** Le catalogue vit sur `/epreuves` ; l'accueil est la page d'arrivée. */
@@ -31,12 +26,21 @@ export type OptionsFiltres = {
 };
 
 export type CleFiltre = "concours" | "filiere" | "matiere" | "annee";
+export const FORMATS_CORRIGE = ["brut", "guide"] as const;
+export type FormatCorrige = (typeof FORMATS_CORRIGE)[number];
+export const LIBELLES_FORMAT_CORRIGE = { brut: "Corrigé brut", guide: "Corrigé guidé" } as const;
+
+type FiltresDocuments = {
+  corrige: boolean;
+  sujet?: true;
+  rapport?: true;
+  formatsCorrige?: FormatCorrige[];
+};
 
 /**
- * État d'adresse des filtres. Une liste vide n'ajoute pas de contrainte, sauf
- * l'année : vide veut dire 2026 quand ni famille ni banque n'est choisie.
+ * État d'adresse des filtres. Une liste vide n'ajoute pas de contrainte.
  */
-export type EtatFiltres = {
+export type EtatFiltres = FiltresDocuments & {
   /** Variante de présentation. Absente : liste. */
   affichage?: "galerie";
   /** Famille de concours (`famille=`). Absente : tous les concours. */
@@ -44,33 +48,26 @@ export type EtatFiltres = {
   concours: string[];
   filiere: string[];
   matiere: string[];
-  /** Années explicites. Vide : l'année 2026, sans tag. */
+  /** Vide : toutes les sessions. */
   annees: string[];
   q: string;
-  corrige: boolean;
 };
 
 export type TagFiltre = {
-  cle: CleFiltre | "q" | "corrige";
+  cle: CleFiltre | "q" | "corrige" | "sujet" | "rapport" | "format_corrige";
   valeur: string;
   libelle: string;
 };
 
-export type LectureFiltres = {
+export type LectureFiltres = FiltresDocuments & {
   affichage?: EtatFiltres["affichage"];
   famille?: Famille;
   concours: string[];
   filiere: string[];
   matiere: string[];
-  /**
-   * Première année lue, ou chaîne vide.
-   * Vide : l'accueil retient 2026 (`anneeRetenue`).
-   * Toutes les valeurs répétées sont dans `annees`.
-   */
   annee: string;
   annees: string[];
   q: string;
-  corrige: boolean;
   actifs: boolean;
   /** Au moins une année demandée, et aucune n'est sur 4 chiffres. */
   anneeInvalide: boolean;
@@ -224,41 +221,6 @@ export function optionsDepuisFacettes(brut: FacettesBrutes): OptionsFiltres {
 }
 
 /**
- * Année écrite dans l'adresse.
- * Sans année, 2026. Une année déjà présente est conservée, même si elle est illisible.
- */
-export function anneeRetenue(demandee: string): string {
-  return demandee === "" ? ANNEE_DEFAUT : demandee;
-}
-
-/**
- * Année envoyée à une liste quand l'adresse n'en répète pas plusieurs.
- * Sans année, 2026. Une année illisible ne devient pas ce défaut.
- */
-export function anneePourListe(anneeUrl: string, anneeInvalide: boolean): string | undefined {
-  if (anneeInvalide) return undefined;
-  return anneeRetenue(anneeUrl);
-}
-
-/** Vrai pour l'accueil : aucune année, ou seulement 2026. */
-export function anneeEstDefaut(annees: readonly string[]): boolean {
-  return annees.length === 0 || (annees.length === 1 && annees[0] === ANNEE_DEFAUT);
-}
-
-/**
- * 2026 ne s'applique d'office que sans famille ni banque. Une banque sans
- * session 2026 (BCE 2025, par exemple) ne disparaît donc pas quand on la choisit.
- */
-export function anneeParDefautActive(etat: Pick<EtatFiltres, "famille" | "concours">): boolean {
-  return !etat.famille && etat.concours.length === 0;
-}
-
-/** Vrai si la liste est réduite à 2026 sans que l'adresse l'écrive autrement. */
-export function anneeImplicite(etat: EtatFiltres): boolean {
-  return anneeParDefautActive(etat) && anneeEstDefaut(etat.annees);
-}
-
-/**
  * Banques envoyées à l'API. Sans famille : celles de l'adresse. Avec une
  * famille : celles de l'adresse qui en font partie, ou toutes les siennes.
  * Liste vide avec une famille : aucune banque ne convient.
@@ -277,11 +239,10 @@ export function optionsPourFamille(options: OptionsFiltres, famille: Famille | u
 }
 
 /**
- * Lien d'une famille (ou de « Tous les concours »). Banque, matière et années
- * et filière repartent de zéro ; recherche et corrigé restent.
+ * Changer de catégorie retire les sélections de concours, filière et matière.
  */
 export function etatFamille(etat: EtatFiltres, famille: Famille | undefined): EtatFiltres {
-  const suivant: EtatFiltres = { ...etat, concours: [], filiere: [], matiere: [], annees: [] };
+  const suivant: EtatFiltres = { ...etat, concours: [], filiere: [], matiere: [] };
   if (famille) suivant.famille = famille;
   else delete suivant.famille;
   return suivant;
@@ -290,13 +251,12 @@ export function etatFamille(etat: EtatFiltres, famille: Famille | undefined): Et
 /**
  * Badge d'une banque (deuxième niveau, sous les familles) : un lien qui ne
  * garde que cette banque, ou qui la retire si c'est déjà la seule choisie.
- * Famille, recherche et corrigé restent ; filière, matière et années repartent
- * de zéro (elles dépendent de la banque).
+ * Filière et matière repartent de zéro.
  */
 export function etatBanque(etat: EtatFiltres, concours: string): EtatFiltres {
   const seule = banqueSeule(etat);
   const cible = libelleBanque(concours);
-  return { ...etat, concours: seule === cible ? [] : [concours], filiere: [], matiere: [], annees: [] };
+  return { ...etat, concours: seule === cible ? [] : [concours], filiere: [], matiere: [] };
 }
 
 /** Libellé de la banque choisie si l'adresse n'en porte qu'une, sinon `null`. */
@@ -316,7 +276,12 @@ export function lireFiltres(
   const annees = lireValeurs(sp, "annee");
   const annee = annees[0] ?? "";
   const q = lireValeurs(sp, "q")[0] ?? "";
-  const corrige = lireValeurs(sp, "corrige")[0] === "1";
+  const formatsCorrige = lireValeurs(sp, "format_corrige").filter(
+    (valeur): valeur is FormatCorrige => valeur === "brut" || valeur === "guide",
+  );
+  const corrige = lireValeurs(sp, "corrige")[0] === "1" || formatsCorrige.length > 0;
+  const sujet = lireValeurs(sp, "sujet")[0] === "1";
+  const rapport = lireValeurs(sp, "rapport")[0] === "1";
   const anneeInvalide = annees.length > 0 && annees.every((valeur) => !anneeValide(valeur));
   return {
     ...(lireValeurs(sp, "affichage")[0] === "galerie" ? { affichage: "galerie" as const } : {}),
@@ -328,8 +293,11 @@ export function lireFiltres(
     annees,
     q,
     corrige,
+    ...(formatsCorrige.length ? { formatsCorrige } : {}),
+    ...(sujet ? { sujet: true as const } : {}),
+    ...(rapport ? { rapport: true as const } : {}),
     actifs: Boolean(
-      famille || concours.length || filiere.length || matiere.length || annees.length || q || corrige,
+      famille || concours.length || filiere.length || matiere.length || annees.length || q || corrige || sujet || rapport,
     ),
     anneeInvalide,
   };
@@ -345,6 +313,9 @@ export function etatDesFiltres(lecture: LectureFiltres): EtatFiltres {
     annees: lecture.annees,
     q: lecture.q,
     corrige: lecture.corrige,
+    ...(lecture.formatsCorrige?.length ? { formatsCorrige: lecture.formatsCorrige } : {}),
+    ...(lecture.sujet ? { sujet: true as const } : {}),
+    ...(lecture.rapport ? { rapport: true as const } : {}),
   };
 }
 
@@ -372,19 +343,8 @@ export function estCatalogueEntier(
     etat.filiere.length === 0 &&
     etat.matiere.length === 0 &&
     etat.q === "" &&
-    !etat.corrige &&
-    couvreToutesLesAnnees(etat.annees, anneesPubliees)
-  );
-}
-
-/** Accueil : aucun autre filtre, et l'année 2026 (implicite ou écrite). */
-export function estVueDefaut(etat: EtatFiltres): boolean {
-  return (
-    etat.filiere.length === 0 &&
-    etat.matiere.length === 0 &&
-    etat.q === "" &&
-    !etat.corrige &&
-    anneeImplicite(etat)
+    !etat.corrige && !etat.sujet && !etat.rapport && !etat.formatsCorrige?.length &&
+    (etat.annees.length === 0 || couvreToutesLesAnnees(etat.annees, anneesPubliees))
   );
 }
 
@@ -394,7 +354,7 @@ function comparerAnnee(a: string, b: string): number {
   return nb - na || a.localeCompare(b, "fr");
 }
 
-/** Tags de la ligne. L'année 2026, et le catalogue entier, n'en posent pas. */
+/** Filtres explicites représentés dans la barre de résultats. */
 export function tagsActifs(etat: EtatFiltres, anneesPubliees: readonly number[]): TagFiltre[] {
   const tags: TagFiltre[] = [];
   const banquesVues = new Set<string>();
@@ -418,33 +378,38 @@ export function tagsActifs(etat: EtatFiltres, anneesPubliees: readonly number[])
     matieresVues.add(cle);
     tags.push({ cle: "matiere", valeur, libelle: libelleMatiere(valeur) });
   }
-  if (!anneeImplicite(etat) && !couvreToutesLesAnnees(etat.annees, anneesPubliees)) {
+  if (!couvreToutesLesAnnees(etat.annees, anneesPubliees)) {
     for (const valeur of [...etat.annees].sort(comparerAnnee)) {
       tags.push({ cle: "annee", valeur, libelle: valeur });
     }
   }
   if (etat.q) tags.push({ cle: "q", valeur: etat.q, libelle: `Recherche : ${etat.q}` });
-  if (etat.corrige) tags.push({ cle: "corrige", valeur: "1", libelle: "Avec copie commentée" });
+  if (etat.sujet) tags.push({ cle: "sujet", valeur: "1", libelle: "Avec sujet" });
+  if (etat.rapport) tags.push({ cle: "rapport", valeur: "1", libelle: "Avec rapport du jury" });
+  if (etat.corrige && !etat.formatsCorrige?.length) {
+    tags.push({ cle: "corrige", valeur: "1", libelle: "Avec corrigé" });
+  }
+  for (const format of etat.formatsCorrige ?? []) {
+    tags.push({ cle: "format_corrige", valeur: format, libelle: LIBELLES_FORMAT_CORRIGE[format] });
+  }
   return tags;
 }
 
 /** Retrait immédiat d'un tag, sans validation de panneau. */
 export function retirerTag(etat: EtatFiltres, tag: Pick<TagFiltre, "cle" | "valeur">): EtatFiltres {
   if (tag.cle === "q") return { ...etat, q: "" };
-  if (tag.cle === "corrige") return { ...etat, corrige: false };
+  if (tag.cle === "corrige") return { ...etat, corrige: false, formatsCorrige: undefined };
+  if (tag.cle === "sujet" || tag.cle === "rapport") return { ...etat, [tag.cle]: undefined };
+  if (tag.cle === "format_corrige") {
+    return { ...etat, formatsCorrige: etat.formatsCorrige?.filter((format) => format !== tag.valeur) };
+  }
   if (tag.cle === "concours") {
     const libelle = libelleBanque(tag.valeur);
-    return {
-      ...etat,
-      concours: etat.concours.filter((valeur) => libelleBanque(valeur) !== libelle),
-    };
+    return validerPanneau(etat, "concours", etat.concours.filter((valeur) => libelleBanque(valeur) !== libelle));
   }
   if (tag.cle === "filiere") {
     const libelle = libelleFiliere(tag.valeur);
-    return {
-      ...etat,
-      filiere: etat.filiere.filter((valeur) => libelleFiliere(valeur) !== libelle),
-    };
+    return validerPanneau(etat, "filiere", etat.filiere.filter((valeur) => libelleFiliere(valeur) !== libelle));
   }
   if (tag.cle === "matiere") {
     const cle = normaliserFiltreListe(libelleMatiere(tag.valeur));
@@ -464,7 +429,7 @@ export function retirerTag(etat: EtatFiltres, tag: Pick<TagFiltre, "cle" | "vale
 
 /**
  * Vide concours, filière, matière, recherche, corrigé et année.
- * L'adresse nue ouvre 2026.
+ * L'adresse nue affiche toutes les sessions.
  */
 export function toutSupprimer(): EtatFiltres {
   return {
@@ -477,84 +442,30 @@ export function toutSupprimer(): EtatFiltres {
   };
 }
 
-/**
- * « Effacer » de la barre : vide les pastilles et le corrigé, garde la recherche
- * et la famille (premier niveau, hors pastilles : « Tous les concours » la retire).
- */
+/** Remet les filtres à zéro en gardant la recherche et le mode de présentation. */
 export function effacerFiltres(etat: EtatFiltres): EtatFiltres {
-  return { ...etat, ...toutSupprimer(), q: etat.q };
+  return { ...toutSupprimer(), q: etat.q, ...(etat.affichage ? { affichage: etat.affichage } : {}) };
 }
 
-/** Nombre de valeurs actives d'une pastille, tel que l'affichent les tags. */
-export function compteFiltre(tags: readonly TagFiltre[], cle: CleFiltre): number {
-  return tags.filter((tag) => tag.cle === cle).length;
-}
-
-/**
- * Compteur affiché sur une pastille. L'année 2026 retenue par défaut est un
- * vrai filtre (la liste ne montre qu'elle) : la pastille Année la signale,
- * même sans tag ni paramètre d'adresse.
- */
-export function compteAffiche(
-  tags: readonly TagFiltre[],
-  etat: EtatFiltres,
-  cle: CleFiltre,
-): number {
-  const compte = compteFiltre(tags, cle);
-  if (cle === "annee" && compte === 0 && anneeImplicite(etat)) return 1;
-  return compte;
-}
-
-/**
- * Cases cochées à l'ouverture du panneau.
- * Sans année, ou avec seulement 2026, seule 2026 est cochée.
- * Toutes les années publiées écrites dans l'adresse restent cochées :
- * les valider ne pose pas de tag et ouvre l'annuaire entier.
- */
-export function casesDuPanneau(
-  etat: EtatFiltres,
-  cle: CleFiltre,
-  anneesPubliees: readonly number[],
-): string[] {
-  if (cle !== "annee") return [...etat[cle]];
-  if (anneeImplicite(etat)) return [ANNEE_DEFAUT];
-  if (couvreToutesLesAnnees(etat.annees, anneesPubliees)) {
-    return anneesPubliees.map((annee) => String(annee));
-  }
-  return [...etat.annees];
-}
-
-/**
- * Valide le panneau. Aucune case : on retire les tags de ce filtre.
- * Pour l'année, aucune case ou seulement 2026 reviennent à l'accueil.
- * Toutes les années publiées restent écrites : c'est l'annuaire entier.
- * Une sélection plus étroite réduit la liste.
- */
+/** Les choix en aval sont réinitialisés quand leur liste change. */
 export function validerPanneau(
   etat: EtatFiltres,
   cle: CleFiltre,
   cochees: readonly string[],
-  anneesPubliees: readonly number[],
 ): EtatFiltres {
   const valeurs = uniques(cochees);
-  if (cle === "concours") {
-    const avant = banquesAffichees(etat.concours);
-    const apres = banquesAffichees(valeurs);
-    if (avant.join("|") !== apres.join("|")) {
-      return { ...etat, concours: valeurs, filiere: [], matiere: [], annees: [] };
-    }
+  if (cle === "concours" && banquesAffichees(etat.concours).join("|") !== banquesAffichees(valeurs).join("|")) {
+    return { ...etat, concours: valeurs, filiere: [], matiere: [] };
   }
-  if (
-    cle === "annee" &&
-    (valeurs.length === 0 ||
-      (anneeParDefautActive(etat) && valeurs.length === 1 && valeurs[0] === ANNEE_DEFAUT))
-  ) {
-    return { ...etat, annees: [] };
-  }
-  if (cle === "annee" && couvreToutesLesAnnees(valeurs, anneesPubliees)) {
-    return { ...etat, annees: anneesPubliees.map((annee) => String(annee)) };
-  }
+  if (cle === "filiere") return { ...etat, filiere: valeurs, matiere: [] };
   return avecValeurs(etat, cle, valeurs);
+}
+
+function ajouterDocuments(params: URLSearchParams, etat: EtatFiltres) {
+  if (etat.sujet) params.append("sujet", "1");
+  if (etat.rapport) params.append("rapport", "1");
+  if (etat.corrige) params.append("corrige", "1");
+  for (const format of etat.formatsCorrige ?? []) params.append("format_corrige", format);
 }
 
 /** Paramètres de la page. Une valeur répétée répète la clé. */
@@ -565,7 +476,7 @@ export function serialiserFiltres(etat: EtatFiltres): string {
     for (const valeur of valeursDe(etat, cle)) params.append(cle, valeur);
   }
   if (etat.q) params.append("q", etat.q);
-  if (etat.corrige) params.append("corrige", "1");
+  ajouterDocuments(params, etat);
   if (etat.affichage) params.append("affichage", etat.affichage);
   return params.toString();
 }
@@ -613,16 +524,17 @@ export function parametresCatalogue(etat: EtatFiltres, page: number): URLSearchP
   for (const valeur of concours) params.append("concours", valeur);
   for (const valeur of etat.filiere) params.append("filiere", valeur);
   for (const valeur of etat.matiere) params.append("matiere", valeur);
-  const annees =
-    etat.annees.length === 0
-      ? anneeParDefautActive(etat)
-        ? [ANNEE_DEFAUT]
-        : []
-      : etat.annees.filter(anneeValide);
-  for (const annee of annees) params.append("annee", annee);
+  for (const annee of etat.annees.filter(anneeValide)) params.append("annee", annee);
   if (etat.q) params.append("q", etat.q);
-  if (etat.corrige) params.append("corrige", "1");
+  ajouterDocuments(params, etat);
   if (page > 1) params.append("page", String(page));
+  return params;
+}
+
+export function parametresFacettes(concours: readonly string[], filiere: readonly string[]): URLSearchParams {
+  const params = new URLSearchParams();
+  for (const valeur of concours) params.append("concours", valeur);
+  for (const valeur of filiere) params.append("filiere", valeur);
   return params;
 }
 
