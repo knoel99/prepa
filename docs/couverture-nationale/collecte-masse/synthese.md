@@ -22,8 +22,8 @@ Un statut `absent` signifie « cherché sur la page notée, non trouvé », pas 
 | B | rapport_jury | absent | 6 |
 | B | rapport_jury | bloque | 5 |
 | B | sujet | bloque | 5 |
-| B | sujet | trouve | 456 |
-| B | sujet | trouve_non_verifie | 3984 |
+| B | sujet | douteux | 1 |
+| B | sujet | trouve | 4439 |
 | C | corrige_officiel | absent | 39 |
 | C | corrige_officiel | bloque | 3 |
 | C | corrige_officiel | douteux | 7 |
