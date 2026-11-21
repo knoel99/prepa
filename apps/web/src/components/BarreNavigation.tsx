@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useId, useRef, useState } from "react";
 
 import {
   HREF_CATALOGUE,
   HREF_CONTRIBUER,
   HREF_SOUTENIR,
+  IDS_RECHERCHE_BANDEAU,
   LIBELLE_CONTRIBUER,
   LIBELLE_SOUTENIR,
   LIENS_NAV,
@@ -18,21 +19,42 @@ import { ariaCourant, type SectionRail } from "@/lib/sectionRail";
 
 import { IconeLoupe, IconeMenu, IconePlus } from "./Icones";
 
-/**
- * Formulaire GET vers le catalogue, avec le paramètre `q` qu'il lit déjà :
- * fonctionne sans JavaScript (la CSP autorise `form-action 'self'`).
- */
-function FormulaireRecherche({
-  className,
-  idChamp,
-  champ,
-}: {
+type ProprietesRecherche = {
+  /** `id` du formulaire : le catalogue y rattache ses filtres (`IDS_RECHERCHE_BANDEAU`). */
+  id: string;
   className: string;
   idChamp: string;
   champ?: React.Ref<HTMLInputElement>;
-}) {
+};
+
+/**
+ * Sur le catalogue, la recherche du bandeau est la seule de la page : préremplie avec `q`.
+ * Les filtres posés partent avec elle par des champs cachés que la page rattache au
+ * formulaire (attribut `form`), ce qui marche aussi sans JavaScript.
+ */
+function RechercheCatalogue(props: ProprietesRecherche) {
+  const sp = useSearchParams();
+  const q = usePathname() === HREF_CATALOGUE ? (sp.get("q") ?? "") : "";
+  return <FormulaireRecherche {...props} q={q} />;
+}
+
+function RechercheBandeau(props: ProprietesRecherche) {
+  // `useSearchParams` sur une page prérendue : le champ vide sert d'attente
+  // (sans JavaScript, c'est lui qui reste affiché).
   return (
-    <form role="search" aria-label="Rechercher une épreuve" action={HREF_CATALOGUE} method="get" className={className}>
+    <Suspense fallback={<FormulaireRecherche {...props} q="" />}>
+      <RechercheCatalogue {...props} />
+    </Suspense>
+  );
+}
+
+/**
+ * Formulaire GET vers le catalogue (`?q=`) : fonctionne sans JavaScript
+ * (la CSP autorise `form-action 'self'`).
+ */
+function FormulaireRecherche({ id, className, idChamp, champ, q }: ProprietesRecherche & { q: string }) {
+  return (
+    <form id={id} role="search" aria-label="Rechercher une épreuve" action={HREF_CATALOGUE} method="get" className={className}>
       <label htmlFor={idChamp} className="sr-only">
         Rechercher une épreuve
       </label>
@@ -44,6 +66,8 @@ function FormulaireRecherche({
         id={idChamp}
         type="search"
         name="q"
+        key={q}
+        defaultValue={q}
         placeholder={PLACEHOLDER_RECHERCHE}
         className="entete__recherche-champ"
         autoComplete="off"
@@ -144,7 +168,7 @@ export function BarreNavigation({ soutenir }: { soutenir: boolean }) {
           </LienBarre>
         ))}
       </nav>
-      <FormulaireRecherche className="entete__recherche" idChamp={`${rechercheId}-bureau`} />
+      <RechercheBandeau id={IDS_RECHERCHE_BANDEAU[0]} className="entete__recherche" idChamp={`${rechercheId}-bureau`} />
       <div className="entete__actions">
         <LienBarre href={HREF_CATALOGUE} section="catalogue" chemin={chemin} className="entete__lien entete__mobile">
           Annales
@@ -189,7 +213,8 @@ export function BarreNavigation({ soutenir }: { soutenir: boolean }) {
       </div>
       {panneau === "recherche" ? (
         <div id={rechercheId} className="entete__panneau">
-          <FormulaireRecherche
+          <RechercheBandeau
+            id={IDS_RECHERCHE_BANDEAU[1]}
             className="entete__recherche entete__recherche--panneau"
             idChamp={`${rechercheId}-mobile`}
             champ={champMobile}

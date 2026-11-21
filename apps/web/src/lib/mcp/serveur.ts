@@ -12,17 +12,18 @@ import { z } from "zod";
 import { libelleBanque } from "../banques.ts";
 import { aDesCorrigesPublies, corrigesPublies, exportsCorrige, modeCorrige } from "../corriges.ts";
 import type { ModeCorrige } from "../corriges.ts";
-import { libelleFiliere } from "../filieres.ts";
-import { libelleMatiere } from "../libelleMatiere.ts";
+import { toutSupprimer, type EtatFiltres } from "../filtres.ts";
 import { MARQUE, SITE_URL } from "../marque.ts";
 import { SLUG_MAX, slugValide } from "../slug.ts";
 import { ongletDisponible, type AdresseTexte } from "../onglets.ts";
+import { filtrer, paginer, trier, type FicheInstantane } from "../recherche.ts";
 import { titreEpreuve } from "../seo.ts";
-import type { EpreuveDetail, EpreuveList, Paginated } from "../types.ts";
+import type { EpreuveDetail } from "../types.ts";
 import { borner, extraireQuestion, MAX_CARACTERES, sommaire } from "./texte.ts";
 
 export type SourceCatalogue = {
-  lister(params: URLSearchParams): Promise<Paginated<EpreuveList>>;
+  /** Instantané du catalogue (`lib/instantane.ts`) ; `null` si l'API ne répond pas. */
+  fiches(): Promise<FicheInstantane[] | null>;
   detail(slug: string): Promise<EpreuveDetail>;
   texte(slug: string, adresse: AdresseTexte): Promise<string | null>;
 };
@@ -75,16 +76,21 @@ export function slugDepuisId(id: string): string | null {
   return slugValide(candidat) ? candidat : null;
 }
 
-function resume(ep: EpreuveList) {
+type Resumable = Pick<FicheInstantane, "slug" | "concours" | "filiere_libelle" | "matiere_libelle" | "annee"> & {
+  corrige_brut: boolean;
+  corrige_guide: boolean;
+};
+
+function resume(ep: Resumable) {
   return {
     id: ep.slug,
     titre: titreEpreuve(ep),
     banque: libelleBanque(ep.concours),
-    filiere: libelleFiliere(ep.filiere),
-    matiere: libelleMatiere(ep.matiere),
+    filiere: ep.filiere_libelle,
+    matiere: ep.matiere_libelle,
     annee: ep.annee,
-    corrige_brut: ep.has_corrige_brut,
-    corrige_guide: ep.has_corrige_guide,
+    corrige_brut: ep.corrige_brut,
+    corrige_guide: ep.corrige_guide,
     url: urlFiche(ep.slug),
   };
 }
@@ -105,7 +111,7 @@ function fiche(ep: EpreuveDetail) {
     };
   };
   return {
-    ...resume(ep),
+    ...resume({ ...ep, corrige_brut: ep.has_corrige_brut, corrige_guide: ep.has_corrige_guide }),
     documents: {
       sujet: {
         disponible: dispo.sujet,
@@ -244,22 +250,30 @@ const slugSchema = z
   .refine(slugValide, "Slug invalide.")
   .describe("Slug de l'épreuve (champ « id » des résultats de recherche).");
 
-function parametresRecherche(a: {
+type Recherche = {
   texte?: string;
   banque?: string;
   filiere?: string;
   annee?: number;
   avec_corrige?: boolean;
-  page?: number;
-}): URLSearchParams {
-  const p = new URLSearchParams();
-  if (a.texte?.trim()) p.set("q", a.texte.trim());
-  if (a.banque?.trim()) p.set("concours", a.banque.trim());
-  if (a.filiere?.trim()) p.set("filiere", a.filiere.trim());
-  if (a.annee) p.set("annee", String(a.annee));
-  if (a.avec_corrige) p.set("corrige", "1");
-  if (a.page && a.page > 1) p.set("page", String(a.page));
-  return p;
+};
+
+function etatRecherche(a: Recherche): EtatFiltres {
+  return {
+    ...toutSupprimer(),
+    q: a.texte?.trim() ?? "",
+    concours: a.banque?.trim() ? [a.banque.trim()] : [],
+    filiere: a.filiere?.trim() ? [a.filiere.trim()] : [],
+    annees: a.annee ? [String(a.annee)] : [],
+    corrige: Boolean(a.avec_corrige),
+  };
+}
+
+/** Résultats triés (plus récentes d'abord). Catalogue muet : lève, `proteger` répond sobrement. */
+async function chercher(source: SourceCatalogue, a: Recherche): Promise<FicheInstantane[]> {
+  const fiches = await source.fiches();
+  if (!fiches) throw new Error("catalogue indisponible");
+  return trier(filtrer(fiches, etatRecherche(a)));
 }
 
 export function creerServeur(source: SourceCatalogue): McpServer {
@@ -293,13 +307,15 @@ export function creerServeur(source: SourceCatalogue): McpServer {
     },
     (a) =>
       proteger(async () => {
-        const reponse = await source.lister(parametresRecherche(a));
-        const limite = a.limite ?? LIMITE_DEFAUT;
+        // La page se découpe à la taille demandée : aucune fiche n'est hors d'atteinte.
+        const resultats = await chercher(source, a);
+        const page = paginer(resultats, a.page ?? 1, a.limite ?? LIMITE_DEFAUT);
         return json({
-          total: reponse.count,
-          page: a.page ?? 1,
-          page_suivante: Boolean(reponse.next),
-          epreuves: reponse.results.slice(0, limite).map(resume),
+          total: page.total,
+          page: page.page,
+          pages: page.pages,
+          page_suivante: page.page < page.pages,
+          epreuves: page.elements.map(resume),
         });
       }),
   );
@@ -381,8 +397,8 @@ export function creerServeur(source: SourceCatalogue): McpServer {
     },
     ({ query }) =>
       proteger(async () => {
-        const reponse = await source.lister(parametresRecherche({ texte: query }));
-        const results = reponse.results.slice(0, LIMITE_DEFAUT).map((ep) => {
+        const resultats = await chercher(source, { texte: query });
+        const results = resultats.slice(0, LIMITE_DEFAUT).map((ep) => {
           const r = resume(ep);
           return { id: r.id, title: r.titre, url: r.url };
         });

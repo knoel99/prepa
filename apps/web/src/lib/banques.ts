@@ -196,12 +196,3 @@ export function banquesDeFamille(famille: Famille): string[] {
     .filter((libelle) => FAMILLE_DE_BANQUE[libelle] === famille)
     .sort(comparerBanques);
 }
-
-/**
- * Familles qui ont au moins une banque publiée, dans l'ordre d'affichage.
- * Une famille sans épreuve n'est pas proposée : elle ouvrirait une liste vide.
- */
-export function famillesPresentes(concours: readonly string[]): Famille[] {
-  const vues = new Set(concours.map(familleBanque));
-  return FAMILLES.map((famille) => famille.id).filter((id) => vues.has(id));
-}

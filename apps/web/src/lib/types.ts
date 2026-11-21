@@ -58,6 +58,8 @@ export interface CopieDetail {
 }
 
 export interface EpreuveDetail extends EpreuveList {
+  filiere_libelle: string;
+  matiere_libelle: string;
   copies: CopieDetail[];
   /** Révision publiée sur le dépôt public ; `null` sans corrigé publié. */
   historique_corrige: HistoriqueCorrige | null;
@@ -70,13 +72,6 @@ export interface HistoriqueCorrige {
   dossier: string;
   date: string | null;
   modele: string | null;
-}
-
-export interface Paginated<T> {
-  count: number;
-  next: string | null;
-  previous: string | null;
-  results: T[];
 }
 
 export interface ApiError {

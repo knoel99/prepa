@@ -1,6 +1,6 @@
 ---
 name: verify-site
-description: Lance une instance isolée du site Sujets et corrigés.ai (API Django + front Next.js, données de démo) et la pilote comme un visiteur avec Playwright pour prouver un comportement : catalogue et recherche, fiche à onglets (Corrigé IA Brut/Guidé, Prompt, liens de contribution GitHub), figures SVG, redirections et plan du site, thème, affichage téléphone. À utiliser après toute modification de apps/web ou de l'API catalogue, avant de déclarer le travail fini.
+description: Lance une instance isolée du site Sujets et corrigés.ai (API Django + front Next.js, données de démo) et la pilote comme un visiteur avec Playwright pour prouver un comportement : catalogue et recherche (instantané, puces de filtres, tri), fiche-annonce (fil d’Ariane, Corrigé IA Brut/Guidé, Prompt, liens de contribution GitHub, épreuves similaires), figures SVG, redirections et plan du site, thème, affichage téléphone. À utiliser après toute modification de apps/web ou de l'API catalogue, avant de déclarer le travail fini.
 ---
 
 # Vérifier le site en le pilotant

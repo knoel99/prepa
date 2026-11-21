@@ -176,80 +176,56 @@ describe("slash du proxy /api", { timeout: 180_000 }, () => {
     }
   });
 
-  it("ne boucle pas, ne relaie que la lecture du catalogue, et garde le 308 des pages", async () => {
+  it("ne relaie que la lecture des documents et garde le 308 des pages", async () => {
     const base = `http://127.0.0.1:${portFront}`;
 
-    const listeSlash = await chaine(`${base}/api/catalog/epreuves/`);
-    assert.deepEqual(
-      listeSlash.map((saut) => saut.status),
-      [200],
-      detail(listeSlash),
-    );
-    assert.equal(listeSlash[0]?.front, null);
-
-    const listeNue = await chaine(`${base}/api/catalog/epreuves`);
-    assert.deepEqual(
-      listeNue.map((saut) => saut.status),
-      [301, 200],
-      detail(listeNue),
-    );
-    assert.equal(new URL(listeNue[0]?.location ?? "", base).pathname, "/api/catalog/epreuves/");
-
-    const listeEntete = await chaine(`${base}/api/catalog/epreuves/?x=1`, "HEAD");
-    assert.deepEqual(
-      listeEntete.map((saut) => saut.status),
-      [200],
-      detail(listeEntete),
-    );
-
-    // Hors catalogue, rien n'est relayé ; un chemin encodé ne sort pas du préfixe.
-    const nbAvantFermes = recus.length;
+    // Le navigateur ne lit que les fichiers du store : liste, facettes, accueil,
+    // instantané et toute voie hors catalogue répondent 404 sans atteindre Django.
     for (const chemin of [
       "/api",
       "/api/schema/",
       "/api/auth/x",
-      "/api/auth/x/",
       "/api/auth%2Fjeton/",
       "/api/%61uth/jeton/",
-      "/api/c%61talog/epreuves/",
-      "/api/catalog%2Fepreuves/",
+      "/api/catalog",
+      "/api/catalog/epreuves/",
+      "/api/catalog/epreuves",
+      "/api/catalog/epreuves/facettes/?concours=X-ENS",
+      "/api/catalog/epreuves/demo/voisines/",
+      "/api/catalog/accueil/",
+      "/api/catalog/instantane/",
+      "/api/catalog/documents",
+      "/api/c%61talog/documents/a.pdf",
+      "/api/catalog%2Fdocuments/a.pdf",
+      "/api/catalog/documents%2Fa.pdf",
       "/api/auth%ZZ/",
     ]) {
       const ferme = await chaine(`${base}${chemin}`);
       assert.deepEqual(ferme.map((saut) => saut.status), [404], `${chemin} ${detail(ferme)}`);
     }
-    // Le catalogue se lit seulement : un POST (voie de vue de Django) ne part pas.
-    const ecriture = await chaine(`${base}/api/catalog/epreuves/demo/vue/`, "POST");
+    // Les documents se lisent seulement : un POST ne part pas.
+    const ecriture = await chaine(`${base}/api/catalog/documents/a.pdf`, "POST");
     assert.deepEqual(ecriture.map((saut) => saut.status), [405], detail(ecriture));
-    assert.equal(recus.length, nbAvantFermes, "ni voie hors catalogue ni écriture ne doit atteindre Django");
+    assert.equal(recus.length, 0, "ni voie fermée ni écriture ne doit atteindre Django");
 
-    const catalogue = await chaine(`${base}/api/catalog/epreuves/?q=1`);
-    assert.deepEqual(
-      catalogue.map((saut) => saut.status),
-      [200],
-      detail(catalogue),
-    );
-    assert.equal(catalogue[0]?.front, null);
-    const vuCatalogue = recus.find((recu) => recu.url === "/api/catalog/epreuves/?q=1");
-    assert.ok(vuCatalogue, JSON.stringify(recus));
-    assert.equal(vuCatalogue.front, SECRET);
-    assert.equal(vuCatalogue.host, `127.0.0.1:${portAmont}`);
+    const document = await chaine(`${base}/api/catalog/documents/a.pdf`);
+    assert.deepEqual(document.map((saut) => saut.status), [200], detail(document));
+    assert.equal(document[0]?.front, null);
+    const vu = recus.find((recu) => recu.url === "/api/catalog/documents/a.pdf");
+    assert.ok(vu, JSON.stringify(recus));
+    assert.equal(vu.front, SECRET);
+    assert.equal(vu.host, `127.0.0.1:${portAmont}`);
+
+    const entete = await chaine(`${base}/api/catalog/documents/annales/x/sujet.tex?x=1`, "HEAD");
+    assert.deepEqual(entete.map((saut) => saut.status), [200], detail(entete));
 
     // L'adresse du visiteur accompagne le secret ; celle que le navigateur prétend est remplacée.
-    const usurpe = await fetch(`${base}/api/catalog/epreuves/?q=2`, {
+    const usurpe = await fetch(`${base}/api/catalog/documents/b.pdf`, {
       headers: { "x-bellecopie-client": "6.6.6.6", "x-forwarded-for": "198.51.100.7" },
     });
     await usurpe.arrayBuffer();
-    const vuClient = recus.find((recu) => recu.url === "/api/catalog/epreuves/?q=2");
+    const vuClient = recus.find((recu) => recu.url === "/api/catalog/documents/b.pdf");
     assert.equal(vuClient?.client, "198.51.100.7", JSON.stringify(recus));
-
-    const document = await chaine(`${base}/api/catalog/documents/a.pdf`);
-    assert.deepEqual(
-      document.map((saut) => saut.status),
-      [200],
-      detail(document),
-    );
-    assert.ok(recus.some((recu) => recu.url === "/api/catalog/documents/a.pdf"));
 
     const pageSlash = await chaine(`${base}/methode/`);
     assert.equal(pageSlash[0]?.status, 308, detail(pageSlash));

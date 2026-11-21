@@ -1,0 +1,336 @@
+/**
+ * Catalogue servi comme un instantané (`GET /api/catalog/instantane/`, `lib/instantane.ts`) :
+ * filtres, recherche, facettes, tri, pagination et épreuves similaires, en fonctions pures.
+ *
+ * ponytail : tout le catalogue (~1 500 fiches) est filtré en mémoire à chaque rendu —
+ * passer à un index (ou laisser l'API filtrer) si le catalogue dépasse ~50 000 fiches.
+ */
+
+import { comparerBanques, familleBanque, FAMILLES, libelleBanque, type Famille } from "./banques.ts";
+import type { EtatFiltres, Tri } from "./filtres.ts";
+
+/** Ligne de l'instantané, contrat v1 (`apps/api/catalog/instantane.py`). */
+export type FicheInstantane = {
+  slug: string;
+  /** Libellé canonique (« X », « Centrale-Supélec ») : `libelleBanque` pour l'écran. */
+  concours: string;
+  filiere: string;
+  filiere_libelle: string;
+  matiere: string;
+  matiere_libelle: string;
+  annee: number;
+  sujet: boolean;
+  rapport: boolean;
+  corrige_brut: boolean;
+  corrige_guide: boolean;
+  copie_ia: boolean;
+};
+
+export type Instantane = { version: number; genere_le: string; fiches: FicheInstantane[] };
+
+/** Session courante : son rapport du jury est « à paraître ». */
+export const SESSION_COURANTE = 2026;
+
+/** Épreuves par page du catalogue. */
+export const TAILLE_PAGE = 40;
+
+// ------------------------------------------------------------ Normalisation
+
+/**
+ * Forme comparable : accents retirés (NFD), casse ignorée, tout ce qui n'est ni
+ * lettre ni chiffre (tiret, apostrophe, tiret long) devient une espace.
+ */
+export function normaliser(valeur: string): string {
+  return valeur
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLocaleLowerCase("fr")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+}
+
+/** Mots d'une recherche, normalisés. */
+export function motsRecherche(q: string): string[] {
+  return normaliser(q).split(" ").filter(Boolean);
+}
+
+/** Texte cherché d'une fiche : concours, filière, matière et année. */
+function texteFiche(f: FicheInstantane): string {
+  return ` ${normaliser(
+    [libelleBanque(f.concours), f.concours, f.filiere, f.filiere_libelle, f.matiere, f.matiere_libelle, f.annee].join(" "),
+  )}`;
+}
+
+/** Vrai si chaque mot commence un mot de la fiche (« centrale physique », « phys 2024 »). */
+export function correspond(f: FicheInstantane, mots: readonly string[]): boolean {
+  if (mots.length === 0) return true;
+  const texte = texteFiche(f);
+  return mots.every((mot) => texte.includes(` ${mot}`));
+}
+
+/**
+ * Filières d'une fiche, pour le filtre. Une liste de sigles (« MP-MPI ») vaut chacun
+ * de ses sigles ; une filière écrite en toutes lettres reste entière.
+ */
+export function filieresFiche(f: Pick<FicheInstantane, "filiere_libelle">): string[] {
+  const parties = f.filiere_libelle.split("-");
+  if (parties.length > 1 && parties.every((p) => /^[A-Z0-9]{1,5}$/.test(p))) return parties;
+  return [f.filiere_libelle];
+}
+
+export function aUnCorrige(f: FicheInstantane): boolean {
+  return f.corrige_brut || f.corrige_guide || f.copie_ia;
+}
+
+// ------------------------------------------------------------------ Filtres
+
+type Critere = Pick<
+  EtatFiltres,
+  "famille" | "concours" | "filiere" | "matiere" | "annees" | "q" | "corrige" | "formatsCorrige" | "sujet" | "rapport"
+>;
+
+function ensemble(valeurs: readonly string[]): Set<string> {
+  return new Set(valeurs.map(normaliser).filter(Boolean));
+}
+
+/** Prédicat des filtres : dans une clé, l'union ; d'une clé à l'autre, l'intersection. */
+export function predicat(etat: Critere): (f: FicheInstantane) => boolean {
+  const concours = ensemble(etat.concours.map(libelleBanque));
+  const filieres = ensemble(etat.filiere);
+  const matieres = ensemble(etat.matiere);
+  const annees = new Set(etat.annees.filter((a) => /^\d{4}$/.test(a)).map(Number));
+  // Des sessions demandées, toutes illisibles : rien ne convient.
+  const aucuneAnnee = etat.annees.length > 0 && annees.size === 0;
+  const mots = motsRecherche(etat.q);
+  const formats = etat.formatsCorrige ?? [];
+  return (f) =>
+    !aucuneAnnee &&
+    (!etat.famille || familleBanque(f.concours) === etat.famille) &&
+    (concours.size === 0 || concours.has(normaliser(libelleBanque(f.concours)))) &&
+    (filieres.size === 0 ||
+      filieres.has(normaliser(f.filiere)) ||
+      filieresFiche(f).some((p) => filieres.has(normaliser(p)))) &&
+    (matieres.size === 0 || matieres.has(normaliser(f.matiere)) || matieres.has(normaliser(f.matiere_libelle))) &&
+    (annees.size === 0 || annees.has(f.annee)) &&
+    (!etat.corrige || aUnCorrige(f)) &&
+    (formats.length === 0 || formats.some((format) => f[`corrige_${format}`])) &&
+    (!etat.sujet || f.sujet) &&
+    (!etat.rapport || f.rapport) &&
+    correspond(f, mots);
+}
+
+export function filtrer(fiches: readonly FicheInstantane[], etat: Critere): FicheInstantane[] {
+  return fiches.filter(predicat(etat));
+}
+
+// ------------------------------------------------------------------ Facettes
+
+export type OptionFacette = { valeur: string; libelle: string; nombre: number };
+
+export type Facettes = {
+  famille: OptionFacette[];
+  concours: OptionFacette[];
+  filiere: OptionFacette[];
+  matiere: OptionFacette[];
+  annee: OptionFacette[];
+};
+
+const collateur = new Intl.Collator("fr", { sensitivity: "base", numeric: true }).compare;
+
+/** Slug d'URL (« maths-a ») de préférence au libellé (« Maths A ») pour une même matière. */
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+function compter(
+  fiches: readonly FicheInstantane[],
+  cles: (f: FicheInstantane) => { cle: string; valeur: string; libelle: string }[],
+): OptionFacette[] {
+  const vus = new Map<string, OptionFacette>();
+  for (const f of fiches) {
+    for (const { cle, valeur, libelle } of cles(f)) {
+      const deja = vus.get(cle);
+      if (!deja) vus.set(cle, { valeur, libelle, nombre: 1 });
+      else {
+        deja.nombre += 1;
+        if (SLUG.test(valeur) && !SLUG.test(deja.valeur)) deja.valeur = valeur;
+      }
+    }
+  }
+  return [...vus.values()].sort((a, b) => collateur(a.libelle, b.libelle));
+}
+
+/**
+ * Effectif de chaque choix des menus : une clé se compte avec tous les autres
+ * filtres posés, sauf elle-même (changer de catégorie vide aussi concours, filière
+ * et matière, comme le panneau).
+ */
+export function facettes(fiches: readonly FicheInstantane[], etat: Critere): Facettes {
+  const sans = (modif: Partial<Critere>) => filtrer(fiches, { ...etat, ...modif });
+  return {
+    famille: compter(sans({ famille: undefined, concours: [], filiere: [], matiere: [] }), (f) => {
+      const famille = familleBanque(f.concours);
+      const libelle = FAMILLES.find((item) => item.id === famille)?.libelle;
+      return famille && libelle ? [{ cle: famille, valeur: famille, libelle }] : [];
+    }),
+    concours: compter(sans({ concours: [] }), (f) => {
+      const libelle = libelleBanque(f.concours);
+      return [{ cle: normaliser(libelle), valeur: libelle, libelle }];
+    }),
+    filiere: compter(sans({ filiere: [] }), (f) =>
+      filieresFiche(f).map((p) => ({ cle: normaliser(p), valeur: p, libelle: p })),
+    ),
+    matiere: compter(sans({ matiere: [] }), (f) => [
+      { cle: normaliser(f.matiere_libelle), valeur: f.matiere, libelle: f.matiere_libelle },
+    ]),
+    annee: compter(sans({ annees: [] }), (f) => [{ cle: String(f.annee), valeur: String(f.annee), libelle: String(f.annee) }]),
+  };
+}
+
+/** Libellé d'une valeur d'adresse d'après les menus ; à défaut, la valeur telle quelle. */
+export function libelleOption(options: readonly OptionFacette[], valeur: string): string {
+  const cle = normaliser(valeur);
+  return options.find((o) => normaliser(o.valeur) === cle || normaliser(o.libelle) === cle)?.libelle ?? valeur;
+}
+
+// ------------------------------------------------------------- Tri et pages
+
+function parConcours(a: FicheInstantane, b: FicheInstantane): number {
+  return comparerBanques(libelleBanque(a.concours), libelleBanque(b.concours));
+}
+
+function suite(a: FicheInstantane, b: FicheInstantane): number {
+  return (
+    collateur(a.filiere_libelle, b.filiere_libelle) ||
+    collateur(a.matiere_libelle, b.matiere_libelle) ||
+    a.slug.localeCompare(b.slug)
+  );
+}
+
+/** `recentes` (défaut) : session décroissante ; `anciennes` : croissante ; `concours` : A → Z. */
+export function trier(fiches: readonly FicheInstantane[], tri: Tri = "recentes"): FicheInstantane[] {
+  const ordre =
+    tri === "concours"
+      ? (a: FicheInstantane, b: FicheInstantane) =>
+          collateur(libelleBanque(a.concours), libelleBanque(b.concours)) || b.annee - a.annee || suite(a, b)
+      : (a: FicheInstantane, b: FicheInstantane) =>
+          (tri === "anciennes" ? a.annee - b.annee : b.annee - a.annee) || parConcours(a, b) || suite(a, b);
+  return [...fiches].sort(ordre);
+}
+
+export type PageResultats<T> = { elements: T[]; page: number; pages: number; total: number };
+
+/** Une page (numérotée à partir de 1, ramenée dans les bornes). */
+export function paginer<T>(liste: readonly T[], page: number, taille = TAILLE_PAGE): PageResultats<T> {
+  const pages = Math.max(1, Math.ceil(liste.length / taille));
+  const courante = Math.min(Math.max(1, Math.floor(page) || 1), pages);
+  return { elements: liste.slice((courante - 1) * taille, courante * taille), page: courante, pages, total: liste.length };
+}
+
+/** Numéros affichés : la première, la dernière et deux voisines de la courante ; `null` = « … ». */
+export function numerosPages(page: number, pages: number): (number | null)[] {
+  const gardes = [...new Set([1, page - 2, page - 1, page, page + 1, page + 2, pages])]
+    .filter((n) => n >= 1 && n <= pages)
+    .sort((a, b) => a - b);
+  const sortie: (number | null)[] = [];
+  for (const n of gardes) {
+    const dernier = sortie.at(-1);
+    if (typeof dernier === "number" && n - dernier > 1) sortie.push(null);
+    sortie.push(n);
+  }
+  return sortie;
+}
+
+// ------------------------------------------------------------- Cartes
+
+export type TonPiece = "accent" | "neutre" | "jury";
+export type PieceFiche = { libelle: string; ton: TonPiece };
+
+/** Pastilles des documents publiés. Rien n'est inventé : seulement les drapeaux de l'instantané. */
+export function documentsFiche(f: FicheInstantane, session = SESSION_COURANTE): PieceFiche[] {
+  const pieces: PieceFiche[] = [];
+  if (f.sujet) pieces.push({ libelle: "Sujet", ton: "neutre" });
+  if (f.corrige_guide) pieces.push({ libelle: "Corrigé guidé", ton: "accent" });
+  if (f.corrige_brut) pieces.push({ libelle: "Corrigé brut", ton: "accent" });
+  if (!f.corrige_guide && !f.corrige_brut && f.copie_ia) pieces.push({ libelle: "Corrigé IA", ton: "accent" });
+  if (f.rapport) pieces.push({ libelle: "Rapport du jury", ton: "jury" });
+  else if (f.annee === session) pieces.push({ libelle: "Rapport à paraître", ton: "neutre" });
+  return pieces;
+}
+
+/** Onglets de la fiche d'après l'instantané (même règle que `ongletDisponible`). */
+export function ongletsFiche(f: FicheInstantane): { sujet: boolean; rapport: boolean; corrige: boolean; copie: boolean } {
+  const publie = f.corrige_brut || f.corrige_guide;
+  return { sujet: f.sujet, rapport: f.rapport, corrige: publie, copie: !publie && f.copie_ia };
+}
+
+/**
+ * Épreuves similaires : même banque et même filière ; la même matière d'abord
+ * (sessions les plus proches), puis les autres matières de la même session.
+ */
+export function similaires(fiches: readonly FicheInstantane[], slug: string, nombre = 8): FicheInstantane[] {
+  const ref = fiches.find((f) => f.slug === slug);
+  if (!ref) return [];
+  const banque = libelleBanque(ref.concours);
+  const matiere = normaliser(ref.matiere_libelle);
+  const proches = fiches.filter(
+    (f) => f.slug !== slug && libelleBanque(f.concours) === banque && normaliser(f.filiere) === normaliser(ref.filiere),
+  );
+  const rang = (f: FicheInstantane) => (normaliser(f.matiere_libelle) === matiere ? 0 : 1);
+  return proches
+    .sort(
+      (a, b) =>
+        rang(a) - rang(b) ||
+        Math.abs(a.annee - ref.annee) - Math.abs(b.annee - ref.annee) ||
+        b.annee - a.annee ||
+        collateur(a.matiere_libelle, b.matiere_libelle),
+    )
+    .slice(0, nombre);
+}
+
+// ------------------------------------------------------------------ Accueil
+
+export type Effectif<T extends string = string> = { id: T; libelle: string; nombre: number; corrigees: number };
+
+/** Familles présentes et leurs effectifs, dans l'ordre d'affichage. */
+export function effectifsFamilles(fiches: readonly FicheInstantane[]): Effectif<Famille>[] {
+  return FAMILLES.map(({ id, libelle }) => {
+    const membres = fiches.filter((f) => familleBanque(f.concours) === id);
+    return { id, libelle, nombre: membres.length, corrigees: membres.filter(aUnCorrige).length };
+  }).filter((e) => e.nombre > 0);
+}
+
+export type TuileConcours = Effectif & { famille?: Famille };
+
+/**
+ * Une tuile par banque affichée, classée par nombre d'épreuves puis d'épreuves
+ * corrigées. La Démo ne sort que si rien d'autre n'est publié.
+ */
+export function tuilesConcours(fiches: readonly FicheInstantane[]): TuileConcours[] {
+  const parBanque = new Map<string, TuileConcours>();
+  for (const f of fiches) {
+    const libelle = libelleBanque(f.concours);
+    const tuile = parBanque.get(libelle) ?? { id: libelle, libelle, nombre: 0, corrigees: 0, famille: familleBanque(f.concours) };
+    tuile.nombre += 1;
+    if (aUnCorrige(f)) tuile.corrigees += 1;
+    parBanque.set(libelle, tuile);
+  }
+  const toutes = [...parBanque.values()];
+  const reelles = toutes.filter((t) => t.libelle !== "Démo");
+  return (reelles.length > 0 ? reelles : toutes).sort(
+    (a, b) => b.nombre - a.nombre || b.corrigees - a.corrigees || comparerBanques(a.libelle, b.libelle),
+  );
+}
+
+/** Épreuves récentes et variées : la plus récente de chaque banque d'abord, Démo en dernier recours. */
+export function recentes(fiches: readonly FicheInstantane[], nombre = 8): FicheInstantane[] {
+  const reelles = fiches.filter((f) => libelleBanque(f.concours) !== "Démo");
+  const source = trier(reelles.length > 0 ? reelles : fiches);
+  const vus = new Set<string>();
+  const premiers: FicheInstantane[] = [];
+  const reste: FicheInstantane[] = [];
+  for (const f of source) {
+    const cle = libelleBanque(f.concours);
+    (vus.has(cle) ? reste : premiers).push(f);
+    vus.add(cle);
+  }
+  return [...premiers, ...reste].slice(0, nombre);
+}

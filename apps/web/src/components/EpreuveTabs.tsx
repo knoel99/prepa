@@ -21,8 +21,6 @@ import type { EpreuveDetail } from "@/lib/types";
 
 import { BasculeMode } from "./BasculeMode";
 import { DocumentOuPdf, type VueDocument } from "./DocumentPanneau";
-import { MenuOutils } from "./MenuOutils";
-import { OngletsClavier } from "./OngletsClavier";
 
 function LienDocument({ href, label }: { href: string; label: string }) {
   return (
@@ -84,6 +82,7 @@ export function EpreuveTabs({
   corrige?: string;
   /** Mode du corrigé publié demandé (`?mode=brut|guide`). */
   mode?: string;
+  /** Actions rendues par la page (partage), ajoutées à l'encadré d'actions. */
   actionsFiche: ReactNode;
   /** Panneau Prompt quand `?doc=prompt` est demandé, sinon null. */
   prompt: ReactNode | null;
@@ -106,7 +105,6 @@ export function EpreuveTabs({
   const sectionCorrige = prompt === null && publies && actif === "corrige";
   const sectionCopie = prompt === null && (actif === "copie" || (!publies && actif === "corrige"));
   const ongletChoisi = (id: Onglet) => prompt === null && (id === "copie" ? sectionCopie : actif === id);
-  const aucunChoisi = !onglets.some(({ id }) => ongletChoisi(id));
   // « Signaler une erreur » sur toute fiche qui a un corrigé ou une copie, depuis chaque
   // onglet ; le document est prérempli quand un corrigé publié est affiché, et ce fichier
   // s'édite alors directement sur le dépôt public. Sans corrigé publié, on propose d'en rédiger un.
@@ -118,65 +116,66 @@ export function EpreuveTabs({
     modeAffiche && affiche?.nature === `corrige_${modeAffiche}` && ep.historique_corrige?.dossier
       ? hrefEditerCorrige(ep.historique_corrige.dossier, modeAffiche)
       : null;
+  // PDF du document affiché, s'il existe dans le store.
+  const pdfCorrige = modeAffiche ? exportsCorrige(slug, modeAffiche, ep).pdf : null;
+  let pdf: { href: string; label: string } | null = null;
+  if (prompt === null && actif === "sujet" && ep.has_sujet_pdf) pdf = pdfDe(ep.cle_sujet_pdf, "PDF du sujet");
+  if (prompt === null && actif === "rapport" && ep.has_rapport_pdf) pdf = pdfDe(ep.cle_rapport_pdf, "PDF du rapport");
+  if (pdfCorrige) pdf = { href: pdfCorrige.href, label: "PDF du corrigé" };
 
   return (
     <div className="mt-5">
+      {/* Encadré d'actions toujours visible (rendu serveur, sans JavaScript pour les liens). */}
+      <div className="fiche-actions" role="group" aria-label="Actions sur l'épreuve">
+        {pdf ? (
+          <a href={pdf.href} target="_blank" rel="noopener noreferrer" className="bouton">
+            {pdf.label}
+          </a>
+        ) : null}
+        {actionsFiche}
+        {voirCopie ? (
+          <a href={hrefSignalerErreur(slug, modeAffiche)} className="bouton">
+            Signaler une erreur
+          </a>
+        ) : null}
+        {hrefEdition ? (
+          <a href={hrefEdition} className="bouton">
+            Proposer une correction
+          </a>
+        ) : null}
+        {publies ? null : (
+          <a href={hrefProposerCorrige(slug)} className="bouton">
+            Proposer un corrigé
+          </a>
+        )}
+        <a href={hrefContributions(slug)} className="lien fiche-actions__lien">
+          Contributions sur GitHub
+        </a>
+      </div>
+
       <div className="fiche-commandes">
-        <OngletsClavier>
-          {onglets.map(({ id, libelle }, index) => {
-            const choisi = ongletChoisi(id);
-            // Sans onglet choisi, le premier reste atteignable au clavier.
-            const atteignable = choisi || (index === 0 && aucunChoisi);
-            return (
-              <Link
-                key={id}
-                href={href(id)}
-                role="tab"
-                aria-selected={choisi}
-                tabIndex={atteignable ? 0 : -1}
-                className="selecteur__option"
-              >
-                {libelle}
-              </Link>
-            );
-          })}
-        </OngletsClavier>
-        <MenuOutils>
+        <nav className="selecteur" aria-label="Documents de l'épreuve">
+          {onglets.map(({ id, libelle }) => (
+            <Link key={id} href={href(id)} aria-current={ongletChoisi(id) ? "page" : undefined} className="selecteur__option">
+              {libelle}
+            </Link>
+          ))}
           {dispo.sujet ? (
-            <Link href={hrefPrompt(slug)} aria-current={prompt !== null ? "page" : undefined} className="bouton">
-              Préparer un prompt
+            <Link href={hrefPrompt(slug)} aria-current={prompt !== null ? "page" : undefined} className="selecteur__option">
+              Prompt
             </Link>
           ) : null}
-          {voirCopie ? (
-            <a href={hrefSignalerErreur(slug, modeAffiche)} className="bouton">
-              Signaler une erreur
-            </a>
-          ) : null}
-          {hrefEdition ? (
-            <a href={hrefEdition} className="bouton">
-              Proposer une correction
-            </a>
-          ) : null}
-          {publies ? null : (
-            <a href={hrefProposerCorrige(slug)} className="bouton">
-              Proposer un corrigé
-            </a>
-          )}
-          {actionsFiche}
-          <a href={hrefContributions(slug)} className="lien text-[13px]">
-            Contributions sur GitHub
-          </a>
-        </MenuOutils>
+        </nav>
       </div>
 
       {prompt !== null ? (
-        <div role="tabpanel" className="pt-4" data-doc="prompt">
+        <div className="pt-4" data-doc="prompt">
           {prompt}
         </div>
       ) : !actif || onglets.length === 0 ? (
         <p className="texte-aide mt-6">Aucun document pour cette épreuve.</p>
       ) : (
-        <div role="tabpanel" className="pt-4" data-doc={sectionCopie ? "copie" : actif}>
+        <div className="pt-4" data-doc={sectionCopie ? "copie" : actif}>
           {sectionCorrige && <CorrigesPublies ep={ep} demande={mode} corps={corps} vue={vue} />}
           {actif === "sujet" && (
             <>

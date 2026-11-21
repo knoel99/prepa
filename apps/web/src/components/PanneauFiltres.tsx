@@ -2,27 +2,21 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 
-import { compterEpreuves, lireFacettes } from "@/lib/apiFiltres";
-import { libelleFamille, type Famille } from "@/lib/banques";
+import { libelleBanque, libelleFamille, type Famille } from "@/lib/banques";
 import {
-  alignerMatieres,
   comparerLibellesFiltres,
-  concoursEffectifs,
   correspondFiltreListe,
   effacerFiltres,
   etatFamille,
   FORMATS_CORRIGE,
-  hrefFiltres,
   LIBELLES_FORMAT_CORRIGE,
-  libelleOptionFiltre,
-  optionsDepuisFacettes,
-  optionsPourFamille,
+  serialiserFiltres,
   tagsActifs,
   validerPanneau,
   type CleFiltre,
   type EtatFiltres,
-  type OptionsFiltres,
 } from "@/lib/filtres";
+import { normaliser, type Facettes, type OptionFacette } from "@/lib/recherche";
 
 export type RubriqueFiltre = CleFiltre | "famille" | "documents";
 
@@ -46,22 +40,19 @@ function libelleRubrique(rubrique: RubriqueFiltre, famille: Famille | undefined)
   return TITRES[rubrique];
 }
 
-function cleFacettes(etat: EtatFiltres, rubrique: RubriqueFiltre | null) {
-  const concours = rubrique === "concours" ? concoursEffectifs({ ...etat, concours: [] }) : concoursEffectifs(etat);
-  return JSON.stringify([concours, rubrique === "matiere" ? etat.filiere : []]);
+/** Valeurs de l'état ramenées sur la valeur du menu qui leur correspond (« mp » → « MP »). */
+function casesCochees(etat: EtatFiltres, rubrique: CleFiltre, options: readonly OptionFacette[]): string[] {
+  const valeurs = rubrique === "annee" ? etat.annees : etat[rubrique];
+  const cle = (v: string) => normaliser(rubrique === "concours" ? libelleBanque(v) : v);
+  return [
+    ...new Set(
+      valeurs.map((v) => options.find((o) => cle(o.valeur) === cle(v) || normaliser(o.libelle) === cle(v))?.valeur ?? v),
+    ),
+  ];
 }
 
-function valeursFiltre(options: OptionsFiltres, rubrique: CleFiltre): string[] {
-  if (rubrique === "annee") return options.annees.map(String);
-  if (rubrique === "filiere") return options.filieres;
-  if (rubrique === "matiere") return options.matieres;
-  return options.concours;
-}
-
-function casesCochees(etat: EtatFiltres, rubrique: CleFiltre, options: string[]) {
-  if (rubrique === "annee") return etat.annees;
-  if (rubrique === "matiere") return alignerMatieres(etat.matiere, options);
-  return [...new Set(etat[rubrique].map((valeur) => libelleOptionFiltre(rubrique, valeur)))];
+function Nombre({ n }: { n: number | undefined }) {
+  return n === undefined ? null : <span className="panneau-filtres__nombre" aria-hidden="true">{n.toLocaleString("fr-FR")}</span>;
 }
 
 function DetailFiltre({
@@ -69,56 +60,40 @@ function DetailFiltre({
   options,
   etat,
   actualiser,
-  reessayer,
 }: {
   rubrique: CleFiltre;
-  options: OptionsFiltres | null | undefined;
+  options: readonly OptionFacette[];
   etat: EtatFiltres;
   actualiser: (etat: EtatFiltres) => void;
-  reessayer: () => void;
 }) {
   const [recherche, setRecherche] = useState("");
-  if (options === undefined) return <p role="status" className="texte-aide">Chargement des choix…</p>;
-  if (options === null) return (
-    <div>
-      <p role="status" className="texte-aide">Les choix sont momentanément indisponibles.</p>
-      <button type="button" className="bouton" onClick={reessayer}>Réessayer</button>
-    </div>
+  const cochees = casesCochees(etat, rubrique, options);
+  const parValeur = new Map(options.map((o) => [o.valeur, o]));
+  const valeurs = [...new Set([...cochees, ...options.map((o) => o.valeur)])].sort((a, b) =>
+    comparerLibellesFiltres(parValeur.get(a)?.libelle ?? a, parValeur.get(b)?.libelle ?? b),
   );
-
-  const publiees = valeursFiltre(options, rubrique);
-  const cochees = casesCochees(etat, rubrique, publiees);
-  const valeurs = [...new Set([...cochees, ...publiees])].sort((a, b) =>
-    comparerLibellesFiltres(libelleOptionFiltre(rubrique, a), libelleOptionFiltre(rubrique, b)),
-  );
-  const visibles = valeurs.filter((valeur) =>
-    correspondFiltreListe(libelleOptionFiltre(rubrique, valeur), valeur, recherche),
-  );
+  const visibles = valeurs.filter((valeur) => correspondFiltreListe(parValeur.get(valeur)?.libelle ?? valeur, valeur, recherche));
 
   return (
     <>
       {valeurs.length > 8 && (
-        <input
-          type="search" className="champ" placeholder="Chercher dans la liste…"
+        <input type="search" className="champ" placeholder="Chercher dans la liste…"
           aria-label="Chercher dans la liste" value={recherche}
-          onChange={(event) => setRecherche(event.target.value)}
-        />
+          onChange={(event) => setRecherche(event.target.value)} />
       )}
       <fieldset className="panneau-filtres__choix">
         <legend className="sr-only">{libelleRubrique(rubrique, etat.famille)}</legend>
         {visibles.length === 0 && <p className="texte-aide">{valeurs.length ? "Aucun choix trouvé." : "Aucun choix disponible."}</p>}
         {visibles.map((valeur) => (
           <label className="panneau-filtres__option" key={valeur}>
-            <span>{libelleOptionFiltre(rubrique, valeur)}</span>
-            <input
-              type="checkbox"
-              checked={cochees.includes(valeur)}
+            <span>{parValeur.get(valeur)?.libelle ?? valeur}</span>
+            <Nombre n={parValeur.get(valeur)?.nombre} />
+            <input type="checkbox" checked={cochees.includes(valeur)}
               onChange={(event) => {
                 const selection = cochees.filter((item) => item !== valeur);
                 if (event.target.checked) selection.push(valeur);
                 actualiser(validerPanneau(etat, rubrique, selection));
-              }}
-            />
+              }} />
           </label>
         ))}
       </fieldset>
@@ -126,20 +101,25 @@ function DetailFiltre({
   );
 }
 
+type Mesure = { adresse: string; nombre: number; facettes: Facettes } | { adresse: string; nombre: null };
+
+/**
+ * Panneau des filtres : les choix restent en brouillon jusqu'à « Afficher N épreuves ».
+ * Le nombre et les effectifs du brouillon viennent de la route serveur `/epreuves/compte`
+ * (instantané filtré en mémoire), jamais de l'API Django.
+ */
 export function PanneauFiltres({
   etat,
-  options,
-  familles,
+  facettes,
   entree,
   nombre,
   fermer,
   appliquer,
 }: {
   etat: EtatFiltres;
-  options: OptionsFiltres;
-  familles: readonly Famille[];
+  facettes: Facettes;
   entree: RubriqueFiltre | null;
-  nombre: number | null;
+  nombre: number;
   fermer: () => void;
   appliquer: (etat: EtatFiltres) => void;
 }) {
@@ -148,18 +128,13 @@ export function PanneauFiltres({
   const idTitre = useId();
   const [brouillon, setBrouillon] = useState(etat);
   const [rubrique, setRubrique] = useState<RubriqueFiltre | null>(entree);
-  const [essai, setEssai] = useState(0);
-  const cle = cleFacettes(brouillon, rubrique);
-  const cleInitiale = cleFacettes(etat, "matiere");
-  const [facettes, setFacettes] = useState<{ cle: string; options: OptionsFiltres | null }>();
-  const enLigne = cle === cleInitiale ? options : facettes?.cle === cle ? facettes.options : undefined;
-  const optionsActives = enLigne && optionsPourFamille(enLigne, brouillon.famille);
-  const adresse = hrefFiltres(brouillon);
-  const adresseInitiale = hrefFiltres(etat);
-  const [mesure, setMesure] = useState<{ adresse: string; nombre: number | null }>();
-  const total = adresse === adresseInitiale && nombre !== null
-    ? nombre
-    : mesure?.adresse === adresse ? mesure.nombre : null;
+  const adresse = serialiserFiltres(brouillon);
+  const initiale = adresse === serialiserFiltres(etat);
+  const [mesure, setMesure] = useState<Mesure>();
+  const aJour = mesure?.adresse === adresse ? mesure : undefined;
+  const total = initiale ? nombre : (aJour?.nombre ?? null);
+  // Effectifs du brouillon dès qu'ils sont arrivés ; d'ici là, ceux de la page.
+  const menus = initiale ? facettes : aJour?.nombre != null ? aJour.facettes : facettes;
 
   useEffect(() => {
     const element = dialogue.current;
@@ -172,39 +147,31 @@ export function PanneauFiltres({
   }, [rubrique]);
 
   useEffect(() => {
-    if (cle === cleInitiale || (rubrique !== "concours" && rubrique !== "filiere" && rubrique !== "matiere")) return;
-    const abandon = new AbortController();
-    const [concours, filieres] = JSON.parse(cle) as [string[], string[]];
-    lireFacettes(concours, filieres, abandon.signal)
-      .then((reponse) => {
-        if (!abandon.signal.aborted) setFacettes({ cle, options: optionsDepuisFacettes(reponse) });
-      })
-      .catch(() => {
-        if (!abandon.signal.aborted) setFacettes({ cle, options: null });
-      });
-    return () => abandon.abort();
-  }, [cle, cleInitiale, essai, rubrique]);
-
-  useEffect(() => {
-    if (adresse === adresseInitiale && nombre !== null) return;
+    if (initiale) return;
     const abandon = new AbortController();
     const attente = window.setTimeout(() => {
-      compterEpreuves(brouillon, abandon.signal).then((compte) => {
-        if (!abandon.signal.aborted) setMesure({ adresse, nombre: compte });
-      }).catch(() => {
-        if (!abandon.signal.aborted) setMesure({ adresse, nombre: null });
-      });
-    }, 180);
+      fetch(`/epreuves/compte?${adresse}`, { signal: abandon.signal })
+        .then((r) => (r.ok ? (r.json() as Promise<{ nombre: number; facettes: Facettes }>) : Promise.reject(new Error(String(r.status)))))
+        .then((corps) => setMesure({ adresse, nombre: corps.nombre, facettes: corps.facettes }))
+        .catch(() => {
+          if (!abandon.signal.aborted) setMesure({ adresse, nombre: null });
+        });
+    }, 150);
     return () => {
       window.clearTimeout(attente);
       abandon.abort();
     };
-  }, [adresse, adresseInitiale, brouillon, nombre]);
+  }, [adresse, initiale]);
 
-  const tags = tagsActifs(brouillon, options.annees).filter((tag) => tag.cle !== "q");
+  const tags = tagsActifs(brouillon, menus).filter((tag) => tag.cle !== "q");
   const titreRubrique = rubrique ? libelleRubrique(rubrique, brouillon.famille) : "Filtres";
   const libelleBouton = total === null ? "Afficher les épreuves"
     : total === 1 ? "Afficher 1 épreuve" : `Afficher ${total.toLocaleString("fr-FR")} épreuves`;
+  const familles = [...menus.famille];
+  if (brouillon.famille && !familles.some((f) => f.valeur === brouillon.famille)) {
+    familles.push({ valeur: brouillon.famille, libelle: libelleFamille(brouillon.famille), nombre: 0 });
+  }
+  familles.sort((a, b) => comparerLibellesFiltres(a.libelle, b.libelle));
 
   return (
     <dialog ref={dialogue} aria-labelledby={idTitre} className="panneau-filtres"
@@ -246,11 +213,17 @@ export function PanneauFiltres({
         {rubrique === "famille" && (
           <fieldset className="panneau-filtres__choix">
             <legend className="sr-only">Catégorie</legend>
-            {[undefined, ...[...familles].sort((a, b) => comparerLibellesFiltres(libelleFamille(a), libelleFamille(b)))].map((famille) => (
-              <label className="panneau-filtres__option" key={famille ?? "toutes"}>
-                <span>{famille ? libelleFamille(famille) : "Toutes les catégories"}</span>
-                <input type="radio" name="categorie" checked={brouillon.famille === famille}
-                  onChange={() => setBrouillon(etatFamille(brouillon, famille))} />
+            <label className="panneau-filtres__option">
+              <span>Toutes les catégories</span>
+              <input type="radio" name="categorie" checked={!brouillon.famille}
+                onChange={() => setBrouillon(etatFamille(brouillon, undefined))} />
+            </label>
+            {familles.map((famille) => (
+              <label className="panneau-filtres__option" key={famille.valeur}>
+                <span>{famille.libelle}</span>
+                <Nombre n={famille.nombre} />
+                <input type="radio" name="categorie" checked={brouillon.famille === famille.valeur}
+                  onChange={() => setBrouillon(etatFamille(brouillon, famille.valeur as Famille))} />
               </label>
             ))}
           </fieldset>
@@ -289,9 +262,7 @@ export function PanneauFiltres({
           </fieldset>
         )}
         {rubrique && rubrique !== "famille" && rubrique !== "documents" && (
-          <DetailFiltre rubrique={rubrique} options={rubrique === "annee" ? options : optionsActives}
-            etat={brouillon} actualiser={setBrouillon}
-            reessayer={() => { setFacettes(undefined); setEssai((valeur) => valeur + 1); }} />
+          <DetailFiltre rubrique={rubrique} options={menus[rubrique]} etat={brouillon} actualiser={setBrouillon} />
         )}
       </div>
 

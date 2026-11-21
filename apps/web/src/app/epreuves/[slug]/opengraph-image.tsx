@@ -2,8 +2,6 @@ import { ImageResponse } from "next/og";
 
 import { detailEpreuve } from "@/lib/api";
 import { libelleBanque } from "@/lib/banques";
-import { libelleFiliere } from "@/lib/filieres";
-import { libelleMatiere } from "@/lib/libelleMatiere";
 import { MARQUE } from "@/lib/marque";
 
 export const alt = `Fiche d'épreuve — ${MARQUE}`;
@@ -41,8 +39,8 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const { slug } = await params;
   // Mêmes libellés que la fiche ; fiche introuvable ou API muette : vignette générique.
   const ep = await detailEpreuve(slug).catch(() => null);
-  const matiere = ep ? libelleMatiere(ep.matiere) : "Épreuve";
-  const pastilles = ep ? [libelleBanque(ep.concours), libelleFiliere(ep.filiere), String(ep.annee)] : [];
+  const matiere = ep ? ep.matiere_libelle : "Épreuve";
+  const pastilles = ep ? [libelleBanque(ep.concours), ep.filiere_libelle, String(ep.annee)] : [];
 
   return new ImageResponse(
     (

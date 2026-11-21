@@ -1,18 +1,9 @@
-// Lectures du catalogue par le serveur Next (composants serveur, sitemap, MCP).
-// Le navigateur ne passe pas par ici : il lit `/api/catalog` à travers `src/proxy.ts`
-// (`apiFiltres.ts`).
+// Lectures du catalogue par le serveur Next (composants serveur, routes, sitemap, MCP).
+// Le navigateur ne lit l'API que pour les PDF du store (`hrefDocument`, relayés par
+// `src/proxy.ts`) ; la liste des épreuves vient de l'instantané (`instantane.ts`).
 import { cache } from "react";
-import {
-  concoursEffectifs,
-  optionsDepuisFacettes,
-  parametresCatalogue,
-  parametresFacettes,
-  type EtatFiltres,
-  type FacettesBrutes,
-  type OptionsFiltres,
-} from "./filtres";
 import type { AdresseTexte } from "./onglets";
-import type { ApiError, EpreuveDetail, EpreuveList, Paginated } from "./types";
+import type { ApiError, EpreuveDetail } from "./types";
 import { origineApi } from "./origine";
 import type { PromptPublic } from "./promptPublic";
 import { fetchAvecReprise } from "./reprise";
@@ -53,7 +44,8 @@ async function echec(r: Response): Promise<never> {
   throw new ApiException(r.status, body);
 }
 
-async function json<T>(chemin: string): Promise<T> {
+/** JSON de `/api/catalog/<chemin>` (secret front posé, cache 60 s). */
+export async function lireJson<T>(chemin: string): Promise<T> {
   const r = await appeler(chemin);
   if (!r.ok) await echec(r);
   return r.json() as Promise<T>;
@@ -70,30 +62,10 @@ async function texte(chemin: string, accept?: string): Promise<string | null> {
 
 const fiche = (slug: string, suite = "") => `epreuves/${encodeURIComponent(slug)}/${suite}`;
 
-export function listerEpreuves(params = new URLSearchParams()): Promise<Paginated<EpreuveList>> {
-  const serie = params.toString();
-  return json(`epreuves/${serie ? `?${serie}` : ""}`);
-}
-
-/** Accueil : effectifs par concours (`GET accueil/`). */
-export function lireAccueil(): Promise<unknown> {
-  return json("accueil/");
-}
-
-export function lireFacettes(concours: readonly string[], filiere: readonly string[]): Promise<FacettesBrutes> {
-  return json(`epreuves/facettes/?${parametresFacettes(concours, filiere)}`);
-}
-
-export type Voisine = { slug: string; matiere: string; annee: number };
-
-export function lireVoisines(slug: string): Promise<{ precedente: Voisine | null; suivante: Voisine | null }> {
-  return json(fiche(slug, "voisines/"));
-}
-
-export const detailEpreuve = cache((slug: string): Promise<EpreuveDetail> => json(fiche(slug)));
+export const detailEpreuve = cache((slug: string): Promise<EpreuveDetail> => lireJson(fiche(slug)));
 
 /** Onglet « Prompt » : documents à joindre et prompts brut / guidé (même cache que la fiche). */
-export const lirePrompt = cache((slug: string): Promise<PromptPublic> => json(fiche(slug, "prompt/")));
+export const lirePrompt = cache((slug: string): Promise<PromptPublic> => lireJson(fiche(slug, "prompt/")));
 
 export function lireTexte(slug: string, adresse: AdresseTexte): Promise<string | null> {
   if (adresse.sorte === "fichier") return texte(fiche(slug, `${adresse.role}/markdown`));
@@ -104,43 +76,4 @@ export function lireTexte(slug: string, adresse: AdresseTexte): Promise<string |
 /** Lien same-origin vers un document du store. Le navigateur suit le 302 (fichier local ou URL signée). */
 export function hrefDocument(cle: string): string {
   return `/api/catalog/documents/${cle}`;
-}
-
-export type PageCatalogue = {
-  horsLigne: boolean;
-  /** Null seulement si l'appel a échoué. Vide si les années sont illisibles. */
-  fenetre: Paginated<EpreuveList> | null;
-  facettes: OptionsFiltres;
-};
-
-const FACETTES_VIDES: OptionsFiltres = {
-  concours: [],
-  filieres: [],
-  matieres: [],
-  annees: [],
-  avecCorrige: false,
-};
-
-export async function lirePageCatalogue(etat: EtatFiltres, page: number): Promise<PageCatalogue> {
-  const params = parametresCatalogue(etat, page);
-  // La famille réduit le menu Filière comme le ferait le choix de ses banques.
-  const facettesPromesse = lireFacettes(concoursEffectifs(etat), etat.filiere).catch(() => null);
-  if (params === null) {
-    const facettes = await facettesPromesse;
-    if (!facettes) return { horsLigne: true, fenetre: null, facettes: FACETTES_VIDES };
-    return {
-      horsLigne: false,
-      fenetre: { count: 0, next: null, previous: null, results: [] },
-      facettes: optionsDepuisFacettes(facettes),
-    };
-  }
-  const fenetrePromesse = listerEpreuves(params).catch((error: unknown) => {
-    if (error instanceof ApiException && error.status === 404) {
-      return { count: 0, next: null, previous: null, results: [] as EpreuveList[] };
-    }
-    return null;
-  });
-  const [fenetre, facettes] = await Promise.all([fenetrePromesse, facettesPromesse]);
-  if (!fenetre || !facettes) return { horsLigne: true, fenetre: null, facettes: FACETTES_VIDES };
-  return { horsLigne: false, fenetre, facettes: optionsDepuisFacettes(facettes) };
 }

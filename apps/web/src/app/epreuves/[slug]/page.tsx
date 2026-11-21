@@ -1,18 +1,20 @@
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
-import { ApiException, detailEpreuve, lirePrompt, lireTexte, lireVoisines } from "@/lib/api";
+import { ApiException, detailEpreuve, lirePrompt, lireTexte } from "@/lib/api";
 import { hrefAliasEpreuve } from "@/lib/adresseEpreuve";
-import { libelleBanque } from "@/lib/banques";
-import { libelleFiliere } from "@/lib/filieres";
-import { CHEMIN_CATALOGUE, hrefFiltres, toutSupprimer } from "@/lib/filtres";
-import { libelleMatiere } from "@/lib/libelleMatiere";
+import { familleBanque, libelleBanque, libelleFamille } from "@/lib/banques";
+import { corrigesPublies } from "@/lib/corriges";
+import { CHEMIN_CATALOGUE, hrefFiltres, toutSupprimer, type EtatFiltres } from "@/lib/filtres";
+import { lireInstantane } from "@/lib/instantane";
+import { documentsFiche, similaires } from "@/lib/recherche";
 import { BoutonPartager } from "@/components/BoutonPartager";
+import { ListeEpreuves } from "@/components/CarteEpreuve";
+import { Pastille } from "@/components/Pastille";
 import { PromptPublic } from "@/components/PromptPublic";
 import { DOC_PROMPT, hrefPrompt, modePrompt, type PromptPublic as DonneesPrompt } from "@/lib/promptPublic";
 import { JsonLd } from "@/components/JsonLd";
 import { EpreuveTabs } from "@/components/EpreuveTabs";
-import { VoisinesEpreuve } from "@/components/VoisinesEpreuve";
 import type { VueDocument } from "@/components/DocumentPanneau";
 import { adresseDuDocument, ongletDisponible } from "@/lib/onglets";
 import {
@@ -79,18 +81,35 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
   const ongletPrompt = doc === DOC_PROMPT && dispo.sujet;
   const demandeCorrige = premierParam(sp.corrige);
   const adresse = ongletPrompt ? null : adresseDuDocument(ep, ref.actif, premierParam(sp.mode), demandeCorrige);
-  const [corps, donneesPrompt, voisines] = await Promise.all([
+  const [corps, donneesPrompt, fiches] = await Promise.all([
     adresse ? lireTexte(ep.slug, adresse) : null,
     ongletPrompt ? lirePrompt(ep.slug).catch((): DonneesPrompt | null => null) : null,
-    lireVoisines(ep.slug).catch(() => ({ precedente: null, suivante: null })),
+    lireInstantane(),
   ]);
+  const proches = fiches ? similaires(fiches, ep.slug) : [];
 
   // Copie lue en vue Lecture : la fiche réserve une colonne de marge au sommaire (≥ 1280 px).
   const avecMarge =
     !ongletPrompt && (ref.actif === "copie" || ref.actif === "corrige") && vue === "lecture";
+  // Fil d'Ariane : Annales › Famille › Concours › Filière, chaque niveau vers le catalogue filtré.
   const banque = libelleBanque(ep.concours);
-  const filiere = libelleFiliere(ep.filiere);
-  const parBanque = { ...toutSupprimer(), concours: [ep.concours] };
+  const famille = familleBanque(ep.concours);
+  const base: EtatFiltres = { ...toutSupprimer(), ...(famille ? { famille } : {}) };
+  const niveaux = [
+    { nom: TITRE_CATALOGUE, chemin: CHEMIN_CATALOGUE },
+    ...(famille ? [{ nom: libelleFamille(famille), chemin: hrefFiltres(base) }] : []),
+    { nom: banque, chemin: hrefFiltres({ ...base, concours: [banque] }) },
+    { nom: ep.filiere_libelle, chemin: hrefFiltres({ ...base, concours: [banque], filiere: [ep.filiere_libelle] }) },
+  ];
+  const publies = corrigesPublies(ep.copies);
+  const pieces = documentsFiche({
+    ...ep,
+    sujet: dispo.sujet,
+    rapport: dispo.rapport,
+    corrige_brut: Boolean(publies.brut),
+    corrige_guide: Boolean(publies.guide),
+    copie_ia: dispo.copie,
+  });
 
   return (
     <div className="cadre">
@@ -98,26 +117,45 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
         {avecMarge ? <div id="fiche-marge" className="fiche__marge" /> : null}
         <div className="min-w-0">
           {!ref.noindex && !ongletPrompt && (
-            <JsonLd data={donneesFilAriane(`${libelleMatiere(ep.matiere)} ${ep.annee}`, ref.canonical)} />
+            <JsonLd data={donneesFilAriane([...niveaux, { nom: `${ep.matiere_libelle} ${ep.annee}`, chemin: ref.canonical }])} />
           )}
           <nav aria-label="Fil d'Ariane">
             <ol className="fil-ariane">
-              <li>
-                <Link href={CHEMIN_CATALOGUE}>{TITRE_CATALOGUE}</Link>
-              </li>
-              <li>
-                <Link href={hrefFiltres(parBanque)}>{banque}</Link>
-              </li>
-              <li>
-                <Link href={hrefFiltres({ ...parBanque, filiere: [ep.filiere] })}>{filiere}</Link>
-              </li>
+              {niveaux.map((niveau) => (
+                <li key={niveau.chemin}>
+                  <Link href={niveau.chemin}>{niveau.nom}</Link>
+                </li>
+              ))}
             </ol>
           </nav>
           <header className="fiche__entete">
-            <h1 className="titre-page">{libelleMatiere(ep.matiere)}</h1>
-            <p className="fiche__pastilles">
-              <span>Session {ep.annee}</span>
-            </p>
+            <h1 className="titre-page">{ep.matiere_libelle}</h1>
+            <dl className="fiche__criteres">
+              <div>
+                <dt>Concours</dt>
+                <dd>{banque}</dd>
+              </div>
+              <div>
+                <dt>Filière</dt>
+                <dd>{ep.filiere_libelle}</dd>
+              </div>
+              <div>
+                <dt>Session</dt>
+                <dd>{ep.annee}</dd>
+              </div>
+              {pieces.length > 0 && (
+                <div>
+                  <dt>Documents</dt>
+                  <dd className="fiche__documents">
+                    {pieces.map((p) => (
+                      <Pastille key={p.libelle} ton={p.ton}>
+                        {p.libelle}
+                      </Pastille>
+                    ))}
+                  </dd>
+                </div>
+              )}
+            </dl>
           </header>
           <EpreuveTabs
             ep={ep}
@@ -126,18 +164,19 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
             vue={vue}
             corrige={demandeCorrige}
             mode={premierParam(sp.mode)}
-            actionsFiche={
-              <>
-                <BoutonPartager chemin={ref.canonical} titre={titreEpreuve(ep)} />
-                <VoisinesEpreuve precedente={voisines.precedente} suivante={voisines.suivante} />
-              </>
-            }
+            actionsFiche={<BoutonPartager chemin={ref.canonical} titre={titreEpreuve(ep)} />}
             prompt={
               ongletPrompt ? (
                 <PromptPublic slug={ep.slug} donnees={donneesPrompt} mode={modePrompt(premierParam(sp.mode))} />
               ) : null
             }
           />
+          {proches.length > 0 && (
+            <section className="similaires" aria-labelledby="similaires">
+              <h2 id="similaires" className="similaires__titre">Épreuves similaires</h2>
+              <ListeEpreuves fiches={proches} galerie libelle="Épreuves similaires" />
+            </section>
+          )}
         </div>
       </div>
     </div>
