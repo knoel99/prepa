@@ -198,6 +198,7 @@ const LOGOS: Readonly<Record<string, LogoBanque>> = {
   "BTS maritime": sigle("BTSM", "Sigle de l’épreuve ou de son organisateur."),
   "CAPa": sigle("CAPa", "Sigle de l’épreuve ou de son organisateur."),
   "TCF": sigle("TCF", "Sigle de l’épreuve ou de son organisateur."),
+  "DELF": sigle("DELF", "Sigle du diplôme de langue."),
   "ENS Louis-Lumière": sigle("ENSLL", "Sigle de l’épreuve ou de son organisateur."),
   "La Fémis": sigle("FÉMIS", "Sigle de l’épreuve ou de son organisateur."),
   "ENSATT": sigle("ENSAT", "Sigle de l’épreuve ou de son organisateur."),

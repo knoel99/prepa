@@ -57,7 +57,7 @@ LIBELLES_CONCOURS: dict[str, str] = {
 
 _DOSSIER = re.compile(
     r"^(?P<concours>[a-z0-9]+(?:-[a-z0-9]+)*)"
-    r"_(?P<filiere>[a-z0-9]+(?:-[a-z0-9]+)*)"
+    r"_(?P<filiere>[a-z0-9]+(?:-+[a-z0-9]+)*)"
     r"_(?P<matiere>[a-z0-9]+(?:-+[a-z0-9]+)*)"
     r"_(?P<annee>(?:19|20)\d{2})$"
 )

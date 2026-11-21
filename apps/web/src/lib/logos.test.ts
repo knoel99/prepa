@@ -69,6 +69,7 @@ describe("registre des logos", () => {
         "BTS maritime",
         "CAPa",
         "TCF",
+        "DELF",
         "ENS Louis-Lumière",
         "La Fémis",
         "ENSATT",
