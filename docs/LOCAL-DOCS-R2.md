@@ -72,14 +72,15 @@ copies/<concours>/<filiere>/<matiere>/<annee>/<variante>.md
 copies/<concours>/<filiere>/<matiere>/<annee>/<variante>.pdf
 ```
 
-`ExamContext.cles_copies` est la liste de ces clés de copies. Elle part vide :
-aucune ligne du catalogue n'est remplie ici. S'il y a plusieurs variantes, il
+`ExamContext.cles_copies` est la liste de ces clés de copies, remplie par
+`sync_catalog_from_r2` à partir de l'inventaire du seau. S'il y a plusieurs variantes, il
 n'y a pas de clé `copie.md`. `copie.md` ne vaut que pour l'ancienne clé plate
 `copies/<slug>.<ext>` quand elle est la seule copie de l'épreuve. Un PDF ne
 fait pas lire un `.md` voisin. La fiche ouvre l'unique variante directement et
 liste les autres, sans en marquer une officielle. Le catalogue garde un seul
-lien « Corrigés ». Le déplacement vers ces clés n'est pas fait par
-cette lecture : `sync_docs_to_r2` n'est pas lancé.
+lien « Corrigés ». `sync_docs_to_r2 --canonique` écrit les clés plates
+(`annales/<slug>/…`, `copies/<slug>.…`) ; les fiches se rattachent aux clés
+hiérarchiques, et l'API redirige d'une forme à l'autre pour les PDF d'annales.
 
 `<slug>` est celui d'`ExamContext` (`x-ens_mp_maths-a_2022`), produit par
 `bellecopie.corpus.index.slug`. `GET /api/catalog/documents/<clé>` ne sert
@@ -195,8 +196,9 @@ part sous `corriges/<slug>/figures/<nom>.svg` avec `Content-Type: image/svg+xml`
 `<slug>` est le slug **source** (champ `slug` de la méta, sinon recalculé), y compris
 composite (`centrale-supelec_mp-mpi_maths-1_2026`). Seuls les SVG au premier niveau
 au nom kebab-case ASCII partent : `src/` (sources du dessin) reste local. Relancer
-réécrit les mêmes clés. La sync périodique (`sync_catalog_from_r2`) ne lit que
-`annales/` et `copies/` : elle ignore `corriges/`.
+réécrit les mêmes clés. `sync_catalog_from_r2` liste aussi `corriges/` : il relit le
+Markdown des corrigés dont l'ETag a changé et crée les lignes manquantes ; une clé de
+figure ne crée jamais de fiche.
 
 `GET /api/catalog/figures/corriges/<slug>/<nom>.svg` (secret du front requis, comme
 tout `/api/catalog/`) lit cette clé via le store (local ou R2, jamais de redirection
@@ -242,10 +244,8 @@ make pipeline-r2
 ```bash
 python manage.py migrate
 python manage.py ingest_catalog          # Markdown des copies → GeneratedCopy
-python manage.py ingest_annales          # Maths A : ExamContext + URL banque (sans --dir)
-# python manage.py ingest_annales --dir ../../data/sources/annales --dry-run
+python manage.py ingest_annales          # manifeste Maths A + fiches du registre
 python manage.py sync_docs_to_r2 --canonique
-# ou, pour l'envoi seul : python manage.py ingest_documents --r2
 ```
 
 `make pipeline` s'arrête à la base (SQLite locale ou `DATABASE_URL`). Il

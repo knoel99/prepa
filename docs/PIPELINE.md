@@ -73,19 +73,13 @@ toujours être vérifiés dans le bon millésime.
 
    ```bash
    make pipeline        # migrate + ingest_catalog + ingest_annales
-                        # (ingest_documents sans --r2 : n'écrit rien)
    make pipeline-r2     # la même chose, puis sync_docs_to_r2 --canonique
    ```
 
-   `ingest_annales` sans option lit le **manifeste Maths A, X / X-ENS, filière MP**
+   `ingest_annales` lit le **manifeste Maths A, X / X-ENS, filière MP**
    (URL de banque, aucun téléchargement), puis crée les fiches du registre (ci-dessous,
-   « Une fiche par épreuve du registre ») ; `--sans-registre` s'arrête au manifeste.
-   C'est ce que lancent `make pipeline` et le build Render. `ingest_annales --dir data/sources/annales` ne lit pas le manifeste :
-   il parcourt les dossiers locaux `<concours>_<filiere>_<matiere>_<année>`
-   (drapeaux sujet/rapport selon les fichiers présents, toujours sans téléchargement).
-   Cette option n'est pas branchée sur Render. Les URL déjà stockées ne sont pas
-   effacées. Le papier `x-ens_mp_maths_<année>` met à jour le slug canonique
-   `x-ens_mp_maths-a_<année>`. Les URL du manifeste sont stockées sur `ExamContext` ;
+   « Une fiche par épreuve du registre »). C'est ce que lancent `make pipeline` et le
+   build Render. Les URL du manifeste sont stockées sur `ExamContext` ;
    l'API de lecture les sert depuis Postgres. Le Markdown des copies va dans
    `GeneratedCopy`. Les PDF et les `.md` fichiers partent vers R2 sous
    `annales/<slug>/…`, `copies/<slug>.…`, `corriges/<slug>/…`, `programmes/…`
@@ -169,18 +163,16 @@ toujours être vérifiés dans le bon millésime.
    `DOCUMENT_STORAGE=r2` reste le réglage de **lecture** de l'API Render ;
    l'envoi ne le consulte pas. Chaque commande est **idempotente**.
 
-### Une fiche par épreuve du registre (`ingest_annales`, par défaut)
+### Une fiche par épreuve du registre (`ingest_annales`)
 
 Le registre (`corpus/banques.py` : `BANQUES_EXTERNES`, dont le paquet
 `corpus/banques_donnees/`, et `EPREUVES_X_2026`) décrit plus d'épreuves que R2 n'en
 porte. Sans objet `annales/<slug>/…`, `copies/<slug>` ou `corriges/<slug>/…`,
 `sync_catalog_from_r2` ne crée pas de fiche : une épreuve ajoutée au seul registre
 n'apparaissait pas sur le site. `ingest_annales` (manifeste Maths A, puis
-`catalog.fiches_registre` ; `--registre`, devenu le défaut, reste accepté sans effet) crée la
-fiche manquante de chaque épreuve du registre. C'est le comportement **par défaut**, et non
-une option du `buildCommand` : Render n'applique un `buildCommand` modifié dans
-`render.yaml` qu'après resynchronisation du Blueprint (cause probable, en 2026-11, d'une prod
-restée sur l'ancien `ingest_annales` sans option, sans aucune fiche du registre). Elle crée :
+`catalog.fiches_registre`) crée la fiche manquante de chaque épreuve du registre, sans
+option : le `buildCommand` de Render n'a pas à changer (un `buildCommand` modifié dans
+`render.yaml` n'est appliqué qu'après resynchronisation du Blueprint). Elle crée :
 
 - **une par filière** : une épreuve commune `MP-MPI-PC-PSI` donne `…_mp_…`, `…_mpi_…`,
   `…_pc_…`, `…_psi_…` (même découpage que la synchro R2 et `ingest_catalog
@@ -214,10 +206,7 @@ Sur une base vide, avec le registre de master au 2026-11-13 : 17 fiches du manif
   `catalogue_document`) a été supprimé par `0004_suppression_document`. Les blobs
   éventuellement encore présents sont abandonnés à la migration ; les URL officielles
   restent sur `ExamContext` (ajoutées en `0003`).
-- `ingest_documents` sans `--r2` n'écrit rien. `make pipeline` l'appelle encore
-  pour ne pas casser les scripts.
-  `ingest_documents --r2` envoie les blobs (même effet que
-  `sync_docs_to_r2 --canonique`) et n'écrit toujours pas en base.
+- L'envoi des fichiers vers R2 est `sync_docs_to_r2 --canonique` ; il n'écrit pas en base.
 - Les drapeaux `has_sujet` / `has_rapport` reflètent la présence d'une URL dans le
   manifeste, pas un fichier stocké. L'API les calcule comme `sujet_url` / `rapport_url` :
   drapeau stocké, sinon URL stockée, sinon URL du registre (`corpus/banques.py`, lue à
@@ -230,9 +219,9 @@ Sur une base vide, avec le registre de master au 2026-11-13 : 17 fiches du manif
   `has_corrige_brut` / `has_corrige_guide` reflètent la base (`GeneratedCopy.nature`) ;
   `has_corrige` vaut vrai pour l'un des deux ou pour une ancienne copie générée avec
   le rapport du jury. `nb_copies` ne compte que les copies d'origine.
-- Le contenu de **démonstration** (`manage.py seed_demo`, fixtures versionnées) est
-  semé au build Render : le catalogue n'est jamais vide, même avant la première
-  vraie ingestion.
+- Le contenu de **démonstration** (`manage.py seed_demo`, fixtures versionnées) n'est
+  semé que par `make dev`, jamais au build Render : la production ne porte que des
+  données réelles.
 
 ## Publication R2 depuis GitHub Actions (`publication-r2.yml`)
 
@@ -293,17 +282,16 @@ R2 ne porte ni la méta ni la revue. Valeurs par défaut (`VALEURS_PAR_DEFAUT`) 
 publiés), `model` vide, `avec_rapport_jury` faux, `cout_usd` nul, **`analyse` vide** (pas de
 revue). Comme le provider est le même, un `ingest_catalog` ultérieur depuis le poste met à jour
 ces lignes (méta complète, revue) au lieu d'en ajouter. Une fiche qui a déjà une ligne de cette
-nature, quel que soit son provider, n'est pas touchée : la création est idempotente. Elle tourne
-aussi quand l'empreinte de l'inventaire n'a pas changé (passage rapide), sans relire R2.
+nature, quel que soit son provider, n'est pas touchée : la création est idempotente. Chaque
+déploiement fait un passage complet sur un seul inventaire de R2 (pas d'empreinte ni de passage
+rapide) ; seuls les corrigés dont l'ETag a changé sont relus.
 `--dry-run` liste « créer la fiche … » / « créer le corrigé … » sans rien lire ni écrire.
 
-### Copies IA déjà publiées (`nettoyage-marque-r2.yml`)
+### Copies IA déjà publiées
 
-`gh workflow run nettoyage-marque-r2.yml -f branche=archive/donnees/corriges-sans-marque` lance
-`manage.py nettoyer_marque_r2` sur `copies/` : les objets texte qui portent la marque sont
-nettoyés, les PDF marqués remplacés par les PDF recompilés de la branche
-(`data/generated/copies/copie_<slug>_<variante>_latex.{pdf,meta.json}`). Chaque original
-modifié est d'abord copié sous `sauvegarde/2026-11-09/<clé>`. `dry_run=true` par défaut.
+Le nettoyage de la marque dans `copies/` (commande ponctuelle `nettoyer_marque_r2`) a été
+exécuté en production le 2026-11-09 ; la commande et son workflow ont été retirés depuis.
+Les originaux modifiés restent sous `sauvegarde/2026-11-09/` du seau tant qu'on ne l'a pas purgé.
 
 ### Sujets transcrits en LaTeX
 

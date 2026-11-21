@@ -31,6 +31,7 @@ from catalog.document_store import (
     get_document_store,
     normaliser_cle,
     oublier_client_s3,
+    store_r2,
 )
 from catalog.models import ExamContext, GeneratedCopy
 
@@ -223,13 +224,13 @@ class R2StoreTests(SimpleTestCase):
                 store.url_lecture("annales/x/sujet.pdf")
 
     def test_secrets_vides(self):
-        with self.assertRaises(ImproperlyConfigured):
-            R2DocumentStore(
-                bucket="",
-                endpoint_url="",
-                access_key_id="",
-                secret_access_key="",
-            )
+        with (
+            override_settings(
+                R2_BUCKET="", R2_ENDPOINT_URL="", R2_ACCESS_KEY_ID="", R2_SECRET_ACCESS_KEY=""
+            ),
+            self.assertRaises(ImproperlyConfigured),
+        ):
+            store_r2()
 
     def test_lister_ignore_les_cles_illicites(self):
         store = self._store()
@@ -769,7 +770,7 @@ class SyncR2Tests(SimpleTestCase):
                 R2_ACCESS_KEY_ID="",
                 R2_SECRET_ACCESS_KEY="",
             ),
-            patch("catalog.management.commands.sync_docs_to_r2.client_s3") as fabrique,
+            patch("catalog.document_store.client_s3") as fabrique,
             captured_stdout() as sortie,
         ):
             call_command("sync_docs_to_r2", "--dir", str(self.racine), "--dry-run")
@@ -790,7 +791,7 @@ class SyncR2Tests(SimpleTestCase):
                 R2_ACCESS_KEY_ID="id",
                 R2_SECRET_ACCESS_KEY="sec",
             ),
-            patch("catalog.management.commands.sync_docs_to_r2.client_s3", return_value=client),
+            patch("catalog.document_store.client_s3", return_value=client),
             captured_stdout() as sortie,
         ):
             call_command(
@@ -818,7 +819,7 @@ class SyncR2Tests(SimpleTestCase):
                 R2_ACCESS_KEY_ID="id",
                 R2_SECRET_ACCESS_KEY="sec",
             ),
-            patch("catalog.management.commands.sync_docs_to_r2.client_s3", return_value=client),
+            patch("catalog.document_store.client_s3", return_value=client),
             captured_stdout() as sortie,
         ):
             call_command("sync_docs_to_r2", "--dir", str(self.racine), *options)

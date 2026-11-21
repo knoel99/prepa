@@ -87,22 +87,6 @@ class ExamContext(models.Model):
         return f"{self.concours} {self.filiere} {self.matiere} {self.annee}"
 
 
-class EmpreinteR2(models.Model):
-    """Empreinte du dernier inventaire R2 appliqué (clé, ETag, LastModified).
-
-    Une seule ligne. Un passage dont l'empreinte n'a pas bougé n'écrit rien.
-    """
-
-    empreinte = models.CharField(max_length=64)
-    relevee_le = models.DateTimeField(auto_now=True)
-
-    class Meta:
-        db_table = "catalogue_empreinte_r2"
-
-    def __str__(self) -> str:
-        return self.empreinte
-
-
 class NatureCopie(models.TextChoices):
     """Ce que la ligne publie : la copie IA d'origine ou l'un des deux corrigés.
 

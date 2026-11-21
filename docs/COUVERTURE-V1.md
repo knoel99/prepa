@@ -1,6 +1,6 @@
 # Couverture V1 — Maths A, X / X-ENS
 
-Relevé reproductible : `python manage.py couverture_v1` (depuis `apps/api/`). Il lit le manifeste versionné (`src/bellecopie/corpus/manifest.py`), les PDF déjà sur le disque et les `.meta.json` de `data/generated/copies/`. Il ne télécharge rien.
+Archive figée : la commande `couverture_v1` qui produisait ce relevé a été retirée (2026-11). Elle lisait le manifeste versionné (`src/bellecopie/corpus/manifest.py`), les PDF déjà sur le disque et les `.meta.json` de `data/generated/copies/`, sans rien télécharger.
 
 Maths A est l'épreuve commune X + ENS, filière MP. Le catalogue la range sous le concours `X-ENS`. Il n'y a pas de Maths A réservée à l'X (Maths B est l'épreuve X seule, hors V1).
 

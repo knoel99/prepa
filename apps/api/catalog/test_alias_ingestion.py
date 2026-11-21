@@ -1,8 +1,7 @@
 """Alias HEC → BCE appliqué par la pipeline locale, comme par la synchro R2.
 
 `ingest_catalog` (méta d'un corrigé ou d'une copie dont `epreuve.concours` vaut « HEC »)
-et `ingest_annales --dir` (dossier `hec_ecg_…_2025`) passent par
-`alias_identite.libelles_canoniques` : ils nourrissent la fiche BCE et ne recréent pas
+passe par `alias_identite.libelles_canoniques` : il nourrit la fiche BCE et ne recrée pas
 une fiche HEC supprimée par la migration 0014.
 """
 
@@ -137,34 +136,3 @@ class IngestCatalogAliasTests(TestCase):
 
         _sans_hec(self)
         self.assertEqual(ExamContext.objects.get().slug, SLUG_BCE)
-
-
-class IngestAnnalesDirAliasTests(TestCase):
-    def test_dossier_hec_nourrit_la_fiche_bce(self):
-        bce = ExamContext.objects.create(
-            slug=SLUG_BCE,
-            concours="BCE",
-            filiere="ECG",
-            matiere="Maths approfondies (ESSEC-HEC)",
-            annee=2025,
-        )
-        with tempfile.TemporaryDirectory() as tmp:
-            dossier = Path(tmp) / "hec_ecg_maths-approfondies_2025"
-            dossier.mkdir()
-            (dossier / "sujet.pdf").write_bytes(b"%PDF-1.4")
-            call_command("ingest_annales", "--dir", tmp, stdout=StringIO())
-
-        self.assertEqual(ExamContext.objects.count(), 1)
-        _sans_hec(self)
-        bce.refresh_from_db()
-        self.assertEqual(bce.matiere, "Maths approfondies (ESSEC-HEC)")
-        self.assertTrue(bce.has_sujet)
-
-    def test_dossier_hec_management_va_en_ect(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            (Path(tmp) / "hec_ecg_management_2025").mkdir()
-            call_command("ingest_annales", "--dir", tmp, stdout=StringIO())
-        _sans_hec(self)
-        fiche = ExamContext.objects.get()
-        self.assertEqual(fiche.slug, "bce_ect_management-hec_2025")
-        self.assertEqual((fiche.concours, fiche.filiere), ("BCE", "ECT"))

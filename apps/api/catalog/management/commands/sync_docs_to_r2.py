@@ -38,11 +38,10 @@ from django.core.management.base import BaseCommand, CommandError
 from catalog.document_store import (
     CleInvalide,
     FichierLocal,
-    client_s3,
+    client_r2,
     content_type_pour,
     normaliser_cle,
     normaliser_prefixe,
-    parametres_r2,
     parcourir,
 )
 from catalog.publication import plan_canonique
@@ -152,16 +151,11 @@ class Command(BaseCommand):
             return
 
         try:
-            params = parametres_r2()
-            client = client_s3(
-                endpoint_url=params["endpoint_url"],
-                access_key_id=params["access_key_id"],
-                secret_access_key=params["secret_access_key"],
-            )
+            client, bucket = client_r2()
         except ImproperlyConfigured as exc:
             raise CommandError(str(exc)) from exc
 
-        distants = {} if options["forcer"] else self._etags_distants(client, params, fichiers)
+        distants = {} if options["forcer"] else self._etags_distants(client, bucket, fichiers)
         envoyes = 0
         for fichier in fichiers:
             etag = distants.get(fichier.cle)
@@ -169,22 +163,22 @@ class Command(BaseCommand):
                 continue
             client.upload_file(
                 str(fichier.chemin),
-                params["bucket"],
+                bucket,
                 fichier.cle,
                 ExtraArgs={"ContentType": content_type_pour(fichier.cle)},
             )
             envoyes += 1
         self.stdout.write(
-            f"{envoyes} fichier(s) envoyé(s) vers le bucket {params['bucket']}, "
+            f"{envoyes} fichier(s) envoyé(s) vers le bucket {bucket}, "
             f"{len(fichiers) - envoyes} déjà à jour, {len(ignores)} ignoré(s)."
         )
 
-    def _etags_distants(self, client, params, fichiers) -> dict[str, str]:
+    def _etags_distants(self, client, bucket: str, fichiers) -> dict[str, str]:
         """ETag R2 des clés visées, lus par préfixe de tête. Vide si la liste est illisible."""
         distants: dict[str, str] = {}
         for tete in sorted({f.cle.split("/", 1)[0] for f in fichiers if "/" in f.cle}):
             try:
-                objets = lire_objets(client, params["bucket"], tete)
+                objets = lire_objets(client, bucket, tete)
             except ListeInutilisable:
                 self.stdout.write(
                     self.style.WARNING(f"liste R2 illisible ({tete}/) : tout est renvoyé")
