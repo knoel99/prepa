@@ -4,84 +4,19 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 
-import { deconnecter } from "@/app/compte/actions";
 import {
   HREF_CATALOGUE,
-  HREF_COMPTE,
-  HREF_CONNEXION,
+  HREF_CONTRIBUER,
   HREF_SOUTENIR,
+  LIBELLE_CONTRIBUER,
   LIBELLE_SOUTENIR,
   LIENS_NAV,
   PLACEHOLDER_RECHERCHE,
 } from "@/lib/accueil";
-import { ariaCourant, type SectionRail } from "@/lib/sectionRail";
-import type { ChoixTheme } from "@/lib/theme";
-
-import { SelecteurTheme, useChoixThemePartage } from "./SelecteurTheme";
 import { MARQUE } from "@/lib/marque";
+import { ariaCourant, type SectionRail } from "@/lib/sectionRail";
 
-function IconeMenu({ ouvert }: { ouvert: boolean }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      aria-hidden="true"
-    >
-      {ouvert ? (
-        <>
-          <path d="M6 6 18 18" />
-          <path d="M18 6 6 18" />
-        </>
-      ) : (
-        <>
-          <path d="M4 7h16" />
-          <path d="M4 12h16" />
-          <path d="M4 17h16" />
-        </>
-      )}
-    </svg>
-  );
-}
-
-function Loupe({ taille = 15 }: { taille?: number }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={taille}
-      height={taille}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      aria-hidden="true"
-    >
-      <circle cx="11" cy="11" r="6.5" />
-      <path d="m16 16 4.5 4.5" />
-    </svg>
-  );
-}
-
-function Coeur() {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="13"
-      height="13"
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <path d="M12 20.5s-7.5-4.6-9.3-9.1C1.4 8 3.6 4.5 7.1 4.5c2 0 3.5 1.1 4.9 2.8 1.4-1.7 2.9-2.8 4.9-2.8 3.5 0 5.7 3.5 4.4 6.9-1.8 4.5-9.3 9.1-9.3 9.1Z" />
-    </svg>
-  );
-}
+import { IconeLoupe, IconeMenu, IconePlus } from "./Icones";
 
 /**
  * Formulaire GET vers le catalogue, avec le paramètre `q` qu'il lit déjà :
@@ -102,7 +37,7 @@ function FormulaireRecherche({
         Rechercher une épreuve
       </label>
       <span className="entete__recherche-loupe">
-        <Loupe />
+        <IconeLoupe />
       </span>
       <input
         ref={champ}
@@ -143,12 +78,13 @@ function LienBarre({
 
 type Panneau = "menu" | "recherche" | null;
 
-export function BarreNavigation({ connecte, theme }: { connecte: boolean; theme: ChoixTheme }) {
+/**
+ * Barre collante du haut (`position: sticky`, la page défile dans le document).
+ * `soutenir` : un lien de don est configuré (`lib/don.ts`) ; sinon, pas de lien Soutenir.
+ */
+export function BarreNavigation({ soutenir }: { soutenir: boolean }) {
   const chemin = usePathname() ?? "";
   const [panneau, setPanneau] = useState<Panneau>(null);
-  const [masquee, setMasquee] = useState(false);
-  const [choixTheme, setChoixTheme] = useState<ChoixTheme>(theme);
-  useChoixThemePartage(setChoixTheme);
   const racine = useRef<HTMLElement>(null);
   const burger = useRef<HTMLButtonElement>(null);
   const loupe = useRef<HTMLAnchorElement>(null);
@@ -159,29 +95,7 @@ export function BarreNavigation({ connecte, theme }: { connecte: boolean; theme:
   if (chemin !== cheminPanneau) {
     setCheminPanneau(chemin);
     setPanneau(null);
-    setMasquee(false);
   }
-
-  useEffect(() => {
-    const contenu = document.getElementById("contenu");
-    const barre = racine.current;
-    if (!contenu || !barre) return;
-
-    let repere = contenu.scrollTop;
-    const suivreDefilement = () => {
-      const position = contenu.scrollTop;
-      if (position <= barre.offsetHeight) {
-        setMasquee(false);
-      } else if (Math.abs(position - repere) >= 8) {
-        setMasquee(position > repere);
-      } else {
-        return;
-      }
-      repere = position;
-    };
-    contenu.addEventListener("scroll", suivreDefilement, { passive: true });
-    return () => contenu.removeEventListener("scroll", suivreDefilement);
-  }, [chemin]);
 
   useEffect(() => {
     if (panneau === "recherche") champMobile.current?.focus();
@@ -209,18 +123,8 @@ export function BarreNavigation({ connecte, theme }: { connecte: boolean; theme:
     };
   }, [panneau]);
 
-  const lienCompte = connecte ? (
-    <LienBarre href={HREF_COMPTE} section="compte" chemin={chemin} className="entete__texte">
-      Compte
-    </LienBarre>
-  ) : (
-    <LienBarre href={HREF_CONNEXION} section="connexion" chemin={chemin} className="entete__texte">
-      Connexion
-    </LienBarre>
-  );
-
   return (
-    <header className="entete" ref={racine} data-masquee={masquee && !panneau ? "true" : undefined}>
+    <header className="entete" ref={racine}>
       {panneau ? (
         <button
           type="button"
@@ -242,13 +146,12 @@ export function BarreNavigation({ connecte, theme }: { connecte: boolean; theme:
       </nav>
       <FormulaireRecherche className="entete__recherche" idChamp={`${rechercheId}-bureau`} />
       <div className="entete__actions">
-        <span className="entete__bureau">{lienCompte}</span>
         <LienBarre href={HREF_CATALOGUE} section="catalogue" chemin={chemin} className="entete__lien entete__mobile">
           Annales
         </LienBarre>
-        <LienBarre href={HREF_SOUTENIR} section="soutenir" chemin={chemin} className="capsule entete__cta entete__bureau">
-          <Coeur />
-          {LIBELLE_SOUTENIR}
+        <LienBarre href={HREF_CONTRIBUER} section="contribuer" chemin={chemin} className="capsule entete__cta entete__bureau">
+          <IconePlus />
+          {LIBELLE_CONTRIBUER}
         </LienBarre>
         {/* Téléphone : un lien vers le catalogue sans JavaScript, le champ sous la barre avec. */}
         <Link
@@ -269,7 +172,7 @@ export function BarreNavigation({ connecte, theme }: { connecte: boolean; theme:
             setPanneau((p) => (p === "recherche" ? null : "recherche"));
           }}
         >
-          <Loupe taille={18} />
+          <IconeLoupe taille={18} />
           <span className="sr-only">{panneau === "recherche" ? "Fermer la recherche" : "Rechercher une épreuve"}</span>
         </Link>
         <button
@@ -306,26 +209,14 @@ export function BarreNavigation({ connecte, theme }: { connecte: boolean; theme:
               {lien.libelle}
             </LienBarre>
           ))}
-          <LienBarre href={HREF_SOUTENIR} section="soutenir" chemin={chemin} className="entete__lien">
-            {LIBELLE_SOUTENIR}
+          <LienBarre href={HREF_CONTRIBUER} section="contribuer" chemin={chemin} className="entete__lien">
+            {LIBELLE_CONTRIBUER}
           </LienBarre>
-          {connecte ? (
-            <>
-              <LienBarre href={HREF_COMPTE} section="compte" chemin={chemin} className="entete__lien">
-                Compte
-              </LienBarre>
-              <form action={deconnecter}>
-                <button type="submit" className="entete__sortie entete__sortie--menu">
-                  Se déconnecter
-                </button>
-              </form>
-            </>
-          ) : (
-            <LienBarre href={HREF_CONNEXION} section="connexion" chemin={chemin} className="entete__lien">
-              Connexion
+          {soutenir ? (
+            <LienBarre href={HREF_SOUTENIR} section="soutenir" chemin={chemin} className="entete__lien">
+              {LIBELLE_SOUTENIR}
             </LienBarre>
-          )}
-          <SelecteurTheme choix={choixTheme} onChoix={setChoixTheme} className="entete__theme-menu" />
+          ) : null}
         </nav>
       ) : null}
     </header>

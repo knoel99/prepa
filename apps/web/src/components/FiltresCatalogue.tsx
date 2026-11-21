@@ -19,6 +19,7 @@ import {
   type OptionsFiltres,
 } from "@/lib/filtres";
 
+import { IconeFiltres, IconeLoupe } from "./Icones";
 import { PanneauFiltres, type RubriqueFiltre } from "./PanneauFiltres";
 
 type Props = {
@@ -28,36 +29,6 @@ type Props = {
   nombre: number;
   page: number;
 };
-
-function Loupe() {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className="recherche-zone__loupe"
-    >
-      <circle cx="11" cy="11" r="7" />
-      <path d="m20 20-3.5-3.5" />
-    </svg>
-  );
-}
-
-function IconeFiltres() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"
-      fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
-      <path d="M3 6h5m4 0h9M3 12h11m4 0h3M3 18h4m4 0h10M8 3v6m6 0v6m-7 0v6" />
-    </svg>
-  );
-}
 
 export function FiltresCatalogue({ options, familles, etat, nombre, page }: Props) {
   const router = useRouter();
@@ -109,7 +80,7 @@ export function FiltresCatalogue({ options, familles, etat, nombre, page }: Prop
 
   return (
     <div className="barre">
-      <form className="barre__recherche" role="search" aria-label="Filtrer le catalogue"
+      <form role="search" aria-label="Filtrer le catalogue"
         action="/epreuves" method="get"
         onSubmit={(event) => {
           event.preventDefault();
@@ -119,7 +90,7 @@ export function FiltresCatalogue({ options, familles, etat, nombre, page }: Prop
           <input key={index} type="hidden" name={nom} value={valeur} />
         ))}
         <label className="recherche-zone">
-          <Loupe />
+          <IconeLoupe taille={16} className="recherche-zone__loupe" />
           <input type="search" name="q" placeholder="Rechercher…" enterKeyHint="search"
             className="recherche" value={recherche} aria-label="Recherche"
             onChange={(event) => {

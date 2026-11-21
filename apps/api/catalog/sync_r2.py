@@ -172,19 +172,6 @@ def lire_objets(client, bucket: str, prefixe: str) -> dict[str, tuple[str, str]]
     raise ListeInutilisable(f"{prefixe_s3} pagination coupée")
 
 
-def lire_prefixe(client, bucket: str, prefixe: str) -> set[str]:
-    """Toutes les clés du préfixe. Même garde de pagination que ``lire_objets``."""
-    return set(lire_objets(client, bucket, prefixe))
-
-
-def empreinte_objets(objets: dict[str, tuple[str, str]]) -> str:
-    """Empreinte stable d'un inventaire (clé, ETag, LastModified)."""
-    import hashlib
-
-    lignes = [f"{cle}\t{etag}\t{modifie}" for cle, (etag, modifie) in sorted(objets.items())]
-    return hashlib.sha256("\n".join(lignes).encode()).hexdigest()
-
-
 def decouper(cle: str) -> CleHierarchique | None:
     """Identité d'une clé hiérarchique. Une liste de filières n'en est pas une."""
     parse = _lire_cle(cle)

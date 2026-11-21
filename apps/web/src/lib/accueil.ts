@@ -24,27 +24,24 @@ export function fr(texte: string): string {
 
 // ------------------------------------------------------------------ Liens
 
-export const HREF_INSCRIPTION = "/compte/inscription";
-
 export const HREF_SOUTENIR = "/soutenir";
 
 export const HREF_CONTRIBUER = "/contribuer";
-
-export const HREF_CONNEXION = "/compte/connexion";
-
-export const HREF_COMPTE = "/compte";
 
 export const HREF_CATALOGUE = CHEMIN_CATALOGUE;
 
 export const HREF_METHODE = "/methode";
 
-/** Liens du bandeau, dans l'ordre. « Soutenir » est le bouton plein, à part. */
+/** Liens du bandeau, dans l'ordre. « Contribuer » est le bouton plein, à part. */
 export const LIENS_NAV = [
   { href: HREF_CATALOGUE, libelle: "Annales", section: "catalogue" },
   { href: HREF_METHODE, libelle: "Méthode", section: "methode" },
-  { href: HREF_CONTRIBUER, libelle: "Contribuer", section: "contribuer" },
 ] as const satisfies readonly { href: string; libelle: string; section: SectionRail }[];
 
+/** Bouton plein du bandeau (à la façon d'un « Déposer une annonce »). */
+export const LIBELLE_CONTRIBUER = "Contribuer";
+
+/** Lien de don : pied de page et menu téléphone, seulement si un lien est configuré. */
 export const LIBELLE_SOUTENIR = "Soutenir";
 
 /** Champ de recherche du bandeau (GET /epreuves?q=…). */
@@ -193,19 +190,16 @@ export function lireCatalogueAccueil<T extends EpreuveList>(page: unknown): Cata
   };
 }
 
-// ------------------------------------------------ Concours et vues
+// ------------------------------------------------------------ Concours
 
 export const TITRE_CONCOURS = "Par concours";
 
-export const TITRE_PLUS_VUS = "Les plus vus";
-
-/** Effectifs d'une tuile : « 12 épreuves · 3 corrigées · 1 234 vues ». Zéro vue : rien. */
-export function detailTuile(nbEpreuves: number, nbCorrigees: number, vues: string): string {
+/** Effectifs d'une tuile : « 12 épreuves · 3 corrigées ». */
+export function detailTuile(nbEpreuves: number, nbCorrigees: number): string {
   const morceaux = [`${nbEpreuves.toLocaleString("fr-FR")} épreuve${nbEpreuves === 1 ? "" : "s"}`];
   if (nbCorrigees > 0) {
     morceaux.push(`${nbCorrigees.toLocaleString("fr-FR")} corrigée${nbCorrigees === 1 ? "" : "s"}`);
   }
-  if (vues) morceaux.push(vues);
   return morceaux.join(" · ");
 }
 
@@ -274,17 +268,14 @@ export const LIMITES_ACCUEIL = [
     detail: "Ni la banque ni le jury n'ont écrit ou relu ces corrigés. L'énoncé et le rapport du jury font foi.",
   },
   {
-    titre: "Pas vérifié, sauf mention.",
-    detail: fr(
-      `Les corrigés brut et guidé portent la mention « ${BADGE_IA_NON_VERIFIE} » ; après une relecture enregistrée, elle devient « Rédigé par IA, vérifié le » suivi de la date.`,
-    ),
+    titre: "Pas vérifié.",
+    detail: fr(`Les corrigés brut et guidé portent la mention « ${BADGE_IA_NON_VERIFIE} ».`),
   },
   {
     titre: "Pas à l'abri d'une erreur.",
-    // Le lien mène à l'onglet Discussions de la fiche (`hrefSignalerErreur`) :
-    // plusieurs fils possibles, lecture libre, ouverture d'un fil avec un compte.
+    // Le lien ouvre le formulaire d'issue du dépôt public (`lib/github.ts`).
     detail: fr(
-      "Calcul faux, étape sautée, justification trop rapide : relisez chaque ligne. Le lien « Signaler une erreur » ouvre les discussions publiques de l'épreuve ; y écrire demande un compte.",
+      "Calcul faux, étape sautée, justification trop rapide : relisez chaque ligne. Le lien « Signaler une erreur » ouvre un formulaire sur GitHub, où la correction se discute publiquement.",
     ),
   },
   {
@@ -308,7 +299,7 @@ export function questionsAccueil(): readonly { question: string; reponse: string
     {
       question: "Qui rédige les corrigés ?",
       reponse:
-        "Une IA, à partir de l'énoncé et, selon les épreuves, du programme officiel de l'année et du rapport du jury de la même épreuve. Ces corrigés ne sont pas officiels et peuvent contenir des erreurs ; chacun porte un lien « Signaler une erreur ».",
+        "Une IA, à partir de l'énoncé et, selon les épreuves, du programme officiel de l'année et du rapport du jury de la même épreuve. Ces corrigés ne sont pas officiels et peuvent contenir des erreurs ; chacun porte un lien « Signaler une erreur » vers GitHub.",
     },
     {
       question: "Ce sont bien les sujets des concours ?",
@@ -323,7 +314,7 @@ export function questionsAccueil(): readonly { question: string; reponse: string
     {
       question: "Peut-on partager une fiche avec sa classe ?",
       reponse:
-        "Oui. Chaque fiche a une adresse stable et se lit sans compte. Le corrigé reste une aide de travail non officielle ; une erreur se signale dans les discussions publiques de l'épreuve.",
+        "Oui. Chaque fiche a une adresse stable et se lit sans compte. Le corrigé reste une aide de travail non officielle ; une erreur se signale sur GitHub, depuis la fiche.",
     },
   ].map((q) => ({ question: fr(q.question), reponse: fr(q.reponse) }));
 }

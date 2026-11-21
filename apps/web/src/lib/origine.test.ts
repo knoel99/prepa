@@ -5,7 +5,7 @@ import path from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-import { cibleApi, origineApi } from "./origineApi.ts";
+import { origineApi } from "./origine.ts";
 
 // Le runner Node ne résout pas `@/` ni `next/server` sans suffixe.
 const WEB = fileURLToPath(new URL("../..", import.meta.url));
@@ -66,7 +66,6 @@ describe("origine API", () => {
   it("retombe sur le loopback local sans variable", () => {
     avecOrigine(undefined, () => {
       assert.equal(origineApi(), REPLI_LOCAL);
-      assert.equal(cibleApi("/api/catalog/epreuves/").href, `${REPLI_LOCAL}/api/catalog/epreuves/`);
     });
   });
 
@@ -78,7 +77,7 @@ describe("origine API", () => {
 
   it("préfixe http:// au hostport privé Render", () => {
     avecOrigine(`  ${HOSTPORT}/  `, () => {
-      const cible = cibleApi("/api/catalog/epreuves/?page=2");
+      const cible = new URL("/api/catalog/epreuves/?page=2", origineApi());
       assert.equal(origineApi(), ORIGINE_PRIVEE);
       assert.equal(cible.href, `${ORIGINE_PRIVEE}/api/catalog/epreuves/?page=2`);
       assert.equal(cible.protocol, "http:");
@@ -104,6 +103,24 @@ describe("proxy serveur", () => {
     });
   });
 
+  it("pose le secret front sur la requête réécrite, jamais sur la réponse", () => {
+    const nom = "BELLECOPIE_" + "FRONT_SECRET";
+    const avant = process.env[nom];
+    process.env[nom] = "secret-de-test";
+    try {
+      const reponse = proxy(
+        new NextRequest("https://front.exemple/api/catalog/epreuves/", {
+          headers: { "x-bellecopie-front": "forge-par-le-navigateur" },
+        }),
+      );
+      assert.equal(reponse.headers.get("x-middleware-request-x-bellecopie-front"), "secret-de-test");
+      assert.equal(reponse.headers.get("x-bellecopie-front"), null);
+    } finally {
+      if (avant === undefined) delete process.env[nom];
+      else process.env[nom] = avant;
+    }
+  });
+
   it("retire les en-têtes transmis pour le réseau privé", () => {
     avecOrigine(HOSTPORT, () => {
       const requete = new NextRequest(
@@ -127,9 +144,31 @@ describe("proxy serveur", () => {
 
   it("réécrit vers le repli local quand API_ORIGIN est absente", () => {
     avecOrigine(undefined, () => {
-      const requete = new NextRequest("https://front.exemple/api/schema/");
+      const requete = new NextRequest("https://front.exemple/api/catalog/epreuves/facettes/");
       const rewrite = proxy(requete).headers.get("x-middleware-rewrite");
-      assert.equal(rewrite, `${REPLI_LOCAL}/api/schema/`);
+      assert.equal(rewrite, `${REPLI_LOCAL}/api/catalog/epreuves/facettes/`);
     });
+  });
+
+  it("ne relaie le catalogue qu'en lecture", () => {
+    const vue = "https://front.exemple/api/catalog/epreuves/demo_mp_maths-a_2024/vue/";
+    for (const method of ["POST", "PUT", "PATCH", "DELETE", "OPTIONS"]) {
+      const reponse = proxy(new NextRequest(vue, { method }));
+      assert.equal(reponse.status, 405, method);
+      assert.equal(reponse.headers.get("allow"), "GET, HEAD", method);
+      assert.equal(reponse.headers.get("x-middleware-rewrite"), null, method);
+    }
+    for (const method of ["GET", "HEAD"]) {
+      const reponse = proxy(new NextRequest("https://front.exemple/api/catalog/epreuves/", { method }));
+      assert.notEqual(reponse.headers.get("x-middleware-rewrite"), null, method);
+    }
+  });
+
+  it("ne relaie que le catalogue", () => {
+    for (const chemin of ["/api/schema/", "/api/auth/jeton/", "/api/%61uth/", "/api/catalog%2Fx/"]) {
+      const reponse = proxy(new NextRequest(`https://front.exemple${chemin}`));
+      assert.equal(reponse.status, 404, chemin);
+      assert.equal(reponse.headers.get("x-middleware-rewrite"), null, chemin);
+    }
   });
 });

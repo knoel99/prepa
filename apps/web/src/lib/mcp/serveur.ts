@@ -15,6 +15,7 @@ import type { ModeCorrige } from "../corriges.ts";
 import { libelleFiliere } from "../filieres.ts";
 import { libelleMatiere } from "../libelleMatiere.ts";
 import { MARQUE, SITE_URL } from "../marque.ts";
+import { SLUG_MAX, slugValide } from "../slug.ts";
 import { ongletDisponible, type AdresseTexte } from "../onglets.ts";
 import { titreEpreuve } from "../seo.ts";
 import type { EpreuveDetail, EpreuveList, Paginated } from "../types.ts";
@@ -71,19 +72,19 @@ export function slugDepuisId(id: string): string | null {
       return null;
     }
   }
-  return MOTIF_SLUG.test(candidat) ? candidat : null;
+  return slugValide(candidat) ? candidat : null;
 }
 
 function resume(ep: EpreuveList) {
   return {
     id: ep.slug,
-    titre: titreEpreuve({ ...ep, matiere: libelleMatiere(ep.matiere) }),
+    titre: titreEpreuve(ep),
     banque: libelleBanque(ep.concours),
     filiere: libelleFiliere(ep.filiere),
     matiere: libelleMatiere(ep.matiere),
     annee: ep.annee,
-    corrige_brut: Boolean(ep.has_corrige_brut),
-    corrige_guide: Boolean(ep.has_corrige_guide),
+    corrige_brut: ep.has_corrige_brut,
+    corrige_guide: ep.has_corrige_guide,
     url: urlFiche(ep.slug),
   };
 }
@@ -94,22 +95,10 @@ function modesDisponibles(ep: EpreuveDetail): Record<ModeCorrige, boolean> {
 }
 
 function fiche(ep: EpreuveDetail) {
-  const dispo = ongletDisponible(ep.sujet_url, ep.rapport_url, ep.copies, {
-    sujetMarkdown: ep.has_sujet_markdown,
-    rapportMarkdown: ep.has_rapport_markdown,
-    sujetPdf: ep.has_sujet_pdf,
-    rapportPdf: ep.has_rapport_pdf,
-    copieMarkdown: ep.has_copie_markdown,
-    copiePdf: ep.has_copie_pdf,
-  }, ep.copies_commentees);
+  const dispo = ongletDisponible(ep);
   const modes = modesDisponibles(ep);
   const exports = (mode: ModeCorrige) => {
-    const liens = exportsCorrige(ep.slug, mode, {
-      corrigeBrutPdf: ep.has_corrige_brut_pdf,
-      corrigeBrutTex: ep.has_corrige_brut_tex,
-      corrigeGuidePdf: ep.has_corrige_guide_pdf,
-      corrigeGuideTex: ep.has_corrige_guide_tex,
-    });
+    const liens = exportsCorrige(ep.slug, mode, ep);
     return {
       pdf: liens.pdf ? `${SITE_URL}${liens.pdf.href}` : null,
       latex: liens.latex ? `${SITE_URL}${liens.latex.href}` : null,
@@ -227,7 +216,7 @@ async function lireDocument(
   }
   const b = borner(md);
   const suite = b.tronque ? `\n\n[Tronqué à ${b.texte.length} caractères sur ${b.totalCaracteres}.]` : "";
-  return texte(`# ${nom} — ${titreEpreuve({ ...ep, matiere: libelleMatiere(ep.matiere) })}\n\nLien officiel : ${officiel ?? "indisponible"}\n\n${b.texte}${suite}`);
+  return texte(`# ${nom} — ${titreEpreuve(ep)}\n\nLien officiel : ${officiel ?? "indisponible"}\n\n${b.texte}${suite}`);
 }
 
 /** Enveloppe commune : toute erreur amont devient un message sobre, sans détail interne. */
@@ -248,14 +237,11 @@ const LECTURE_SEULE = {
   openWorldHint: false,
 } as const;
 
-/** Forme d'un slug de catalogue : jamais de « / » ni d'espace (il entre tel quel dans l'URL de l'API). */
-export const MOTIF_SLUG = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,200}$/;
-
 const slugSchema = z
   .string()
   .min(1)
-  .max(200)
-  .regex(MOTIF_SLUG, "Slug invalide.")
+  .max(SLUG_MAX)
+  .refine(slugValide, "Slug invalide.")
   .describe("Slug de l'épreuve (champ « id » des résultats de recherche).");
 
 function parametresRecherche(a: {
@@ -350,7 +336,7 @@ export function creerServeur(source: SourceCatalogue): McpServer {
       proteger(async () => {
         const c = await corrigeDe(source, slug, mode);
         if (estResultat(c)) return c;
-        const titre = titreEpreuve({ ...c.ep, matiere: libelleMatiere(c.ep.matiere) });
+        const titre = titreEpreuve(c.ep);
         return documentBorne(
           `# Corrigé ${LIBELLE_MODE[c.mode!]} — ${titre}\n\nSource : ${urlFiche(slug)} (corrigé rédigé par IA, à relire)`,
           c.markdown,

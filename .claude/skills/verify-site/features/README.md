@@ -6,9 +6,9 @@
 | Familles de concours, année par défaut | [familles.md](familles.md) | `familles` |
 | Fiche d'épreuve à onglets | [fiche.md](fiche.md) | `fiche` |
 | Figures SVG des corrigés | [figures.md](figures.md) | `figures` |
-| Redirections des pages retirées | [redirections.md](redirections.md) | `redirections` |
+| Redirections des pages retirées, plan du site | [redirections.md](redirections.md) | `redirections` |
 | Lecture au téléphone | [telephone.md](telephone.md) | `telephone` |
-| Accueil par concours, badges de banque | [accueil.md](accueil.md) | `accueil`, `telephoneAccueil` |
-| Compteur de vues | [vues.md](vues.md) | `vues` |
+| Accueil par concours, badges de banque, Soutenir | [accueil.md](accueil.md) | `accueil`, `telephoneAccueil` |
+| Thème clair/sombre | [theme.md](theme.md) | `theme` |
 
-Pas encore cartographiés : comptes (inscription, connexion, discussion, « Modifier un passage », validation par un compte vérifié), page `/soutenir`, thème clair/sombre.
+Comptes, discussions, « Modifier un passage », validation par un compte vérifié et compteur de vues ont été retirés du site : les contributions passent par GitHub (`fiche`).

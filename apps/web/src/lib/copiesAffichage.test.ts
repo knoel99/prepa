@@ -7,7 +7,6 @@ import {
   etiquetteCopieCommentee,
   hrefCorrige,
   libelleCorrige,
-  modeAffichageCopies,
 } from "./copiesAffichage.ts";
 import type { EpreuveList } from "./types.ts";
 
@@ -29,6 +28,13 @@ function epreuve(partiel: Partial<EpreuveList> = {}): EpreuveList {
     copies_commentees: [],
     nb_copies: 0,
     has_corrige: false,
+    has_corrige_brut: false,
+    has_corrige_guide: false,
+    has_corrige_brut_pdf: false,
+    has_corrige_brut_tex: false,
+    has_corrige_guide_pdf: false,
+    has_corrige_guide_tex: false,
+    has_sujet_tex: false,
     sujet_url: null,
     rapport_url: null,
     ...partiel,
@@ -36,12 +42,6 @@ function epreuve(partiel: Partial<EpreuveList> = {}): EpreuveList {
 }
 
 describe("affichage des copies commentées", () => {
-  it("un seul fichier s'ouvre sans sélecteur ; plusieurs : sélecteur", () => {
-    assert.equal(modeAffichageCopies(0), "aucune");
-    assert.equal(modeAffichageCopies(1), "direct");
-    assert.equal(modeAffichageCopies(3), "liste");
-  });
-
   it("?corrige=<stem> ouvre ce corrigé ; sinon le premier, jamais aucun", () => {
     const trois = [{ variante: "haiku" }, { variante: "opus" }, { variante: "sonnet" }];
     assert.equal(corrigeOuvert([{ variante: "opus" }], undefined), "opus");

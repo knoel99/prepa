@@ -1,14 +1,5 @@
 import type { EpreuveList } from "./types";
 
-export type ModeCopies = "aucune" | "direct" | "liste";
-
-/** Un fichier s'ouvre seul, sans sélecteur. Plusieurs : sélecteur + un corrigé ouvert. */
-export function modeAffichageCopies(nombre: number): ModeCopies {
-  if (nombre <= 0) return "aucune";
-  if (nombre === 1) return "direct";
-  return "liste";
-}
-
 /** Date lisible dans le nom du fichier (`2026-10-05`, `20261005`), sinon null. */
 function dateDuNom(nom: string): string | null {
   const m = nom.match(/(?:^|\D)(20\d{2})-?(0[1-9]|1[0-2])-?(0[1-9]|[12]\d|3[01])(?!\d)/);

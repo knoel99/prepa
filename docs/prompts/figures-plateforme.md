@@ -29,7 +29,6 @@ question, tranche et documente tes choix dans la PR.
 - `![a](figures/x.svg)` donne un `<img>` relatif, résolu sous `/epreuves/…`, donc 404 ;
 - `data:image/...` : le `src` est vidé ;
 - `<svg>` ou `<img>` en HTML brut : affiché **comme du texte**.
-La CSP (Report-Only) a `img-src 'self' data: blob: …`. Une URL R2 publique tierce serait signalée.
 
 ## À faire
 

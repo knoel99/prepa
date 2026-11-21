@@ -8,16 +8,15 @@ from unittest.mock import patch
 from django.test import TestCase, override_settings
 
 from catalog.management.commands.sync_catalog_from_r2 import Command
-from catalog.models import EmpreinteR2, ExamContext, GeneratedCopy, NatureCopie
+from catalog.models import ExamContext, GeneratedCopy, NatureCopie
 from catalog.sync_corriges import (
     VALEURS_PAR_DEFAUT,
     cle_corrige,
     creer_corriges_absents,
     identite_depuis_slug,
-    rafraichir_corriges,
 )
-from catalog.sync_r2 import ListeInutilisable, empreinte_objets, lire_objets
-from catalog.test_sync_corriges import FauxClient
+from catalog.sync_r2 import ListeInutilisable
+from catalog.test_sync_corriges import FauxClient, _creer, _rafraichir
 
 SIMPLE = "ats_ats_anglais_2026"
 COMMUNE = "ccinp_mp-mpi-pc-psi-tpc-tsi_anglais_2026"
@@ -80,7 +79,7 @@ class CreerCorrigesTests(TestCase):
 
     def test_cree_brut_et_guide_avec_les_champs_d_ingest_catalog(self):
         client = FauxClient(_objets(SIMPLE))
-        bilan = creer_corriges_absents(client, "seau")
+        bilan = _creer(client)
         self.assertEqual(len(bilan.lignes_creees), 2)
         self.assertEqual(bilan.fiches_creees, [])  # la fiche existait
         lignes = {c.nature: c for c in GeneratedCopy.objects.filter(epreuve=self.ats)}
@@ -105,9 +104,9 @@ class CreerCorrigesTests(TestCase):
         )
 
     def test_idempotent(self):
-        creer_corriges_absents(FauxClient(_objets(SIMPLE)), "seau")
+        _creer(FauxClient(_objets(SIMPLE)))
         client = FauxClient(_objets(SIMPLE))
-        bilan = creer_corriges_absents(client, "seau")
+        bilan = _creer(client)
         self.assertEqual(bilan.lignes_creees, [])
         self.assertEqual(client.lectures, [])  # rien de relu
         self.assertEqual(GeneratedCopy.objects.count(), 2)
@@ -121,7 +120,7 @@ class CreerCorrigesTests(TestCase):
             contenu="ancien",
             meta={},
         )
-        bilan = creer_corriges_absents(FauxClient(_objets(SIMPLE)), "seau")
+        bilan = _creer(FauxClient(_objets(SIMPLE)))
         self.assertEqual([n for _, n, _ in bilan.lignes_creees], [NatureCopie.CORRIGE_GUIDE])
         self.assertEqual(
             GeneratedCopy.objects.get(nature=NatureCopie.CORRIGE_BRUT).contenu, "ancien"
@@ -129,7 +128,7 @@ class CreerCorrigesTests(TestCase):
 
     def test_epreuve_commune_rattachee_a_chaque_fiche_par_filiere(self):
         _fiche("ccinp_mp_anglais_2026", "CCINP", "MP", "Anglais")
-        bilan = creer_corriges_absents(FauxClient(_objets(COMMUNE)), "seau")
+        bilan = _creer(FauxClient(_objets(COMMUNE)))
         attendues = [f"ccinp_{f}_anglais_2026" for f in FILIERES_COMMUNE]
         self.assertEqual(len(bilan.lignes_creees), 2 * len(attendues))
         # La fiche mp existait ; les cinq autres sont créées avec les libellés du registre.
@@ -140,12 +139,12 @@ class CreerCorrigesTests(TestCase):
         # Aucune URL ni drapeau figé en base : l'API lit le registre (PIPELINE, garde-fous).
         self.assertEqual((tsi.sujet_url, tsi.rapport_url), ("", ""))
         self.assertFalse(tsi.has_sujet or tsi.has_rapport)
-        from catalog.corpus_v1 import urls_officielles
-        from catalog.serializers import ExamContextListSerializer
+        from bellecopie.corpus.urls import urls_epreuve
+        from catalog.fiches import url_officielle
 
-        sujet_officiel, _ = urls_officielles("CCINP", "TSI", "Anglais", 2026)
+        sujet_officiel, _ = urls_epreuve("CCINP", "TSI", "Anglais", 2026)
         self.assertTrue(sujet_officiel)
-        self.assertEqual(ExamContextListSerializer(tsi).data["sujet_url"], sujet_officiel)
+        self.assertEqual(url_officielle(tsi, "sujet"), sujet_officiel)
         for slug in attendues:
             lignes = GeneratedCopy.objects.filter(epreuve__slug=slug)
             self.assertEqual(lignes.count(), 2, slug)
@@ -157,7 +156,7 @@ class CreerCorrigesTests(TestCase):
 
     def test_dry_run_decrit_sans_lire_ni_ecrire(self):
         client = FauxClient(_objets(SIMPLE, COMMUNE))
-        bilan = creer_corriges_absents(client, "seau", dry_run=True)
+        bilan = _creer(client, dry_run=True)
         self.assertEqual(len(bilan.lignes_creees), 2 + 12)
         self.assertEqual(len(bilan.fiches_creees), 6)
         self.assertEqual(client.lectures, [])
@@ -170,7 +169,7 @@ class CreerCorrigesTests(TestCase):
         del objets[f"corriges/{COMMUNE}/guide.md"]
         client = FauxClient(objets)
         etags = {f"corriges/{COMMUNE}/brut.md": "e1", f"corriges/{COMMUNE}/guide.md": "e1"}
-        bilan = creer_corriges_absents(client, "seau", etags=etags)
+        bilan = creer_corriges_absents(client, "seau", etags)
         self.assertEqual(bilan.lignes_creees, [])
         self.assertEqual(len(bilan.erreurs), 2)
         self.assertEqual(GeneratedCopy.objects.count(), 0)
@@ -178,14 +177,14 @@ class CreerCorrigesTests(TestCase):
 
     def test_liste_tronquee_n_ecrit_rien(self):
         with self.assertRaises(ListeInutilisable):
-            creer_corriges_absents(FauxClient(_objets(SIMPLE), tronque=True), "seau")
+            _creer(FauxClient(_objets(SIMPLE), tronque=True))
         self.assertEqual(GeneratedCopy.objects.count(), 0)
 
     def test_republication_rafraichit_la_ligne_creee(self):
-        creer_corriges_absents(FauxClient(_objets(SIMPLE)), "seau")
+        _creer(FauxClient(_objets(SIMPLE)))
         objets = _objets(SIMPLE, etag="e2")
         objets[f"corriges/{SIMPLE}/brut.md"] = ("e2", "# Nouveau\n\nCorrigé rédigé par IA.\n")
-        bilan = rafraichir_corriges(FauxClient(objets), "seau")
+        bilan = _rafraichir(FauxClient(objets))
         self.assertEqual(len(bilan.mis_a_jour), 1)
         brut = GeneratedCopy.objects.get(nature=NatureCopie.CORRIGE_BRUT)
         self.assertTrue(brut.contenu.startswith("# Nouveau"))
@@ -199,7 +198,7 @@ class CommandeTests(TestCase):
     def _lancer(self, client, **options):
         sortie = StringIO()
         with (
-            patch(f"{self.base}.client_s3", return_value=client),
+            patch("catalog.document_store.client_s3", return_value=client),
             patch(f"{self.base}.vider_cache_markdown"),
         ):
             Command(stdout=sortie, stderr=StringIO()).handle(dry_run=False, **options)
@@ -211,18 +210,10 @@ class CommandeTests(TestCase):
         self.assertEqual(GeneratedCopy.objects.filter(epreuve__slug=SIMPLE).count(), 2)
         self.assertIn(f"corrigé créé : {SIMPLE} [corrige_brut]", sortie)
 
-    def test_empreinte_inchangee_cree_quand_meme(self):
-        """L'inventaire R2 n'a pas bougé depuis le dernier déploiement : on crée quand même."""
+    def test_second_passage_ne_relit_rien(self):
         _fiche(SIMPLE, "ATS", "ATS", "Anglais")
         client = FauxClient(_objets(SIMPLE))
-        inventaire = {}
-        for prefixe in ("annales", "copies", "corriges"):
-            inventaire.update(lire_objets(client, "seau", prefixe))
-        EmpreinteR2.objects.create(empreinte=empreinte_objets(inventaire))
-        sortie = self._lancer(client)
-        self.assertEqual(GeneratedCopy.objects.filter(epreuve__slug=SIMPLE).count(), 2)
-        self.assertIn("corrigé créé", sortie)
-        # Second passage : rien de plus, rien de relu.
+        self.assertIn("corrigé créé", self._lancer(client))
         client.lectures.clear()
         self._lancer(client)
         self.assertEqual(GeneratedCopy.objects.count(), 2)
@@ -230,7 +221,7 @@ class CommandeTests(TestCase):
 
     def test_dry_run_de_la_commande(self):
         sortie = StringIO()
-        with patch(f"{self.base}.client_s3", return_value=FauxClient(_objets(COMMUNE))):
+        with patch("catalog.document_store.client_s3", return_value=FauxClient(_objets(COMMUNE))):
             Command(stdout=sortie, stderr=StringIO()).handle(dry_run=True)
         self.assertIn("créer la fiche ccinp_tsi_anglais_2026", sortie.getvalue())
         self.assertIn("créer le corrigé ccinp_pc_anglais_2026 [corrige_guide]", sortie.getvalue())
@@ -293,7 +284,7 @@ class SansDoublonAvecIngestCatalogTests(TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             self._ingerer(Path(tmp))
         client = FauxClient(_objets(COMMUNE))
-        bilan = creer_corriges_absents(client, "seau")
+        bilan = _creer(client)
         self.assertEqual(bilan.lignes_creees, [])
         self.assertEqual(client.lectures, [])
         self._verifier_sans_doublon()
@@ -304,7 +295,7 @@ class SansDoublonAvecIngestCatalogTests(TestCase):
         import tempfile
         from pathlib import Path
 
-        creer_corriges_absents(FauxClient(_objets(COMMUNE)), "seau")
+        _creer(FauxClient(_objets(COMMUNE)))
         ids = set(GeneratedCopy.objects.values_list("id", flat=True))
         with tempfile.TemporaryDirectory() as tmp:
             self._ingerer(Path(tmp))

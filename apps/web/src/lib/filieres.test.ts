@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { filiereCanonique, filieresAffichees, libelleFiliere, partiesSimples } from "./filieres.ts";
+import { filieresAffichees, libelleFiliere, partiesSimples } from "./filieres.ts";
 import { titreEpreuve } from "./seo.ts";
 
 describe("graphie des filières", () => {
@@ -76,11 +76,12 @@ describe("graphie des filières", () => {
     assert.equal(liste.includes("X-ENS"), false);
   });
 
-  it("range une liste sous sa première filière simple", () => {
-    assert.equal(filiereCanonique("mp"), "mp");
-    assert.equal(filiereCanonique("MP"), "mp");
-    assert.equal(filiereCanonique("mp-pc-psi"), "mp");
-    assert.equal(filiereCanonique("mp-info"), "mp-info");
+  it("ne met en capitales qu'un sigle, pas une filière écrite en toutes lettres", () => {
+    assert.equal(libelleFiliere("Inspecteur externe"), "Inspecteur externe");
+    assert.equal(libelleFiliere("Contrôleur externe surveillance"), "Contrôleur externe surveillance");
+    assert.equal(libelleFiliere("Terminale"), "Terminale");
+    assert.equal(libelleFiliere("lv1"), "LV1");
+    assert.equal(libelleFiliere("mp-info"), "MP-INFO");
   });
 
   it("ne traite pas X-ENS comme une filière dans le titre affiché", () => {
@@ -90,7 +91,7 @@ describe("graphie des filières", () => {
     );
     assert.equal(
       titreEpreuve({ concours: "X-ENS", filiere: "mp-pc-psi", matiere: "anglais", annee: 2026 }),
-      "X-ENS MP-PC-PSI anglais 2026",
+      "X-ENS MP-PC-PSI Anglais 2026",
     );
   });
 });
@@ -99,7 +100,6 @@ describe("filières des écoles de commerce", () => {
   it("lit ECT comme un sigle, seul ou dans la liste ECG-ECT", () => {
     assert.equal(libelleFiliere("ect"), "ECT");
     assert.deepEqual(partiesSimples("ecg-ect"), ["ECG", "ECT"]);
-    assert.equal(filiereCanonique("ecg-ect"), "ecg");
   });
 });
 
@@ -108,7 +108,6 @@ describe("voies et disciplines des nouveaux concours", () => {
   it("ne découpe pas les disciplines comme des listes CPGE", () => {
     for (const valeur of ["maths-physique", "al-bl", "externe-1a", "auditeurs-maths"]) {
       assert.equal(partiesSimples(valeur), null);
-      assert.equal(filiereCanonique(valeur), valeur);
     }
     assert.deepEqual(filieresAffichees(["al", "AL", "bl", "maths", "Physique", "chimie", "1a", "externe", "auditeurs", "lycee"]),
       ["1A", "AL", "Auditeurs", "BL", "Chimie", "Externe", "Lycée", "Maths", "Physique"]);

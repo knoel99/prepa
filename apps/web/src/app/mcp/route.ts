@@ -1,11 +1,13 @@
+import { detailEpreuve, lireTexte, listerEpreuves } from "@/lib/api";
 import { methodeNonPermise, optionsMcp, traiterPost } from "@/lib/mcp/http";
-import { sourceApi } from "@/lib/mcp/sourceApi";
+import type { SourceCatalogue } from "@/lib/mcp/serveur";
 
 // Serveur MCP public en lecture seule (transport HTTP « streamable », sans session).
-export const dynamic = "force-dynamic";
+// Le catalogue est lu par les appels serveur de `lib/api` (secret front posé là).
+const source: SourceCatalogue = { lister: listerEpreuves, detail: detailEpreuve, texte: lireTexte };
 
 export async function POST(requete: Request): Promise<Response> {
-  return traiterPost(requete, sourceApi);
+  return traiterPost(requete, source);
 }
 
 export function GET(): Response {

@@ -65,42 +65,11 @@ describe("secret du front", () => {
   });
 });
 
-describe("rewrite et lectures SSR", () => {
-  it("posent l'en-tête côté serveur, pas dans la réponse au navigateur", () => {
-    const proxy = readFileSync(new URL("../proxy.ts", import.meta.url), "utf8");
-    assert.match(proxy, /poserSecretFront\(entetes\)/);
-    assert.match(proxy, /NextResponse\.rewrite\(destination, \{ request: \{ headers: entetes \} \}\)/);
-    assert.doesNotMatch(proxy, /headers\.set\(\s*NOM_ENTETE_FRONT/);
-
+// Invariant de sécurité : chaque lecture SSR du catalogue pose le secret (lu dans le source :
+// `api.ts` dépend de Next). Le proxy est vérifié par son comportement (`origine.test.ts`).
+describe("lectures SSR", () => {
+  it("posent l'en-tête front sur chaque appel au catalogue", () => {
     const lectures = readFileSync(new URL("./api.ts", import.meta.url), "utf8");
     assert.match(lectures, /poserSecretFront\(entetes\)/);
-    assert.match(lectures, /headers: entetesCatalogue\(\)/);
-
-    const route = readFileSync(new URL("../app/api/[...path]/route.ts", import.meta.url), "utf8");
-    assert.match(route, /path\[0\] === "catalog"\) poserSecretFront\(entetesRequete\)/);
-    assert.match(route, /cible\.delete\("x-bellecopie-front"\)/);
-  });
-});
-
-describe("le secret du BFF compte", () => {
-  it("origine.ts pose le secret ; les autres modules compte ne le lisent pas", () => {
-    const origine = readFileSync(new URL("./origine.ts", import.meta.url), "utf8");
-    assert.match(origine, /poserSecretFront\(entetes\)/);
-    assert.match(origine, /x-forwarded-for/);
-
-    const fichiers = [
-      "../lib/session.ts",
-      "../app/compte/actions.ts",
-      "../app/compte/actions-fournisseurs.ts",
-      "../app/compte/export/route.ts",
-      "../lib/oauth.ts",
-      "../lib/configCompte.ts",
-    ];
-    for (const relatif of fichiers) {
-      const source = readFileSync(new URL(relatif, import.meta.url), "utf8");
-      assert.equal(source.includes("BELLECOPIE_FRONT_SECRET"), false, relatif);
-      assert.equal(source.includes("poserSecretFront"), false, relatif);
-      assert.equal(source.includes(NOM_ENTETE_FRONT), false, relatif);
-    }
   });
 });

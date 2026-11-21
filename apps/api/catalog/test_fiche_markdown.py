@@ -86,31 +86,6 @@ class FicheMarkdownTests(AvecFront, TestCase):
 
     def test_corps_markdown_selon_le_chemin_stocke(self):
         """Le texte affiché par la fiche est celui du chemin, ou rien."""
-        page = Path(__file__).resolve().parents[3] / "apps/web/src/app/epreuves/[slug]/page.tsx"
-        source = page.read_text(encoding="utf-8")
-        onglets = (
-            Path(__file__).resolve().parents[3] / "apps/web/src/components/EpreuveTabs.tsx"
-        ).read_text(encoding="utf-8")
-        panneau = (
-            Path(__file__).resolve().parents[3] / "apps/web/src/components/DocumentPanneau.tsx"
-        ).read_text(encoding="utf-8")
-        affichage = (
-            Path(__file__).resolve().parents[3] / "apps/web/src/lib/affichageFiche.ts"
-        ).read_text(encoding="utf-8")
-        self.assertIn("lireTexte", source)
-        self.assertNotIn("copie.contenu", onglets)
-        self.assertNotIn(".markdown", onglets)
-        self.assertNotIn("ep.sujet_markdown", source)
-        self.assertNotIn("markdownStocke", source)
-        self.assertNotIn("annales/${ep.slug}/sujet.md", source)
-        self.assertNotIn("annales/${slug}/sujet.md", onglets)
-        # Chaque section passe par DocumentOuPdf, qui pose OptionsAffichage avec ou sans texte.
-        # Sections historiques (6) et le corrigé brut | guidé (1).
-        self.assertEqual(onglets.count("<DocumentOuPdf"), 7)
-        self.assertEqual(panneau.count("<OptionsAffichage"), 2)
-        self.assertIn("liensAffichage", affichage)
-        self.assertNotIn("generate_presigned_url", affichage)
-        self.assertNotIn("annales/${slug}", affichage)
 
         with self.subTest("local"):
             slug = "fiche-md-local"

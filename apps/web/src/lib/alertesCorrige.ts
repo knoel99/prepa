@@ -2,11 +2,13 @@ import { toText } from "hast-util-to-text";
 import type { Element, ElementContent, Root, RootContent, Text } from "hast";
 import { SKIP, visit } from "unist-util-visit";
 
+import { CLASSE_REPLIABLE } from "./replis.ts";
+
 /**
  * Encadrés des corrigés (docs/CORRIGES.md) : alertes de style GitHub
  * `> [!INDICATION]`, `> [!METHODE]`, `> [!PIEGE]`, `> [!JURY]`.
  *
- * Passe rehype, après KaTeX et après les ancres / blocs de `htmlCopie` :
+ * Passe rehype, après KaTeX et après les ancres de `htmlCopie` :
  * les formules sont déjà rendues, on ne fait que déplacer des nœuds.
  *
  * - Toujours : chaque alerte devient un encadré `<aside role="note">` titré
@@ -29,9 +31,6 @@ export const TITRES_ALERTE: Record<TypeAlerte, string> = {
   piege: "Piège",
   jury: "Attentes du jury",
 };
-
-/** Classe posée sur tout ce qui se replie : le bouton « Tout déplier » la vise. */
-export const CLASSE_REPLIABLE = "repliable";
 
 const MARQUEUR = /^\s*\[!(INDICATION|METHODE|PIEGE|JURY)\][ \t]*(?:\r?\n)?/i;
 const TITRES = new Set(["h1", "h2", "h3", "h4", "h5", "h6"]);
@@ -63,13 +62,8 @@ function lireAlerte(bq: Element): TypeAlerte | null {
   if (!m) return null;
   premier.value = premier.value.slice(m[0].length);
   if (!premier.value) p.children.shift();
-  // Ligne `[!TYPE]` seule (mode blocs) : le paragraphe vide disparaît.
-  if (p.children.every(estVide)) {
-    bq.children.splice(bq.children.indexOf(p), 1);
-    // Le paragraphe suivant ouvre maintenant l'encadré : ce n'est plus une suite.
-    const suivant = bq.children.find((c): c is Element => c.type === "element");
-    if (suivant) suivant.properties.className = classes(suivant).filter((c) => c !== "bloc-suite");
-  }
+  // Marqueur seul dans son paragraphe : le paragraphe vide disparaît.
+  if (p.children.every(estVide)) bq.children.splice(bq.children.indexOf(p), 1);
   return m[1]!.toLowerCase() as TypeAlerte;
 }
 
@@ -79,14 +73,6 @@ function encadre(type: TypeAlerte, corps: ElementContent[]): Element {
     { className: ["alerte", `alerte--${type}`], role: "note", ariaLabel: TITRES_ALERTE[type], dataAlerte: type },
     [el("p", { className: ["alerte__titre"], ariaHidden: "true" }, [texte(TITRES_ALERTE[type])]), ...corps],
   );
-}
-
-function titreDe(noeud: Element): string {
-  // Le titre porte aussi le lien « Commenter » : seul le lien d'ancre compte.
-  const ancre = noeud.children.find(
-    (c): c is Element => c.type === "element" && classes(c).includes("ancre-titre"),
-  );
-  return toText(ancre ?? noeud).trim();
 }
 
 function estTitre(noeud: RootContent | ElementContent): noeud is Element {
@@ -104,7 +90,7 @@ function estSolution(noeud: RootContent | ElementContent): noeud is Element {
   return (
     noeud.type === "element" &&
     (noeud.tagName === "h4" || noeud.tagName === "h5") &&
-    /^solution\b/i.test(titreDe(noeud))
+    /^solution\b/i.test(toText(noeud).trim())
   );
 }
 

@@ -33,7 +33,7 @@ jobs:
   python:
     name: Moteur + API Django
     runs-on: ubuntu-latest
-    # PostgreSQL reproduit la concurrence des jetons et l'import du registre de production.
+    # PostgreSQL : schémas et rôle de production (migrate, post_migrate), import du registre.
     services:
       postgres:
         image: postgres:16
@@ -69,11 +69,17 @@ jobs:
         working-directory: apps/api
         run: python manage.py test
 
-      - name: Concurrence des jetons et import du registre (PostgreSQL)
+      - name: Migrations à jour
+        working-directory: apps/api
+        env:
+          DJANGO_DEBUG: "true"
+        run: python manage.py makemigrations --check --dry-run
+
+      - name: Schémas et import du registre (PostgreSQL)
         working-directory: apps/api
         env:
           DATABASE_URL: postgres://bc:bc@127.0.0.1:5432/bc
-        run: python manage.py test comptes.tests_jetons_concurrence catalog.test_fiches_registre.IngestAnnalesRegistreTests
+        run: python manage.py test catalog.test_postgres catalog.test_fiches_registre.IngestAnnalesRegistreTests
 
       - name: Vérification de la config de déploiement
         working-directory: apps/api

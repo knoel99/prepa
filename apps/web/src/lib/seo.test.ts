@@ -1,9 +1,17 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
 import { MARQUE } from "./marque.ts";
-import { DESCRIPTION_CATALOGUE, DESCRIPTION_SITE, IMAGE_ACCUEIL_META, metaPage } from "./seo.ts";
+import { DESCRIPTION_CATALOGUE, DESCRIPTION_SITE, IMAGE_ACCUEIL_META, metaPage, titreEpreuve } from "./seo.ts";
+
+describe("titre d'une fiche", () => {
+  it("affiche la matière comme le h1, même stockée en slug", () => {
+    assert.equal(
+      titreEpreuve({ concours: "X-ENS", filiere: "mp", matiere: "maths-b", annee: 2023 }),
+      "X-ENS MP Maths B 2023",
+    );
+  });
+});
 
 describe("balises de partage", () => {
   it("donne à une fiche son adresse, pas celle de l'accueil", () => {
@@ -61,7 +69,5 @@ describe("balises de partage", () => {
     assert.equal(meta.title, "Soutenir");
     assert.equal(meta.openGraph?.title, `Soutenir · ${MARQUE}`);
     assert.equal(meta.twitter?.title, `Soutenir · ${MARQUE}`);
-    const page = readFileSync(new URL("../app/soutenir/page.tsx", import.meta.url), "utf8");
-    assert.match(page, /titrePartage: `Soutenir · \$\{MARQUE\}`/);
   });
 });

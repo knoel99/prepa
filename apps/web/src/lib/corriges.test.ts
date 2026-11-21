@@ -14,10 +14,10 @@ import { adresseDuDocument, ongletActif, ongletDisponible } from "./onglets.ts";
 import { dispoListe } from "./seo.ts";
 import type { CopieDetail, EpreuveDetail, EpreuveList, NatureCopie } from "./types.ts";
 
-function copie(id: number, nature?: NatureCopie, avec_rapport_jury = false, aTexte = true): CopieDetail {
+function copie(id: number, nature: NatureCopie = "copie", avec_rapport_jury = false, aTexte = true): CopieDetail {
   return {
     id,
-    type: nature && nature !== "copie" ? "corrigé" : avec_rapport_jury ? "corrigé" : "copie IA",
+    type: nature !== "copie" || avec_rapport_jury ? "corrigé" : "copie IA",
     nature,
     avec_rapport_jury,
     provider: "p",
@@ -38,12 +38,12 @@ describe("corrigés publiés", () => {
   });
 
   it("repli : une ancienne copie avec rapport du jury tient le rôle du brut", () => {
-    const { brut, guide } = corrigesPublies([copie(1, undefined, true), copie(3, "corrige_guide")]);
+    const { brut, guide } = corrigesPublies([copie(1, "copie", true), copie(3, "corrige_guide")]);
     assert.equal(brut?.id, 1);
     assert.equal(guide?.id, 3);
     // Sans guidé, pas de repli : l'épreuve garde l'affichage historique.
-    assert.equal(corrigesPublies([copie(1, undefined, true)]).brut, null);
-    assert.equal(aDesCorrigesPublies([copie(1, undefined, true)]), false);
+    assert.equal(corrigesPublies([copie(1, "copie", true)]).brut, null);
+    assert.equal(aDesCorrigesPublies([copie(1, "copie", true)]), false);
   });
 
   it("mode : brut par défaut, un mode absent bascule sur l'autre", () => {
@@ -57,18 +57,25 @@ describe("corrigés publiés", () => {
   });
 
   it("onglets : corrigés publiés, un seul onglet Corrigé IA, sans doublon Copie IA", () => {
-    const dispo = ongletDisponible(null, null, [copie(1, undefined, true), copie(2, "corrige_brut")]);
+    const dispo = ongletDisponible(epreuve([copie(1, "copie", true), copie(2, "corrige_brut")]));
     assert.equal(dispo.corrige, true);
     assert.equal(dispo.copie, false, "l'ancienne copie d'origine n'a plus d'onglet");
     assert.equal(ongletActif(undefined, dispo), "corrige");
     assert.equal(ongletActif("copie", dispo), "corrige", "?doc=copie retombe sur le corrigé");
-    const seul = ongletDisponible(null, null, [copie(2, "corrige_guide")]);
+    const seul = ongletDisponible(epreuve([copie(2, "corrige_guide")]));
     assert.equal(seul.copie, false);
   });
 
-  it("onglets : affichage historique inchangé sans corrigé publié", () => {
-    const dispo = ongletDisponible(null, null, [copie(1, undefined, true)]);
-    assert.deepEqual(dispo, { sujet: false, rapport: false, corrige: true, copie: false });
+  it("onglets : sans corrigé publié, les anciennes copies passent par leurs variantes", () => {
+    const sans = epreuve([copie(1, "copie", true)], { sujet_url: null, has_sujet_markdown: false });
+    assert.deepEqual(ongletDisponible(sans), { sujet: false, rapport: false, corrige: false, copie: false });
+    const avec = epreuve([copie(1, "copie", true)], {
+      sujet_url: null,
+      has_sujet_markdown: false,
+      copies_commentees: [{ variante: "p", cle_md: "copies/x/mp/a/2024/p.md", cle_pdf: null }],
+    });
+    assert.deepEqual(ongletDisponible(avec), { sujet: false, rapport: false, corrige: true, copie: true });
+    assert.equal(ongletActif(undefined, ongletDisponible(avec)), "corrige");
   });
 
   it("liste : corrigés publiés, pas d'onglet Copie IA", () => {
@@ -110,9 +117,19 @@ function epreuve(copies: CopieDetail[], extra: Partial<EpreuveDetail> = {}): Epr
     copies_commentees: [],
     nb_copies: copies.length,
     has_corrige: false,
+    has_corrige_brut: false,
+    has_corrige_guide: false,
+    has_corrige_brut_pdf: false,
+    has_corrige_brut_tex: false,
+    has_corrige_guide_pdf: false,
+    has_corrige_guide_tex: false,
+    has_sujet_tex: false,
     sujet_url: "https://exemple.test/sujet",
     rapport_url: null,
     copies,
+    historique_corrige: null,
+    cle_sujet_pdf: "annales/x/mp/maths-a/2024/sujet.pdf",
+    cle_rapport_pdf: "annales/x/mp/maths-a/2024/rapport.pdf",
     ...extra,
   };
 }
@@ -137,16 +154,8 @@ describe("adresse du corps affiché", () => {
       sorte: "mode",
       mode: "brut",
     });
-    const historique = epreuve([copie(7), copie(8)]);
-    assert.deepEqual(adresseDuDocument(historique, "copie", undefined, "8"), {
-      sorte: "copie",
-      id: 8,
-    });
-    const fichier = epreuve([copie(9, "copie", false, false)]);
-    assert.deepEqual(adresseDuDocument(fichier, "copie", undefined, undefined), {
-      sorte: "fichier",
-      role: "copie",
-    });
+    // Ancienne copie sans variante enregistrée : rien à lire.
+    assert.equal(adresseDuDocument(epreuve([copie(7), copie(8)]), "copie", undefined, "8"), null);
     const variante = epreuve([], {
       copies_commentees: [{ variante: "opus", cle_md: "copies/opus.md", cle_pdf: null }],
     });
@@ -170,7 +179,12 @@ describe("phrase d'usage des deux corrigés", () => {
 
 describe("exports PDF et LaTeX du corrigé", () => {
   it("liens du mode affiché, seulement s'ils existent", () => {
-    const dispo = { corrigeBrutPdf: true, corrigeBrutTex: true, corrigeGuidePdf: true };
+    const dispo = {
+      has_corrige_brut_pdf: true,
+      has_corrige_brut_tex: true,
+      has_corrige_guide_pdf: true,
+      has_corrige_guide_tex: false,
+    };
     assert.deepEqual(exportsCorrige("ccinp_mp_physique_2026", "brut", dispo), {
       pdf: {
         href: "/api/catalog/documents/corriges/ccinp_mp_physique_2026/brut.pdf",
@@ -187,6 +201,12 @@ describe("exports PDF et LaTeX du corrigé", () => {
   });
 
   it("rien de publié : aucun lien", () => {
-    assert.deepEqual(exportsCorrige("s", "guide", {}), { pdf: null, latex: null });
+    const rien = {
+      has_corrige_brut_pdf: false,
+      has_corrige_brut_tex: false,
+      has_corrige_guide_pdf: false,
+      has_corrige_guide_tex: false,
+    };
+    assert.deepEqual(exportsCorrige("s", "guide", rien), { pdf: null, latex: null });
   });
 });

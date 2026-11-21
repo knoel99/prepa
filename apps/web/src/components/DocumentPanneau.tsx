@@ -1,17 +1,16 @@
 import Link from "next/link";
 
 import { ANCRE_MARKDOWN, type LienPdf } from "@/lib/affichageFiche";
-import { DEPOT_CORRIGES_OUVERT, DEPOT_CORRIGES_URL } from "@/lib/marque";
+import { DEPOT_CORRIGES_URL } from "@/lib/marque";
 import type { HistoriqueCorrige } from "@/lib/types";
 
 import { CopieViewer } from "./CopieViewer";
 import { CopierBouton } from "./CopierBouton";
 import { MenuOutils } from "./MenuOutils";
-import { OptionsAffichage } from "./OptionsAffichage";
 
 export type VueDocument = "lecture" | "source";
 
-/** En-tête d'un corrigé : badge déjà calculé, lien vers le fil existant. */
+/** En-tête d'un corrigé : badge IA et révision publiée. */
 export type EnteteCorrige = {
   badge: string | null;
   historique?: HistoriqueCorrige | null;
@@ -37,28 +36,42 @@ function Entete({ entete }: { entete: EnteteCorrige }) {
               <time dateTime={historique.date}>{formatDate.format(new Date(historique.date))}</time>
             </>
           ) : null}
-          {DEPOT_CORRIGES_OUVERT ? (
-            <>
-              {historique.modele || historique.date ? " · " : null}
-              <a className="lien" href={`${DEPOT_CORRIGES_URL}/commits/master/${historique.dossier}`}>
-                Historique sur GitHub
-              </a>
-            </>
-          ) : null}
+          {historique.modele || historique.date ? " · " : null}
+          <a className="lien" href={`${DEPOT_CORRIGES_URL}/commits/master/${historique.dossier}`}>
+            Historique sur GitHub
+          </a>
         </p>
       ) : null}
     </div>
   );
 }
 
-export function DocumentPanneau({
+/** PDF et source LaTeX, en boutons compacts ; le libellé long reste le nom accessible. */
+function LiensFichiers({ pdf, latex }: { pdf: LienPdf | null; latex: LienPdf | null }) {
+  if (!pdf && !latex) return null;
+  return (
+    <div className="barre-document__actions" role="group" aria-label="Fichiers">
+      {pdf ? (
+        <a href={pdf.href} className="bouton" target="_blank" rel="noopener noreferrer" aria-label={pdf.label}>
+          PDF
+        </a>
+      ) : null}
+      {latex ? (
+        <a href={latex.href} className="bouton" target="_blank" rel="noopener noreferrer" aria-label={latex.label}>
+          Source LaTeX
+        </a>
+      ) : null}
+    </div>
+  );
+}
+
+function DocumentPanneau({
   contenu,
   baseHref,
   vue,
   pdf = null,
   latex = null,
-  slug,
-  connecte = false,
+  sommaire = false,
   entete = null,
   guide = false,
 }: {
@@ -68,11 +81,9 @@ export function DocumentPanneau({
   pdf?: LienPdf | null;
   /** Source LaTeX (corrigé publié), à côté du PDF. */
   latex?: LienPdf | null;
-  /** Présent sur une copie : les titres portent un lien « Commenter ». */
-  slug?: string;
-  /** Compte ouvert : la question sur une sélection peut être publiée. */
-  connecte?: boolean;
-  /** Badge de validation éditoriale. */
+  /** Corrigé : sommaire des titres. */
+  sommaire?: boolean;
+  /** Badge IA et révision publiée. */
   entete?: EnteteCorrige | null;
   /** Corrigé guidé : indications et solutions repliées en vue Lecture. */
   guide?: boolean;
@@ -81,7 +92,6 @@ export function DocumentPanneau({
     <Link
       href={v === "source" ? `${baseHref}&vue=source` : baseHref}
       aria-current={vue === v ? "page" : undefined}
-      aria-pressed={vue === v}
       className="selecteur__option"
     >
       {label}
@@ -94,10 +104,8 @@ export function DocumentPanneau({
         {lien("lecture", "Lecture")}
         {lien("source", "Markdown")}
       </div>
-      <div className="barre-document__actions">
-        <OptionsAffichage corps={null} pdf={pdf} latex={latex} />
-        <CopierBouton texte={contenu} />
-      </div>
+      <LiensFichiers pdf={pdf} latex={latex} />
+      <CopierBouton texte={contenu} />
     </>
   );
 
@@ -110,7 +118,7 @@ export function DocumentPanneau({
 
       <div className="feuille">
         {vue === "lecture" ? (
-          <CopieViewer contenu={contenu} slug={slug} connecte={connecte} guide={guide} />
+          <CopieViewer contenu={contenu} sommaire={sommaire} guide={guide} />
         ) : (
           <pre className="text-[0.9rem] leading-relaxed whitespace-pre-wrap wrap-anywhere">
             {contenu}
@@ -137,8 +145,7 @@ export function DocumentOuPdf({
   latex?: LienPdf | null;
   baseHref: string;
   vue: VueDocument;
-  slug?: string;
-  connecte?: boolean;
+  sommaire?: boolean;
   entete?: EnteteCorrige | null;
   guide?: boolean;
 }) {
@@ -148,7 +155,7 @@ export function DocumentOuPdf({
   return (
     <div className={entete ? "document-corrige" : undefined}>
       {entete ? <Entete entete={entete} /> : null}
-      <OptionsAffichage corps={null} pdf={pdf} latex={latex} />
+      <LiensFichiers pdf={pdf} latex={latex} />
     </div>
   );
 }

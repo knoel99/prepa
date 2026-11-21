@@ -16,32 +16,17 @@ describe("ancienne adresse d'une épreuve commune", () => {
       hrefAliasEpreuve(ANCIEN, SIMPLE, { doc: "copie", vue: "source", corrige: "claude-code" }),
       `/epreuves/${SIMPLE}?doc=copie&vue=source&corrige=claude-code`,
     );
-    // Ancien nom du paramètre, encore accepté.
+    // `?variante=` (ancien nom de `corrige`) n'est plus lu : il tombe.
     assert.equal(
       hrefAliasEpreuve(ANCIEN, SIMPLE, { doc: "copie", vue: "source", variante: "claude-code" }),
-      `/epreuves/${SIMPLE}?doc=copie&vue=source&variante=claude-code`,
+      `/epreuves/${SIMPLE}?doc=copie&vue=source`,
     );
   });
 
-  it("garde le fil de discussion ouvert", () => {
+  it("laisse tomber les paramètres des discussions retirées", () => {
     assert.equal(
-      hrefAliasEpreuve(ANCIEN, SIMPLE, { doc: "discussions", thread: "42" }),
-      `/epreuves/${SIMPLE}?doc=discussions&thread=42`,
-    );
-    assert.equal(
-      hrefAliasEpreuve(ANCIEN, SIMPLE, { doc: "discussions", thread: "abc" }),
-      `/epreuves/${SIMPLE}?doc=discussions`,
-    );
-    assert.equal(
-      hrefAliasEpreuve(ANCIEN, SIMPLE, {
-        doc: "discussions",
-        ancre_question: "exercice-i-requêtes-sql",
-      }),
-      `/epreuves/${SIMPLE}?doc=discussions&ancre_question=exercice-i-requ%C3%AAtes-sql`,
-    );
-    assert.equal(
-      hrefAliasEpreuve(ANCIEN, SIMPLE, { doc: "discussions", ancre_question: "Pas un slug" }),
-      `/epreuves/${SIMPLE}?doc=discussions`,
+      hrefAliasEpreuve(ANCIEN, SIMPLE, { doc: "corrige", thread: "42", ancre_question: "q1" }),
+      `/epreuves/${SIMPLE}?doc=corrige`,
     );
   });
 

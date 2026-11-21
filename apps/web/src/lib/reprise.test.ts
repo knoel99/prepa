@@ -2,31 +2,16 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
-import {
-  MESSAGE_INDISPONIBLE,
-  effacerSessionApresRafraichissement,
-  fetchAvecReprise,
-  messageConnexion,
-  statutAReprendre,
-} from "./reprise.ts";
+import { fetchAvecReprise, statutAReprendre } from "./reprise.ts";
 
 const attendre = async () => {};
 
 describe("reprise des appels API", () => {
-  it("ne traite un 502 ni comme un mot de passe faux ni comme une session morte", () => {
+  it("reprend les erreurs de basculement, pas les refus", () => {
     assert.equal(statutAReprendre(502), true);
+    assert.equal(statutAReprendre(500), true);
     assert.equal(statutAReprendre(401), false);
-    assert.equal(messageConnexion(401), "Identifiants invalides.");
-    assert.equal(messageConnexion(502), MESSAGE_INDISPONIBLE);
-    assert.equal(messageConnexion(503), MESSAGE_INDISPONIBLE);
-    assert.equal(messageConnexion(500), MESSAGE_INDISPONIBLE);
-    assert.equal(messageConnexion(429)?.includes("Trop de tentatives"), true);
-    assert.equal(messageConnexion(400), null);
-    assert.equal(messageConnexion(403), null);
-    assert.equal(effacerSessionApresRafraichissement(401), true);
-    assert.equal(effacerSessionApresRafraichissement(403), true);
-    assert.equal(effacerSessionApresRafraichissement(502), false);
-    assert.equal(effacerSessionApresRafraichissement(500), false);
+    assert.equal(statutAReprendre(404), false);
   });
 
   it("reprend un 502 puis rend la réponse saine", async () => {
@@ -38,12 +23,26 @@ describe("reprise des appels API", () => {
       return new Response("ok", { status: 200 });
     };
     const reponse = await fetchAvecReprise(
-      "http://api.test/jeton/",
+      "http://api.test/catalog/",
       { method: "POST", cache: "no-store", headers: { Accept: "application/json" } },
       { attendre, fetchImpl },
     );
     assert.equal(reponse.status, 200);
     assert.deepEqual(vus, ["no-store|", "no-store|2"]);
+  });
+
+  it("garde l'option de cache de l'appel en reprise (page prérendue reste statique)", async () => {
+    const vus: unknown[] = [];
+    const fetchImpl = async (_url: string, init?: { cache?: RequestCache; next?: { revalidate?: number | false } }) => {
+      vus.push([init?.cache ?? null, init?.next?.revalidate ?? null]);
+      if (vus.length === 1) throw new TypeError("fetch failed");
+      return new Response("ok", { status: 200 });
+    };
+    await fetchAvecReprise("http://api.test/catalog/", { next: { revalidate: 60 } }, { attendre, fetchImpl });
+    assert.deepEqual(vus, [
+      [null, 60],
+      [null, 60],
+    ]);
   });
 
   it("ne reprend pas un 401", async () => {
@@ -52,7 +51,7 @@ describe("reprise des appels API", () => {
       appels += 1;
       return new Response("non", { status: 401 });
     };
-    const reponse = await fetchAvecReprise("http://api.test/jeton/", {}, { attendre, fetchImpl });
+    const reponse = await fetchAvecReprise("http://api.test/catalog/", {}, { attendre, fetchImpl });
     assert.equal(reponse.status, 401);
     assert.equal(appels, 1);
   });
@@ -78,9 +77,20 @@ describe("sondes Render", () => {
     assert.match(front, /healthCheckPath:\s*\/healthz/);
     assert.match(front, /keepAliveTimeout 65000/);
     assert.doesNotMatch(front, /healthCheckPath:\s*\/\s*(?:\n|$)/);
-    const route = readFileSync(new URL("../app/healthz/route.ts", import.meta.url), "utf8");
-    assert.match(route, /status:\s*"ok"/);
-    assert.doesNotMatch(route, /origineApi|listerCatalogue/);
+  });
+
+  it("/healthz répond ok sans interroger l'API", async () => {
+    const { GET } = await import("../app/healthz/route.ts");
+    const fetchAvant = globalThis.fetch;
+    globalThis.fetch = () => Promise.reject(new Error("la sonde ne doit pas appeler l'API"));
+    try {
+      const reponse = GET();
+      assert.equal(reponse.status, 200);
+      assert.equal(reponse.headers.get("cache-control"), "no-store");
+      assert.deepEqual(await reponse.json(), { status: "ok" });
+    } finally {
+      globalThis.fetch = fetchAvant;
+    }
   });
 
   it("gunicorn survit au basculement sans heartbeat sur disque", () => {

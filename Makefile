@@ -66,8 +66,7 @@ help:
 	@echo ""
 	@echo "  API Django (apps/api)"
 	@echo "    make api-migrate           python manage.py migrate"
-	@echo "    make api-annales           Catalogue V1 Maths A (URLs du manifeste, sans téléchargement)"
-	@echo "    make api-ingest            ingest_catalog (copies) puis ingest_annales"
+	@echo "    make api-annales           Fiches du manifeste Maths A et du registre (sans téléchargement)"
 	@echo "    make api-demo              python manage.py seed_demo (contenu de démonstration)"
 	@echo "    make pipeline              migrate + métadonnées/Markdown en base (pas de blob)"
 	@echo "    make pipeline-r2           idem + envoi R2 (machine locale, corpus sur disque)"
@@ -209,23 +208,17 @@ api-migrate: venv
 api-annales: venv
 	(cd $(API_DIR) && $(PYTHON) manage.py ingest_annales)
 
-.PHONY: api-ingest
-api-ingest: venv
-	(cd $(API_DIR) && $(PYTHON) manage.py ingest_catalog && $(PYTHON) manage.py ingest_annales)
-
 .PHONY: api-demo
 api-demo: venv
 	(cd $(API_DIR) && $(PYTHON) manage.py seed_demo)
 
 # Pipeline d'alimentation (indépendante du site) : URL banque + Markdown des copies.
-# ingest_documents sans --r2 n'écrit rien (le modèle Document PDF a été retiré).
 # Suppose le corpus sur disque (bellecopie corpus / bellecopie convert / bellecopie copie).
 # L'envoi des blobs vers R2 est une étape séparée (machine qui a les fichiers) :
 # make pipeline-r2. Render ne lance pas cet envoi.
 .PHONY: pipeline
 pipeline: venv
 	(cd $(API_DIR) && $(PYTHON) manage.py migrate)
-	(cd $(API_DIR) && $(PYTHON) manage.py ingest_documents)
 	(cd $(API_DIR) && $(PYTHON) manage.py ingest_catalog && $(PYTHON) manage.py ingest_annales)
 	@echo "✅ Pipeline base terminée (URL banque + copies Markdown). Blobs R2 : make pipeline-r2."
 

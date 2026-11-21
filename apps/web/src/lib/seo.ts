@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { libelleBanque } from "./banques.ts";
 import { CHEMIN_CATALOGUE } from "./filtres.ts";
 import { libelleFiliere } from "./filieres.ts";
+import { libelleMatiere } from "./libelleMatiere.ts";
 import { ongletActif, type Onglet } from "./onglets.ts";
 import type { EpreuveList } from "./types.ts";
 import { MARQUE, SITE_URL } from "./marque.ts";
@@ -31,13 +32,14 @@ export function numeroPage(valeur: string | string[] | undefined): number {
   return Math.max(1, Number(premierParam(valeur)) || 1);
 }
 
+/** Titre de partage et `<title>` : mêmes libellés que la page (la matière arrive parfois en slug). */
 export function titreEpreuve(ep: {
   concours: string;
   filiere: string;
   matiere: string;
   annee: number;
 }): string {
-  return `${libelleBanque(ep.concours)} ${libelleFiliere(ep.filiere)} ${ep.matiere} ${ep.annee}`;
+  return `${libelleBanque(ep.concours)} ${libelleFiliere(ep.filiere)} ${libelleMatiere(ep.matiere)} ${ep.annee}`;
 }
 
 export function descriptionEpreuve(ep: {
@@ -49,26 +51,14 @@ export function descriptionEpreuve(ep: {
   return `${titreEpreuve(ep)}. Énoncé, rapport de jury et documents du catalogue.`;
 }
 
-/** Présence des onglets à partir de la liste (sans le corps des copies). */
+/** Présence des onglets à partir de la liste (sans le corps des copies), même règle que `ongletDisponible`. */
 export function dispoListe(ep: EpreuveList): Record<Onglet, boolean> {
-  const copieStock = ep.has_copie_markdown || ep.has_copie_pdf;
-  const enregistrees = ep.copies_commentees.length > 0;
-  if (ep.has_corrige_brut || ep.has_corrige_guide) {
-    // Corrigés publiés : un seul onglet « Corrigé IA », pas de copie d'origine en doublon.
-    return {
-      sujet: Boolean(ep.sujet_url) || ep.has_sujet_markdown || ep.has_sujet_pdf,
-      rapport: Boolean(ep.rapport_url) || ep.has_rapport_markdown || ep.has_rapport_pdf,
-      corrige: true,
-      copie: false,
-    };
-  }
-  const copieBase = ep.nb_copies > (ep.has_corrige ? 1 : 0);
-  return {
-    sujet: Boolean(ep.sujet_url) || ep.has_sujet_markdown || ep.has_sujet_pdf,
-    rapport: Boolean(ep.rapport_url) || ep.has_rapport_markdown || ep.has_rapport_pdf,
-    corrige: ep.has_corrige,
-    copie: copieBase || enregistrees || (copieStock && !ep.has_corrige),
-  };
+  const sujet = Boolean(ep.sujet_url) || ep.has_sujet_markdown || ep.has_sujet_pdf;
+  const rapport = Boolean(ep.rapport_url) || ep.has_rapport_markdown || ep.has_rapport_pdf;
+  // Corrigés publiés : un seul onglet « Corrigé IA », pas de copie d'origine en doublon.
+  if (ep.has_corrige_brut || ep.has_corrige_guide) return { sujet, rapport, corrige: true, copie: false };
+  const variantes = ep.copies_commentees.length > 0;
+  return { sujet, rapport, corrige: variantes && ep.has_corrige, copie: variantes };
 }
 
 /**

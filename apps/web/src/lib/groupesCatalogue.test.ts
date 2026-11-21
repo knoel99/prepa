@@ -7,7 +7,6 @@ import {
   familleOuverte,
   grouperParFamille,
   organiserAnnuaireEntier,
-  voisinesDansLaFamille,
 } from "./groupesCatalogue.ts";
 import type { EpreuveList } from "./types.ts";
 
@@ -34,6 +33,13 @@ function epreuve(
     copies_commentees: [],
     nb_copies: 0,
     has_corrige: false,
+    has_corrige_brut: false,
+    has_corrige_guide: false,
+    has_corrige_brut_pdf: false,
+    has_corrige_brut_tex: false,
+    has_corrige_guide_pdf: false,
+    has_corrige_guide_tex: false,
+    has_sujet_tex: false,
     sujet_url: null,
     rapport_url: null,
   };
@@ -87,20 +93,6 @@ describe("groupes du catalogue", () => {
         ["Démo", 1],
       ],
     );
-    const milieu = voisinesDansLaFamille(groupes[0]?.epreuves ?? [], "X-ENS-MP-Maths A-2026");
-    assert.equal(milieu.precedente?.concours, "x-ens");
-    assert.equal(milieu.suivante?.concours, "x");
-  });
-
-  it("passe à l'épreuve précédente ou suivante de la même famille", () => {
-    const xens = epreuves.filter((ep) => ep.concours === "X-ENS");
-    const milieu = voisinesDansLaFamille(xens, "X-ENS-MP-Maths A-2024");
-    assert.equal(milieu.precedente?.slug, "X-ENS-MP-Maths A-2026");
-    assert.equal(milieu.suivante?.slug, "X-ENS-MP-Physique-2024");
-    const debut = voisinesDansLaFamille(xens, "X-ENS-MP-Maths A-2026");
-    assert.equal(debut.precedente, null);
-    assert.equal(debut.suivante?.matiere, "Maths A");
-    assert.equal(voisinesDansLaFamille(xens, "absente").precedente, null);
   });
 
   it("ouvre une famille qui a une copie commentée, et replie les autres", () => {

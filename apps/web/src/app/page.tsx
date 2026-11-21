@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { permanentRedirect } from "next/navigation";
 
-import { IconeFleche } from "@/components/IconesAccueil";
+import { IconeFleche } from "@/components/Icones";
 import { JsonLd } from "@/components/JsonLd";
 import { LogoBanque } from "@/components/LogoBanque";
 import { Pastille } from "@/components/Pastille";
@@ -14,7 +13,6 @@ import {
   LIBELLE_LECTURE,
   TITRE_ACCUEIL,
   TITRE_CONCOURS,
-  TITRE_PLUS_VUS,
   TITRE_RECENTES,
   VIDE_RECENTES,
   detailTuile,
@@ -23,11 +21,8 @@ import {
 } from "@/lib/accueil";
 import { lireAccueil, listerEpreuves } from "@/lib/api";
 import { MENTION_LOGOS } from "@/lib/logos";
-import { groupesTuiles, lireAccueilVues, plusVus, tuilesConcours } from "@/lib/tuiles";
-import { formaterVues } from "@/lib/vues";
-import type { EpreuveList } from "@/lib/types";
+import { groupesTuiles, lireConcoursAccueil, tuilesConcours } from "@/lib/tuiles";
 import { libelleBanque } from "@/lib/banques";
-import { cibleAncienCatalogue } from "@/lib/filtres";
 import { libelleFiliere } from "@/lib/filieres";
 import { libelleMatiere } from "@/lib/libelleMatiere";
 import { DESCRIPTION_SITE, donneesOrganisation, IMAGE_ACCUEIL_META, metaPage } from "@/lib/seo";
@@ -41,26 +36,19 @@ export const metadata: Metadata = metaPage({
   image: IMAGE_ACCUEIL_META,
 });
 
-export default async function Accueil({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
-  const sp = await searchParams;
-  const ancienne = cibleAncienCatalogue(sp);
-  if (ancienne) permanentRedirect(ancienne);
-
-  // Première page du catalogue (triée -annee) et agrégat des vues, en parallèle.
-  const [page, brutVues] = await Promise.all([
+export default async function Accueil() {
+  // Page statique régénérée chaque minute (cache des appels au catalogue).
+  // ponytail : prérendue au build sans l'API (réseau privé absent au build Render), elle
+  // montre « hors ligne » jusqu'à la première régénération après un déploiement ; passer
+  // en rendu à la demande si c'est gênant.
+  // Première page du catalogue (triée -annee) et effectifs par concours, en parallèle.
+  const [page, accueil] = await Promise.all([
     listerEpreuves().catch(() => null),
     lireAccueil().catch(() => null),
   ]);
-  const { horsLigne, recentes } = lireCatalogueAccueil(page);
-  const vues = lireAccueilVues(brutVues);
-  const groupes = vues ? groupesTuiles(tuilesConcours(vues.concours)) : [];
-  const lesPlusVus = vues ? plusVus(vues.plusVues) : [];
-  // Avant les premières vues (déploiement), la section garde les épreuves récentes.
-  const fiches: EpreuveList[] = lesPlusVus.length > 0 ? lesPlusVus : recentes;
+  const { horsLigne, recentes: fiches } = lireCatalogueAccueil(page);
+  const concours = lireConcoursAccueil(accueil);
+  const groupes = concours ? groupesTuiles(tuilesConcours(concours)) : [];
 
   return (
     <div className="cadre accueil">
@@ -80,7 +68,7 @@ export default async function Accueil({
 
       <section className="accueil__bloc" aria-labelledby="recentes">
         <h2 id="recentes" className="accueil__h2">
-          {lesPlusVus.length > 0 ? TITRE_PLUS_VUS : TITRE_RECENTES}
+          {TITRE_RECENTES}
         </h2>
         {horsLigne ? (
           <p className="texte-aide accueil__message">{HORS_LIGNE_RECENTES}</p>
@@ -95,7 +83,6 @@ export default async function Accueil({
                   <IconeFleche className="accueil__fiche-fleche" />
                   <span className="accueil__fiche-meta">
                     {libelleBanque(ep.concours)} · {libelleFiliere(ep.filiere)} · {ep.annee}
-                    {formaterVues(ep.nb_vues) ? ` · ${formaterVues(ep.nb_vues)}` : ""}
                   </span>
                   <span className="accueil__fiche-pieces">
                     {piecesEpreuve(ep).map((p) => (
@@ -132,7 +119,7 @@ export default async function Accueil({
                       <LogoBanque concours={tuile.concours} />
                       <span className="tuile__nom">{tuile.libelle}</span>
                       <span className="tuile__detail">
-                        {detailTuile(tuile.nbEpreuves, tuile.nbCorrigees, formaterVues(tuile.nbVues))}
+                        {detailTuile(tuile.nbEpreuves, tuile.nbCorrigees)}
                       </span>
                     </Link>
                   </li>

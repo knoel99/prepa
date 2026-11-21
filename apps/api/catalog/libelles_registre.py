@@ -12,21 +12,16 @@ from __future__ import annotations
 
 from functools import cache
 
-from bellecopie.corpus.banques import BANQUES_EXTERNES, EPREUVES_X_2026
 from bellecopie.corpus.index import _slugify
 from bellecopie.corpus.index import slug as slug_epreuve
+from catalog.fiches_registre import entrees_registre
 from catalog.filieres import LIBELLES, decouper_liste
-
-#: Session des épreuves X du registre (`EPREUVES_X_2026` ne porte pas l'année).
-_ANNEE_X = 2026
 
 
 @cache
 def _index() -> dict[tuple[str, str, str, int], tuple[str, str, str]]:
-    entrees = [(e.concours, e.filiere, e.matiere, e.annee) for e in BANQUES_EXTERNES]
-    entrees += [(c, f, m, _ANNEE_X) for c, f, m in EPREUVES_X_2026]
     index: dict[tuple[str, str, str, int], tuple[str, str, str]] = {}
-    for concours, filiere, matiere, annee in entrees:
+    for concours, filiere, matiere, annee in entrees_registre():
         segment = _slugify(filiere)
         for simple in decouper_liste(segment) or (segment,):
             cle = (_slugify(concours), simple, _slugify(matiere), int(annee))

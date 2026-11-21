@@ -1,6 +1,4 @@
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync, statSync } from "node:fs";
-import { join } from "node:path";
 import { describe, it } from "node:test";
 
 import { DOMAINES_HISTORIQUES, MARQUE, redirectionsDomaine, SITE_URL } from "./marque.ts";
@@ -12,13 +10,6 @@ function redirige(chemin: string): boolean {
     if (r.source === "/") return chemin === "/";
     const motif = /^\/:chemin\((.*)\)$/.exec(r.source)?.[1];
     return motif !== undefined && new RegExp(`^/(?:${motif})$`).test(chemin);
-  });
-}
-
-function fichiers(dossier: string): string[] {
-  return readdirSync(dossier).flatMap((nom) => {
-    const chemin = join(dossier, nom);
-    return statSync(chemin).isDirectory() ? fichiers(chemin) : [chemin];
   });
 }
 
@@ -47,13 +38,5 @@ describe("marque et domaine", () => {
     for (const chemin of ["/api", "/api/auth/moi/", "/api/catalog/epreuves/", "/healthz", "/_next/static/a.js"]) {
       assert.equal(redirige(chemin), false, chemin);
     }
-  });
-
-  it("n'affiche plus l'ancienne marque dans le code du site", () => {
-    const racine = new URL("..", import.meta.url).pathname;
-    const fautifs = fichiers(racine)
-      .filter((f) => !f.endsWith(".test.ts") && !f.endsWith("marque.ts"))
-      .filter((f) => /Belle Copie/i.test(readFileSync(f, "utf8")));
-    assert.deepEqual(fautifs, []);
   });
 });

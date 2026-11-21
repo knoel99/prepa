@@ -7,10 +7,8 @@ import {
   effacerFiltres,
   estCatalogueEntier,
   etatDesFiltres,
-  cibleAncienCatalogue,
   hrefFiltres,
   hrefPage,
-  idsPlans,
   libelleOptionFiltre,
   lireFiltres,
   optionsDepuisFacettes,
@@ -43,6 +41,13 @@ function epreuve(annee: number): EpreuveList {
     copies_commentees: [],
     nb_copies: 0,
     has_corrige: false,
+    has_corrige_brut: false,
+    has_corrige_guide: false,
+    has_corrige_brut_pdf: false,
+    has_corrige_brut_tex: false,
+    has_corrige_guide_pdf: false,
+    has_corrige_guide_tex: false,
+    has_sujet_tex: false,
     sujet_url: null,
     rapport_url: null,
   };
@@ -88,6 +93,13 @@ function fiche(
     filiere,
     matiere,
     has_corrige: corrige,
+    has_corrige_brut: false,
+    has_corrige_guide: false,
+    has_corrige_brut_pdf: false,
+    has_corrige_brut_tex: false,
+    has_corrige_guide_pdf: false,
+    has_corrige_guide_tex: false,
+    has_sujet_tex: false,
   };
 }
 
@@ -405,26 +417,9 @@ describe("valeurs de filtre publiées", () => {
   });
 });
 
-describe("ancienne adresse du catalogue", () => {
-  it("ne redirige l'accueil que si un filtre de catalogue est présent", () => {
-    assert.equal(cibleAncienCatalogue({}), null);
-    assert.equal(cibleAncienCatalogue({ utm: "campagne" }), null);
-    assert.equal(cibleAncienCatalogue({ q: "" }), null);
-    assert.equal(cibleAncienCatalogue({ q: "maths" }), "/epreuves?q=maths");
-    assert.equal(
-      cibleAncienCatalogue({ annee: ["2024", "2023"], page: "2" }),
-      "/epreuves?annee=2024&annee=2023&page=2",
-    );
+describe("pagination du catalogue", () => {
+  it("ajoute la page à l'adresse des filtres, sauf la première", () => {
     assert.equal(hrefPage({ ...etatVide(), annees: ["2024"] }, 2), "/epreuves?annee=2024&page=2");
     assert.equal(hrefPage(etatVide(), 1), "/epreuves");
-  });
-});
-
-describe("plan du site", () => {
-  it("compte une page par tranche, sans plafond", () => {
-    assert.deepEqual(idsPlans(0, 100), []);
-    assert.equal(idsPlans(100, 100).length, 1);
-    assert.equal(idsPlans(101, 100).length, 2);
-    assert.equal(idsPlans(5001, 100).length, 51);
   });
 });

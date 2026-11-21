@@ -14,6 +14,7 @@ from django.conf import settings
 from django.core.cache import cache
 from django.core.exceptions import ImproperlyConfigured
 
+from .cles import segments_epreuve
 from .document_store import StockageIndisponible, get_document_store
 
 logger = logging.getLogger(__name__)
@@ -91,7 +92,6 @@ def aligner_presence(cles: frozenset[str], *, seulement_vides: bool = False) -> 
 
     ``seulement_vides`` ne regarde que les lignes jamais alignées (colonne nulle).
     """
-    from catalog.cles import segments_epreuve
     from catalog.models import ExamContext
 
     qs = ExamContext.objects.only(
@@ -130,6 +130,26 @@ def aligner_presence(cles: frozenset[str], *, seulement_vides: bool = False) -> 
         ExamContext.objects.filter(pk=epreuve.pk).update(presence=voulu)
         ecrits += 1
     return ecrits
+
+
+def presence_de(epreuve, cles: frozenset[str]) -> PresenceDocuments:
+    """Colonne déjà écrite, sinon drapeaux recalculés sur l'inventaire ``cles``."""
+    if epreuve.presence is not None:
+        return lire_presence(epreuve.presence)
+    return presence_pour(
+        epreuve.slug,
+        cles,
+        segments=segments_epreuve(
+            epreuve.concours, epreuve.filiere, epreuve.matiere, epreuve.annee
+        ),
+        cles_copies=list(epreuve.cles_copies or []),
+        cles_annales=list(epreuve.cles_annales or []),
+    )
+
+
+def presence_fiche(epreuve) -> PresenceDocuments:
+    """Drapeaux d'une fiche ; une colonne nulle relit l'inventaire (mis en cache)."""
+    return presence_de(epreuve, cles_publiees() if epreuve.presence is None else frozenset())
 
 
 def _present(cles: frozenset[str], *candidats: str) -> bool:

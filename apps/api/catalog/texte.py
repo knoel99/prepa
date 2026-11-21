@@ -4,12 +4,10 @@ import re
 from dataclasses import dataclass
 from typing import Literal
 
-from django.db.models import BooleanField, ExpressionWrapper, Prefetch
-from django.db.models.functions import Length, Trim
-from django.db.models.lookups import GreaterThan
 from django.http import Http404
 
-from .models import ExamContext, GeneratedCopy, NatureCopie, ValidationCorrige
+from .fiches import copies_meta, epreuve_par_slug
+from .models import ExamContext, GeneratedCopy, NatureCopie
 
 _COPIE = re.compile(r"^copie-(\d+)\Z")
 
@@ -22,38 +20,6 @@ class AdresseMode:
 @dataclass(frozen=True)
 class AdresseCopie:
     copie_id: int
-
-
-def _a_texte():
-    return ExpressionWrapper(
-        GreaterThan(Length(Trim("contenu")), 0),
-        output_field=BooleanField(),
-    )
-
-
-def copies_meta():
-    return (
-        GeneratedCopy.objects.filter(published=True)
-        .defer("contenu", "analyse")
-        .annotate(a_texte=_a_texte())
-        .prefetch_related(
-            Prefetch(
-                "validations",
-                queryset=ValidationCorrige.objects.filter(annulee_le__isnull=True).order_by(
-                    "-validee_le"
-                ),
-                to_attr="validations_actives",
-            )
-        )
-    )
-
-
-def queryset_fiche():
-    from .fenetre import annoter
-
-    return annoter(ExamContext.objects.all()).prefetch_related(
-        Prefetch("copies", queryset=copies_meta(), to_attr="copies_publiees")
-    )
 
 
 def ligne_du_mode(copies: list[GeneratedCopy], mode: str) -> GeneratedCopy | None:
@@ -91,8 +57,6 @@ def _corps(copie_id: int) -> str:
 
 
 def lire_texte(slug: str, adresse: AdresseMode | AdresseCopie) -> str:
-    from .views import epreuve_par_slug
-
     epreuve = epreuve_par_slug(ExamContext.objects.all(), slug)
     if epreuve is None:
         raise Http404

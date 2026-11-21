@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 // Parcours utilisateur du site sur l'instance de lancer.sh, avec Playwright.
 // Usage : node .claude/skills/verify-site/scripts/parcours.mjs [fonctionnalité…]
-//   fonctionnalités : catalogue familles fiche figures redirections telephone accueil vues
-//   telephoneAccueil (défaut : toutes)
+//   fonctionnalités : catalogue familles fiche figures redirections telephone accueil
+//   telephoneAccueil theme (défaut : toutes)
 // Preuves : data/generated/verification/<horodatage>/ (captures + rapport.json).
 import { execSync } from "node:child_process";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 
@@ -20,12 +20,52 @@ const env = Object.fromEntries(
 const WEB = env.VERIFY_WEB;
 const SLUG = "demo_mp_maths-a_2024";
 const FIGURE = `/figures/corriges/${SLUG}/q3-projection-orthogonale.svg`;
+// Liens de contribution (contrat de `apps/web/src/lib/github.ts` et du dépôt public).
+const DEPOT = "https://github.com/knoel99/corriges-concours";
+const SITE = "https://sujet-corriges.ai";
+const enc = encodeURIComponent;
+const hrefErreur = (slug, document) =>
+  `${DEPOT}/issues/new?template=erreur.yml&title=${enc(`[erreur] ${slug}`)}&epreuve=${enc(slug)}` +
+  `&lien=${enc(`${SITE}/epreuves/${slug}`)}&document=${enc(document)}`;
+const hrefCorrige = (slug) =>
+  `${DEPOT}/issues/new?template=corrige.yml&title=${enc(`[corrigé] ${slug}`)}&epreuve=${enc(slug)}` +
+  `&lien=${enc(`${SITE}/epreuves/${slug}`)}`;
+const hrefContributions = (slug) => `${DEPOT}/issues?q=${enc(slug)}`;
+// Révision publiée de la démo, posée le temps du parcours `fiche` dans le store local
+// de l'instance (`<dépôt>/data`) : la fiche en tire le lien d'édition directe.
+const DOSSIER_DEMO = "2024/demo/demo_mp_maths-a_2024";
+const META_DEMO = join(racine, "data/corriges", SLUG, "meta.json");
 // Fiche de commerce hors 2026, posée par le parcours `familles` (base de l'instance seule).
 const SLUG_COMMERCE = "bce_ecg_verification_2025";
 const FICHE_COMMERCE_PY =
   "from catalog.models import ExamContext; " +
   `ExamContext.objects.get_or_create(slug='${SLUG_COMMERCE}', ` +
   "defaults=dict(concours='BCE', filiere='ECG', matiere='Vérification', annee=2025))";
+// Fiche à copie seule (ancienne copie IA d'un corrigé, sans corrigé publié), posée par `fiche`
+// sous la forme de la prod : une ligne en base et sa variante enregistrée dans le store
+// (`cles_copies`, fichier sous `<dépôt>/data/copies/…`).
+const SLUG_COPIE = "x-ens_pc_verification-copie_2025";
+const CLE_COPIE = "copies/x-ens/pc/verification-copie/2025/opus.md";
+const FICHIER_COPIE = join(racine, "data", CLE_COPIE);
+const FICHE_COPIE_PY =
+  "from catalog.models import ExamContext, GeneratedCopy; " +
+  `ep, _ = ExamContext.objects.update_or_create(slug='${SLUG_COPIE}', ` +
+  `defaults=dict(concours='X-ENS', filiere='PC', matiere='Vérification', annee=2025, cles_copies=['${CLE_COPIE}'])); ` +
+  "GeneratedCopy.objects.get_or_create(epreuve=ep, provider='opus', nature='copie', " +
+  "defaults=dict(model='claude-opus-4-8', avec_rapport_jury=True, contenu='## Question 1\\n\\nRéponse.'))";
+// Lien de don de l'instance (`VERIFY_LIEN_DON` au lancement), absent par défaut comme en prod.
+const DON = env.BELLECOPIE_LIEN_DON || null;
+
+// Écrit dans la base de cette instance seulement (effacée par nettoyer.sh).
+const semer = (py) =>
+  execSync(`"${join(racine, ".venv/bin/python")}" manage.py shell -c "${py}"`, {
+    cwd: join(racine, "apps/api"),
+    env: { ...process.env, ...env },
+    stdio: "pipe",
+  });
+
+const lireApi = (chemin) =>
+  fetch(`${env.VERIFY_API}${chemin}`, { headers: { "X-Bellecopie-Front": env.BELLECOPIE_FRONT_SECRET } }).then((r) => r.json());
 
 const { chromium } = createRequire(join(racine, "apps/web/package.json"))("playwright");
 const horodatage = new Date().toISOString().replace(/[:.]/g, "-");
@@ -36,6 +76,125 @@ const rapport = [];
 function verifier(fonction, constat, ok, detail = "") {
   rapport.push({ fonction, constat, ok, detail });
   console.log(`${ok ? "ok" : "KO"} [${fonction}] ${constat}${detail ? ` — ${detail}` : ""}`);
+}
+
+async function parcoursFiche(navigateur) {
+  const page = await navigateur.newPage();
+  await page.goto(`${WEB}/epreuves/${SLUG}`);
+  const onglets = await page.getByRole("tab").allInnerTexts();
+  // L'onglet Prompt suit la présence du sujet (la démo n'en a pas : features/fiche.md).
+  const api = await lireApi(`/api/catalog/epreuves/${SLUG}/`);
+  verifier("fiche", "onglet Corrigé IA présent", onglets.includes("Corrigé IA"), onglets.join(" | "));
+  const outils = page.locator(".fiche-commandes");
+  await outils.locator("summary").click();
+  verifier("fiche", "Prompt dans Outils selon la présence du sujet", (await outils.getByRole("link", { name: "Préparer un prompt" }).count()) === Number(api.has_sujet));
+  verifier("fiche", "Partager dans Outils", await outils.getByRole("button", { name: "Partager" }).isVisible());
+  verifier("fiche", "plus de Discussions ni de compte dans Outils", (await outils.getByRole("link", { name: /Discussions|Connexion/ }).count()) === 0);
+  const signaler = outils.getByRole("link", { name: "Signaler une erreur" });
+  verifier("fiche", "corrigé brut par défaut : Signaler une erreur → erreur.yml (Corrigé brut)",
+    (await signaler.getAttribute("href")) === hrefErreur(SLUG, "Corrigé brut"), await signaler.getAttribute("href"));
+  const contributions = outils.getByRole("link", { name: "Contributions sur GitHub" });
+  verifier("fiche", "Contributions sur GitHub → recherche par slug", (await contributions.getAttribute("href")) === hrefContributions(SLUG), await contributions.getAttribute("href"));
+  verifier("fiche", "corrigé publié : pas de « Proposer un corrigé »", (await outils.getByRole("link", { name: "Proposer un corrigé" }).count()) === 0);
+  await page.keyboard.press("Escape");
+  await page.getByRole("tab", { name: "Corrigé IA" }).click();
+  await page.waitForURL(/doc=corrige/);
+  const bascule = page.getByRole("group", { name: "Type de corrigé" });
+  await bascule.getByRole("link", { name: /Guidé/ }).click();
+  await page.waitForURL(/mode=guide/);
+  verifier("fiche", "bascule Guidé → ?doc=corrige&mode=guide", /doc=corrige/.test(page.url()) && /mode=guide/.test(page.url()), page.url());
+  await page.locator(".katex").first().waitFor({ timeout: 15000 }); // rendu côté client
+  const replis = await page.locator(".copie-prose details").count();
+  verifier("fiche", "en mode guidé, indications et solutions repliées", replis > 0, `${replis} <details>`);
+  verifier("fiche", "plus de sélection de blocs ni de lien Commenter",
+    (await page.locator(".copie-prose [data-bloc], .copie-prose a.ancre-commentaire").count()) === 0);
+  await outils.locator("summary").click();
+  verifier("fiche", "mode guidé : Signaler une erreur → erreur.yml (Corrigé guidé)",
+    (await signaler.getAttribute("href")) === hrefErreur(SLUG, "Corrigé guidé"), await signaler.getAttribute("href"));
+  await page.keyboard.press("Escape");
+  await page.screenshot({ path: join(preuves, "fiche-corrige-guide.png"), fullPage: true });
+  if (api.has_sujet) {
+    await outils.locator("summary").click();
+    await outils.getByRole("link", { name: "Préparer un prompt" }).click();
+    await page.waitForURL(/doc=prompt/);
+    verifier("fiche", "onglet Prompt → ?doc=prompt", /doc=prompt/.test(page.url()), page.url());
+    await page.screenshot({ path: join(preuves, "fiche-prompt.png"), fullPage: true });
+  }
+  await page.close();
+
+  // Sans JavaScript : le HTML serveur porte les liens GitHub, pas le rendu KaTeX.
+  // Le menu Outils (<details>) est fermé : ses liens sont dans le DOM, hors de l'arbre accessible.
+  const cache = { includeHidden: true };
+  const ctx = await navigateur.newContext({ javaScriptEnabled: false });
+  const sansJs = await ctx.newPage();
+  const reponse = await sansJs.goto(`${WEB}/epreuves/${SLUG}?doc=corrige&mode=guide`);
+  const html = await reponse.text();
+  verifier("fiche", "sans JS, Signaler une erreur est dans le HTML", await sansJs.locator(`a[href="${hrefErreur(SLUG, "Corrigé guidé")}"]`).count() === 1);
+  verifier("fiche", "le HTML serveur n'embarque pas le rendu KaTeX", !html.includes('class="katex"'));
+  // KaTeX, unified et htmlCopie ne partent qu'avec l'import différé de CopieViewer :
+  // aucun script listé par le HTML de la fiche ne les contient (même sur l'onglet Sujet).
+  const scripts = async (chemin) => {
+    const page = await (await ctx.request.get(`${WEB}${chemin}`)).text();
+    const srcs = [...page.matchAll(/<script[^>]+src="([^"]+)"/g)].map((m) => m[1]);
+    const lourds = [];
+    for (const src of srcs) {
+      if (/KaTeX parse error/.test(await (await ctx.request.get(new URL(src, WEB).href)).text())) lourds.push(src);
+    }
+    return { srcs, lourds };
+  };
+  const initiaux = await scripts(`/epreuves/${SLUG}?doc=sujet`);
+  verifier("fiche", "KaTeX n'est dans aucun script initial de la fiche",
+    initiaux.srcs.length > 0 && initiaux.lourds.length === 0, `${initiaux.srcs.length} scripts ; avec KaTeX : ${initiaux.lourds.join(" ") || "aucun"}`);
+
+  // Fiche sans corrigé ni copie : formulaire corrige.yml (réservation), rien à signaler.
+  const liste = await lireApi("/api/catalog/epreuves/");
+  const sans = liste.results.find((ep) => !ep.has_corrige_brut && !ep.has_corrige_guide && !ep.nb_copies);
+  if (sans) {
+    await sansJs.goto(`${WEB}/epreuves/${sans.slug}`);
+    const proposer = sansJs.getByRole("link", { name: "Proposer un corrigé", ...cache });
+    verifier("fiche", "sans corrigé : Proposer un corrigé → corrige.yml", (await proposer.getAttribute("href")) === hrefCorrige(sans.slug), `${sans.slug} ${await proposer.getAttribute("href")}`);
+    verifier("fiche", "sans corrigé : ni Signaler ni Proposer une correction",
+      (await sansJs.getByRole("link", { name: /Signaler une erreur|Proposer une correction/, ...cache }).count()) === 0);
+  } else {
+    verifier("fiche", "une fiche sans corrigé ni copie existe dans la base", false);
+  }
+
+  // Fiche à copie seule (posée par `fiche`) : sa variante s'affiche, on peut signaler une erreur
+  // (document « Autre ») et proposer un corrigé.
+  await sansJs.goto(`${WEB}/epreuves/${SLUG_COPIE}`);
+  verifier("fiche", "copie seule : la variante enregistrée s'affiche (source Markdown dans le HTML)",
+    (await sansJs.locator("#corps-markdown").count()) === 1);
+  const ongletsCopie = await sansJs.getByRole("tab").allInnerTexts();
+  verifier("fiche", "copie seule : onglet Corrigé IA et badge « Rédigé par IA »",
+    ongletsCopie.includes("Corrigé IA") && (await sansJs.locator('[data-badge="redige-ia"]').count()) === 1, ongletsCopie.join(" | "));
+  const signalerCopie = sansJs.getByRole("link", { name: "Signaler une erreur", ...cache });
+  verifier("fiche", "copie seule : Signaler une erreur → erreur.yml (Autre)",
+    (await signalerCopie.getAttribute("href")) === hrefErreur(SLUG_COPIE, "Autre"), await signalerCopie.getAttribute("href"));
+  verifier("fiche", "copie seule : Proposer un corrigé → corrige.yml",
+    (await sansJs.getByRole("link", { name: "Proposer un corrigé", ...cache }).getAttribute("href")) === hrefCorrige(SLUG_COPIE));
+
+  // Le navigateur ne fait que lire le catalogue : la voie de vue de Django (POST) ne passe pas.
+  const ecriture = await ctx.request.post(`${WEB}/api/catalog/epreuves/${SLUG}/vue/`, {
+    data: { visiteur: "0b7c3a52-5f1e-4c4e-9a4b-2f6f8d1e9c10" },
+  });
+  verifier("fiche", "POST /api/catalog/…/vue/ refusé par le proxy (405)", ecriture.status() === 405, String(ecriture.status()));
+
+  // Révision publiée (meta.json posé par `fiche`) : édition directe du fichier du mode affiché.
+  // La fiche est mise en cache 60 s par Next : on relit jusqu'à voir le lien.
+  const edition = sansJs.getByRole("link", { name: "Proposer une correction", ...cache });
+  for (let essai = 0; essai < 16; essai += 1) {
+    await sansJs.goto(`${WEB}/epreuves/${SLUG}?doc=corrige&mode=guide`);
+    if (await edition.count()) break;
+    await sansJs.waitForTimeout(5000);
+  }
+  const attendu = `${DEPOT}/edit/master/${DOSSIER_DEMO}/guide.md`;
+  verifier("fiche", "révision publiée : Proposer une correction → edit/master/<dossier>/guide.md", (await edition.getAttribute("href").catch(() => null)) === attendu, String(await edition.getAttribute("href").catch(() => null)));
+  const historique = sansJs.getByRole("link", { name: "Historique sur GitHub", ...cache });
+  const hrefHistorique = await historique.getAttribute("href").catch(() => null);
+  verifier("fiche", "révision publiée : Historique sur GitHub → commits/master/<dossier>, date affichée",
+    hrefHistorique === `${DEPOT}/commits/master/${DOSSIER_DEMO}` && (await sansJs.locator('time[datetime="2026-11-21"]').count()) === 1,
+    String(hrefHistorique));
+  await ctx.close();
 }
 
 const parcours = {
@@ -81,6 +240,34 @@ const parcours = {
     await avecJs.screenshot({ path: join(preuves, "catalogue-avec-js.png"), fullPage: true });
     await avecJs.close();
 
+    // La page défile dans le document : le retour arrière retrouve la position.
+    const retour = await navigateur.newPage({ viewport: { width: 1280, height: 700 } });
+    await retour.goto(`${WEB}/epreuves`, { waitUntil: "networkidle" });
+    // Familles dépliées une à une : la page dépasse alors largement 1 500 px.
+    const familles = retour.locator('button.catalogue__groupe-bouton[aria-expanded="false"]');
+    for (let reste = await familles.count(); reste > 0; reste -= 1) await familles.first().click();
+    const hauteur = await retour.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
+    const cibleDefilement = Math.min(1500, hauteur);
+    await retour.evaluate((y) => window.scrollTo(0, y), cibleDefilement);
+    await retour.waitForFunction((y) => Math.abs(window.scrollY - y) < 2, cibleDefilement);
+    const bandeau = await retour.locator("header.entete").boundingBox();
+    verifier("catalogue", "le bandeau reste visible en haut pendant le défilement (sticky)", bandeau?.y === 0, `y=${bandeau?.y}`);
+    // Une fiche déjà à l'écran, pour que le clic ne fasse pas défiler la page.
+    const fiche = await retour.evaluateHandle(() =>
+      [...document.querySelectorAll('tr.catalogue__ligne a[href^="/epreuves/"]:not([href*="?"])')].find((a) => {
+        const r = a.getBoundingClientRect();
+        return r.width > 0 && r.top > 80 && r.bottom < window.innerHeight - 20;
+      }));
+    const avant = await retour.evaluate(() => window.scrollY);
+    await Promise.all([retour.waitForURL(/\/epreuves\/[^/?]+/), fiche.click()]);
+    await retour.goBack();
+    await retour.waitForURL((url) => url.pathname === "/epreuves");
+    await retour.waitForFunction((y) => Math.abs(window.scrollY - y) < 50, avant, { timeout: 5000 }).catch(() => {});
+    const apres = await retour.evaluate(() => window.scrollY);
+    verifier("catalogue", "retour arrière : la position de défilement est restaurée",
+      avant > 500 && Math.abs(apres - avant) < 50, `avant ${avant} px, après ${apres} px (page de ${hauteur} px)`);
+    await retour.close();
+
     const tel = await navigateur.newContext({ viewport: { width: 320, height: 750 }, colorScheme: "dark" });
     const mobile = await tel.newPage();
     await mobile.goto(`${WEB}/epreuves?annee=2026`, { waitUntil: "networkidle" });
@@ -88,16 +275,17 @@ const parcours = {
     const suivant = mobile.getByRole("link", { name: "Page suivante" });
     await mobile.screenshot({ path: join(preuves, "catalogue-liste-mobile.png") });
     await suivant.scrollIntoViewIfNeeded();
-    verifier("catalogue", "mobile : la liste défile avec la page", await tableau.evaluate((el) =>
+    verifier("catalogue", "mobile : la liste défile avec la page (le document)", await tableau.evaluate((el) =>
       el.scrollHeight <= el.clientHeight + 1 && el.scrollWidth <= el.clientWidth + 1 &&
-      el.scrollTop === 0 && el.closest("main").scrollTop > 0,
+      el.scrollTop === 0 && window.scrollY > 0,
     ));
 
     await mobile.getByRole("link", { name: "Galerie" }).click();
     const galerie = mobile.locator(".galerie-catalogue");
     await galerie.waitFor();
     verifier("catalogue", "mobile : deux colonnes en galerie", await galerie.evaluate((el) =>
-      getComputedStyle(el).gridTemplateColumns.split(" ").length === 2 && el.closest("main").scrollWidth === el.closest("main").clientWidth,
+      getComputedStyle(el).gridTemplateColumns.split(" ").length === 2 &&
+      document.documentElement.scrollWidth <= window.innerWidth,
     ));
     await mobile.screenshot({ path: join(preuves, "catalogue-galerie-mobile.png") });
     await suivant.click();
@@ -161,10 +349,7 @@ const parcours = {
   async familles(navigateur) {
     // La démo n'a pas de banque de commerce : une fiche BCE 2025 temporaire, dans la base
     // de cette instance seulement (effacée par nettoyer.sh). Sans URL : rien n'est inventé.
-    execSync(
-      `"${join(racine, ".venv/bin/python")}" manage.py shell -c "${FICHE_COMMERCE_PY}"`,
-      { cwd: join(racine, "apps/api"), env: { ...process.env, ...env }, stdio: "pipe" },
-    );
+    semer(FICHE_COMMERCE_PY);
     // Les facettes sont mises en cache 60 s par Next : attendre que Commerce apparaisse.
     const ctx = await navigateur.newContext({ javaScriptEnabled: false });
     const page = await ctx.newPage();
@@ -215,40 +400,34 @@ const parcours = {
     await avecJs.close();
   },
 
-  // Onglets de la fiche : Corrigé IA avec bascule Brut | Guidé, puis Prompt.
+  // Onglets de la fiche : Corrigé IA avec bascule Brut | Guidé, Prompt, liens GitHub.
   async fiche(navigateur) {
-    const page = await navigateur.newPage();
-    await page.goto(`${WEB}/epreuves/${SLUG}`);
-    const onglets = await page.getByRole("tab").allInnerTexts();
-    // L'onglet Prompt suit la présence du sujet (la démo n'en a pas : features/fiche.md).
-    const api = await fetch(`${env.VERIFY_API}/api/catalog/epreuves/${SLUG}/`, {
-      headers: { "X-Bellecopie-Front": env.BELLECOPIE_FRONT_SECRET },
-    }).then((r) => r.json());
-    verifier("fiche", "onglet Corrigé IA présent", onglets.includes("Corrigé IA"), onglets.join(" | "));
-    const outils = page.locator(".fiche-commandes");
-    await outils.locator("summary").click();
-    verifier("fiche", "Discussions dans Outils", await outils.getByRole("link", { name: /Discussions/ }).isVisible());
-    verifier("fiche", "Prompt dans Outils selon la présence du sujet", (await outils.getByRole("link", { name: "Préparer un prompt" }).count()) === Number(api.has_sujet));
-    verifier("fiche", "Partager dans Outils", await outils.getByRole("button", { name: "Partager" }).isVisible());
-    await page.keyboard.press("Escape");
-    await page.getByRole("tab", { name: "Corrigé IA" }).click();
-    await page.waitForURL(/doc=corrige/);
-    const bascule = page.getByRole("group", { name: "Type de corrigé" });
-    await bascule.getByRole("link", { name: /Guidé/ }).click();
-    await page.waitForURL(/mode=guide/);
-    verifier("fiche", "bascule Guidé → ?doc=corrige&mode=guide", /doc=corrige/.test(page.url()) && /mode=guide/.test(page.url()), page.url());
-    await page.locator(".katex").first().waitFor({ timeout: 15000 }); // rendu côté client
-    const replis = await page.locator(".copie-prose details").count();
-    verifier("fiche", "en mode guidé, indications et solutions repliées", replis > 0, `${replis} <details>`);
-    await page.screenshot({ path: join(preuves, "fiche-corrige-guide.png"), fullPage: true });
-    if (api.has_sujet) {
-      await outils.locator("summary").click();
-      await outils.getByRole("link", { name: "Préparer un prompt" }).click();
-      await page.waitForURL(/doc=prompt/);
-      verifier("fiche", "onglet Prompt → ?doc=prompt", /doc=prompt/.test(page.url()), page.url());
-      await page.screenshot({ path: join(preuves, "fiche-prompt.png"), fullPage: true });
+    // On ne retire que ce qu'on a posé : le fichier, puis les dossiers créés pour lui.
+    const metaPosee = !existsSync(META_DEMO);
+    const copiePosee = !existsSync(FICHIER_COPIE);
+    // Dossiers créés pour ces fichiers, du plus profond au plus haut (`data` existe déjà).
+    const parents = (fichier) => {
+      const liste = [];
+      for (let d = join(fichier, ".."); d !== join(racine, "data"); d = join(d, "..")) liste.push(d);
+      return liste;
+    };
+    const crees = [...parents(META_DEMO), ...parents(FICHIER_COPIE)].filter((d) => !existsSync(d));
+    if (metaPosee) {
+      mkdirSync(join(META_DEMO, ".."), { recursive: true });
+      writeFileSync(META_DEMO, JSON.stringify({ historique: { dossier: DOSSIER_DEMO, date: "2026-11-21", modele: null } }));
     }
-    await page.close();
+    if (copiePosee) {
+      mkdirSync(join(FICHIER_COPIE, ".."), { recursive: true });
+      writeFileSync(FICHIER_COPIE, "## Question 1\n\nRéponse de la copie de vérification.\n");
+    }
+    semer(FICHE_COPIE_PY);
+    try {
+      await parcoursFiche(navigateur);
+    } finally {
+      if (metaPosee) rmSync(META_DEMO, { force: true });
+      if (copiePosee) rmSync(FICHIER_COPIE, { force: true });
+      for (const dossier of crees) rmSync(dossier, { recursive: true, force: true });
+    }
   },
 
   // Figure SVG même origine : servie, typée, sans script, sous sa propre CSP.
@@ -273,11 +452,27 @@ const parcours = {
       ["/tarifs", "/soutenir"],
       ["/entrainement", "/epreuves"],
       ["/cgv", "/mentions-legales"],
+      ["/compte", "/contribuer"],
+      ["/compte/connexion", "/contribuer"],
+      ["/compte/depots/1", "/contribuer"],
+      ["/?q=maths&annee=2024", "/epreuves?q=maths&annee=2024"],
+      ["/?concours=X-ENS", "/epreuves?concours=X-ENS"],
     ]) {
       const r = await ctx.request.get(`${WEB}${depart}`, { maxRedirects: 0 });
-      const cible = new URL(r.headers().location ?? "", WEB).pathname;
+      const lieu = new URL(r.headers().location ?? "", WEB);
+      const cible = `${lieu.pathname}${lieu.search}`;
       verifier("redirections", `${depart} → ${arrivee} en 308`, r.status() === 308 && cible === arrivee, `${r.status()} ${cible}`);
     }
+    const accueil = await ctx.request.get(`${WEB}/?utm_source=x`, { maxRedirects: 0 });
+    verifier("redirections", "un accueil sans filtre reste sur place", accueil.status() === 200, String(accueil.status()));
+    // Plan du site : convention Next (`app/sitemap.ts`), une seule adresse, pages fixes et fiches.
+    const plan = await ctx.request.get(`${WEB}/sitemap.xml`);
+    const xml = await plan.text();
+    verifier("redirections", "/sitemap.xml : urlset avec l'accueil et des fiches",
+      plan.status() === 200 && /<urlset/.test(xml) && /<loc>https:\/\/[^<]+\/epreuves\/[^<]+<\/loc>/.test(xml) && !/sitemapindex/.test(xml),
+      `${plan.status()} ${(xml.match(/<loc>/g) ?? []).length} adresses`);
+    const robots = await (await ctx.request.get(`${WEB}/robots.txt`)).text();
+    verifier("redirections", "robots.txt annonce /sitemap.xml", /Sitemap: https:\/\/[^\s]+\/sitemap\.xml/.test(robots));
     await ctx.close();
   },
 
@@ -334,7 +529,7 @@ const parcours = {
       await logo.scrollIntoViewIfNeeded();
       await logo.evaluate((img) => img.decode());
     }
-    await page.locator("main").evaluate((el) => el.scrollTo(0, 0));
+    await page.evaluate(() => window.scrollTo(0, 0));
     const images = await page.locator("a.tuile img").evaluateAll((imgs) =>
       imgs.map((img) => ({ alt: img.alt, ok: img.complete && img.naturalWidth > 0, src: img.getAttribute("src") })),
     );
@@ -348,7 +543,23 @@ const parcours = {
     verifier("accueil", "banques sans logo : badge-sigle", true, `${sigles} sigles`);
     verifier("accueil", "mention des logos", (await page.getByText("Logos : propriété de leurs titulaires").count()) > 0);
     const titreFiches = await page.locator("#recentes").innerText();
-    verifier("accueil", "section « Les plus vus » ou repli « Épreuves récentes »", /Les plus vus|Épreuves récentes/.test(titreFiches), titreFiches);
+    verifier("accueil", "section « Épreuves récentes », plus de « Les plus vus »", titreFiches === "Épreuves récentes", titreFiches);
+    // Tuiles classées par nombre d'épreuves dans chaque famille, sans compteur de vues.
+    const groupes = await page.locator("#concours .tuiles").evaluateAll((blocs) =>
+      blocs.map((bloc) => [...bloc.querySelectorAll(".tuile__detail")].map((d) => d.textContent ?? "")));
+    const nombres = groupes.map((details) => details.map((d) => Number((/^([\d\s\u202f]+) épreuve/.exec(d)?.[1] ?? "0").replace(/\D/g, ""))));
+    verifier("accueil", "tuiles classées par nombre d'épreuves, sans vues",
+      nombres.every((liste) => liste.every((n, i) => !i || liste[i - 1] >= n)) && groupes.flat().every((d) => !/vue/.test(d)),
+      JSON.stringify(groupes));
+    const banniere = page.getByRole("banner");
+    const contribuer = banniere.getByRole("link", { name: "Contribuer", exact: true });
+    verifier("accueil", "bandeau : bouton Contribuer → /contribuer, sans Connexion ni Soutenir",
+      (await contribuer.getAttribute("href")) === "/contribuer" && (await contribuer.getAttribute("class"))?.includes("entete__cta") &&
+      (await banniere.getByRole("link", { name: /Connexion|Compte|Soutenir/ }).count()) === 0);
+    // « Soutenir » suit le lien de don de l'instance (VERIFY_LIEN_DON, absent par défaut).
+    verifier("accueil", DON ? "lien de don : Soutenir dans le pied de page" : "sans lien de don, pas de Soutenir dans le pied de page",
+      (await page.locator("footer").getByRole("link", { name: "Soutenir" }).count()) === (DON ? 1 : 0) &&
+      (await page.locator("footer").getByRole("link", { name: "Contribuer" }).count()) === 1);
     await page.screenshot({ path: join(preuves, "accueil-tuiles.png"), fullPage: true });
     const premiere = tuiles.first();
     const nom = await premiere.getAttribute("data-concours");
@@ -382,75 +593,26 @@ const parcours = {
     verifier("accueil", "la méthode reste accessible sur une page dédiée",
       await sansJs.getByRole("heading", { level: 1, name: "Comment un corrigé est rédigé" }).isVisible() &&
       await sansJs.locator(".specimen").isVisible());
-    await ctx.close();
-  },
-
-  // Compteur de vues : N → N+1 à la première visite, stable au rechargement et d'un onglet à l'autre.
-  async vues(navigateur) {
-    const lireApi = async () =>
-      (await fetch(`${env.VERIFY_API}/api/catalog/epreuves/${SLUG}/`, {
-        headers: { "X-Bellecopie-Front": env.BELLECOPIE_FRONT_SECRET },
-      }).then((r) => r.json())).nb_vues;
-    const avant = await lireApi();
-    verifier("vues", "l'API expose nb_vues", Number.isInteger(avant), String(avant));
-
-    // Navigateur piloté (navigator.webdriver) : aucune balise.
-    const robot = await navigateur.newContext();
-    const pageRobot = await robot.newPage();
-    const balisesRobot = [];
-    pageRobot.on("request", (r) => r.url().includes("/vues/") && balisesRobot.push(r.url()));
-    await pageRobot.goto(`${WEB}/epreuves/${SLUG}`, { waitUntil: "networkidle" });
-    verifier("vues", "navigator.webdriver : aucune balise envoyée", balisesRobot.length === 0, `${balisesRobot.length}`);
-    const direct = await robot.request.post(`${WEB}/api/catalog/epreuves/${SLUG}/vue/`, { data: { visiteur: "0b7c3a52-5f1e-4c4e-9a4b-2f6f8d1e9c10" } });
-    verifier("vues", "la voie Django est refusée au navigateur (404)", direct.status() === 404, String(direct.status()));
-    await robot.close();
-    verifier("vues", "toujours N après le robot", (await lireApi()) === avant, String(await lireApi()));
-
-    // Visiteur ordinaire : UA de bureau, webdriver masqué (seul écart au vrai chemin).
-    const ctx = await navigateur.newContext({
-      userAgent: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
-    });
-    await ctx.addInitScript(() => Object.defineProperty(Navigator.prototype, "webdriver", { get: () => false }));
-    const page = await ctx.newPage();
-    const balise = page.waitForResponse((r) => r.url().includes(`/vues/${SLUG}`));
-    await page.goto(`${WEB}/epreuves/${SLUG}`);
-    await balise;
-    const compteur = page.locator(".fiche__entete .compteur-vues");
-    await page.waitForFunction((n) => document.querySelector(".fiche__entete .compteur-vues")?.getAttribute("data-vues") === String(n), avant + 1);
-    verifier("vues", "première visite : N → N+1 affiché", (await compteur.getAttribute("data-vues")) === String(avant + 1), await compteur.innerText());
-    verifier("vues", "première visite : N+1 en base", (await lireApi()) === avant + 1);
-    const cookies = await ctx.cookies();
-    const cookie = cookies.find((c) => c.name === "bc_visiteur");
-    verifier("vues", "cookie bc_visiteur HttpOnly, SameSite=Lax", Boolean(cookie?.httpOnly && cookie.sameSite === "Lax"), JSON.stringify(cookie && { httpOnly: cookie.httpOnly, sameSite: cookie.sameSite, expires: cookie.expires }));
-    await page.screenshot({ path: join(preuves, "vues-premiere-visite.png") });
-
-    const relu = page.waitForResponse((r) => r.url().includes(`/vues/${SLUG}`));
-    await page.reload();
-    await relu;
-    await page.waitForFunction((n) => document.querySelector(".fiche__entete .compteur-vues")?.getAttribute("data-vues") === String(n), avant + 1);
-    verifier("vues", "rechargement : reste à N+1", (await lireApi()) === avant + 1, String(await lireApi()));
-
-    await page.getByRole("tab", { name: "Corrigé IA" }).click();
-    await page.waitForURL(/doc=corrige/);
-    await page.getByRole("group", { name: "Type de corrigé" }).getByRole("link", { name: /Guidé/ }).click();
-    await page.waitForURL(/mode=guide/);
-    await page.waitForTimeout(500);
-    verifier("vues", "onglet Corrigé IA (Guidé) : compteur visible, N+1", (await compteur.getAttribute("data-vues")) === String(avant + 1) && (await compteur.isVisible()), await compteur.innerText());
-    verifier("vues", "changement d'onglet : toujours N+1 en base", (await lireApi()) === avant + 1);
-    await page.screenshot({ path: join(preuves, "vues-onglet-guide.png") });
-    await ctx.close();
-
-    // Le catalogue affiche les vues de la fiche (après le cache de 60 s des listes).
-    const cat = await navigateur.newPage();
-    let texte = "";
-    for (let essai = 0; essai < 14 && !/vue/.test(texte); essai++) {
-      if (essai) await cat.waitForTimeout(5000);
-      await cat.goto(`${WEB}/epreuves?q=demo&annee=2024`);
-      texte = (await cat.locator(".catalogue__vues").allInnerTexts()).join(" | ");
+    const soutenir = await sansJs.goto(`${WEB}/soutenir`);
+    verifier("accueil", "/soutenir reste accessible par son adresse", soutenir?.status() === 200);
+    const titrePartage = await sansJs.locator('meta[property="og:title"]').getAttribute("content");
+    const marque = await sansJs.locator('meta[property="og:site_name"]').getAttribute("content");
+    verifier("accueil", "/soutenir : titre de partage « Soutenir · <marque> »", Boolean(marque) && titrePartage === `Soutenir · ${marque}`, String(titrePartage));
+    verifier("accueil", DON ? "/soutenir : Faire un don → le lien configuré" : "/soutenir sans lien de don : « Les dons ouvriront bientôt. »",
+      DON
+        ? (await sansJs.getByRole("link", { name: "Faire un don" }).getAttribute("href")) === DON
+        : (await sansJs.getByText("Les dons ouvriront bientôt.").count()) === 1);
+    await sansJs.goto(`${WEB}/contribuer`);
+    verifier("accueil", "/contribuer explique GitHub et le serveur MCP",
+      (await sansJs.getByRole("link", { name: "Voir le dépôt des corrigés" }).getAttribute("href")) === DEPOT &&
+      (await sansJs.getByText(`${SITE}/mcp`, { exact: true }).count()) === 1);
+    // L'ancienne marque ne vit plus que dans les redirections de domaine (lib/marque.ts).
+    const anciennes = [];
+    for (const chemin of ["/", "/epreuves", `/epreuves/${SLUG}`, "/methode", "/contribuer", "/soutenir", "/confidentialite", "/mentions-legales", "/llms.txt"]) {
+      if (/Belle Copie/i.test(await (await ctx.request.get(`${WEB}${chemin}`)).text())) anciennes.push(chemin);
     }
-    verifier("vues", "le catalogue affiche « N vues »", /\bvues?\b/.test(texte), texte);
-    await cat.screenshot({ path: join(preuves, "vues-catalogue.png"), fullPage: true });
-    await cat.close();
+    verifier("accueil", "aucune page servie ne montre l'ancienne marque", anciennes.length === 0, anciennes.join(" "));
+    await ctx.close();
   },
 
   // Téléphone : accueil, catalogue et noms de banques longs tiennent dans 320 px.
@@ -465,6 +627,16 @@ const parcours = {
       await page.goto(`${WEB}${chemin}`, { waitUntil: "networkidle" });
       if (chemin === "/") {
         verifier("telephoneAccueil", "accès direct aux annales dans le bandeau", await page.getByRole("banner").getByRole("link", { name: "Annales", exact: true }).isVisible());
+        await page.getByRole("button", { name: "Ouvrir le menu" }).click();
+        const menu = page.getByRole("navigation", { name: "Menu", exact: true });
+        const liens = await menu.getByRole("link").allInnerTexts();
+        verifier("telephoneAccueil",
+          DON ? "menu téléphone : Méthode, Contribuer et Soutenir (lien de don)" : "menu téléphone : Méthode et Contribuer, sans Connexion ni Soutenir (pas de don)",
+          liens.join("|") === (DON ? "Méthode|Contribuer|Soutenir" : "Méthode|Contribuer"), liens.join(" | "));
+        verifier("telephoneAccueil", "un seul sélecteur de thème (pied de page), pas dans le menu",
+          (await menu.getByRole("group", { name: "Thème d'affichage" }).count()) === 0 &&
+          (await page.getByRole("group", { name: "Thème d'affichage" }).count()) === 1);
+        await page.getByRole("button", { name: "Fermer le menu" }).first().click();
       }
       if (chemin === "/epreuves") {
         await page.getByRole("button", { name: /^Filtres/ }).click();
@@ -474,24 +646,81 @@ const parcours = {
         await page.screenshot({ path: join(preuves, "telephone-panneau-filtres.png") });
         await panneau.getByRole("button", { name: "Fermer les filtres" }).click();
       }
-      const { large, vue } = await page.locator("main").evaluate((contenu) => ({
-        large: contenu.scrollWidth,
-        vue: contenu.clientWidth,
+      const { large, vue } = await page.evaluate(() => ({
+        large: document.documentElement.scrollWidth,
+        vue: window.innerWidth,
       }));
       verifier("telephoneAccueil", `${chemin} : aucun défilement horizontal à 320 px`, large <= vue, `${large} px pour ${vue}`);
       await page.screenshot({ path: join(preuves, capture), fullPage: true });
     }
+    // La page défile dans le document ; le bandeau reste collé en haut (plus de masquage).
     await page.goto(`${WEB}/methode`, { waitUntil: "networkidle" });
-    const main = page.locator("main");
-    await main.evaluate((el) => el.scrollTo(0, 400));
-    await page.waitForFunction(() => document.querySelector("header.entete").getBoundingClientRect().bottom <= 1);
-    verifier("telephoneAccueil", "le bandeau se masque en descendant, le contenu occupe toute la hauteur",
-      (await main.boundingBox())?.y === 0 && (await main.boundingBox())?.height === 800);
-    await main.evaluate((el) => el.scrollBy(0, -80));
-    await page.waitForFunction(() => document.querySelector("header.entete").getBoundingClientRect().top >= -1);
-    verifier("telephoneAccueil", "le bandeau revient en remontant sans retourner en haut",
-      await main.evaluate((el) => el.scrollTop > 100));
+    await page.evaluate(() => window.scrollTo(0, 400));
+    await page.waitForFunction(() => window.scrollY >= 399);
+    const haut = await page.evaluate(() => document.querySelector("header.entete").getBoundingClientRect().top);
+    verifier("telephoneAccueil", "la page défile dans le document, le bandeau reste collé en haut", haut === 0, `top=${haut}`);
     await ctx.close();
+  },
+
+  // Thème : Sombre forcé (choix du pied de page, gardé dans localStorage) et préférence
+  // système sombre donnent les mêmes couleurs, et `theme-color` suit le fond affiché.
+  async theme(navigateur) {
+    const lire = async (page) => {
+      // Jetons déclarés par le bloc du choix forcé, lus calculés sur <html>.
+      const jetons = await page.evaluate(() => {
+        const noms = new Set();
+        const parcourir = (regles) => {
+          for (const regle of regles) {
+            if (regle.cssRules) parcourir(regle.cssRules);
+            if (/data-theme=("?)dark\1/.test(regle.selectorText ?? "")) {
+              for (const nom of regle.style) if (nom.startsWith("--")) noms.add(nom);
+            }
+          }
+        };
+        for (const feuille of document.styleSheets) parcourir(feuille.cssRules);
+        const style = getComputedStyle(document.documentElement);
+        return Object.fromEntries([...noms].sort().map((nom) => [nom, style.getPropertyValue(nom).trim()]));
+      });
+      const attribut = await page.locator("html").getAttribute("data-theme");
+      const couleurs = await page.locator('meta[name="theme-color"]').evaluateAll((metas) => metas.map((m) => m.content));
+      return { jetons, attribut, couleurs };
+    };
+    const ouvrir = async (colorScheme) => {
+      const ctx = await navigateur.newContext({ colorScheme });
+      const page = await ctx.newPage();
+      await page.goto(`${WEB}/methode`, { waitUntil: "networkidle" });
+      return { ctx, page };
+    };
+    const sys = await ouvrir("dark");
+    const systeme = await lire(sys.page);
+    await sys.ctx.close();
+    const cl = await ouvrir("light");
+    const clair = await lire(cl.page);
+    await cl.ctx.close();
+
+    // Le visiteur choisit Sombre dans le pied de page, puis recharge : le script d'en-tête
+    // repose le thème avant la peinture, sans cookie.
+    const { ctx, page } = await ouvrir("light");
+    const groupe = page.locator("footer").getByRole("group", { name: "Thème d'affichage" });
+    await groupe.getByRole("button", { name: "Sombre" }).click();
+    await page.waitForFunction(() => document.documentElement.dataset.theme === "dark");
+    await page.reload({ waitUntil: "networkidle" });
+    const force = await lire(page);
+    const presse = await groupe.getByRole("button", { name: "Sombre" }).getAttribute("aria-pressed");
+    const cookies = await ctx.cookies();
+    await ctx.close();
+
+    const fond = force.jetons["--color-fond"] ?? "";
+    verifier("theme", "Système : pas de data-theme ; Sombre choisi puis rechargé : data-theme=dark, bouton pressé",
+      systeme.attribut === null && force.attribut === "dark" && presse === "true", `${systeme.attribut} / ${force.attribut} / ${presse}`);
+    verifier("theme", "Sombre forcé = préférence système sombre, jeton par jeton",
+      Object.keys(force.jetons).length > 20 && JSON.stringify(systeme.jetons) === JSON.stringify(force.jetons),
+      `${Object.keys(force.jetons).length} jetons`);
+    verifier("theme", "le fond sombre diffère du fond clair", Boolean(fond) && fond !== clair.jetons["--color-fond"], `${fond} / ${clair.jetons["--color-fond"]}`);
+    // Les méta sont celles du layout (une par `media`) : un choix forcé leur donne la même couleur.
+    verifier("theme", "theme-color du choix Sombre = fond sombre affiché",
+      force.couleurs.length > 0 && force.couleurs.every((c) => c.toLowerCase() === fond.toLowerCase()), JSON.stringify(force.couleurs));
+    verifier("theme", "le site ne pose aucun cookie", cookies.length === 0, cookies.map((c) => c.name).join(" "));
   },
 };
 

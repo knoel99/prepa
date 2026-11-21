@@ -57,9 +57,8 @@ contient ni sujets, ni rapports de jury, ni revues.
 2. Ajoute au dépôt public une CI GitHub Actions qui lance `python3 scripts/verifier.py` sur chaque
    PR (sans dépendance externe). Vérifie qu'aucun fichier `revue*`, `rapport*` ou `sujet*` n'est
    présent, et fais échouer la CI s'il en apparaît un.
-3. Dans prepa, sur une branche dédiée : `apps/web/src/lib/marque.ts`, passe
-   `DEPOT_CORRIGES_OUVERT` à true et `DEPOT_CORRIGES_URL` à
-   https://github.com/knoel99/corriges-concours. Vérifie que la page /contribuer affiche le lien et
+3. Dans prepa, sur une branche dédiée : vérifie que `DEPOT_CORRIGES_URL`
+   (`apps/web/src/lib/marque.ts`) vaut https://github.com/knoel99/corriges-concours. Vérifie que la page /contribuer affiche le lien et
    les licences (lint, tests et build d'apps/web, puis le skill .claude/skills/verify-site/).
    Ouvre la PR.
 4. Écris dans prepa `docs/DEPOT-PUBLIC.md` : comment reconstruire et republier le dépôt public

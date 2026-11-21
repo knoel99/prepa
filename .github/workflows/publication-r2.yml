@@ -206,11 +206,6 @@ jobs:
             sujets)
               src=donnees/data/generated/sujets-latex
               [ -d "$src" ] || { echo "::error::$src absent de la branche"; exit 1; }
-              if ! (cd code/apps/api && DJANGO_DEBUG=true DATABASE_URL= \
-                    python manage.py sync_docs_to_r2 --help | grep -q -- '--sujets-latex-dir'); then
-                echo "::error::sync_docs_to_r2 ne prend pas encore --sujets-latex-dir (PR front/sujets-latex à fusionner)"
-                exit 1
-              fi
               mkdir -p publication/sujets-latex
               cp -R "$src"/. publication/sujets-latex/
               ;;

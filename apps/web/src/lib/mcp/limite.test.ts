@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { cleClient, Limiteur } from "./limite.ts";
+import { cleClient } from "../client.ts";
+import { Limiteur } from "./limite.ts";
 
 describe("Limiteur", () => {
   it("refuse au-delà du plafond puis rouvre après la fenêtre", () => {

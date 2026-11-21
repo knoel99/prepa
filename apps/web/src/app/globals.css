@@ -4,11 +4,15 @@
 /*
  * Tokens sémantiques (docs/design/experiential-rea.md, §13).
  * Chaque --color-x de @theme donne bg-x, text-x, border-x.
- * Aucune couleur en dur dans les composants ni ici hors des blocs de jetons :
- * le mode sombre (plus bas, « Mode sombre ») ne fait que redéfinir ces tokens.
+ * Pas de couleur en dur dans les composants : le mode sombre (plus bas,
+ * « Mode sombre ») ne fait que redéfinir ces tokens. Exceptions : les cartes
+ * des logos de banques, à fond fixe dans les deux thèmes.
+ *
+ * ponytail : le CSS maison est hors @layer, il l'emporte sur les utilitaires
+ * Tailwind — ne pas poser un utilitaire et une classe maison sur la même
+ * propriété ; passer ce CSS en @layer components si le mélange se généralise.
  */
 @theme {
-  /* Point en attente d'arbitrage (police Geist) : c'est ce token qui basculera. */
   --font-sans: system-ui, ui-sans-serif, "Segoe UI", Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   /* Prose de copie seulement. */
@@ -38,7 +42,7 @@
   --color-accent-doux: #eafaf0;
   --color-accent-filet: rgb(22 138 73 / 0.4);
 
-  /* Sélection des blocs de la copie et marques du jury (encadrés, accueil). */
+  /* Marques du jury (encadrés, accueil). */
   --color-sanguine: #6b2d2d;
   --color-sanguine-doux: #f3eaea;
   --color-danger: #b42318;
@@ -60,29 +64,46 @@
 
 /*
  * Barre supérieure sur toutes les largeurs. 900 px : les liens tiennent
- * à côté du logo ; en dessous, ils passent dans le menu. `--largeur-rail`
- * reste à 0 : le sommaire et la barre de question partent du bord gauche.
+ * à côté du logo ; en dessous, ils passent dans le menu.
  */
 :root {
-  --largeur-rail: 0px;
   --hauteur-barre: 56px;
   --cadre-pad-x: clamp(1rem, 3vw, 1.75rem);
   --cadre-pad-y: clamp(1.5rem, 5vh, 2.75rem);
   --duree-rapide: 150ms;
-  --duree-rail: 160ms;
   --transition-couleurs: color var(--duree-rapide) var(--ease-standard),
     background-color var(--duree-rapide) var(--ease-standard),
     border-color var(--duree-rapide) var(--ease-standard);
+
+  /* Encadrés des corrigés (`lib/alertesCorrige.ts`) ; variante sombre plus bas. */
+  --alerte-indication-fond: var(--color-surface-douce);
+  --alerte-indication-filet: var(--color-filet-fort);
+  --alerte-indication-titre: var(--color-encre);
+  --alerte-methode-fond: var(--color-accent-doux);
+  --alerte-methode-filet: var(--color-accent);
+  --alerte-methode-titre: var(--color-accent-encre);
+  --alerte-piege-fond: #fdf4e6;
+  --alerte-piege-filet: #c2700c;
+  --alerte-piege-titre: #8a4d05;
+  --alerte-jury-fond: var(--color-sanguine-doux);
+  --alerte-jury-filet: var(--color-sanguine);
+  --alerte-jury-titre: var(--color-sanguine);
+  --solution-filet: var(--color-filet-fort);
+
+  /* Figures des corrigés : carte blanche dans les deux thèmes (SVG dessinés pour un fond clair). */
+  --figure-carte-fond: #ffffff;
+  --figure-carte-filet: var(--color-filet);
+  --figure-legende: var(--color-encre-douce);
 }
 
 /* ---------------------------------------------------------- Mode sombre */
 
 /*
- * Trois choix (`lib/theme.ts`, cookie `theme`) :
+ * Trois choix (`lib/theme.ts`, gardés dans `localStorage`) :
  * - Système : pas d'attribut, on suit `prefers-color-scheme` ;
- * - Clair : `data-theme="light"`, posé par le layout serveur ;
- * - Sombre : `data-theme="dark"`, idem — aucun flash, aucun script inline.
- * Les deux blocs ci-dessous sont identiques (vérifié par `lib/theme.test.ts`).
+ * - Clair : `data-theme="light"` ; Sombre : `data-theme="dark"`, posés par le
+ *   script du layout avant la première peinture.
+ * Les deux blocs ci-dessous sont identiques (vérifié par le parcours `theme` de verify-site).
  * Paires de contraste vérifiées : docs/design/mode-sombre/README.md.
  * Les figures des corrigés restent sur carte blanche (SVG à fond clair).
  */
@@ -124,9 +145,7 @@ html {
   --shadow-barre-basse: 0 -8px 24px rgb(0 0 0 / 0.4);
   --alerte-indication-fond: #1f2124;
   --alerte-indication-filet: #3a3d42;
-  --alerte-indication-titre: #ececec;
   --alerte-methode-fond: #10281a;
-  --alerte-methode-filet: #3fbf75;
   --alerte-methode-titre: #7fdca5;
   --alerte-piege-fond: #2d2110;
   --alerte-piege-filet: #e0952e;
@@ -135,7 +154,6 @@ html {
   --alerte-jury-filet: #c77d7d;
   --alerte-jury-titre: #e8b2b2;
   --solution-filet: #3a3d42;
-  --figure-carte-fond: #ffffff;
   --figure-carte-filet: #3a3d42;
   --figure-legende: #c9c9c9;
 }
@@ -171,9 +189,7 @@ html {
     --shadow-barre-basse: 0 -8px 24px rgb(0 0 0 / 0.4);
     --alerte-indication-fond: #1f2124;
     --alerte-indication-filet: #3a3d42;
-    --alerte-indication-titre: #ececec;
     --alerte-methode-fond: #10281a;
-    --alerte-methode-filet: #3fbf75;
     --alerte-methode-titre: #7fdca5;
     --alerte-piege-fond: #2d2110;
     --alerte-piege-filet: #e0952e;
@@ -182,28 +198,35 @@ html {
     --alerte-jury-filet: #c77d7d;
     --alerte-jury-titre: #e8b2b2;
     --solution-filet: #3a3d42;
-    --figure-carte-fond: #ffffff;
     --figure-carte-filet: #3a3d42;
     --figure-legende: #c9c9c9;
   }
 }
 
+/* La page défile dans le document : le navigateur restaure la position au retour. */
+html {
+  scroll-padding-top: var(--hauteur-barre);
+}
+
+/* Pied en bas de l'écran si la page est courte, après le contenu sinon. */
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
   background: var(--color-fond);
   color: var(--color-encre);
   font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  overflow: hidden;
 }
 
-a {
-  color: inherit;
+main {
+  flex: 1 0 auto;
 }
 
-.mono {
-  font-family: var(--font-mono);
+main:focus {
+  outline: none;
 }
 
 /* Un seul anneau de focus, partout. Les champs gardent en plus leur bordure accent. */
@@ -221,7 +244,7 @@ a {
   }
 }
 
-/* ---------------------------------------------------------------- Coque */
+/* ------------------------------------------------------------- Squelette */
 
 .evitement {
   position: absolute;
@@ -235,70 +258,17 @@ a {
   top: 8px;
 }
 
-.coque {
-  --hauteur-barre-visible: var(--hauteur-barre);
-  height: 100dvh;
-}
-
-.coque:has(.entete[data-masquee]:not(:has(:focus-visible))) {
-  --hauteur-barre-visible: 0px;
-}
-
-.coque__contenu {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
-  max-width: 100%;
-  overflow-y: auto;
-  padding-top: var(--hauteur-barre);
-  scroll-padding-top: var(--hauteur-barre-visible);
-  background: var(--color-fond);
-}
-
-.coque__contenu:focus {
-  outline: none;
-}
-
-/* Dans le flux du contenu : en bas de l'écran si la page est courte,
-   après le contenu dès qu'elle dépasse. Jamais fixé par-dessus. */
-.coque__pied {
+.pied {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.25rem 1rem;
-  flex-shrink: 0;
-  width: 100%;
-  margin-top: auto;
-  min-width: 0;
   border-top: 1px solid var(--color-filet);
-  background: var(--color-fond);
 }
 
-/* Le thème a quitté le bandeau au bureau : il vit ici (et dans le menu téléphone). */
 .pied__theme {
   margin: 0.25rem var(--cadre-pad-x);
-}
-
-/* La barre de question reste fixe : le pied doit pouvoir défiler au-dessus.
-   Les hauteurs suivent celles de .question-bloc-reserve. */
-.coque__contenu:has(.question-bloc-reserve) .coque__pied {
-  margin-bottom: 12.5rem;
-}
-
-@media (min-width: 640px) {
-  .coque__contenu:has(
-      .question-bloc-reserve:not(.question-bloc-reserve--ouverte)
-    )
-    .coque__pied {
-    margin-bottom: 7.5rem;
-  }
-}
-
-.coque__contenu:has(.question-bloc-reserve--ouverte) .coque__pied {
-  margin-bottom: min(70vh, 28rem);
 }
 
 .pied__liens {
@@ -306,9 +276,7 @@ a {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.25rem 1.25rem;
-  margin: 0;
   padding: 0.5rem var(--cadre-pad-x);
-  list-style: none;
 }
 
 .pied__liens a {
@@ -318,11 +286,11 @@ a {
   font-size: 13px;
 }
 
-/* En-tête : logo, liens, compte. Le menu ne s'ouvre qu'en dessous de 900 px.
+/* En-tête : logo, liens, bouton Contribuer. Le menu ne s'ouvre qu'en dessous de 900 px.
    Le nom n'est pas `.barre` : cette classe est la barre d'outils du catalogue. */
 .entete {
-  position: fixed;
-  inset: 0 0 auto;
+  position: sticky;
+  top: 0;
   z-index: 40;
   display: flex;
   flex-direction: row;
@@ -331,14 +299,8 @@ a {
   min-width: 0;
   height: var(--hauteur-barre);
   padding: 0 var(--cadre-pad-x);
-  box-sizing: border-box;
   border-bottom: 1px solid var(--color-filet);
   background: var(--color-fond);
-  transition: translate var(--duree-rapide) var(--ease-standard);
-}
-
-.entete[data-masquee]:not(:has(:focus-visible)) {
-  translate: 0 -100%;
 }
 
 .entete__marque {
@@ -352,6 +314,14 @@ a {
   white-space: nowrap;
 }
 
+/* À 390 px le logo, la loupe et le burger tiennent sur une ligne. */
+@media (max-width: 420px) {
+  .entete__marque {
+    margin-right: 0.25rem;
+    font-size: 13px;
+  }
+}
+
 .entete__liens {
   display: none;
   align-items: center;
@@ -359,13 +329,11 @@ a {
   min-width: 0;
 }
 
-.entete__lien,
-.entete__texte {
+.entete__lien {
   display: inline-flex;
   align-items: center;
   min-height: 32px;
   padding: 0 10px;
-  box-sizing: border-box;
   border-radius: 6px;
   color: var(--color-gris);
   font-size: 13px;
@@ -376,14 +344,12 @@ a {
   transition: var(--transition-couleurs);
 }
 
-.entete__lien:hover,
-.entete__texte:hover {
+.entete__lien:hover {
   background: var(--color-survol);
   color: var(--color-encre);
 }
 
-.entete__lien[aria-current],
-.entete__texte[aria-current] {
+.entete__lien[aria-current] {
   color: var(--color-encre);
   text-decoration: underline;
   text-decoration-color: var(--color-accent);
@@ -436,12 +402,10 @@ a {
   width: 100%;
   height: 32px;
   padding: 0 12px 0 33px;
-  box-sizing: border-box;
   border: 1px solid var(--color-filet-fort);
   border-radius: 999px;
   background: var(--color-surface);
   color: var(--color-encre);
-  font: inherit;
   font-size: 13px;
   transition: var(--transition-couleurs);
 }
@@ -457,7 +421,6 @@ a {
 .entete__recherche--panneau {
   display: block;
   flex: none;
-  max-width: none;
   margin: 0;
 }
 
@@ -465,24 +428,6 @@ a {
 .entete__recherche--panneau .entete__recherche-champ {
   height: 40px;
   font-size: 16px;
-}
-
-.entete__sortie {
-  border: 0;
-  background: transparent;
-  padding: 0 10px;
-  min-height: 32px;
-  color: var(--color-gris);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: var(--transition-couleurs);
-}
-
-.entete__sortie:hover {
-  color: var(--color-encre);
 }
 
 .entete__icone {
@@ -538,8 +483,7 @@ a {
   padding-top: 0.5rem;
 }
 
-.entete__menu .entete__lien,
-.entete__sortie--menu {
+.entete__menu .entete__lien {
   justify-content: flex-start;
   width: 100%;
   min-height: 40px;
@@ -559,10 +503,6 @@ a {
     display: flex;
   }
 
-  .entete__recherche--panneau {
-    display: block;
-  }
-
   .entete .entete__mobile,
   .entete__panneau,
   .entete__voile {
@@ -572,7 +512,6 @@ a {
 
 /* Cadre de contenu : marges fluides, mêmes valeurs sur toutes les pages. */
 .cadre {
-  box-sizing: border-box;
   padding: var(--cadre-pad-y) var(--cadre-pad-x);
 }
 
@@ -598,11 +537,6 @@ a {
   line-height: 1.55;
 }
 
-.texte-erreur {
-  color: var(--color-danger);
-  font-size: 13px;
-}
-
 .texte-info {
   color: var(--color-accent-encre);
   font-size: 13px;
@@ -623,12 +557,10 @@ a {
   gap: 0.5rem;
   min-height: 36px;
   padding: 0 0.75rem;
-  box-sizing: border-box;
   border: 1px solid var(--color-filet-fort);
   border-radius: 6px;
   background: var(--color-surface);
   color: var(--color-encre);
-  font: inherit;
   font-size: 13px;
   font-weight: 600;
   line-height: 1.2;
@@ -648,12 +580,6 @@ a {
   background: var(--color-survol);
 }
 
-.bouton--large {
-  width: 100%;
-  min-height: 40px;
-  font-size: 14px;
-}
-
 .bouton--valide {
   border-color: var(--color-accent-filet);
   color: var(--color-accent-encre);
@@ -670,12 +596,10 @@ a {
   justify-content: center;
   min-height: 1.75rem;
   padding: 0.15rem 0.8rem;
-  box-sizing: border-box;
   border: 0;
   border-radius: 6px;
   background: var(--color-encre);
   color: var(--color-sur-encre);
-  font: inherit;
   font-size: 12.5px;
   font-weight: 600;
   line-height: 1.2;
@@ -694,12 +618,6 @@ a {
 .capsule--don {
   min-height: 40px;
   padding-inline: 1.25rem;
-  font-size: 14px;
-}
-
-.capsule--large {
-  width: 100%;
-  min-height: 40px;
   font-size: 14px;
 }
 
@@ -729,15 +647,22 @@ a {
   max-width: 100%;
   min-height: 30px;
   padding: 2px;
-  box-sizing: border-box;
   border: 1px solid var(--color-filet);
   border-radius: 8px;
   background: var(--color-surface-douce);
   overflow-x: auto;
+}
+
+/* Défilement horizontal sans barre visible (tactile et trackpad gardés). */
+.selecteur,
+.copie-prose :is(.katex, .katex-display, pre),
+.sommaire__libelle .katex {
   scrollbar-width: none;
 }
 
-.selecteur::-webkit-scrollbar {
+.selecteur::-webkit-scrollbar,
+.copie-prose :is(.katex, .katex-display, pre)::-webkit-scrollbar,
+.sommaire__libelle .katex::-webkit-scrollbar {
   display: none;
 }
 
@@ -747,12 +672,10 @@ a {
   align-items: center;
   min-height: 24px;
   padding: 0 10px;
-  box-sizing: border-box;
   border: 0;
   border-radius: 6px;
   background: transparent;
   color: var(--color-gris);
-  font: inherit;
   font-size: 12.5px;
   font-weight: 600;
   line-height: 1.2;
@@ -786,7 +709,6 @@ a {
   align-items: center;
   min-height: 19px;
   padding: 1px 6px;
-  box-sizing: border-box;
   border-radius: 3px;
   font-size: 11px;
   font-weight: 500;
@@ -803,12 +725,6 @@ a {
 .pastille--neutre {
   background: var(--color-surface-douce);
   color: var(--color-gris);
-}
-
-.pastille--pleine {
-  padding-inline: 8px;
-  background: var(--color-accent-encre);
-  color: var(--color-sur-accent);
 }
 
 /* Le rapport du jury : même sanguine que l'encadré « Attentes du jury ». */
@@ -835,12 +751,10 @@ a.pastille:hover {
   width: 100%;
   min-height: 36px;
   padding: 0 10px;
-  box-sizing: border-box;
   border: 1px solid var(--color-filet-fort);
   border-radius: 6px;
   background: var(--color-surface);
   color: var(--color-encre);
-  font: inherit;
   /* 16 px au téléphone : iOS ne zoome pas sur le champ. */
   font-size: 16px;
   transition: var(--transition-couleurs);
@@ -863,120 +777,6 @@ textarea.champ {
   .champ {
     font-size: 14px;
   }
-}
-
-.champ-groupe {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.champ-groupe__libelle {
-  color: var(--color-encre);
-  font-size: 12.5px;
-  font-weight: 500;
-}
-
-/* Séparateur « ou » entre fournisseurs et e-mail. */
-.separateur {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin: 1.25rem 0;
-  color: var(--color-gris);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
-
-.separateur::before,
-.separateur::after {
-  flex: 1;
-  height: 1px;
-  background: var(--color-filet);
-  content: "";
-}
-
-/* Carte formulaire (connexion, inscription). */
-.carte-formulaire {
-  width: min(400px, 100%);
-  margin-inline: auto;
-}
-
-.carte-formulaire__entete {
-  padding: 1rem 1.5rem;
-  border-bottom: 1px solid var(--color-filet);
-}
-
-.carte-formulaire__corps {
-  padding: 1.5rem;
-}
-
-@media (max-width: 639.98px) {
-  .carte-formulaire__entete {
-    padding: 0.875rem 1rem;
-  }
-
-  .carte-formulaire__corps {
-    padding: 1rem;
-  }
-}
-
-.avantages-compte {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin: 0.35rem 0 0;
-  padding-left: 1.05rem;
-  color: var(--color-gris);
-  font-size: 12.5px;
-  line-height: 1.35;
-}
-
-.mention-rgpd {
-  margin: 0 0 0.75rem;
-  color: var(--color-gris);
-  font-size: 12px;
-  line-height: 1.4;
-}
-
-.champ-motdepasse {
-  position: relative;
-}
-
-.champ-motdepasse .champ {
-  padding-right: 5.5rem;
-}
-
-.champ-motdepasse__bascule {
-  position: absolute;
-  top: 4px;
-  right: 4px;
-  bottom: 4px;
-  display: inline-flex;
-  align-items: center;
-  padding: 0 8px;
-  border: 0;
-  border-radius: 4px;
-  background: transparent;
-  color: var(--color-gris);
-  font: inherit;
-  font-size: 12px;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.champ-motdepasse__bascule:hover {
-  background: var(--color-survol);
-  color: var(--color-encre);
-}
-
-.fournisseurs {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0.5rem;
 }
 
 /* -------------------------------------------------- Barre d'outils du catalogue */
@@ -1018,12 +818,10 @@ textarea.champ {
   width: 100%;
   height: 44px;
   padding: 0 12px 0 36px;
-  box-sizing: border-box;
   border: 1px solid var(--color-filet);
   border-radius: 10px;
   background: var(--color-surface-douce);
   color: var(--color-encre);
-  font: inherit;
   font-size: 16px;
   transition: var(--transition-couleurs);
 }
@@ -1114,7 +912,6 @@ textarea.champ {
   border: 0;
   background: transparent;
   color: inherit;
-  font: inherit;
   text-decoration: none;
   cursor: pointer;
 }
@@ -1384,18 +1181,10 @@ textarea.champ {
   --cat-sujet: 56px;
   --cat-copie: 84px;
   --cat-rapport: 124px;
-  --cat-discussions: 104px;
   --cat-pad-y: 0.3125rem;
   --cat-pad-x: 0.375rem;
-  --cat-groupe-pad-y: var(--cat-pad-y);
   min-width: 0;
   overflow-x: auto;
-}
-
-.catalogue[data-densite="aeree"] {
-  --cat-pad-y: 0.625rem;
-  --cat-pad-x: 0.75rem;
-  --cat-groupe-pad-y: 0.375rem;
 }
 
 .catalogue__table {
@@ -1408,25 +1197,16 @@ textarea.champ {
   text-align: left;
 }
 
-.catalogue[data-densite="aeree"] .catalogue__table {
-  line-height: 1.5;
-}
-
 .catalogue__table th,
 .catalogue__table td {
-  box-sizing: border-box;
   padding: var(--cat-pad-y) var(--cat-pad-x);
   vertical-align: middle;
   border-bottom: 1px solid var(--color-filet);
   background-clip: padding-box;
 }
 
-col.catalogue__filiere,
 .catalogue__filiere {
   width: 1%;
-}
-
-.catalogue__filiere {
   min-width: 4.25rem;
   max-width: 10rem;
   overflow-wrap: anywhere;
@@ -1445,7 +1225,6 @@ col.catalogue__filiere,
   font-weight: 400;
 }
 
-col.catalogue__annee,
 .catalogue__annee {
   width: var(--cat-annee);
   min-width: var(--cat-annee);
@@ -1454,39 +1233,29 @@ col.catalogue__annee,
   font-variant-numeric: tabular-nums;
 }
 
-col.catalogue__sujet,
 .catalogue__sujet {
   width: var(--cat-sujet);
   min-width: var(--cat-sujet);
 }
 
-col.catalogue__copie,
 .catalogue__copie {
   width: var(--cat-copie);
   min-width: var(--cat-copie);
 }
 
-col.catalogue__rapport,
 .catalogue__rapport {
   width: var(--cat-rapport);
   min-width: var(--cat-rapport);
 }
 
-col.catalogue__discussions,
-.catalogue__discussions {
-  width: var(--cat-discussions);
-  min-width: var(--cat-discussions);
-}
-
 .catalogue__sujet,
 .catalogue__rapport,
-.catalogue__copie,
-.catalogue__discussions {
+.catalogue__copie {
   white-space: nowrap;
 }
 
-.catalogue__entete {
-  padding-block: 10px !important;
+.catalogue__table .catalogue__entete {
+  padding-block: 10px;
   background-color: var(--color-surface);
   box-shadow: 0 1px 0 var(--color-filet);
   color: var(--color-gris);
@@ -1542,7 +1311,6 @@ td.catalogue__annee {
   background: transparent;
   padding: 0;
   color: var(--color-encre);
-  font: inherit;
   font-size: 13px;
   text-align: left;
   cursor: pointer;
@@ -1554,7 +1322,7 @@ td.catalogue__annee {
   gap: 6px;
   width: max-content;
   max-width: 100%;
-  padding: var(--cat-groupe-pad-y) 1rem var(--cat-groupe-pad-y) 0.75rem;
+  padding: var(--cat-pad-y) 1rem var(--cat-pad-y) 0.75rem;
   font-weight: 600;
 }
 
@@ -1591,13 +1359,12 @@ td.catalogue__annee {
 
 /*
  * Au téléphone : Matière (filière en préfixe), Année et Corrigés.
- * Filière, Sujet, Rapport et Discussions restent dans la fiche.
+ * Filière, Sujet et Rapport restent dans la fiche.
  */
 @media (max-width: 639.98px) {
   .catalogue__filiere,
   .catalogue__sujet,
-  .catalogue__rapport,
-  .catalogue__discussions {
+  .catalogue__rapport {
     display: none;
   }
 
@@ -1630,10 +1397,7 @@ td.catalogue__annee {
   display: none;
 }
 
-/*
- * Copie en vue Lecture, à partir de 1280 px : le sommaire occupe une vraie
- * colonne de la grille de la fiche, à droite du rail (plus de `fixed`).
- */
+/* Copie en vue Lecture, à partir de 1280 px : le sommaire occupe une colonne de la grille de la fiche. */
 @media (min-width: 1280px) {
   .fiche--avec-marge {
     display: grid;
@@ -1803,7 +1567,8 @@ td.catalogue__annee {
   background: var(--color-survol);
 }
 
-.menu-outils__bouton::-webkit-details-marker {
+/* Safari : le triangle natif de `<summary>`, que `list-style: none` ne retire pas. */
+:is(.menu-outils__bouton, .specimen__jury > summary, .faq__question, .copie-prose details.repliable > summary)::-webkit-details-marker {
   display: none;
 }
 
@@ -1841,31 +1606,6 @@ td.catalogue__annee {
     padding-inline: 0.25rem;
     font-size: 13px;
   }
-}
-
-@media (max-width: 639.98px) {
-  .document-corrige .copie-prose p.bloc:not(.document__titre) {
-    display: inline;
-    margin-block: 0;
-  }
-
-  .document-corrige .copie-prose p.bloc-suite::before,
-  .document-corrige .copie-prose li > .bloc-suite:not(:has(.katex-display))::before {
-    content: " ";
-  }
-
-  .document-corrige .copie-prose p.bloc:not(.bloc-suite):not(.document__titre)::before {
-    content: "";
-    display: block;
-    height: 1.25rem;
-  }
-
-  /* Une puce coupée sur plusieurs lignes source rejoint le même paragraphe.
-     Une formule centrée dans la puce reste un bloc. */
-  .document-corrige .copie-prose li > .bloc:not(:has(.katex-display)) {
-    display: inline;
-  }
-
 }
 
 .document-corrige:has(> .feuille) {
@@ -1994,74 +1734,11 @@ td.catalogue__annee {
 }
 
 .copie-prose a.ancre-titre {
-  color: inherit;
-  font: inherit;
   text-decoration: none;
 }
 
 .copie-prose a.ancre-titre:hover {
   text-decoration: underline;
-}
-
-.copie-prose a.ancre-commentaire {
-  margin-left: 0.75rem;
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 500;
-  line-height: 1.4;
-}
-
-/*
- * Une ligne Markdown = un bloc (copie commentée). Le bloc ne doit pas
- * élargir la colonne : les formules et les tableaux défilent toujours
- * dans leur cadre. Une phrase coupée sur plusieurs lignes source garde
- * la marge d'un seul paragraphe — les suites ne s'écartent pas.
- */
-.copie-prose .bloc {
-  min-width: 0;
-  max-width: 100%;
-}
-
-.copie-prose .bloc-suite {
-  margin-top: 0;
-}
-
-.copie-prose .bloc:has(+ .bloc-suite) {
-  margin-bottom: 0;
-}
-
-/*
- * Sélection multiple (issue #85). L'ombre interne ne décale pas le
- * texte et n'élargit pas la colonne. Le survol est réservé à la souris :
- * au doigt, un :hover resterait collé après le tap.
- */
-@media (hover: hover) {
-  .copie-prose [data-bloc]:hover {
-    background: var(--color-surface-douce);
-  }
-}
-
-.copie-prose [data-bloc][data-selectionne="true"] {
-  background: var(--color-sanguine-doux);
-  box-shadow: inset 3px 0 0 var(--color-sanguine);
-}
-
-.copie-prose [data-bloc]:focus-visible {
-  outline: 2px solid var(--color-sanguine);
-  outline-offset: 2px;
-}
-
-/* Annonce pour le lecteur d'écran : hors écran, sans prise de place. */
-.copie-annonce {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
 }
 
 /*
@@ -2099,11 +1776,6 @@ td.catalogue__annee {
   vertical-align: middle;
   padding-block: 0.5em;
   margin-block: -0.5em;
-  scrollbar-width: none;
-}
-
-.copie-prose .katex::-webkit-scrollbar {
-  display: none;
 }
 
 /*
@@ -2148,11 +1820,6 @@ td.catalogue__annee {
 .copie-prose pre {
   max-width: 100%;
   overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.copie-prose pre::-webkit-scrollbar {
-  display: none;
 }
 
 /*
@@ -2166,11 +1833,6 @@ td.catalogue__annee {
   overflow-y: hidden;
   margin-block: 1.5rem;
   font-size: 0.92em;
-  scrollbar-width: none;
-}
-
-.copie-prose .katex-display::-webkit-scrollbar {
-  display: none;
 }
 
 .copie-prose table {
@@ -2180,256 +1842,14 @@ td.catalogue__annee {
 }
 
 /*
- * Question sur la sélection (issue #88). La barre est fixe en bas de
- * l'écran : le défilement de la copie se fait dans <main>, pas dans la
- * page. Elle part du bord gauche : il n'y a plus de rail.
- * Le filet sanguine reprend celui du bloc choisi.
- */
-.question-bloc {
-  position: fixed;
-  z-index: 30;
-  right: 0;
-  bottom: 0;
-  left: var(--largeur-rail);
-  box-sizing: border-box;
-  max-width: 100%;
-  max-height: min(70vh, 28rem);
-  overflow: auto;
-  border-top: 3px solid var(--color-sanguine);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-barre-basse);
-  padding-top: 0.75rem;
-  padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
-}
-
-.question-bloc__cadre {
-  position: relative;
-  box-sizing: border-box;
-  width: min(48rem, 100%);
-  margin-inline: auto;
-  padding-inline: 1rem;
-}
-
-/* Bouton « Fermer » : coin haut droit de la barre, hors du flux des actions. */
-.question-bloc__fermer {
-  position: absolute;
-  top: -0.35rem;
-  right: 0.25rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  padding: 0;
-  color: var(--color-gris);
-  font: inherit;
-  font-size: 22px;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.question-bloc__fermer:hover {
-  background: var(--color-sanguine-doux);
-  color: var(--color-encre);
-}
-
-.question-bloc__fermer:focus-visible {
-  outline: 2px solid var(--color-sanguine);
-  outline-offset: 2px;
-}
-
-@media (min-width: 640px) {
-  .question-bloc__cadre {
-    padding-inline: 1.5rem;
-  }
-}
-
-/*
- * Copie avec sommaire en marge (≥ 1280 px) : la colonne de lecture est
- * décalée de la moitié de la marge (14rem + 1.5rem) dans la grille centrée.
- * Le cadre de la barre suit cette colonne.
- */
-@media (min-width: 1280px) {
-  body:has(.fiche--avec-marge) .question-bloc__cadre {
-    --grille-fiche: min(63.5rem, 100% - 2 * var(--cadre-pad-x));
-    width: calc(var(--grille-fiche) - 15.5rem);
-    margin-left: calc((100% - var(--grille-fiche)) / 2 + 15.5rem);
-    padding-inline: 0;
-  }
-}
-
-.question-bloc__ligne {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  /* Place du bouton « Fermer ». */
-  padding-right: 2.75rem;
-}
-
-.question-bloc__boutons {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  /* La rangée reste dans la colonne (issue #166) : elle ne doit ni
-   * élargir la barre, ni faire apparaître un défilement horizontal. */
-  min-width: 0;
-  max-width: 100%;
-  gap: 0.5rem;
-}
-
-.question-bloc__resume {
-  min-width: 0;
-  margin: 0;
-}
-
-.question-bloc__compte {
-  display: block;
-  color: var(--color-encre);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.question-bloc__meta {
-  display: block;
-  overflow: hidden;
-  color: var(--color-gris);
-  font-size: 12px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.question-bloc__action {
-  min-height: 2.75rem;
-  padding: 0.45rem 1rem;
-}
-
-/* À 390 px, 1rem de padding horizontal fait dépasser le 3ᵉ bouton
- * (« Demander à l’IA »). On resserre seulement la barre, pour que les
- * trois libellés restent sur une ligne dans la colonne. */
-@media (max-width: 479px) {
-  .question-bloc__boutons {
-    gap: 0.375rem;
-  }
-
-  .question-bloc__boutons .question-bloc__action {
-    padding-inline: 0.65rem;
-  }
-}
-
-.question-bloc__form {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  margin-top: 0.75rem;
-}
-
-.question-bloc__champ {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  color: var(--color-gris);
-  font-size: 12px;
-}
-
-.question-bloc__contenu {
-  min-height: 8rem;
-  font-family: var(--font-mono);
-  line-height: 1.45;
-  white-space: pre-wrap;
-}
-
-.question-bloc__aide {
-  margin: 0;
-  color: var(--color-gris);
-  font-size: 12px;
-}
-
-.question-bloc__erreur {
-  margin: 0;
-  color: var(--color-danger);
-  font-size: 12px;
-}
-
-.question-bloc__info {
-  margin: 0.55rem 0 0;
-  color: var(--color-accent-encre);
-  font-size: 12px;
-}
-
-.question-bloc__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1rem;
-}
-
-.question-bloc__annuler {
-  min-height: 2.75rem;
-  border: 0;
-  background: transparent;
-  padding: 0;
-  color: var(--color-gris);
-  font: inherit;
-  font-size: 12px;
-  text-decoration: underline;
-  text-decoration-color: var(--color-filet-fort);
-  text-underline-offset: 2px;
-  cursor: pointer;
-}
-
-.question-bloc__annuler:hover {
-  color: var(--color-encre);
-  text-decoration-color: var(--color-encre);
-}
-
-.question-bloc__invite {
-  margin: 0.55rem 0 0;
-  color: var(--color-gris);
-  font-size: 12px;
-}
-
-.question-bloc__invite a {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-color: var(--color-filet-fort);
-  text-underline-offset: 2px;
-}
-
-.question-bloc__invite a:hover {
-  color: var(--color-encre);
-  text-decoration-color: var(--color-encre);
-}
-
-.question-bloc-reserve {
-  height: 12.5rem;
-}
-
-.question-bloc-reserve--ouverte {
-  height: min(70vh, 28rem);
-}
-
-@media (min-width: 640px) {
-  .question-bloc-reserve:not(.question-bloc-reserve--ouverte) {
-    height: 7.5rem;
-  }
-}
-
-/*
- * Sommaire des titres (issue #157). Les liens visent les `id` déjà
- * rendus. Tiroir fermé (translate hors écran) tant que la fiche n'a pas
- * de marge : il part sous la barre du haut, du bord gauche. Un bouton
- * sticky l'ouvre. À partir de
+ * Sommaire des titres. Les liens visent les `id` déjà rendus. Tiroir fermé
+ * (translate hors écran) tant que la fiche n'a pas de marge : il part sous la
+ * barre du haut, du bord gauche, et un bouton collant l'ouvre. À partir de
  * 1280 px, il vit dans la colonne de marge de la fiche (`.sommaire--marge`).
- * z-index sous la barre de question (30) : elle reste cliquable.
  */
 .sommaire-barre {
   position: sticky;
-  top: var(--hauteur-barre-visible);
+  top: var(--hauteur-barre);
   z-index: 20;
   margin: -0.25rem 0 0.75rem;
   padding: 0.25rem 0;
@@ -2438,13 +1858,12 @@ td.catalogue__annee {
 
 .sommaire__fermer,
 .sommaire__lien {
-  font: inherit;
 }
 
 .sommaire-fond {
   position: fixed;
   z-index: 27;
-  inset: var(--hauteur-barre-visible) 0 0 0;
+  inset: var(--hauteur-barre) 0 0 0;
   border: 0;
   padding: 0;
   background: var(--color-voile);
@@ -2454,12 +1873,11 @@ td.catalogue__annee {
 .sommaire {
   position: fixed;
   z-index: 28;
-  top: var(--hauteur-barre-visible);
+  top: var(--hauteur-barre);
   bottom: 0;
-  left: var(--largeur-rail);
+  left: 0;
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
   width: min(18.5rem, calc(100vw - 3rem));
   max-width: 100%;
   overflow: hidden;
@@ -2469,7 +1887,7 @@ td.catalogue__annee {
   padding: 0.85rem 0.75rem 0.75rem;
   pointer-events: none;
   visibility: hidden;
-  transform: translateX(calc(-105% - var(--largeur-rail)));
+  transform: translateX(-105%);
   transition: transform 180ms var(--ease-sortie);
 }
 
@@ -2481,12 +1899,12 @@ td.catalogue__annee {
 
 .sommaire--marge {
   position: sticky;
-  top: calc(var(--hauteur-barre-visible) + var(--cadre-pad-y));
+  top: calc(var(--hauteur-barre) + var(--cadre-pad-y));
   bottom: auto;
   left: auto;
   z-index: 1;
   width: 100%;
-  max-height: calc(100dvh - var(--hauteur-barre-visible) - 2 * var(--cadre-pad-y));
+  max-height: calc(100dvh - var(--hauteur-barre) - 2 * var(--cadre-pad-y));
   border: 0;
   border-inline-end: 1px solid var(--color-filet);
   background: transparent;
@@ -2566,7 +1984,6 @@ td.catalogue__annee {
   align-items: center;
   min-height: 32px;
   padding: 6px 10px;
-  box-sizing: border-box;
   border-radius: 6px;
   color: var(--color-gris);
   font-size: 13px;
@@ -2589,7 +2006,6 @@ td.catalogue__annee {
   overflow-y: hidden;
   vertical-align: middle;
   font-size: 1.05em;
-  scrollbar-width: none;
 }
 
 .sommaire__item--h2 > .sommaire__lien {
@@ -2612,8 +2028,6 @@ td.catalogue__annee {
 
 /* --------------------------------------------------------------- Accueil */
 .accueil {
-  --accueil-h2: clamp(1.25rem, 1rem + 0.9vw, 1.625rem);
-  --accueil-chapo: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
   display: flex;
   flex-direction: column;
   gap: clamp(1.5rem, 3vw, 2.5rem);
@@ -2652,7 +2066,7 @@ td.catalogue__annee {
   margin: 0;
   max-width: 54ch;
   color: var(--color-encre-douce);
-  font-size: var(--accueil-chapo);
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
   line-height: 1.55;
   text-wrap: pretty;
 }
@@ -2813,11 +2227,9 @@ td.catalogue__annee {
   list-style: none;
 }
 
-.specimen__jury > summary::-webkit-details-marker {
-  display: none;
-}
-
-.specimen__jury > summary::before {
+/* Chevron des replis (spécimen, corrigé guidé) : à droite fermé, en bas ouvert. */
+.specimen__jury > summary::before,
+.copie-prose details.repliable > summary::before {
   content: "";
   flex: none;
   width: 0.45rem;
@@ -2828,7 +2240,8 @@ td.catalogue__annee {
   transition: transform var(--duree-rapide) var(--ease-standard);
 }
 
-.specimen__jury[open] > summary::before {
+.specimen__jury[open] > summary::before,
+.copie-prose details.repliable[open] > summary::before {
   transform: rotate(45deg);
 }
 
@@ -2870,7 +2283,7 @@ td.catalogue__annee {
 
 .accueil__h2 {
   margin: 0;
-  font-size: var(--accueil-h2);
+  font-size: clamp(1.25rem, 1rem + 0.9vw, 1.625rem);
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.2;
@@ -2913,7 +2326,6 @@ td.catalogue__annee {
   gap: 0.25rem 0.75rem;
   height: 100%;
   min-height: 44px;
-  box-sizing: border-box;
   padding: 0.875rem 0 1rem;
   border-top: 1px solid var(--color-filet);
   color: var(--color-encre);
@@ -3189,10 +2601,6 @@ td.catalogue__annee {
   list-style: none;
 }
 
-.faq__question::-webkit-details-marker {
-  display: none;
-}
-
 .faq__question::after {
   content: "";
   flex: none;
@@ -3225,38 +2633,12 @@ td.catalogue__annee {
   line-height: 1.6;
 }
 
-/* À 390 px le logo, la loupe et le burger tiennent sur une ligne. */
-@media (max-width: 420px) {
-  .entete__marque {
-    margin-right: 0.25rem;
-    font-size: 13px;
-  }
-
-}
-
 /*
  * Corrigés publiés (docs/CORRIGES.md) : bascule Brut | Guidé, encadrés
  * `[!METHODE]` / `[!PIEGE]` / `[!JURY]` toujours visibles, indications et
- * solutions repliées en mode guidé (`lib/alertesCorrige.ts`).
- *
- * Couleurs en jetons `--alerte-*` : variante sombre dans le bloc « Mode sombre ».
+ * solutions repliées en mode guidé (`lib/alertesCorrige.ts`). Couleurs en
+ * jetons `--alerte-*` (`:root` en tête de fichier).
  */
-:root {
-  --alerte-indication-fond: var(--color-surface-douce);
-  --alerte-indication-filet: var(--color-filet-fort);
-  --alerte-indication-titre: var(--color-encre);
-  --alerte-methode-fond: var(--color-accent-doux);
-  --alerte-methode-filet: var(--color-accent);
-  --alerte-methode-titre: var(--color-accent-encre);
-  --alerte-piege-fond: #fdf4e6;
-  --alerte-piege-filet: #c2700c;
-  --alerte-piege-titre: #8a4d05;
-  --alerte-jury-fond: var(--color-sanguine-doux);
-  --alerte-jury-filet: var(--color-sanguine);
-  --alerte-jury-titre: var(--color-sanguine);
-  --solution-filet: var(--color-filet-fort);
-}
-
 
 .bascule-corrige {
   display: flex;
@@ -3354,25 +2736,6 @@ td.catalogue__annee {
   border-radius: 6px;
 }
 
-.copie-prose details.repliable > summary::-webkit-details-marker {
-  display: none;
-}
-
-.copie-prose details.repliable > summary::before {
-  content: "";
-  flex: none;
-  width: 0.45rem;
-  height: 0.45rem;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: rotate(-45deg);
-  transition: transform var(--duree-rapide) var(--ease-standard);
-}
-
-.copie-prose details.repliable[open] > summary::before {
-  transform: rotate(45deg);
-}
-
 .copie-prose details.repliable > summary:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
@@ -3388,17 +2751,6 @@ td.catalogue__annee {
 
 .copie-prose details.alerte--indication > .alerte__corps {
   padding-bottom: 0.5rem;
-}
-
-/* Au téléphone, les blocs deviennent du texte en ligne précédé d'un espaceur
-   (règle `.document-corrige .copie-prose p.bloc` plus haut) : pas d'espaceur
-   sous le titre d'un encadré. */
-@media (max-width: 639.98px) {
-  .document-corrige .copie-prose .alerte .alerte__titre + p.bloc::before,
-  .document-corrige .copie-prose .alerte .alerte__corps > p.bloc:first-child::before {
-    content: none;
-    display: none;
-  }
 }
 
 .copie-prose details.solution {
@@ -3423,18 +2775,10 @@ td.catalogue__annee {
   margin-top: 0.25rem;
 }
 
-
 /*
- * Figures des corrigés (docs/CORRIGES.md, « Figures », `lib/figuresCorrige.ts`).
- * Carte à fond blanc dans les deux thèmes : les SVG sont dessinés pour un fond
- * clair. Pleine largeur utile, jamais de débordement horizontal au téléphone.
+ * Figures des corrigés (docs/CORRIGES.md, « Figures », `lib/figuresCorrige.ts`) :
+ * pleine largeur utile, jamais de débordement horizontal au téléphone.
  */
-:root {
-  --figure-carte-fond: #ffffff;
-  --figure-carte-filet: var(--color-filet);
-  --figure-legende: var(--color-encre-douce);
-}
-
 
 .copie-prose figure.figure-corrige {
   margin: 1.75rem 0;
@@ -3442,7 +2786,6 @@ td.catalogue__annee {
 }
 
 .copie-prose .figure-corrige__carte {
-  box-sizing: border-box;
   width: 100%;
   padding: 0.9rem;
   background: var(--figure-carte-fond);
@@ -3482,8 +2825,8 @@ td.catalogue__annee {
 }
 
 /* Sélecteur de thème (`components/SelecteurTheme.tsx`) : trois boutons à
-   bascule. Compact (icônes) dans le pied de page, avec libellés dans le menu
-   téléphone. */
+   bascule, en icônes, dans le pied de page ; le libellé reste lu par les
+   lecteurs d'écran. */
 .selecteur-theme {
   display: inline-flex;
   align-items: center;
@@ -3502,12 +2845,11 @@ td.catalogue__annee {
   gap: 0.35rem;
   min-width: 28px;
   min-height: 28px;
-  padding: 0 0.6rem;
+  padding: 0;
   border: 0;
   border-radius: 6px;
   background: transparent;
   color: var(--color-gris);
-  font: inherit;
   font-size: 12.5px;
   font-weight: 500;
   cursor: pointer;
@@ -3523,30 +2865,6 @@ td.catalogue__annee {
   background: var(--color-encre);
   color: var(--color-sur-encre);
 }
-
-.selecteur-theme--compact .selecteur-theme__option {
-  padding: 0;
-}
-
-/* Libellé gardé pour les lecteurs d'écran, masqué à l'œil en mode compact. */
-.selecteur-theme--compact .selecteur-theme__libelle {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-.entete__theme-menu {
-  align-self: flex-start;
-  margin-top: 0.5rem;
-}
-
-.entete__theme-menu .selecteur-theme__option {
-  min-height: 36px;
-}
-
 
 /* Onglet « Prompt » d'une fiche : documents à joindre, prompt à copier, production. */
 .prompt-public {
@@ -3646,7 +2964,7 @@ ul.prompt-public__liste {
 }
 
 /* ------------------------------------------------------------------
-   Logos de banques, tuiles de l'accueil, badges du catalogue, vues.
+   Logos de banques, tuiles de l'accueil, badges du catalogue.
    Le logo est posé sur une carte de fond fixe (blanc, ou sombre pour un
    logo blanc) : il reste lisible quel que soit le thème du site.
    ------------------------------------------------------------------ */
@@ -3656,7 +2974,9 @@ ul.prompt-public__liste {
   flex: none;
   align-items: center;
   justify-content: center;
-  box-sizing: border-box;
+  width: 7.5rem;
+  height: 3.25rem;
+  padding: 0.375rem 0.5rem;
   border: 1px solid var(--color-filet);
   border-radius: 6px;
   background: #ffffff;
@@ -3666,18 +2986,6 @@ ul.prompt-public__liste {
 .logo-banque--fond-sombre {
   background: #1d2733;
   border-color: #1d2733;
-}
-
-.logo-banque--moyen {
-  width: 7.5rem;
-  height: 3.25rem;
-  padding: 0.375rem 0.5rem;
-}
-
-.logo-banque--petit {
-  width: 3.5rem;
-  height: 1.5rem;
-  padding: 2px 4px;
 }
 
 .logo-banque__image {
@@ -3713,16 +3021,9 @@ ul.prompt-public__liste {
 .logo-banque--sigle {
   background: var(--color-surface-douce);
   color: var(--color-encre);
+  font-size: 1.05rem;
   font-weight: 700;
   letter-spacing: 0.02em;
-}
-
-.logo-banque--moyen.logo-banque--sigle {
-  font-size: 1.05rem;
-}
-
-.logo-banque--petit.logo-banque--sigle {
-  font-size: 11px;
 }
 
 .tuiles {
@@ -3754,7 +3055,6 @@ ul.prompt-public__liste {
   gap: 0.5rem;
   height: 100%;
   min-height: 44px;
-  box-sizing: border-box;
   padding: 0.875rem 0;
   border-top: 1px solid var(--color-filet);
   color: var(--color-encre);
@@ -3816,10 +3116,8 @@ ul.prompt-public__liste {
 .badge-banque {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
   min-height: 32px;
-  box-sizing: border-box;
-  padding: 3px 10px 3px 4px;
+  padding: 3px 10px;
   border: 1px solid var(--color-filet-fort);
   border-radius: 6px;
   background: var(--color-surface);
@@ -3840,38 +3138,6 @@ ul.prompt-public__liste {
   border-color: var(--color-encre);
   box-shadow: inset 0 0 0 1px var(--color-encre);
   font-weight: 600;
-}
-
-.badge-banque .logo-banque--petit {
-  width: 2.75rem;
-  height: 1.375rem;
-  border-radius: 999px;
-}
-
-.badge-banque .logo-banque--sigle {
-  width: auto;
-  min-width: 2.75rem;
-  white-space: nowrap;
-}
-
-.compteur-vues {
-  display: inline-flex;
-  align-items: center;
-  color: var(--color-gris);
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-}
-
-.compteur-vues[hidden] {
-  display: none;
-}
-
-.catalogue__vues {
-  display: block;
-  color: var(--color-gris);
-  font-size: 12px;
-  font-weight: 400;
-  font-variant-numeric: tabular-nums;
 }
 
 .catalogue__mention-logos {

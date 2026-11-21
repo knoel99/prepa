@@ -31,6 +31,7 @@ from catalog.document_store import (
     get_document_store,
     normaliser_cle,
     oublier_client_s3,
+    store_r2,
 )
 from catalog.models import ExamContext, GeneratedCopy
 
@@ -223,13 +224,13 @@ class R2StoreTests(SimpleTestCase):
                 store.url_lecture("annales/x/sujet.pdf")
 
     def test_secrets_vides(self):
-        with self.assertRaises(ImproperlyConfigured):
-            R2DocumentStore(
-                bucket="",
-                endpoint_url="",
-                access_key_id="",
-                secret_access_key="",
-            )
+        with (
+            override_settings(
+                R2_BUCKET="", R2_ENDPOINT_URL="", R2_ACCESS_KEY_ID="", R2_SECRET_ACCESS_KEY=""
+            ),
+            self.assertRaises(ImproperlyConfigured),
+        ):
+            store_r2()
 
     def test_lister_ignore_les_cles_illicites(self):
         store = self._store()
@@ -445,29 +446,18 @@ class VueDocumentsTests(AvecFront, SimpleTestCase):
         self.ctx.enable()
         self.addCleanup(self.ctx.disable)
 
-    def test_markdown_texte_et_json(self):
+    def test_markdown_en_texte(self):
         url = "/api/catalog/documents/annales/x-ens_mp_maths-a_2022/sujet.md"
-        texte = self.client.get(url)
+        texte = self.client.get(url, HTTP_ACCEPT="text/markdown")
         self.assertEqual(texte.status_code, 200)
         self.assertTrue(texte["Content-Type"].startswith("text/markdown"))
-        self.assertIn("Épreuve", texte.content.decode())
-        self.assertIn("public", texte["Cache-Control"])
+        self.assertEqual(texte.content.decode(), "# Sujet\n\nÉpreuve.\n")
+        self.assertEqual(texte["Cache-Control"], "public, max-age=60")
+        # Un seul corps par URL : Accept ne change rien.
+        json = self.client.get(url, HTTP_ACCEPT="application/json")
+        self.assertTrue(json["Content-Type"].startswith("text/markdown"))
 
-        brut = self.client.get(url + "?format=json")
-        self.assertEqual(brut.status_code, 200)
-        self.assertEqual(brut.json()["cle"], "annales/x-ens_mp_maths-a_2022/sujet.md")
-        self.assertEqual(brut.json()["contenu"], "# Sujet\n\nÉpreuve.\n")
-        self.assertIn("Épreuve", brut.content.decode())
-
-        via_accept = self.client.get(url, HTTP_ACCEPT="application/json")
-        self.assertEqual(via_accept.json()["contenu"], "# Sujet\n\nÉpreuve.\n")
-        # Même URL, deux corps selon Accept : un cache partagé doit les distinguer.
-        vary = {nom.strip().lower() for nom in via_accept["Vary"].split(",")}
-        self.assertLessEqual({"accept", "x-bellecopie-front"}, vary)
-        force_texte = self.client.get(url + "?format=text", HTTP_ACCEPT="application/json")
-        self.assertTrue(force_texte["Content-Type"].startswith("text/markdown"))
-
-    def test_pdf_local_flux_et_url(self):
+    def test_pdf_local_en_flux(self):
         url = "/api/catalog/documents/annales/x-ens_mp_maths-a_2022/sujet.pdf"
         flux = self.client.get(url)
         self.assertEqual(flux.status_code, 200)
@@ -477,12 +467,6 @@ class VueDocumentsTests(AvecFront, SimpleTestCase):
         self.assertIn("sujet.pdf", flux["Content-Disposition"])
         self.assertNotIn(str(self.racine), flux["Content-Disposition"])
         self.assertEqual(_flux(flux), b"%PDF-1.4 local")
-
-        meta = self.client.get(url + "?format=url")
-        self.assertEqual(meta.status_code, 200)
-        self.assertEqual(meta.json()["content_type"], "application/pdf")
-        chemin = urlparse(meta.json()["url"]).path
-        self.assertEqual(_flux(self.client.get(chemin)), b"%PDF-1.4 local")
 
     def test_chemin_plat_absent_renvoie_vers_la_cle_hierarchique(self):
         dossier = self.racine / "annales" / "ccinp" / "mp" / "physique" / "2026"
@@ -544,26 +528,18 @@ class VueDocumentsTests(AvecFront, SimpleTestCase):
                             self.assertEqual(reponse.status_code, 404)
                             self.assertEqual(reponse.redirect_chain, [])
 
-    def test_repli_pdf_annale_conserve_query_et_entetes(self):
+    def test_repli_pdf_annale_entetes(self):
         plate = "annales/enm_auditeurs_note-de-synthese_2025/sujet.pdf"
         canonique = "annales/enm/auditeurs/note-de-synthese/2025/sujet.pdf"
         chemin = self.racine / plate
         chemin.parent.mkdir(parents=True)
         chemin.write_bytes(b"%PDF-1.4 synthese")
-        for fmt in ("stream", "json", "url"):
-            with self.subTest(format=fmt):
-                query = f"format={fmt}&x=a%2Bb"
-                reponse = self.client.get(f"/api/catalog/documents/{canonique}?{query}")
-                self.assertEqual(reponse.status_code, 302)
-                self.assertEqual(reponse["Location"], f"/api/catalog/documents/{plate}?{query}")
-                self.assertEqual(reponse["Cache-Control"], "private, no-store")
-                self.assertEqual(reponse["X-Robots-Tag"], "noindex")
-                suivi = self.client.get(reponse["Location"])
-                self.assertEqual(suivi.status_code, 200)
-                if fmt == "stream":
-                    self.assertEqual(_flux(suivi), b"%PDF-1.4 synthese")
-                else:
-                    self.assertEqual(suivi.json()["cle"], plate)
+        reponse = self.client.get(f"/api/catalog/documents/{canonique}")
+        self.assertEqual(reponse.status_code, 302)
+        self.assertEqual(reponse["Location"], f"/api/catalog/documents/{plate}")
+        self.assertEqual(reponse["Cache-Control"], "private, no-store")
+        self.assertEqual(reponse["X-Robots-Tag"], "noindex")
+        self.assertEqual(_flux(self.client.get(reponse["Location"])), b"%PDF-1.4 synthese")
 
     def test_aucun_repli_hors_pdf_annales_ou_vers_identite_voisine(self):
         for demandee, autre in (
@@ -621,15 +597,6 @@ class VueDocumentsTests(AvecFront, SimpleTestCase):
             self.client.post("/api/catalog/documents/copies/x-ens_mp_maths-a_2022.md").status_code,
             405,
         )
-        inconnu = self.client.get(
-            "/api/catalog/documents/copies/x-ens_mp_maths-a_2022.md?format=xml"
-        )
-        self.assertEqual(inconnu.status_code, 400)
-        self.assertEqual(inconnu.json()["detail"], "format inconnu")
-        texte_pdf = self.client.get(
-            "/api/catalog/documents/annales/x-ens_mp_maths-a_2022/sujet.pdf?format=text"
-        )
-        self.assertEqual(texte_pdf.status_code, 400)
 
     def test_fichier_hors_arbre_reste_introuvable(self):
         dossier = self.racine / "generated" / "evaluations"
@@ -654,7 +621,7 @@ class VueDocumentsTests(AvecFront, SimpleTestCase):
         self.assertEqual(r.status_code, 415)
         self.assertEqual(r.json()["detail"], "document illisible")
 
-    def test_r2_redirige_et_streame(self):
+    def test_r2_redirige_et_lit_le_markdown(self):
         from botocore.exceptions import ClientError
 
         client = MagicMock()
@@ -687,20 +654,8 @@ class VueDocumentsTests(AvecFront, SimpleTestCase):
                 90,
             )
 
-            flux = self.client.get(
-                "/api/catalog/documents/annales/x-ens_mp_maths-a_2022/sujet.pdf?format=stream"
-            )
-            self.assertEqual(flux.status_code, 200)
-            self.assertEqual(_flux(flux), b"%PDF-stream")
-            self.assertEqual(flux["Content-Length"], "12")
-            self.assertEqual(flux["X-Robots-Tag"], "noindex")
-
-            url = self.client.get(
-                "/api/catalog/documents/annales/x-ens_mp_maths-a_2022/sujet.pdf?format=json"
-            )
-            self.assertEqual(url.status_code, 200)
-            self.assertEqual(url.json()["url"], "https://signed.example/sujet.pdf?X-Amz=1")
-            self.assertIsNone(url.get("X-Robots-Tag"))
+            # Cas courant : une seule requête HEAD avant la signature.
+            self.assertEqual(client.head_object.call_count, 1)
 
             client.get_object.return_value = {
                 "Body": io.BytesIO(b"# depuis R2\n"),
@@ -786,9 +741,6 @@ class CoexistenceCatalogueTests(AvecFront, TestCase):
         self.assertEqual(texte.content.decode(), "# base")
         self.assertIn("polytechnique.edu", detail.json()["sujet_url"])
 
-        banque = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2022/sujet")
-        self.assertEqual(banque.status_code, 302)
-        self.assertIn("polytechnique.edu", banque["Location"])
         self.assertEqual(
             self.client.get(
                 "/api/catalog/epreuves/x-ens_mp_maths-a_2022/sujet/markdown"
@@ -818,7 +770,7 @@ class SyncR2Tests(SimpleTestCase):
                 R2_ACCESS_KEY_ID="",
                 R2_SECRET_ACCESS_KEY="",
             ),
-            patch("catalog.management.commands.sync_docs_to_r2.client_s3") as fabrique,
+            patch("catalog.document_store.client_s3") as fabrique,
             captured_stdout() as sortie,
         ):
             call_command("sync_docs_to_r2", "--dir", str(self.racine), "--dry-run")
@@ -839,7 +791,7 @@ class SyncR2Tests(SimpleTestCase):
                 R2_ACCESS_KEY_ID="id",
                 R2_SECRET_ACCESS_KEY="sec",
             ),
-            patch("catalog.management.commands.sync_docs_to_r2.client_s3", return_value=client),
+            patch("catalog.document_store.client_s3", return_value=client),
             captured_stdout() as sortie,
         ):
             call_command(
@@ -867,7 +819,7 @@ class SyncR2Tests(SimpleTestCase):
                 R2_ACCESS_KEY_ID="id",
                 R2_SECRET_ACCESS_KEY="sec",
             ),
-            patch("catalog.management.commands.sync_docs_to_r2.client_s3", return_value=client),
+            patch("catalog.document_store.client_s3", return_value=client),
             captured_stdout() as sortie,
         ):
             call_command("sync_docs_to_r2", "--dir", str(self.racine), *options)

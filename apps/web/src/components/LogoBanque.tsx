@@ -6,26 +6,20 @@ import { imagesBanque, logoBanque, sigleDe } from "@/lib/logos";
  * tiers), ou badge-sigle typographique si le registre n'en a pas.
  * `alt` = nom de la banque.
  */
-export function LogoBanque({
-  concours,
-  taille = "moyen",
-}: {
-  concours: string;
-  taille?: "petit" | "moyen";
-}) {
+export function LogoBanque({ concours }: { concours: string }) {
   const nom = libelleBanque(concours);
   const logo = logoBanque(concours);
   const images = imagesBanque(concours);
   if (!logo?.fichier) {
     return (
-      <span className={`logo-banque logo-banque--${taille} logo-banque--sigle`} role="img" aria-label={nom}>
+      <span className="logo-banque logo-banque--sigle" role="img" aria-label={nom}>
         {sigleDe(concours)}
       </span>
     );
   }
   return (
     <span
-      className={`logo-banque logo-banque--${taille} logo-banque--fond-${logo.fond}${images.length > 1 ? " logo-banque--ecoles" : ""}`}
+      className={`logo-banque logo-banque--fond-${logo.fond}${images.length > 1 ? " logo-banque--ecoles" : ""}`}
       title={images.map((image) => image.nom ?? nom).join(" · ")}
     >
       {images.map((image) => (

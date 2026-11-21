@@ -1,47 +1,25 @@
-// Badge « Rédigé par IA » d'un corrigé (issue #227).
+// Badge « Rédigé par IA » d'un corrigé.
 //
-// Source et auteur sont les colonnes déjà en base (`provider`, `model`).
-// La date est `validation.validee_le`. Rien n'est ajouté, rien n'est inventé :
-// sans date, le badge dit « non vérifié ». Les noms de source et d'auteur
-// ne sortent jamais dans le libellé.
+// Source et auteur sont les colonnes déjà en base (`provider`, `model`) ;
+// leurs noms ne sortent jamais dans le libellé.
 
-import { hrefDiscussions } from "./discussions.ts";
 import type { CopieDetail } from "./types.ts";
 
-/** Mention par défaut, reprise telle quelle par l'accueil (`lib/accueil.ts`). */
+/** Mention de chaque corrigé, reprise telle quelle par la page Méthode (`lib/accueil.ts`). */
 export const BADGE_IA_NON_VERIFIE = "Rédigé par IA, non vérifié";
 
-export type ProvenanceCorrige = Pick<
-  CopieDetail,
-  "avec_rapport_jury" | "provider" | "model" | "validation" | "nature"
->;
-
-/** Date de vérification déjà enregistrée, en français, sans heure. */
-export function dateVerification(iso: string): string | null {
-  const propre = iso.trim();
-  if (!propre) return null;
-  const date = new Date(propre);
-  if (Number.isNaN(date.getTime())) return null;
-  return new Intl.DateTimeFormat("fr-FR", {
-    timeZone: "Europe/Paris",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  }).format(date);
-}
+export type ProvenanceCorrige = Pick<CopieDetail, "avec_rapport_jury" | "provider" | "model" | "nature">;
 
 /**
- * Badge d'un corrigé écrit par IA. Null pour une copie qui n'est pas un
- * corrigé, et pour un corrigé humain (source ou auteur vide).
+ * Badge d'un corrigé écrit par IA. Un corrigé publié (brut ou guidé) l'est
+ * toujours, même quand la synchronisation laisse `model` vide. Une ancienne
+ * copie n'est badgée que si c'est un corrigé (rapport du jury) de source et
+ * d'auteur connus ; sinon, null.
  */
 export function texteBadgeIa(copie: ProvenanceCorrige): string | null {
-  const corrigePublie = copie.nature === "corrige_brut" || copie.nature === "corrige_guide";
-  if (!copie.avec_rapport_jury && !corrigePublie) return null;
-  if (!copie.provider.trim() || !copie.model.trim()) return null;
-  const brut = copie.validation?.validee_le;
-  const date = typeof brut === "string" ? dateVerification(brut) : null;
-  if (!date) return BADGE_IA_NON_VERIFIE;
-  return `Rédigé par IA, vérifié le ${date}`;
+  if (copie.nature === "corrige_brut" || copie.nature === "corrige_guide") return BADGE_IA_NON_VERIFIE;
+  if (!copie.avec_rapport_jury || !copie.provider.trim() || !copie.model.trim()) return null;
+  return BADGE_IA_NON_VERIFIE;
 }
 
 /**
@@ -57,9 +35,4 @@ export function badgeVariante(
   const copie = copies.find((item) => item.provider === nom);
   if (!copie) return null;
   return texteBadgeIa(copie);
-}
-
-/** Fil de discussion déjà ouvert sur la fiche. Pas de formulaire nouveau. */
-export function hrefSignalerErreur(slug: string): string {
-  return `${hrefDiscussions(slug)}#nouveau-fil`;
 }
