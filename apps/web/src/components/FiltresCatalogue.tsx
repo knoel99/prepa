@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { libelleFamille, type Famille } from "@/lib/banques";
 import {
   banqueSeule,
+  comparerLibellesFiltres,
   etatBanque,
   etatFamille,
   hrefFiltres,
@@ -169,7 +170,7 @@ export function FiltresCatalogue({ options, familles, etat, nombre, page }: Prop
         <nav className="selecteur barre__familles" aria-label="Famille de concours">
           <Link href={hrefFiltres(etatFamille(etat, undefined))} className="selecteur__option"
             aria-current={etat.famille ? undefined : "page"}>Tous les concours</Link>
-          {familles.map((famille) => (
+          {[...familles].sort((a, b) => comparerLibellesFiltres(libelleFamille(a), libelleFamille(b))).map((famille) => (
             <Link key={famille} href={hrefFiltres(etatFamille(etat, famille))} className="selecteur__option"
               aria-current={etat.famille === famille ? "page" : undefined}>{libelleFamille(famille)}</Link>
           ))}
@@ -179,7 +180,7 @@ export function FiltresCatalogue({ options, familles, etat, nombre, page }: Prop
             <summary>Banques de concours</summary>
             <nav aria-label="Banque de concours">
               <ul className="badges-banques" role="list">
-                {options.concours.map((concours) => (
+                {[...options.concours].sort(comparerLibellesFiltres).map((concours) => (
                   <li key={concours}>
                     <Link href={hrefFiltres(etatBanque(etat, concours))} className="badge-banque"
                       aria-current={banque === concours ? "page" : undefined} data-concours={concours}>

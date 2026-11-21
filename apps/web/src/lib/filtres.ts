@@ -26,6 +26,7 @@ export type OptionsFiltres = {
 };
 
 export type CleFiltre = "concours" | "filiere" | "matiere" | "annee";
+export const comparerLibellesFiltres = new Intl.Collator("fr", { sensitivity: "base", numeric: true }).compare;
 export const FORMATS_CORRIGE = ["brut", "guide"] as const;
 export type FormatCorrige = (typeof FORMATS_CORRIGE)[number];
 export const LIBELLES_FORMAT_CORRIGE = { brut: "Corrigé brut", guide: "Corrigé guidé" } as const;

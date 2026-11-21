@@ -2,7 +2,6 @@
 //
 // Module pur, importé aussi par `BarreNavigation` (composant client) : aucune
 // lecture de fichier ni rendu Markdown ici. Le spécimen vit dans `specimenCorrige.ts`.
-// Aucun chiffre en dur : le seul effectif affiché est le `count` de l'API.
 
 import type { SectionRail } from "./sectionRail.ts";
 import { BADGE_IA_NON_VERIFIE } from "./badgeCorrige.ts";
@@ -25,8 +24,6 @@ export function fr(texte: string): string {
 
 // ------------------------------------------------------------------ Liens
 
-export const LIBELLE_CATALOGUE = "Voir toutes les annales corrigées";
-
 export const HREF_INSCRIPTION = "/compte/inscription";
 
 export const HREF_SOUTENIR = "/soutenir";
@@ -39,11 +36,12 @@ export const HREF_COMPTE = "/compte";
 
 export const HREF_CATALOGUE = CHEMIN_CATALOGUE;
 
+export const HREF_METHODE = "/methode";
+
 /** Liens du bandeau, dans l'ordre. « Soutenir » est le bouton plein, à part. */
 export const LIENS_NAV = [
   { href: HREF_CATALOGUE, libelle: "Annales", section: "catalogue" },
-  // /methode redirige vers cette section de l'accueil : le lien y va directement.
-  { href: "/#methode", libelle: "Méthode", section: "methode" },
+  { href: HREF_METHODE, libelle: "Méthode", section: "methode" },
   { href: HREF_CONTRIBUER, libelle: "Contribuer", section: "contribuer" },
 ] as const satisfies readonly { href: string; libelle: string; section: SectionRail }[];
 
@@ -51,9 +49,6 @@ export const LIBELLE_SOUTENIR = "Soutenir";
 
 /** Champ de recherche du bandeau (GET /epreuves?q=…). */
 export const PLACEHOLDER_RECHERCHE = "Rechercher une épreuve…";
-
-/** Second bouton de l'accroche, après la lecture. */
-export const LIBELLE_CONTRIBUER = "Comment contribuer";
 
 // ------------------------------------------------------------- Utilitaires
 
@@ -71,26 +66,12 @@ function parRecence(a: EpreuveApercu, b: EpreuveApercu): number {
 
 // ------------------------------------------------------ Accroche (§2.1)
 
-/** Le site couvre ingénieurs et commerce, bientôt enseignement et fonction publique. */
-export const SURTITRE_ACCUEIL = "Concours des grandes écoles";
-
-/** « rapports du jury » insécable : le titre ne coupe pas ce groupe. */
-export const TITRE_ACCUEIL = `Les sujets de concours, avec rapports${INSECABLE}du${INSECABLE}jury et corrigés.`;
+export const TITRE_ACCUEIL = "Sujets et corrigés de concours";
 
 export const CHAPO_ACCUEIL =
-  "Consultez les sujets officiels, les rapports du jury une fois parus et les corrigés non officiels rédigés par IA. Lecture gratuite, sans compte.";
+  "Sujets officiels, rapports du jury une fois parus et corrigés non officiels rédigés par IA. Accès gratuit, sans compte.";
 
-/** Capsule de l'accroche : la lecture. */
 export const LIBELLE_LECTURE = "Voir les annales corrigées";
-
-/** Seul chiffre dynamique de la page : le `count` de l'API, masqué s'il est invalide. */
-export function surtitreAccueil(nombreEpreuves: number | null): string {
-  if (nombreEpreuves === null || !Number.isInteger(nombreEpreuves) || nombreEpreuves < 1) {
-    return SURTITRE_ACCUEIL;
-  }
-  const mot = nombreEpreuves === 1 ? "épreuve" : "épreuves";
-  return `${SURTITRE_ACCUEIL} · ${nombreEpreuves.toLocaleString("fr-FR")} ${mot} en ligne`;
-}
 
 // ------------------------------------------------------ Spécimen (§2.1)
 
@@ -216,9 +197,6 @@ export function lireCatalogueAccueil<T extends EpreuveList>(page: unknown): Cata
 
 export const TITRE_CONCOURS = "Par concours";
 
-export const LEAD_CONCOURS =
-  "Chaque concours ouvre ses annales : sujets, rapports du jury et corrigés. Les plus consultés d'abord.";
-
 export const TITRE_PLUS_VUS = "Les plus vus";
 
 /** Effectifs d'une tuile : « 12 épreuves · 3 corrigées · 1 234 vues ». Zéro vue : rien. */
@@ -315,43 +293,6 @@ export const LIMITES_ACCUEIL = [
       "Un corrigé peut avoir été rédigé sans le rapport du jury, en particulier avant sa parution. Quand la fiche le propose, lisez aussi le rapport, après avoir cherché.",
   },
 ] as const;
-
-// ------------------------------------------- Un site communautaire (§2.4)
-
-export const TITRE_COMPTE = "Un site gratuit et communautaire";
-
-export const LEAD_COMPTE =
-  "La lecture reste libre. Un compte sert à poser vos questions et à proposer des corrections.";
-
-export type UsageCompte = {
-  id: "discussions" | "contribuer";
-  titre: string;
-  detail: string;
-  lien?: { href: string; libelle: string };
-};
-
-export const USAGES_COMPTE: readonly UsageCompte[] = [
-  {
-    id: "discussions",
-    titre: "Poser une question, signaler une erreur",
-    detail:
-      "Ouvrez un fil dans les discussions publiques de l'épreuve, au besoin sur une question précise du corrigé. Les fils se lisent sans compte.",
-  },
-  {
-    id: "contribuer",
-    titre: "Proposer une modification",
-    detail: fr(
-      "Sur un passage du corrigé, le bouton « Modifier » permet de proposer une rédaction corrigée ou plus claire.",
-    ),
-    lien: { href: HREF_CONTRIBUER, libelle: "Comment contribuer" },
-  },
-];
-
-export const MICRO_SOUTIEN = fr(
-  "Le site est gratuit : les dons financent l'hébergement et la génération des corrigés.",
-);
-
-export const LIBELLE_DON = "Soutenir le site";
 
 // --------------------------------------------- Questions fréquentes (§2.5)
 

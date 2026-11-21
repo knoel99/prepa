@@ -146,6 +146,7 @@ type Panneau = "menu" | "recherche" | null;
 export function BarreNavigation({ connecte, theme }: { connecte: boolean; theme: ChoixTheme }) {
   const chemin = usePathname() ?? "";
   const [panneau, setPanneau] = useState<Panneau>(null);
+  const [masquee, setMasquee] = useState(false);
   const [choixTheme, setChoixTheme] = useState<ChoixTheme>(theme);
   useChoixThemePartage(setChoixTheme);
   const racine = useRef<HTMLElement>(null);
@@ -158,7 +159,29 @@ export function BarreNavigation({ connecte, theme }: { connecte: boolean; theme:
   if (chemin !== cheminPanneau) {
     setCheminPanneau(chemin);
     setPanneau(null);
+    setMasquee(false);
   }
+
+  useEffect(() => {
+    const contenu = document.getElementById("contenu");
+    const barre = racine.current;
+    if (!contenu || !barre) return;
+
+    let repere = contenu.scrollTop;
+    const suivreDefilement = () => {
+      const position = contenu.scrollTop;
+      if (position <= barre.offsetHeight) {
+        setMasquee(false);
+      } else if (Math.abs(position - repere) >= 8) {
+        setMasquee(position > repere);
+      } else {
+        return;
+      }
+      repere = position;
+    };
+    contenu.addEventListener("scroll", suivreDefilement, { passive: true });
+    return () => contenu.removeEventListener("scroll", suivreDefilement);
+  }, [chemin]);
 
   useEffect(() => {
     if (panneau === "recherche") champMobile.current?.focus();
@@ -197,7 +220,7 @@ export function BarreNavigation({ connecte, theme }: { connecte: boolean; theme:
   );
 
   return (
-    <header className="entete" ref={racine}>
+    <header className="entete" ref={racine} data-masquee={masquee && !panneau ? "true" : undefined}>
       {panneau ? (
         <button
           type="button"
