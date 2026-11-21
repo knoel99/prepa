@@ -142,6 +142,14 @@ function fiche(
 }
 
 describe("filtres à plusieurs valeurs", () => {
+  it("conserve la galerie dans les liens sans la transmettre à l’API", () => {
+    const etat = etatDesFiltres(lireFiltres({ affichage: "galerie", q: "maths", filiere: "MP" }));
+    assert.equal(hrefPage(etat, 2), "/epreuves?filiere=MP&q=maths&affichage=galerie&page=2");
+    assert.equal(hrefFiltres(effacerFiltres(etat)), "/epreuves?q=maths&affichage=galerie");
+    assert.equal(parametresCatalogue(etat, 2)?.has("affichage"), false);
+    assert.equal(hrefFiltres(etatDesFiltres(lireFiltres({ affichage: "inconnu" }))), "/epreuves");
+  });
+
   it("lit toutes les valeurs répétées d'une même clé", () => {
     const etat: EtatFiltres = {
       concours: ["X-ENS", "Centrale"],

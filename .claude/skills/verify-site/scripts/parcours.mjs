@@ -53,6 +53,16 @@ const parcours = {
     // dans le HTML et une règle <noscript> les affiche (features/catalogue.md).
     verifier("catalogue", "sans JS, les fiches trouvées sont atteignables", fiches > 0, `${fiches} liens`);
     await page.screenshot({ path: join(preuves, "catalogue-sans-js.png"), fullPage: true });
+    await Promise.all([
+      page.waitForURL((url) => url.searchParams.get("affichage") === "galerie"),
+      page.getByRole("link", { name: "Galerie" }).click(),
+    ]);
+    await page.locator('.resultats-catalogue [aria-current="page"]', { hasText: "Galerie" }).waitFor();
+    const rechercheGalerie = page.getByRole("search", { name: "Filtrer le catalogue" }).getByRole("searchbox");
+    await rechercheGalerie.fill("informatique");
+    await rechercheGalerie.press("Enter");
+    await page.waitForURL((url) => url.searchParams.get("q") === "informatique");
+    verifier("catalogue", "sans JS, recherche et galerie se combinent", new URL(page.url()).searchParams.get("affichage") === "galerie" && await page.locator(".galerie-catalogue").isVisible());
     await ctx.close();
 
     const avecJs = await navigateur.newPage();
@@ -70,6 +80,50 @@ const parcours = {
     verifier("catalogue", "avec JS, familles dépliées → fiches listées", ouvertes > 0, `${ouvertes} liens`);
     await avecJs.screenshot({ path: join(preuves, "catalogue-avec-js.png"), fullPage: true });
     await avecJs.close();
+
+    const tel = await navigateur.newContext({ viewport: { width: 320, height: 750 }, colorScheme: "dark" });
+    const mobile = await tel.newPage();
+    await mobile.goto(`${WEB}/epreuves?annee=2026`, { waitUntil: "networkidle" });
+    const tableau = mobile.locator(".catalogue");
+    const suivant = mobile.getByRole("link", { name: "Page suivante" });
+    await mobile.screenshot({ path: join(preuves, "catalogue-liste-mobile.png") });
+    await suivant.scrollIntoViewIfNeeded();
+    verifier("catalogue", "mobile : la liste défile avec la page", await tableau.evaluate((el) =>
+      el.scrollHeight <= el.clientHeight + 1 && el.scrollWidth <= el.clientWidth + 1 &&
+      el.scrollTop === 0 && el.closest("main").scrollTop > 0,
+    ));
+
+    await mobile.getByRole("link", { name: "Galerie" }).click();
+    const galerie = mobile.locator(".galerie-catalogue");
+    await galerie.waitFor();
+    verifier("catalogue", "mobile : deux colonnes en galerie", await galerie.evaluate((el) =>
+      getComputedStyle(el).gridTemplateColumns.split(" ").length === 2 && el.closest("main").scrollWidth === el.closest("main").clientWidth,
+    ));
+    await mobile.screenshot({ path: join(preuves, "catalogue-galerie-mobile.png") });
+    await suivant.click();
+    await mobile.waitForURL((url) => url.searchParams.get("page") === "2");
+    verifier("catalogue", "pagination : l’année et la galerie restent actives", new URL(mobile.url()).searchParams.get("annee") === "2026" && new URL(mobile.url()).searchParams.get("affichage") === "galerie");
+    await mobile.getByRole("link", { name: "Liste" }).click();
+    await tableau.waitFor();
+    verifier("catalogue", "bascule en liste : la page et l’année sont conservées", new URL(mobile.url()).searchParams.get("page") === "2" && new URL(mobile.url()).searchParams.get("annee") === "2026");
+
+    await mobile.getByRole("searchbox", { name: "Recherche", exact: true }).fill("maths");
+    await mobile.getByRole("link", { name: "Galerie" }).click();
+    await mobile.waitForURL((url) => url.searchParams.get("q") === "maths" && url.searchParams.get("affichage") === "galerie");
+    verifier("catalogue", "une recherche en cours est conservée en changeant de vue", true);
+
+    await mobile.goto(`${WEB}/epreuves?famille=ingenieurs&q=demo&affichage=galerie`, { waitUntil: "networkidle" });
+    await mobile.getByRole("button", { name: /^Filtres/ }).click();
+    await mobile.getByRole("button", { name: /^Année/ }).click();
+    await mobile.getByRole("checkbox", { name: "2024", exact: true }).check();
+    await mobile.waitForURL((url) => url.searchParams.get("annee") === "2024");
+    const filtreActif = mobile.getByRole("link", { name: "Retirer le filtre 2024" });
+    await filtreActif.waitFor();
+    await mobile.screenshot({ path: join(preuves, "catalogue-filtres-mobile.png") });
+    await filtreActif.click();
+    await mobile.waitForURL((url) => !url.searchParams.has("annee"));
+    verifier("catalogue", "poser et retirer un filtre conserve la galerie", new URL(mobile.url()).searchParams.get("affichage") === "galerie" && await galerie.getByRole("link", { name: /Maths A/ }).count() > 0);
+    await tel.close();
   },
 
   // Familles de concours (Ingénieurs / Commerce…) et année par défaut levée avec une famille.
@@ -385,6 +439,9 @@ const parcours = {
       ["/epreuves?famille=ingenieurs", "telephone-catalogue-badges.png"],
     ]) {
       await page.goto(`${WEB}${chemin}`, { waitUntil: "networkidle" });
+      if (chemin === "/") {
+        verifier("telephoneAccueil", "accès direct aux annales dans le bandeau", await page.getByRole("banner").getByRole("link", { name: "Annales", exact: true }).isVisible());
+      }
       if (chemin === "/epreuves") {
         const banques = page.locator(".barre__banques");
         const badges = banques.getByRole("navigation", { name: "Banque de concours" });

@@ -17,6 +17,8 @@ Ouvrir l'accueil, cliquer une tuile de concours.
 
 Dans le catalogue sans filtre de famille ou de banque, la liste des banques est repliée au chargement. Le parcours l’ouvre avant de mesurer la largeur.
 
+Le bandeau du téléphone affiche un lien direct vers les annales.
+
 ## Gotchas
 - La base de l'instance n'a que X-ENS (corpus local) et la Démo : une seule tuile. Pour voir plusieurs familles, poser des fiches temporaires dans la base de l'instance (comme le parcours `familles`), puis attendre 60 s (cache des appels au catalogue).
 - Les logos blancs (X-ENS, CCINP) sont posés sur une carte sombre : c'est voulu, ils ne sont pas retouchés.

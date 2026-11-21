@@ -16,8 +16,10 @@ import {
   correspondFiltreListe,
   effacerFiltres,
   hrefFiltres,
+  hrefPage,
   libelleOptionFiltre,
   retirerTag,
+  serialiserFiltres,
   tagsActifs,
   validerPanneau,
   type CleFiltre,
@@ -32,8 +34,8 @@ type Props = {
   /** Familles qui ont au moins une épreuve publiée (`famillesPresentes`). */
   familles: readonly Famille[];
   etat: EtatFiltres;
-  /** Nombre d'épreuves de la vue courante, affiché à droite des pastilles. */
   nombre: number;
+  page: number;
 };
 
 /** Regroupe les cases cochées d'affilée en une seule navigation. */
@@ -110,13 +112,8 @@ function Loupe() {
   );
 }
 
-/**
- * Barre d'outils du catalogue. Rangée 1 : recherche et « Toutes | Avec
- * corrigé ». Rangée 2 : une pastille par filtre, qui ouvre un menu ancré ;
- * chaque case s'applique tout de suite (URL remplacée, menu ouvert).
- * Au téléphone, les pastilles se replient derrière « Filtres ».
- */
-export function FiltresCatalogue({ options, familles, etat, nombre }: Props) {
+/** Recherche, catégories et filtres. Chaque filtre s'applique dès la sélection. */
+export function FiltresCatalogue({ options, familles, etat, nombre, page }: Props) {
   const router = useRouter();
   const idPastilles = useId();
   const idMenu = useId();
@@ -164,16 +161,16 @@ export function FiltresCatalogue({ options, familles, etat, nombre }: Props) {
       setMenu(null);
       pastilles.current[ouvert]?.focus();
     }
-    function surPointer(event: PointerEvent) {
+    function surClic(event: MouseEvent) {
       const cible = event.target as Node;
       const zone = pastilles.current[ouvert]?.parentElement;
       if (zone && !zone.contains(cible)) setMenu(null);
     }
     document.addEventListener("keydown", surCle);
-    document.addEventListener("pointerdown", surPointer);
+    document.addEventListener("click", surClic);
     return () => {
       document.removeEventListener("keydown", surCle);
-      document.removeEventListener("pointerdown", surPointer);
+      document.removeEventListener("click", surClic);
     };
   }, [menu]);
 
@@ -185,6 +182,12 @@ export function FiltresCatalogue({ options, familles, etat, nombre }: Props) {
     const partir = () => router.replace(href, { scroll: false });
     if (delai === 0) partir();
     else minuterie.current = setTimeout(partir, delai);
+  }
+
+  function poursuivreNavigation(event: { preventDefault(): void }, modifier: (etat: EtatFiltres) => EtatFiltres) {
+    if (!demande.current) return;
+    event.preventDefault();
+    naviguer(modifier(etatRef.current), 0);
   }
 
   function publieesDe(cle: CleFiltre): string[] {
@@ -227,11 +230,6 @@ export function FiltresCatalogue({ options, familles, etat, nombre }: Props) {
     naviguer({ ...etatRef.current, q: valeur.trim() }, DELAI_RECHERCHE);
   }
 
-  function effacerRecherche() {
-    setRecherche("");
-    naviguer(retirerTag(etatRef.current, { cle: "q", valeur: etatRef.current.q }), 0);
-  }
-
   function effacer() {
     setMenu(null);
     naviguer(effacerFiltres(etatRef.current), 0);
@@ -268,11 +266,12 @@ export function FiltresCatalogue({ options, familles, etat, nombre }: Props) {
   }
 
   const tags = tagsActifs(etat, options.annees);
+  const tagsVisibles = tags.filter((tag) => tag.cle !== "q" && tag.cle !== "corrige");
   const nbActifs = tags.filter((tag) => tag.cle !== "q").length;
   // Compteur de « Filtres » (téléphone) : compte aussi l'année 2026 par défaut.
   const nbSignales = nbActifs + (compteAffiche(tags, etat, "annee") - compteFiltre(tags, "annee"));
   const montrerCorrige = options.avecCorrige || etat.corrige;
-  const compte = `${nombre.toLocaleString("fr-FR")} épreuve${nombre === 1 ? "" : "s"}`;
+  const parametresRecherche = new URLSearchParams(serialiserFiltres({ ...etat, q: "" }));
 
   // Une seule famille publiée : le choix n'apporte rien, la rangée reste cachée,
   // sauf si l'adresse en impose une (il faut pouvoir revenir à tous les concours).
@@ -283,74 +282,27 @@ export function FiltresCatalogue({ options, familles, etat, nombre }: Props) {
 
   return (
     <div className="barre" data-filtres={replies ? "replies" : "ouverts"}>
-      {montrerFamilles && (
-        // Des liens, pas des boutons : le choix de famille marche sans JavaScript.
-        <nav className="selecteur barre__familles" aria-label="Famille de concours">
-          <Link
-            href={hrefFiltres(etatFamille(etat, undefined))}
-            className="selecteur__option"
-            aria-current={etat.famille ? undefined : "page"}
-            scroll={false}
-          >
-            Tous les concours
-          </Link>
-          {familles.map((famille) => (
-            <Link
-              key={famille}
-              href={hrefFiltres(etatFamille(etat, famille))}
-              className="selecteur__option"
-              aria-current={etat.famille === famille ? "page" : undefined}
-              scroll={false}
-            >
-              {libelleFamille(famille)}
-            </Link>
-          ))}
-        </nav>
-      )}
-      {montrerBanques && (
-        <details className="barre__banques" open={Boolean(etat.famille || etat.concours.length)}>
-          <summary>Banques de concours</summary>
-          <nav aria-label="Banque de concours">
-            <ul className="badges-banques" role="list">
-              {options.concours.map((valeur) => {
-                const libelle = libelleBanque(valeur);
-                const actif = choisie === libelle;
-                return (
-                  <li key={valeur}>
-                    <Link
-                      href={hrefFiltres(etatBanque(etat, valeur))}
-                      className="badge-banque"
-                      aria-current={actif ? "page" : undefined}
-                      data-concours={libelle}
-                      scroll={false}
-                    >
-                      <LogoBanque concours={valeur} taille="petit" />
-                      <span className="badge-banque__nom">{libelle}</span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
-        </details>
-      )}
       <form
-        className="barre__rangee"
+        className="barre__recherche"
         role="search"
         aria-label="Filtrer le catalogue"
-        action="/"
+        action="/epreuves"
         method="get"
         onSubmit={(event) => {
           event.preventDefault();
           naviguer({ ...etatRef.current, q: recherche.trim() }, 0);
         }}
       >
+        {Array.from(parametresRecherche.entries(), ([nom, valeur], index) => (
+          <input key={index} type="hidden" name={nom} value={valeur} />
+        ))}
         <label className="recherche-zone">
           <Loupe />
           <input
             type="search"
             name="q"
-            placeholder="Rechercher (matière, concours, année)…"
+            placeholder="Rechercher…"
+            enterKeyHint="search"
             className="recherche"
             value={recherche}
             onChange={(event) => majRecherche(event.target.value)}
@@ -362,139 +314,218 @@ export function FiltresCatalogue({ options, familles, etat, nombre }: Props) {
           className={`filtre barre__bascule${nbSignales > 0 ? " filtre--actif" : ""}`}
           aria-expanded={!replies}
           aria-controls={idPastilles}
-          onClick={() => setReplies((valeur) => !valeur)}
+          onClick={() => {
+            setMenu(null);
+            setReplies((valeur) => !valeur);
+          }}
         >
           Filtres
           {nbSignales > 0 ? <span className="filtre__compte">{nbSignales}</span> : null}
           <Chevron />
         </button>
-        {montrerCorrige && (
-          <div className="selecteur barre__selecteur" role="group" aria-label="Copies">
-            <button
-              type="button"
+      </form>
+      {montrerFamilles && (
+        // Des liens, pas des boutons : le choix de famille marche sans JavaScript.
+        <nav className="selecteur barre__familles" aria-label="Famille de concours">
+          <Link
+            href={hrefFiltres(etatFamille(etat, undefined))}
+            className="selecteur__option"
+            aria-current={etat.famille ? undefined : "page"}
+            scroll={false}
+            onNavigate={(event) => poursuivreNavigation(event, (courant) => etatFamille(courant, undefined))}
+          >
+            Tous les concours
+          </Link>
+          {familles.map((famille) => (
+            <Link
+              key={famille}
+              href={hrefFiltres(etatFamille(etat, famille))}
               className="selecteur__option"
-              aria-pressed={!etat.corrige}
-              onClick={() => naviguer({ ...etatRef.current, corrige: false }, 0)}
+              aria-current={etat.famille === famille ? "page" : undefined}
+              scroll={false}
+              onNavigate={(event) => poursuivreNavigation(event, (courant) => etatFamille(courant, famille))}
             >
-              Toutes
-            </button>
+              {libelleFamille(famille)}
+            </Link>
+          ))}
+        </nav>
+      )}
+      {(montrerBanques || montrerCorrige) && (
+        <div className="barre__raccourcis">
+          {montrerBanques && (
+            <details className="barre__banques" open={Boolean(etat.famille || etat.concours.length)}>
+              <summary>Banques de concours</summary>
+              <nav aria-label="Banque de concours">
+                <ul className="badges-banques" role="list">
+                  {options.concours.map((valeur) => {
+                    const libelle = libelleBanque(valeur);
+                    const actif = choisie === libelle;
+                    return (
+                      <li key={valeur}>
+                        <Link
+                          href={hrefFiltres(etatBanque(etat, valeur))}
+                          className="badge-banque"
+                          aria-current={actif ? "page" : undefined}
+                          data-concours={libelle}
+                          scroll={false}
+                          onNavigate={(event) => poursuivreNavigation(event, (courant) => etatBanque(courant, valeur))}
+                        >
+                          <LogoBanque concours={valeur} taille="petit" />
+                          <span className="badge-banque__nom">{libelle}</span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </nav>
+            </details>
+          )}
+          {montrerCorrige && (
             <button
               type="button"
-              className="selecteur__option"
+              className={`filtre${etat.corrige ? " filtre--actif" : ""}`}
               aria-pressed={etat.corrige}
-              onClick={() => naviguer({ ...etatRef.current, corrige: true }, 0)}
+              onClick={() => naviguer({ ...etatRef.current, corrige: !etatRef.current.corrige }, 0)}
             >
               Avec corrigé
             </button>
-          </div>
-        )}
-      </form>
-
-      <div className="barre__rangee">
-        <div id={idPastilles} className="barre__filtres">
-          {ZONES.map(({ cle, label }) => {
-            const publiees = publieesDe(cle);
-            const courant = cle === "annee" ? etat.annees : etat[cle];
-            if (publiees.length === 0 && courant.length === 0) return null;
-            const ouvert = menu === cle;
-            const actifs = compteAffiche(tags, etat, cle);
-            const idPastille = `${idMenu}-${cle}`;
-            return (
-              <div key={cle} className="filtre-zone">
-                <button
-                  id={idPastille}
-                  ref={(noeud) => {
-                    pastilles.current[cle] = noeud;
-                  }}
-                  type="button"
-                  className={`filtre${actifs > 0 ? " filtre--actif" : ""}`}
-                  aria-expanded={ouvert}
-                  aria-haspopup="dialog"
-                  aria-controls={ouvert ? `${idPastille}-menu` : undefined}
-                  onClick={() => ouvrir(cle)}
-                >
-                  {label}
-                  {actifs > 0 ? (
-                    <span className="filtre__compte">
-                      {actifs}
-                      <span className="sr-only"> actif{actifs === 1 ? "" : "s"}</span>
-                    </span>
-                  ) : null}
-                  <Chevron />
-                </button>
-                {ouvert && (
-                  <div
-                    id={`${idPastille}-menu`}
-                    role="dialog"
-                    aria-modal="false"
-                    aria-labelledby={idPastille}
-                    className="popover-filtre"
-                  >
-                    {liste.length > 8 && (
-                      <label className="popover-filtre__recherche">
-                        <span className="sr-only">Filtrer la liste {label}</span>
-                        <input
-                          type="search"
-                          value={filtreListe}
-                          placeholder="Filtrer la liste…"
-                          autoComplete="off"
-                          onChange={(event) => setFiltreListe(event.target.value)}
-                        />
-                      </label>
-                    )}
-                    {liste.length === 0 ? (
-                      <p className="popover-filtre__vide">Aucune valeur publiée.</p>
-                    ) : listeVisible.length === 0 ? (
-                      <p className="popover-filtre__vide">Aucune correspondance.</p>
-                    ) : (
-                      <fieldset className="popover-filtre__liste">
-                        <legend className="sr-only">{label}</legend>
-                        <div className="popover-filtre__defilement">
-                          {listeVisible.map((valeur) => (
-                            <label key={valeur} className="popover-filtre__option">
-                              <input
-                                type="checkbox"
-                                checked={cochees.includes(valeur)}
-                                onChange={(event) => basculer(cle, valeur, event.target.checked)}
-                              />
-                              {libelleOptionFiltre(cle, valeur)}
-                            </label>
-                          ))}
-                        </div>
-                      </fieldset>
-                    )}
-                    {liste.length > 1 && (
-                      <div className="popover-filtre__pied">
-                        <button type="button" onClick={() => selectionnerTout(cle)}>
-                          Tout sélectionner
-                        </button>
-                        <button type="button" onClick={() => deselectionnerTout(cle)}>
-                          Tout désélectionner
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-          {nbActifs > 0 && (
-            <button type="button" className="barre__effacer" onClick={effacer}>
-              <span aria-hidden="true">×</span> Effacer
-            </button>
           )}
         </div>
-        {etat.q && (
-          <span className="pastille pastille--neutre tag-recherche">
-            Recherche : {etat.q}
-            <button type="button" aria-label={`Retirer la recherche ${etat.q}`} onClick={effacerRecherche}>
-              ×
-            </button>
-          </span>
+      )}
+      <div id={idPastilles} className="barre__filtres">
+        {ZONES.map(({ cle, label }) => {
+          const publiees = publieesDe(cle);
+          const courant = cle === "annee" ? etat.annees : etat[cle];
+          if (publiees.length === 0 && courant.length === 0) return null;
+          const ouvert = menu === cle;
+          const actifs = compteAffiche(tags, etat, cle);
+          const idPastille = `${idMenu}-${cle}`;
+          return (
+            <div key={cle} className="filtre-zone">
+              <button
+                id={idPastille}
+                ref={(noeud) => {
+                  pastilles.current[cle] = noeud;
+                }}
+                type="button"
+                className={`filtre${actifs > 0 ? " filtre--actif" : ""}`}
+                aria-expanded={ouvert}
+                aria-haspopup="dialog"
+                aria-controls={ouvert ? `${idPastille}-menu` : undefined}
+                onClick={() => ouvrir(cle)}
+              >
+                {label}
+                {actifs > 0 ? (
+                  <span className="filtre__compte">
+                    {actifs}
+                    <span className="sr-only"> actif{actifs === 1 ? "" : "s"}</span>
+                  </span>
+                ) : null}
+                <Chevron />
+              </button>
+              {ouvert && (
+                <div
+                  id={`${idPastille}-menu`}
+                  role="dialog"
+                  aria-modal="false"
+                  aria-labelledby={idPastille}
+                  className="popover-filtre"
+                >
+                  {liste.length > 8 && (
+                    <label className="popover-filtre__recherche">
+                      <span className="sr-only">Filtrer la liste {label}</span>
+                      <input
+                        type="search"
+                        value={filtreListe}
+                        placeholder="Filtrer la liste…"
+                        autoComplete="off"
+                        onChange={(event) => setFiltreListe(event.target.value)}
+                      />
+                    </label>
+                  )}
+                  {liste.length === 0 ? (
+                    <p className="popover-filtre__vide">Aucune valeur publiée.</p>
+                  ) : listeVisible.length === 0 ? (
+                    <p className="popover-filtre__vide">Aucune correspondance.</p>
+                  ) : (
+                    <fieldset className="popover-filtre__liste">
+                      <legend className="sr-only">{label}</legend>
+                      <div className="popover-filtre__defilement">
+                        {listeVisible.map((valeur) => (
+                          <label key={valeur} className="popover-filtre__option">
+                            <input
+                              type="checkbox"
+                              checked={cochees.includes(valeur)}
+                              onChange={(event) => basculer(cle, valeur, event.target.checked)}
+                            />
+                            {libelleOptionFiltre(cle, valeur)}
+                          </label>
+                        ))}
+                      </div>
+                    </fieldset>
+                  )}
+                  {liste.length > 1 && (
+                    <div className="popover-filtre__pied">
+                      <button type="button" onClick={() => selectionnerTout(cle)}>
+                        Tout sélectionner
+                      </button>
+                      <button type="button" onClick={() => deselectionnerTout(cle)}>
+                        Tout désélectionner
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          );
+        })}
+        {nbActifs > 0 && (
+          <button type="button" className="barre__effacer" onClick={effacer}>
+            <span aria-hidden="true">×</span> Effacer
+          </button>
         )}
-        <span className="barre__compteur" role="status">
-          {compte}
-        </span>
+      </div>
+      {tagsVisibles.length > 0 && (
+        <ul className="barre__tags" aria-label="Filtres actifs" role="list">
+          {tagsVisibles.map((tag) => (
+            <li key={`${tag.cle}:${tag.valeur}`}>
+              <Link
+                href={hrefFiltres(retirerTag(etat, tag))}
+                scroll={false}
+                className="filtre filtre--actif"
+                aria-label={`Retirer le filtre ${tag.libelle}`}
+                onNavigate={(event) => poursuivreNavigation(event, (courant) => retirerTag(courant, tag))}
+              >
+                {tag.libelle} <span aria-hidden="true">×</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="resultats-catalogue">
+        <h2 className="resultats-catalogue__nombre">
+          <span role="status">{nombre.toLocaleString("fr-FR")} {nombre === 1 ? "épreuve" : "épreuves"}</span>
+        </h2>
+        <nav className="selecteur" aria-label="Affichage des résultats">
+          <Link
+            href={hrefPage({ ...etat, affichage: undefined }, page)}
+            scroll={false}
+            className="selecteur__option"
+            aria-current={!etat.affichage ? "page" : undefined}
+            onNavigate={(event) => poursuivreNavigation(event, (courant) => ({ ...courant, affichage: undefined }))}
+          >
+            Liste
+          </Link>
+          <Link
+            href={hrefPage({ ...etat, affichage: "galerie" }, page)}
+            scroll={false}
+            className="selecteur__option"
+            aria-current={etat.affichage ? "page" : undefined}
+            onNavigate={(event) => poursuivreNavigation(event, (courant) => ({ ...courant, affichage: "galerie" }))}
+          >
+            Galerie
+          </Link>
+        </nav>
       </div>
     </div>
   );
