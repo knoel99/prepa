@@ -49,7 +49,7 @@ proxifiées vers `API_ORIGIN` (défaut `http://127.0.0.1:8000`).
 | `/epreuves` | Annales corrigées : recherche (`?q=`, aussi depuis le bandeau), filtres, liste ou galerie |
 | `/epreuves/[slug]` | Fiche : onglets Sujet, Rapport, Corrigé IA ; menu Outils (prompt, liens GitHub, partage) |
 | `/mentions-legales` | Éditeur, adresse, contact et hébergeur |
-| `/confidentialite` | Pas de compte ni de mesure d'audience ; cookie de thème ; Stripe pour les dons |
+| `/confidentialite` | Pas de compte, de cookie ni de mesure d'audience ; thème gardé dans le navigateur ; Stripe pour les dons |
 | `/contribuer` | Signaler une erreur, corriger ou réserver un corrigé sur GitHub ; serveur MCP |
 | `/soutenir` | Dons : bouton vers le lien Stripe de `BELLECOPIE_LIEN_DON`, sinon « bientôt » |
 

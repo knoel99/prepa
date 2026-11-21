@@ -1,8 +1,7 @@
-import { toText } from "hast-util-to-text";
-import { urlAttributes } from "html-url-attributes";
 import type { Element, ElementContent, Root } from "hast";
+import { toHtml } from "hast-util-to-html";
+import { toText } from "hast-util-to-text";
 import katex from "katex";
-import { defaultUrlTransform } from "react-markdown";
 import rehypeKatex from "rehype-katex";
 import rehypeStringify from "rehype-stringify";
 import remarkMath from "remark-math";
@@ -14,8 +13,9 @@ import type { VFile } from "vfile";
 
 import { alertesCorrige } from "./alertesCorrige.ts";
 import { figuresCorrige } from "./figuresCorrige.ts";
+import type { EntreeSommaire } from "./sommaireCopie.ts";
 
-/** Slug d'ancre partagé avec le sommaire (CopieSelector). */
+/** Slug d'ancre d'un titre, repris tel quel par le sommaire. */
 export function ancre(texte: string): string {
   return texte
     .toLowerCase()
@@ -43,6 +43,22 @@ function idDisponible(base: string, pris: Set<string>): string {
   return `${base}-${n}`;
 }
 
+const classesDe = (noeud: Element): string[] =>
+  Array.isArray(noeud.properties.className) ? noeud.properties.className.map(String) : [];
+
+/** Protocoles admis dans un lien ou une image ; un lien relatif ou une ancre passe aussi. */
+const PROTOCOLE_SUR = /^(?:https?|mailto)$/i;
+
+/** L'URL telle quelle si elle est relative ou d'un protocole sûr, sinon `""` (`javascript:`…). */
+export function urlSure(url: string): string {
+  const deuxPoints = url.indexOf(":");
+  if (deuxPoints === -1) return url;
+  // Un « : » après `/`, `?` ou `#` n'introduit pas de protocole.
+  const avant = url.slice(0, deuxPoints);
+  if (/[/?#]/.test(avant) || PROTOCOLE_SUR.test(avant)) return url;
+  return "";
+}
+
 /** Le titre devient un lien vers son propre `id`. Le `id` reste sur le titre. */
 function rendreCliquable(noeud: Element, id: string) {
   const lien: Element = {
@@ -57,17 +73,40 @@ function rendreCliquable(noeud: Element, id: string) {
   noeud.children = [lien];
 }
 
+/** Texte affiché d'un nœud, sans le MathML de KaTeX (lu par les lecteurs d'écran, pas vu). */
+function texteVisible(noeud: Root | ElementContent): string {
+  if (noeud.type === "text") return noeud.value;
+  if (noeud.type !== "element" && noeud.type !== "root") return "";
+  if (noeud.type === "element" && classesDe(noeud).includes("katex-mathml")) return "";
+  return noeud.children.map((enfant) => texteVisible(enfant as ElementContent)).join("");
+}
+
+const contientFormule = (noeuds: readonly ElementContent[]): boolean =>
+  noeuds.some(
+    (noeud) =>
+      noeud.type === "element" && (classesDe(noeud).includes("katex") || contientFormule(noeud.children)),
+  );
+
+/** Entrée du sommaire d'un titre ancré : son texte, et son HTML s'il contient une formule. */
+function entreeSommaire(noeud: Element, id: string, niveau: 2 | 3 | 4): EntreeSommaire {
+  const enfants = noeud.children;
+  const titre = texteVisible({ type: "root", children: enfants }).replace(/\u200b/g, "").replace(/\s+/g, " ").trim();
+  if (!titre) return { id, niveau, titre: "Sans titre" };
+  return contientFormule(enfants) ? { id, niveau, titre, titreHtml: toHtml(enfants) } : { id, niveau, titre };
+}
+
 /**
  * Prépare l'arbre avant compilation.
- * `position` (ligne, colonne) ne part pas dans le HTML : c'était la prop `node`.
- * Le HTML brut du Markdown redevient du texte, comme avec react-markdown.
+ * `position` (ligne, colonne) ne part pas dans le HTML. Le HTML brut du Markdown
+ * redevient du texte.
  *
  * Les niveaux `h2` / `h3` / `h4` et leurs `id` ne dépendent pas du viewport :
  * le même Markdown donne le même HTML à 390 px et à 1280 px.
- * `h2` : slug du libellé seul, comme avant (les liens profonds déjà partagés visent cet id).
+ * `h2` : slug du libellé seul (les liens profonds déjà partagés visent cet id).
  * `h3` et `h4` : slug du parent + libellé, puis `-2`, `-3` si le id est pris.
+ * `sommaire` reçoit les titres ancrés, dans l'ordre du document.
  */
-function preparerCopie() {
+function preparerCopie(options?: { sommaire?: EntreeSommaire[] }) {
   return (arbre: Root) => {
     const pris = new Set<string>();
     let idH2 = "";
@@ -82,9 +121,7 @@ function preparerCopie() {
       if (noeud.type !== "element") return;
 
       const classe = CLASSES[noeud.tagName];
-      const classesActuelles = Array.isArray(noeud.properties.className)
-        ? noeud.properties.className.map(String)
-        : [];
+      const classesActuelles = classesDe(noeud);
       // Sans écraser un className déjà fourni (KaTeX).
       if (classe && noeud.properties.className == null) {
         noeud.properties.className = classe.split(" ");
@@ -115,18 +152,22 @@ function preparerCopie() {
         const id = String(noeud.properties.id ?? "");
         pris.add(id);
         if (tag === "h3") idH3 = id;
-        if (id) rendreCliquable(noeud, id);
       }
 
-      for (const cle of Object.keys(urlAttributes)) {
-        if (!Object.hasOwn(noeud.properties, cle)) continue;
-        const portee = urlAttributes[cle];
-        if (portee !== null && !portee.includes(noeud.tagName)) continue;
+      for (const cle of ["href", "src"] as const) {
         const valeur = noeud.properties[cle];
-        noeud.properties[cle] = defaultUrlTransform(String(valeur || ""));
+        if (valeur != null) noeud.properties[cle] = urlSure(String(valeur));
       }
     });
-    // `position` ne part pas dans le HTML : c'était la prop `node`.
+    // Après la passe : les titres ne contiennent plus de HTML brut, les liens sont filtrés.
+    visit(arbre, "element", (noeud) => {
+      const niveau = { h2: 2, h3: 3, h4: 4 }[noeud.tagName] as 2 | 3 | 4 | undefined;
+      const id = noeud.properties.id;
+      if (!niveau || id == null || id === "") return;
+      options?.sommaire?.push(entreeSommaire(noeud, String(id), niveau));
+      if (niveau > 2) rendreCliquable(noeud, String(id));
+      return SKIP;
+    });
     visit(arbre, (noeud) => {
       delete noeud.position;
     });
@@ -175,10 +216,23 @@ function optionsKatex() {
  */
 export function normaliserMaths(contenu: string): string {
   if (!/\\[([]|\\begin\{|^[ \t]*\$\$/m.test(contenu)) return contenu;
-  const morceaux = contenu.split(/(^[ \t]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?^[ \t]*\2[ \t]*$)/m);
+  return horsCode(contenu, normaliserTexte);
+}
+
+/** Bloc de code clôturé (``` ou ~~~), capturé avec sa clôture. */
+const BLOC_CODE = /(^[ \t]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?^[ \t]*\2[ \t]*$)/m;
+
+/**
+ * Applique `transformer` au texte hors des blocs de code clôturés ; le code en
+ * ligne est mis de côté pendant la transformation, puis remis tel quel.
+ */
+function horsCode(contenu: string, transformer: (texte: string) => string): string {
+  const morceaux = contenu.split(BLOC_CODE);
   let sortie = "";
   for (let i = 0; i < morceaux.length; i += 3) {
-    sortie += normaliserTexte(morceaux[i]);
+    const codes: string[] = [];
+    const texte = (morceaux[i] ?? "").replace(/(`+)[^`]*?\1/g, (code) => `\u0000${codes.push(code) - 1}\u0000`);
+    sortie += transformer(texte).replace(/\u0000(\d+)\u0000/g, (_, n: string) => codes[Number(n)]!);
     if (i + 1 < morceaux.length) sortie += morceaux[i + 1];
   }
   return sortie;
@@ -190,21 +244,18 @@ const CROCHETS_BLOC = /^([ \t]*)\\\[[ \t]*\n((?:(?!\n[ \t]*\n)[\s\S])*?)\n[ \t]*
 const ENV_HORS_FORMULE = /^([ \t]*)\\begin\{(align|equation|gather|multline)(\*?)\}([\s\S]*?)\\end\{\2\3\}/gm;
 
 function normaliserTexte(texte: string): string {
-  const codes: string[] = [];
-  let t = texte.replace(/(`+)[^`]*?\1/g, (code) => `\u0000${codes.push(code) - 1}\u0000`);
-  t = t.replace(DISPLAY_SUR_LIGNES, (_, retrait: string, premiere: string, milieu: string, derniere: string) => {
+  let t = texte.replace(DISPLAY_SUR_LIGNES, (_, retrait: string, premiere: string, milieu: string, derniere: string) => {
     const corps = `${retrait}${premiere}\n${milieu}${derniere}`.replace(/\n[ \t]*$/, "");
     return `${retrait}$$\n${corps}\n${retrait}$$`;
   });
   t = t.replace(CROCHETS_BLOC, "$1$$$$\n$2\n$1$$$$");
   t = t.replace(/(?<!\\)\\\[([^\n]+?)(?<!\\)\\\]/g, (_, dedans: string) => `$$${dedans}$$`);
   t = t.replace(/(?<!\\)\\\(([^\n]+?)(?<!\\)\\\)/g, (tout, dedans: string) => (dedans.includes("$") ? tout : `$${dedans}$`));
-  t = t.replace(ENV_HORS_FORMULE, (tout, retrait: string, _env, _etoile, _corps, decalage: number, chaine: string) => {
+  return t.replace(ENV_HORS_FORMULE, (tout, retrait: string, _env, _etoile, _corps, decalage: number, chaine: string) => {
     const debut = Math.max(chaine.lastIndexOf("\n\n", decalage), 0);
     const dollars = chaine.slice(debut, decalage).match(/(?<!\\)\$/g)?.length ?? 0;
     return dollars % 2 === 0 ? `${retrait}$$\n${tout}\n${retrait}$$` : tout;
   });
-  return t.replace(/\u0000(\d+)\u0000/g, (_, n: string) => codes[Number(n)]);
 }
 
 const ACCENTS = "vec|hat|widehat|bar|overline|tilde|widetilde|dot|ddot|check|acute|grave|breve|mathring|overrightarrow";
@@ -278,22 +329,6 @@ export function reparerConversion(tex: string): string {
   return r;
 }
 
-/**
- * Une formule en ligne hors de la copie (titres du Sommaire) : mêmes
- * options et macros que `rehypeKatex` ci-dessous, même réparation sûre.
- * `null` si KaTeX la refuse : l'appelant affiche alors le texte brut
- * (pas de source grise dans un lien de navigation).
- */
-export function formuleEnLigne(tex: string): string | null {
-  // L'annotation porte déjà la source passée à KaTeX (conversion réparée).
-  const source = reparerFormule(tex) ?? tex;
-  try {
-    return katex.renderToString(source, { ...optionsKatex(), displayMode: false, throwOnError: true });
-  } catch {
-    return null;
-  }
-}
-
 function passe(tex: string, displayMode: boolean): boolean {
   try {
     katex.renderToString(tex, { ...optionsKatex(), displayMode, throwOnError: true });
@@ -318,132 +353,52 @@ export function reparerFormule(tex: string, displayMode = false): string | null 
   return r !== tex && passe(r, displayMode) ? r : null;
 }
 
-
 /** Longueur TeX au-delà de laquelle une formule en ligne seule sur sa ligne
  *  est passée en bloc (et découpée si c'est une chaîne d'égalités / relations
  *  propre). 45 : au-dessous, les chaînes réelles tiennent encore en une ligne
  *  sur ~358 px ; au-dessus, les glyphes larges (`\circ`, `\bigl`) s'enroulent
- *  encore (ex. tsi maths-2, 47–70 car. après #107). */
+ *  encore. */
 export const SEUIL_CALCUL_LONG = 45;
 
 /** Flèches et inégalités TeX (noms longs avant les courts pour le match).
  *  `\xrightarrow[…]{…}` est pris avec ses arguments. */
 const RELATIONS =
   String.raw`\\xrightarrow(?:\[[^\]]*\])?\{[^{}]*\}|\\(?:implies|Leftrightarrow|Rightarrow|Leftarrow|iff|Longrightarrow|Longleftrightarrow|leqslant|geqslant|leq|geq|neq|ne|approx|equiv|simeq|sim)(?![A-Za-z])`;
-const OUVRANT =
-  String.raw`\\(?:left|[Bb]igg?l)(?![A-Za-z])`;
-const FERMANT =
-  String.raw`\\(?:right|[Bb]igg?r)(?![A-Za-z])`;
+const OUVRANT = new RegExp(String.raw`^\\(?:left|[Bb]igg?l)(?![A-Za-z])`);
+const FERMANT = new RegExp(String.raw`^\\(?:right|[Bb]igg?r)(?![A-Za-z])`);
+const RELATION = new RegExp(`^(?:${RELATIONS})`);
 
 type OpRel = { debut: number; fin: number; tex: string };
 
 /**
- * Relations `=` / flèches / inégalités au niveau 0 : hors `{}`, `()`, `[]`,
- * et hors `\left…\right` / `\bigl…\bigr`. Ne coupe pas `P(X = x_i)` ni
- * `a_{i=1}`.
+ * Parcourt `tex` de `debut` à `fin` et appelle `visiter(i)` à chaque position de
+ * niveau 0 : hors `{}`, `()`, `[]`, et hors `\left…\right` / `\bigl…\bigr`.
+ * `visiter` renvoie le nombre de caractères qu'il consomme (0 : le parcours suit).
  */
-function relationsNiveau0(tex: string): OpRel[] {
-  const ops: OpRel[] = [];
-  let b = 0;
-  let p = 0;
-  let k = 0;
-  let i = 0;
-  while (i < tex.length) {
-    if (tex[i] === "\\") {
-      const reste = tex.slice(i);
-      const rel = reste.match(new RegExp(`^(?:${RELATIONS})`));
-      if (rel && b === 0 && p === 0 && k === 0) {
-        ops.push({ debut: i, fin: i + rel[0].length, tex: rel[0] });
-        i += rel[0].length;
-        continue;
-      }
-      const ouv = reste.match(new RegExp(`^(?:${OUVRANT})`));
-      if (ouv) {
-        p += 1;
-        i += ouv[0].length;
-        continue;
-      }
-      const fer = reste.match(new RegExp(`^(?:${FERMANT})`));
-      if (fer) {
-        p = Math.max(0, p - 1);
-        i += fer[0].length;
-        continue;
-      }
-      i += 1;
-      if (i < tex.length && /[A-Za-z]/.test(tex[i]!)) {
-        while (i < tex.length && /[A-Za-z]/.test(tex[i]!)) i += 1;
-      } else if (i < tex.length) {
-        i += 1;
-      }
-      continue;
-    }
-    const c = tex[i]!;
-    if (c === "{") {
-      b += 1;
-      i += 1;
-      continue;
-    }
-    if (c === "}") {
-      b = Math.max(0, b - 1);
-      i += 1;
-      continue;
-    }
-    if (c === "(") {
-      p += 1;
-      i += 1;
-      continue;
-    }
-    if (c === ")") {
-      p = Math.max(0, p - 1);
-      i += 1;
-      continue;
-    }
-    if (c === "[") {
-      k += 1;
-      i += 1;
-      continue;
-    }
-    if (c === "]") {
-      k = Math.max(0, k - 1);
-      i += 1;
-      continue;
-    }
-    if (c === "=" && b === 0 && p === 0 && k === 0) {
-      const prev = i > 0 ? tex[i - 1]! : "";
-      const next = i + 1 < tex.length ? tex[i + 1]! : "";
-      // Attention : `"…".includes("")` est vrai en JS — ne pas exclure un `=` en tête.
-      const composeGauche = prev !== "" && "=<>:!~".includes(prev);
-      const composeDroite = next !== "" && "=:".includes(next);
-      if (!composeGauche && !composeDroite) {
-        ops.push({ debut: i, fin: i + 1, tex: "=" });
-      }
-    }
-    i += 1;
-  }
-  return ops;
-}
-
-/** Virgule de niveau 0 qui n'est pas une décimale française (`1,5`). */
-function virguleAmbigueEntre(tex: string, debut: number, fin: number): boolean {
+function parcourirNiveau0(tex: string, debut: number, fin: number, visiter: (i: number) => number): void {
   let b = 0;
   let p = 0;
   let k = 0;
   let i = debut;
   while (i < fin) {
-    if (tex[i] === "\\") {
+    if (b === 0 && p === 0 && k === 0) {
+      const saut = visiter(i);
+      if (saut > 0) {
+        i += saut;
+        continue;
+      }
+    }
+    const c = tex[i]!;
+    if (c === "\\") {
       const reste = tex.slice(i);
-      const ouv = reste.match(new RegExp(`^(?:${OUVRANT})`));
-      if (ouv) {
-        p += 1;
-        i += ouv[0].length;
+      const ouv = OUVRANT.exec(reste);
+      const fer = ouv ? null : FERMANT.exec(reste);
+      if (ouv || fer) {
+        p = ouv ? p + 1 : Math.max(0, p - 1);
+        i += (ouv ?? fer)![0].length;
         continue;
       }
-      const fer = reste.match(new RegExp(`^(?:${FERMANT})`));
-      if (fer) {
-        p = Math.max(0, p - 1);
-        i += fer[0].length;
-        continue;
-      }
+      // Commande : son nom entier, ou le caractère échappé.
       i += 1;
       if (i < tex.length && /[A-Za-z]/.test(tex[i]!)) {
         while (i < tex.length && /[A-Za-z]/.test(tex[i]!)) i += 1;
@@ -452,21 +407,49 @@ function virguleAmbigueEntre(tex: string, debut: number, fin: number): boolean {
       }
       continue;
     }
-    const c = tex[i]!;
     if (c === "{") b += 1;
     else if (c === "}") b = Math.max(0, b - 1);
     else if (c === "(") p += 1;
     else if (c === ")") p = Math.max(0, p - 1);
     else if (c === "[") k += 1;
     else if (c === "]") k = Math.max(0, k - 1);
-    else if (c === "," && b === 0 && p === 0 && k === 0) {
-      const prev = i > 0 ? tex[i - 1]! : "";
-      const next = i + 1 < tex.length ? tex[i + 1]! : "";
-      if (!/\d/.test(prev) || !/\d/.test(next)) return true;
-    }
     i += 1;
   }
-  return false;
+}
+
+/** Relations `=` / flèches / inégalités au niveau 0. Ne coupe pas `P(X = x_i)` ni `a_{i=1}`. */
+function relationsNiveau0(tex: string): OpRel[] {
+  const ops: OpRel[] = [];
+  parcourirNiveau0(tex, 0, tex.length, (i) => {
+    if (tex[i] === "\\") {
+      const rel = RELATION.exec(tex.slice(i));
+      if (!rel) return 0;
+      ops.push({ debut: i, fin: i + rel[0].length, tex: rel[0] });
+      return rel[0].length;
+    }
+    if (tex[i] === "=") {
+      const prev = i > 0 ? tex[i - 1]! : "";
+      const next = i + 1 < tex.length ? tex[i + 1]! : "";
+      // Attention : `"…".includes("")` est vrai en JS — ne pas exclure un `=` en tête.
+      const composeGauche = prev !== "" && "=<>:!~".includes(prev);
+      const composeDroite = next !== "" && "=:".includes(next);
+      if (!composeGauche && !composeDroite) ops.push({ debut: i, fin: i + 1, tex: "=" });
+    }
+    return 0;
+  });
+  return ops;
+}
+
+/** Virgule de niveau 0 qui n'est pas une décimale française (`1,5`). */
+function virguleAmbigueEntre(tex: string, debut: number, fin: number): boolean {
+  let ambigue = false;
+  parcourirNiveau0(tex, debut, fin, (i) => {
+    if (tex[i] !== ",") return 0;
+    if (/\d/.test(i > 0 ? tex[i - 1]! : "") && /\d/.test(tex[i + 1] ?? "")) return 0;
+    ambigue = true;
+    return fin - i;
+  });
+  return ambigue;
 }
 
 function enAligned(tex: string, ops: OpRel[]): string | null {
@@ -510,34 +493,18 @@ function enAligned(tex: string, ops: OpRel[]): string | null {
  */
 export function decouperCalculsLongs(contenu: string): string {
   if (!contenu.includes("$") || contenu.length < SEUIL_CALCUL_LONG + 2) return contenu;
-  const morceaux = contenu.split(/(^[ \t]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?^[ \t]*\2[ \t]*$)/m);
-  let sortie = "";
-  for (let i = 0; i < morceaux.length; i += 3) {
-    sortie += decouperTexte(morceaux[i] ?? "");
-    if (i + 1 < morceaux.length) sortie += morceaux[i + 1];
-  }
-  return sortie;
+  return horsCode(contenu, (texte) =>
+    texte.replace(LIGNE_FORMULE, (tout, retrait: string, brut: string) => {
+      const tex = reparerConversion(brut);
+      if (tex.length < SEUIL_CALCUL_LONG) return tout;
+      const aligned = enAligned(tex, relationsNiveau0(tex));
+      if (aligned) return `${retrait}$$\n${aligned}\n${retrait}$$`;
+      return `${retrait}$$\n${retrait}${tex}\n${retrait}$$`;
+    }),
+  );
 }
 
 const LIGNE_FORMULE = /^([ \t]*)\$([^\$\n]+)\$$/gm;
-
-function decouperTexte(texte: string): string {
-  const codes: string[] = [];
-  let t = texte.replace(/(`+)[^`]*?\1/g, (code) => `\u0000${codes.push(code) - 1}\u0000`);
-  t = t.replace(LIGNE_FORMULE, (tout, retrait: string, brut: string) => {
-    const tex = reparerConversion(brut);
-    if (tex.length < SEUIL_CALCUL_LONG) return tout;
-    const ops = relationsNiveau0(tex);
-    const aligned = enAligned(tex, ops);
-    if (aligned) return `${retrait}$$\n${aligned}\n${retrait}$$`;
-    return `${retrait}$$\n${retrait}${tex}\n${retrait}$$`;
-  });
-  return t.replace(/\u0000(\d+)\u0000/g, (_, n: string) => codes[Number(n)]);
-}
-
-
-const classesDe = (noeud: Element): string[] =>
-  Array.isArray(noeud.properties.className) ? noeud.properties.className.map(String) : [];
 
 /**
  * Avant KaTeX :
@@ -637,14 +604,18 @@ function collerPonctuationMaths() {
 }
 
 /**
- * Dessine une copie dans le navigateur, à partir du Markdown.
- * Formules comprises. Ce n'est pas le HTML servi :
- * CopieViewer ne l'appelle que dans un effet, après le chargement.
+ * Dessine une copie à partir du Markdown, formules comprises, et relève ses
+ * titres ancrés pour le sommaire. CopieViewer ne l'appelle que dans un effet,
+ * après le chargement : ce n'est pas le HTML servi.
  *
  * `guide` : corrigé guidé, indications et solutions repliées (`alertesCorrige`).
  * Sans lui, les alertes `> [!…]` restent des encadrés visibles.
  */
-export function htmlCopie(contenu: string, options?: { guide?: boolean }): string {
+export function rendreCopie(
+  contenu: string,
+  options?: { guide?: boolean },
+): { html: string; sommaire: EntreeSommaire[] } {
+  const sommaire: EntreeSommaire[] = [];
   const fichier = unified()
     .use(remarkParse)
     .use(remarkMath)
@@ -652,11 +623,14 @@ export function htmlCopie(contenu: string, options?: { guide?: boolean }): strin
     .use(preparerFormules)
     .use(rehypeKatex, optionsKatex())
     .use(collerPonctuationMaths)
-    .use(preparerCopie)
+    .use(preparerCopie, { sommaire })
     .use(figuresCorrige)
     .use(alertesCorrige, { guide: options?.guide })
     .use(rehypeStringify)
     .processSync(decouperCalculsLongs(normaliserMaths(contenu)));
+  return { html: String(fichier), sommaire };
+}
 
-  return String(fichier);
+export function htmlCopie(contenu: string, options?: { guide?: boolean }): string {
+  return rendreCopie(contenu, options).html;
 }

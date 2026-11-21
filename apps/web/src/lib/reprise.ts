@@ -45,9 +45,9 @@ function preparer(init: InitInterne | undefined, essai: number, delaiMs: number 
   }
   const entetes = new Headers(base.headers);
   entetes.set("x-bellecopie-tentative", String(essai + 1));
-  const { next: _omis, ...reste } = base;
-  void _omis;
-  return { ...reste, headers: entetes, cache: "no-store", signal };
+  // La reprise garde l'option de cache de l'appel : un `no-store` imposé rendrait
+  // dynamique une page prérendue (build sans API, page régénérée par ISR).
+  return { ...base, headers: entetes, signal };
 }
 
 export async function fetchAvecReprise(

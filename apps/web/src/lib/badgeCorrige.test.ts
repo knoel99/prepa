@@ -7,6 +7,7 @@ const IA: ProvenanceCorrige = {
   avec_rapport_jury: true,
   provider: "opus",
   model: "claude-opus-4-8",
+  nature: "copie",
 };
 
 describe("badge rédigé par IA", () => {

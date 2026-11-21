@@ -41,12 +41,16 @@ const FICHE_COMMERCE_PY =
   "from catalog.models import ExamContext; " +
   `ExamContext.objects.get_or_create(slug='${SLUG_COMMERCE}', ` +
   "defaults=dict(concours='BCE', filiere='ECG', matiere='Vérification', annee=2025))";
-// Fiche à copie seule (ancienne copie IA d'un corrigé, sans corrigé publié), posée par `fiche`.
+// Fiche à copie seule (ancienne copie IA d'un corrigé, sans corrigé publié), posée par `fiche`
+// sous la forme de la prod : une ligne en base et sa variante enregistrée dans le store
+// (`cles_copies`, fichier sous `<dépôt>/data/copies/…`).
 const SLUG_COPIE = "x-ens_pc_verification-copie_2025";
+const CLE_COPIE = "copies/x-ens/pc/verification-copie/2025/opus.md";
+const FICHIER_COPIE = join(racine, "data", CLE_COPIE);
 const FICHE_COPIE_PY =
   "from catalog.models import ExamContext, GeneratedCopy; " +
-  `ep, _ = ExamContext.objects.get_or_create(slug='${SLUG_COPIE}', ` +
-  "defaults=dict(concours='X-ENS', filiere='PC', matiere='Vérification', annee=2025)); " +
+  `ep, _ = ExamContext.objects.update_or_create(slug='${SLUG_COPIE}', ` +
+  `defaults=dict(concours='X-ENS', filiere='PC', matiere='Vérification', annee=2025, cles_copies=['${CLE_COPIE}'])); ` +
   "GeneratedCopy.objects.get_or_create(epreuve=ep, provider='opus', nature='copie', " +
   "defaults=dict(model='claude-opus-4-8', avec_rapport_jury=True, contenu='## Question 1\\n\\nRéponse.'))";
 // Lien de don de l'instance (`VERIFY_LIEN_DON` au lancement), absent par défaut comme en prod.
@@ -127,6 +131,20 @@ async function parcoursFiche(navigateur) {
   const html = await reponse.text();
   verifier("fiche", "sans JS, Signaler une erreur est dans le HTML", await sansJs.locator(`a[href="${hrefErreur(SLUG, "Corrigé guidé")}"]`).count() === 1);
   verifier("fiche", "le HTML serveur n'embarque pas le rendu KaTeX", !html.includes('class="katex"'));
+  // KaTeX, unified et htmlCopie ne partent qu'avec l'import différé de CopieViewer :
+  // aucun script listé par le HTML de la fiche ne les contient (même sur l'onglet Sujet).
+  const scripts = async (chemin) => {
+    const page = await (await ctx.request.get(`${WEB}${chemin}`)).text();
+    const srcs = [...page.matchAll(/<script[^>]+src="([^"]+)"/g)].map((m) => m[1]);
+    const lourds = [];
+    for (const src of srcs) {
+      if (/KaTeX parse error/.test(await (await ctx.request.get(new URL(src, WEB).href)).text())) lourds.push(src);
+    }
+    return { srcs, lourds };
+  };
+  const initiaux = await scripts(`/epreuves/${SLUG}?doc=sujet`);
+  verifier("fiche", "KaTeX n'est dans aucun script initial de la fiche",
+    initiaux.srcs.length > 0 && initiaux.lourds.length === 0, `${initiaux.srcs.length} scripts ; avec KaTeX : ${initiaux.lourds.join(" ") || "aucun"}`);
 
   // Fiche sans corrigé ni copie : formulaire corrige.yml (réservation), rien à signaler.
   const liste = await lireApi("/api/catalog/epreuves/");
@@ -141,9 +159,11 @@ async function parcoursFiche(navigateur) {
     verifier("fiche", "une fiche sans corrigé ni copie existe dans la base", false);
   }
 
-  // Fiche à copie seule (posée par `fiche`) : on peut signaler une erreur (document « Autre »)
-  // et proposer un corrigé.
+  // Fiche à copie seule (posée par `fiche`) : sa variante s'affiche, on peut signaler une erreur
+  // (document « Autre ») et proposer un corrigé.
   await sansJs.goto(`${WEB}/epreuves/${SLUG_COPIE}`);
+  verifier("fiche", "copie seule : la variante enregistrée s'affiche (source Markdown dans le HTML)",
+    (await sansJs.locator("#corps-markdown").count()) === 1);
   const ongletsCopie = await sansJs.getByRole("tab").allInnerTexts();
   verifier("fiche", "copie seule : onglet Corrigé IA et badge « Rédigé par IA »",
     ongletsCopie.includes("Corrigé IA") && (await sansJs.locator('[data-badge="redige-ia"]').count()) === 1, ongletsCopie.join(" | "));
@@ -220,6 +240,34 @@ const parcours = {
     await avecJs.screenshot({ path: join(preuves, "catalogue-avec-js.png"), fullPage: true });
     await avecJs.close();
 
+    // La page défile dans le document : le retour arrière retrouve la position.
+    const retour = await navigateur.newPage({ viewport: { width: 1280, height: 700 } });
+    await retour.goto(`${WEB}/epreuves`, { waitUntil: "networkidle" });
+    // Familles dépliées une à une : la page dépasse alors largement 1 500 px.
+    const familles = retour.locator('button.catalogue__groupe-bouton[aria-expanded="false"]');
+    for (let reste = await familles.count(); reste > 0; reste -= 1) await familles.first().click();
+    const hauteur = await retour.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
+    const cibleDefilement = Math.min(1500, hauteur);
+    await retour.evaluate((y) => window.scrollTo(0, y), cibleDefilement);
+    await retour.waitForFunction((y) => Math.abs(window.scrollY - y) < 2, cibleDefilement);
+    const bandeau = await retour.locator("header.entete").boundingBox();
+    verifier("catalogue", "le bandeau reste visible en haut pendant le défilement (sticky)", bandeau?.y === 0, `y=${bandeau?.y}`);
+    // Une fiche déjà à l'écran, pour que le clic ne fasse pas défiler la page.
+    const fiche = await retour.evaluateHandle(() =>
+      [...document.querySelectorAll('tr.catalogue__ligne a[href^="/epreuves/"]:not([href*="?"])')].find((a) => {
+        const r = a.getBoundingClientRect();
+        return r.width > 0 && r.top > 80 && r.bottom < window.innerHeight - 20;
+      }));
+    const avant = await retour.evaluate(() => window.scrollY);
+    await Promise.all([retour.waitForURL(/\/epreuves\/[^/?]+/), fiche.click()]);
+    await retour.goBack();
+    await retour.waitForURL((url) => url.pathname === "/epreuves");
+    await retour.waitForFunction((y) => Math.abs(window.scrollY - y) < 50, avant, { timeout: 5000 }).catch(() => {});
+    const apres = await retour.evaluate(() => window.scrollY);
+    verifier("catalogue", "retour arrière : la position de défilement est restaurée",
+      avant > 500 && Math.abs(apres - avant) < 50, `avant ${avant} px, après ${apres} px (page de ${hauteur} px)`);
+    await retour.close();
+
     const tel = await navigateur.newContext({ viewport: { width: 320, height: 750 }, colorScheme: "dark" });
     const mobile = await tel.newPage();
     await mobile.goto(`${WEB}/epreuves?annee=2026`, { waitUntil: "networkidle" });
@@ -227,16 +275,17 @@ const parcours = {
     const suivant = mobile.getByRole("link", { name: "Page suivante" });
     await mobile.screenshot({ path: join(preuves, "catalogue-liste-mobile.png") });
     await suivant.scrollIntoViewIfNeeded();
-    verifier("catalogue", "mobile : la liste défile avec la page", await tableau.evaluate((el) =>
+    verifier("catalogue", "mobile : la liste défile avec la page (le document)", await tableau.evaluate((el) =>
       el.scrollHeight <= el.clientHeight + 1 && el.scrollWidth <= el.clientWidth + 1 &&
-      el.scrollTop === 0 && el.closest("main").scrollTop > 0,
+      el.scrollTop === 0 && window.scrollY > 0,
     ));
 
     await mobile.getByRole("link", { name: "Galerie" }).click();
     const galerie = mobile.locator(".galerie-catalogue");
     await galerie.waitFor();
     verifier("catalogue", "mobile : deux colonnes en galerie", await galerie.evaluate((el) =>
-      getComputedStyle(el).gridTemplateColumns.split(" ").length === 2 && el.closest("main").scrollWidth === el.closest("main").clientWidth,
+      getComputedStyle(el).gridTemplateColumns.split(" ").length === 2 &&
+      document.documentElement.scrollWidth <= window.innerWidth,
     ));
     await mobile.screenshot({ path: join(preuves, "catalogue-galerie-mobile.png") });
     await suivant.click();
@@ -355,17 +404,29 @@ const parcours = {
   async fiche(navigateur) {
     // On ne retire que ce qu'on a posé : le fichier, puis les dossiers créés pour lui.
     const metaPosee = !existsSync(META_DEMO);
-    const crees = [join(META_DEMO, "../.."), join(META_DEMO, "..")].filter((d) => !existsSync(d));
+    const copiePosee = !existsSync(FICHIER_COPIE);
+    // Dossiers créés pour ces fichiers, du plus profond au plus haut (`data` existe déjà).
+    const parents = (fichier) => {
+      const liste = [];
+      for (let d = join(fichier, ".."); d !== join(racine, "data"); d = join(d, "..")) liste.push(d);
+      return liste;
+    };
+    const crees = [...parents(META_DEMO), ...parents(FICHIER_COPIE)].filter((d) => !existsSync(d));
     if (metaPosee) {
       mkdirSync(join(META_DEMO, ".."), { recursive: true });
       writeFileSync(META_DEMO, JSON.stringify({ historique: { dossier: DOSSIER_DEMO, date: "2026-11-21", modele: null } }));
+    }
+    if (copiePosee) {
+      mkdirSync(join(FICHIER_COPIE, ".."), { recursive: true });
+      writeFileSync(FICHIER_COPIE, "## Question 1\n\nRéponse de la copie de vérification.\n");
     }
     semer(FICHE_COPIE_PY);
     try {
       await parcoursFiche(navigateur);
     } finally {
       if (metaPosee) rmSync(META_DEMO, { force: true });
-      for (const dossier of crees.reverse()) rmSync(dossier, { recursive: true, force: true });
+      if (copiePosee) rmSync(FICHIER_COPIE, { force: true });
+      for (const dossier of crees) rmSync(dossier, { recursive: true, force: true });
     }
   },
 
@@ -394,11 +455,24 @@ const parcours = {
       ["/compte", "/contribuer"],
       ["/compte/connexion", "/contribuer"],
       ["/compte/depots/1", "/contribuer"],
+      ["/?q=maths&annee=2024", "/epreuves?q=maths&annee=2024"],
+      ["/?concours=X-ENS", "/epreuves?concours=X-ENS"],
     ]) {
       const r = await ctx.request.get(`${WEB}${depart}`, { maxRedirects: 0 });
-      const cible = new URL(r.headers().location ?? "", WEB).pathname;
+      const lieu = new URL(r.headers().location ?? "", WEB);
+      const cible = `${lieu.pathname}${lieu.search}`;
       verifier("redirections", `${depart} → ${arrivee} en 308`, r.status() === 308 && cible === arrivee, `${r.status()} ${cible}`);
     }
+    const accueil = await ctx.request.get(`${WEB}/?utm_source=x`, { maxRedirects: 0 });
+    verifier("redirections", "un accueil sans filtre reste sur place", accueil.status() === 200, String(accueil.status()));
+    // Plan du site : convention Next (`app/sitemap.ts`), une seule adresse, pages fixes et fiches.
+    const plan = await ctx.request.get(`${WEB}/sitemap.xml`);
+    const xml = await plan.text();
+    verifier("redirections", "/sitemap.xml : urlset avec l'accueil et des fiches",
+      plan.status() === 200 && /<urlset/.test(xml) && /<loc>https:\/\/[^<]+\/epreuves\/[^<]+<\/loc>/.test(xml) && !/sitemapindex/.test(xml),
+      `${plan.status()} ${(xml.match(/<loc>/g) ?? []).length} adresses`);
+    const robots = await (await ctx.request.get(`${WEB}/robots.txt`)).text();
+    verifier("redirections", "robots.txt annonce /sitemap.xml", /Sitemap: https:\/\/[^\s]+\/sitemap\.xml/.test(robots));
     await ctx.close();
   },
 
@@ -455,7 +529,7 @@ const parcours = {
       await logo.scrollIntoViewIfNeeded();
       await logo.evaluate((img) => img.decode());
     }
-    await page.locator("main").evaluate((el) => el.scrollTo(0, 0));
+    await page.evaluate(() => window.scrollTo(0, 0));
     const images = await page.locator("a.tuile img").evaluateAll((imgs) =>
       imgs.map((img) => ({ alt: img.alt, ok: img.complete && img.naturalWidth > 0, src: img.getAttribute("src") })),
     );
@@ -559,6 +633,9 @@ const parcours = {
         verifier("telephoneAccueil",
           DON ? "menu téléphone : Méthode, Contribuer et Soutenir (lien de don)" : "menu téléphone : Méthode et Contribuer, sans Connexion ni Soutenir (pas de don)",
           liens.join("|") === (DON ? "Méthode|Contribuer|Soutenir" : "Méthode|Contribuer"), liens.join(" | "));
+        verifier("telephoneAccueil", "un seul sélecteur de thème (pied de page), pas dans le menu",
+          (await menu.getByRole("group", { name: "Thème d'affichage" }).count()) === 0 &&
+          (await page.getByRole("group", { name: "Thème d'affichage" }).count()) === 1);
         await page.getByRole("button", { name: "Fermer le menu" }).first().click();
       }
       if (chemin === "/epreuves") {
@@ -569,34 +646,26 @@ const parcours = {
         await page.screenshot({ path: join(preuves, "telephone-panneau-filtres.png") });
         await panneau.getByRole("button", { name: "Fermer les filtres" }).click();
       }
-      const { large, vue } = await page.locator("main").evaluate((contenu) => ({
-        large: contenu.scrollWidth,
-        vue: contenu.clientWidth,
+      const { large, vue } = await page.evaluate(() => ({
+        large: document.documentElement.scrollWidth,
+        vue: window.innerWidth,
       }));
       verifier("telephoneAccueil", `${chemin} : aucun défilement horizontal à 320 px`, large <= vue, `${large} px pour ${vue}`);
       await page.screenshot({ path: join(preuves, capture), fullPage: true });
     }
+    // La page défile dans le document ; le bandeau reste collé en haut (plus de masquage).
     await page.goto(`${WEB}/methode`, { waitUntil: "networkidle" });
-    const main = page.locator("main");
-    await main.evaluate((el) => el.scrollTo(0, 400));
-    await page.waitForFunction(() => document.querySelector("header.entete").getBoundingClientRect().bottom <= 1);
-    verifier("telephoneAccueil", "le bandeau se masque en descendant, le contenu occupe toute la hauteur",
-      (await main.boundingBox())?.y === 0 && (await main.boundingBox())?.height === 800);
-    await main.evaluate((el) => el.scrollBy(0, -80));
-    await page.waitForFunction(() => document.querySelector("header.entete").getBoundingClientRect().top >= -1);
-    verifier("telephoneAccueil", "le bandeau revient en remontant sans retourner en haut",
-      await main.evaluate((el) => el.scrollTop > 100));
+    await page.evaluate(() => window.scrollTo(0, 400));
+    await page.waitForFunction(() => window.scrollY >= 399);
+    const haut = await page.evaluate(() => document.querySelector("header.entete").getBoundingClientRect().top);
+    verifier("telephoneAccueil", "la page défile dans le document, le bandeau reste collé en haut", haut === 0, `top=${haut}`);
     await ctx.close();
   },
 
-  // Thème : Sombre forcé (cookie) et préférence système sombre donnent les mêmes couleurs,
-  // et `theme-color` suit le fond affiché.
+  // Thème : Sombre forcé (choix du pied de page, gardé dans localStorage) et préférence
+  // système sombre donnent les mêmes couleurs, et `theme-color` suit le fond affiché.
   async theme(navigateur) {
-    const lire = async (colorScheme, choix) => {
-      const ctx = await navigateur.newContext({ colorScheme });
-      if (choix) await ctx.addCookies([{ name: "theme", value: choix, url: WEB }]);
-      const page = await ctx.newPage();
-      await page.goto(`${WEB}/methode`, { waitUntil: "networkidle" });
+    const lire = async (page) => {
       // Jetons déclarés par le bloc du choix forcé, lus calculés sur <html>.
       const jetons = await page.evaluate(() => {
         const noms = new Set();
@@ -614,20 +683,44 @@ const parcours = {
       });
       const attribut = await page.locator("html").getAttribute("data-theme");
       const couleurs = await page.locator('meta[name="theme-color"]').evaluateAll((metas) => metas.map((m) => m.content));
-      await ctx.close();
       return { jetons, attribut, couleurs };
     };
-    const systeme = await lire("dark", null);
-    const force = await lire("light", "sombre");
-    const clair = await lire("light", null);
+    const ouvrir = async (colorScheme) => {
+      const ctx = await navigateur.newContext({ colorScheme });
+      const page = await ctx.newPage();
+      await page.goto(`${WEB}/methode`, { waitUntil: "networkidle" });
+      return { ctx, page };
+    };
+    const sys = await ouvrir("dark");
+    const systeme = await lire(sys.page);
+    await sys.ctx.close();
+    const cl = await ouvrir("light");
+    const clair = await lire(cl.page);
+    await cl.ctx.close();
+
+    // Le visiteur choisit Sombre dans le pied de page, puis recharge : le script d'en-tête
+    // repose le thème avant la peinture, sans cookie.
+    const { ctx, page } = await ouvrir("light");
+    const groupe = page.locator("footer").getByRole("group", { name: "Thème d'affichage" });
+    await groupe.getByRole("button", { name: "Sombre" }).click();
+    await page.waitForFunction(() => document.documentElement.dataset.theme === "dark");
+    await page.reload({ waitUntil: "networkidle" });
+    const force = await lire(page);
+    const presse = await groupe.getByRole("button", { name: "Sombre" }).getAttribute("aria-pressed");
+    const cookies = await ctx.cookies();
+    await ctx.close();
+
     const fond = force.jetons["--color-fond"] ?? "";
-    verifier("theme", "Système : pas de data-theme ; Sombre forcé : data-theme=dark", systeme.attribut === null && force.attribut === "dark");
+    verifier("theme", "Système : pas de data-theme ; Sombre choisi puis rechargé : data-theme=dark, bouton pressé",
+      systeme.attribut === null && force.attribut === "dark" && presse === "true", `${systeme.attribut} / ${force.attribut} / ${presse}`);
     verifier("theme", "Sombre forcé = préférence système sombre, jeton par jeton",
       Object.keys(force.jetons).length > 20 && JSON.stringify(systeme.jetons) === JSON.stringify(force.jetons),
       `${Object.keys(force.jetons).length} jetons`);
     verifier("theme", "le fond sombre diffère du fond clair", Boolean(fond) && fond !== clair.jetons["--color-fond"], `${fond} / ${clair.jetons["--color-fond"]}`);
+    // Les méta sont celles du layout (une par `media`) : un choix forcé leur donne la même couleur.
     verifier("theme", "theme-color du choix Sombre = fond sombre affiché",
-      force.couleurs.length === 1 && force.couleurs[0].toLowerCase() === fond.toLowerCase(), JSON.stringify(force.couleurs));
+      force.couleurs.length > 0 && force.couleurs.every((c) => c.toLowerCase() === fond.toLowerCase()), JSON.stringify(force.couleurs));
+    verifier("theme", "le site ne pose aucun cookie", cookies.length === 0, cookies.map((c) => c.name).join(" "));
   },
 };
 

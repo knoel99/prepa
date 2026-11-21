@@ -14,8 +14,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { EpreuveTabs } from "@/components/EpreuveTabs";
 import { VoisinesEpreuve } from "@/components/VoisinesEpreuve";
 import type { VueDocument } from "@/components/DocumentPanneau";
-import { adresseDuDocument, ongletDisponible, type StockDocuments } from "@/lib/onglets";
-import type { EpreuveDetail } from "@/lib/types";
+import { adresseDuDocument, ongletDisponible } from "@/lib/onglets";
 import {
   descriptionEpreuve,
   donneesFilAriane,
@@ -31,32 +30,6 @@ type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
-function stockDe(ep: EpreuveDetail): StockDocuments {
-  return {
-    sujetMarkdown: ep.has_sujet_markdown,
-    rapportMarkdown: ep.has_rapport_markdown,
-    sujetPdf: ep.has_sujet_pdf,
-    rapportPdf: ep.has_rapport_pdf,
-    copieMarkdown: ep.has_copie_markdown,
-    copiePdf: ep.has_copie_pdf,
-    corrigeBrutPdf: Boolean(ep.has_corrige_brut_pdf),
-    corrigeBrutTex: Boolean(ep.has_corrige_brut_tex),
-    corrigeGuidePdf: Boolean(ep.has_corrige_guide_pdf),
-    corrigeGuideTex: Boolean(ep.has_corrige_guide_tex),
-    sujetTex: Boolean(ep.has_sujet_tex),
-  };
-}
-
-function dispoDe(ep: EpreuveDetail) {
-  return ongletDisponible(
-    ep.sujet_url,
-    ep.rapport_url,
-    ep.copies,
-    stockDe(ep),
-    ep.copies_commentees,
-  );
-}
-
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { slug } = await params;
   const sp = await searchParams;
@@ -71,7 +44,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
         noindex: true,
       });
     }
-    const ref = referencementEpreuve(ep.slug, premierParam(sp.doc), dispoDe(ep));
+    const ref = referencementEpreuve(ep.slug, premierParam(sp.doc), ongletDisponible(ep));
     return metaPage({
       titre: titreEpreuve(ep),
       description: descriptionEpreuve(ep),
@@ -88,9 +61,7 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
   const { slug } = await params;
   const sp = await searchParams;
   const doc = premierParam(sp.doc);
-  const vueDemande = sp.vue;
-  const vueBrute = Array.isArray(vueDemande) ? vueDemande[0] : vueDemande;
-  const vue: VueDocument = vueBrute === "source" ? "source" : "lecture";
+  const vue: VueDocument = premierParam(sp.vue) === "source" ? "source" : "lecture";
   let ep;
   try {
     ep = await detailEpreuve(slug);
@@ -102,11 +73,11 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
   const alias = hrefAliasEpreuve(slug, ep.slug, sp);
   if (alias) permanentRedirect(alias);
 
-  const dispo = dispoDe(ep);
+  const dispo = ongletDisponible(ep);
   const ref = referencementEpreuve(ep.slug, doc, dispo);
   // L'onglet Prompt n'existe que pour une fiche qui a un sujet.
   const ongletPrompt = doc === DOC_PROMPT && dispo.sujet;
-  const demandeCorrige = premierParam(sp.corrige) ?? premierParam(sp.variante);
+  const demandeCorrige = premierParam(sp.corrige);
   const adresse = ongletPrompt ? null : adresseDuDocument(ep, ref.actif, premierParam(sp.mode), demandeCorrige);
   const [corps, donneesPrompt, voisines] = await Promise.all([
     adresse ? lireTexte(ep.slug, adresse) : null,
@@ -127,7 +98,7 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
         {avecMarge ? <div id="fiche-marge" className="fiche__marge" /> : null}
         <div className="min-w-0">
           {!ref.noindex && !ongletPrompt && (
-            <JsonLd data={donneesFilAriane(`${ep.matiere} ${ep.annee}`, ref.canonical)} />
+            <JsonLd data={donneesFilAriane(`${libelleMatiere(ep.matiere)} ${ep.annee}`, ref.canonical)} />
           )}
           <nav aria-label="Fil d'Ariane">
             <ol className="fil-ariane">
@@ -149,21 +120,7 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
             </p>
           </header>
           <EpreuveTabs
-            slug={ep.slug}
-            identite={{
-              concours: ep.concours,
-              filiere: ep.filiere,
-              matiere: ep.matiere,
-              annee: ep.annee,
-            }}
-            sujetUrl={ep.sujet_url}
-            rapportUrl={ep.rapport_url}
-            historique={ep.historique_corrige}
-            cleSujetPdf={ep.cle_sujet_pdf}
-            cleRapportPdf={ep.cle_rapport_pdf}
-            copies={ep.copies}
-            copiesCommentees={ep.copies_commentees}
-            stock={stockDe(ep)}
+            ep={ep}
             corps={corps}
             actif={ref.actif}
             vue={vue}

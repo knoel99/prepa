@@ -3,7 +3,12 @@ import type { NextConfig } from "next";
 import { entetesSecurite } from "./src/lib/entetesSecurite.ts";
 import { CSP_FIGURE } from "./src/lib/figures.ts";
 import { redirectionsDomaine } from "./src/lib/marque.ts";
-import { redirectionsRetraits, redirectionsSlugs } from "./src/lib/redirections.ts";
+import { redirectionsAncienAccueil, redirectionsRetraits, redirectionsSlugs } from "./src/lib/redirections.ts";
+
+/** Figures SVG des corrigés et logos des banques : même CSP sans script, si on ouvre le fichier. */
+const ENTETES_SANS_SCRIPT = entetesSecurite()
+  .filter((entete) => entete.key !== "Content-Security-Policy")
+  .concat([{ key: "Content-Security-Policy", value: CSP_FIGURE }]);
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -18,30 +23,23 @@ const nextConfig: NextConfig = {
   skipTrailingSlashRedirect: true,
   // Anciens domaines → domaine canonique, en 301 (chemin et query conservés).
   // Exclus : /api (relais du catalogue), /healthz, /_next.
-  // Puis les pages retirées (abonnement, entraînement, CGV, dépôts) et les fiches
-  // renommées (HEC → BCE), en 308.
+  // Puis l'ancien catalogue de l'accueil, les pages retirées et les fiches renommées
+  // (HEC → BCE), en 308.
   async redirects() {
-    return [...redirectionsDomaine(), ...redirectionsRetraits(), ...redirectionsSlugs()];
+    return [
+      ...redirectionsDomaine(),
+      ...redirectionsAncienAccueil(),
+      ...redirectionsRetraits(),
+      ...redirectionsSlugs(),
+    ];
   },
   async headers() {
     return [
-      // Tout sauf les figures SVG des corrigés : leur CSP est plus stricte, et Next
-      // ne laisse pas une route remplacer un en-tête posé ici.
+      // Next ne laisse pas une route remplacer un en-tête posé ici : les figures
+      // et les logos sont exclus de la règle générale.
       { source: "/((?!figures/corriges/|logos/).*)", headers: entetesSecurite() },
-      {
-        source: "/figures/corriges/:path*",
-        headers: entetesSecurite()
-          .filter((entete) => !entete.key.startsWith("Content-Security-Policy"))
-          .concat([{ key: "Content-Security-Policy", value: CSP_FIGURE }]),
-      },
-      // Logos des banques (`lib/logos.ts`) : fichiers téléchargés, servis en <img>.
-      // Même CSP sans script que les figures si on ouvre un SVG directement.
-      {
-        source: "/logos/:path*",
-        headers: entetesSecurite()
-          .filter((entete) => !entete.key.startsWith("Content-Security-Policy"))
-          .concat([{ key: "Content-Security-Policy", value: CSP_FIGURE }]),
-      },
+      { source: "/figures/corriges/:path*", headers: ENTETES_SANS_SCRIPT },
+      { source: "/logos/:path*", headers: ENTETES_SANS_SCRIPT },
     ];
   },
 };

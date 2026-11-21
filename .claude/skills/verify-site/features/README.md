@@ -6,7 +6,7 @@
 | Familles de concours, année par défaut | [familles.md](familles.md) | `familles` |
 | Fiche d'épreuve à onglets | [fiche.md](fiche.md) | `fiche` |
 | Figures SVG des corrigés | [figures.md](figures.md) | `figures` |
-| Redirections des pages retirées | [redirections.md](redirections.md) | `redirections` |
+| Redirections des pages retirées, plan du site | [redirections.md](redirections.md) | `redirections` |
 | Lecture au téléphone | [telephone.md](telephone.md) | `telephone` |
 | Accueil par concours, badges de banque, Soutenir | [accueil.md](accueil.md) | `accueil`, `telephoneAccueil` |
 | Thème clair/sombre | [theme.md](theme.md) | `theme` |

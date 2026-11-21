@@ -487,36 +487,6 @@ export function hrefFiltres(etat: EtatFiltres): string {
   return serie ? `${CHEMIN_CATALOGUE}?${serie}` : CHEMIN_CATALOGUE;
 }
 
-const CLES_ANCIEN_ACCUEIL = [
-  "famille",
-  "concours",
-  "filiere",
-  "matiere",
-  "annee",
-  "q",
-  "corrige",
-  "page",
-] as const;
-
-/**
- * Ancienne adresse du catalogue (`/?q=…`). `null` si l'accueil n'a rien à
- * transférer : les autres paramètres (campagne, etc.) restent sur `/`.
- */
-export function cibleAncienCatalogue(
-  sp: Record<string, string | string[] | undefined>,
-): string | null {
-  const params = new URLSearchParams();
-  for (const cle of CLES_ANCIEN_ACCUEIL) {
-    const brut = sp[cle];
-    if (brut === undefined) continue;
-    for (const valeur of Array.isArray(brut) ? brut : [brut]) {
-      if (valeur !== "") params.append(cle, valeur);
-    }
-  }
-  const serie = params.toString();
-  return serie ? `${CHEMIN_CATALOGUE}?${serie}` : null;
-}
-
 export function parametresCatalogue(etat: EtatFiltres, page: number): URLSearchParams | null {
   if (etat.annees.length > 0 && etat.annees.every((annee) => !anneeValide(annee))) return null;
   const concours = concoursEffectifs(etat);
@@ -543,10 +513,4 @@ export function hrefPage(etat: EtatFiltres, page: number): string {
   const base = hrefFiltres(etat);
   if (page <= 1) return base;
   return `${base}${base.includes("?") ? "&" : "?"}page=${page}`;
-}
-
-export function idsPlans(count: number, taille: number): { id: number }[] {
-  if (taille < 1 || count <= 0) return [];
-  const pages = Math.ceil(count / taille);
-  return Array.from({ length: pages }, (_, id) => ({ id }));
 }

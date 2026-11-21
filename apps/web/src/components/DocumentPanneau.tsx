@@ -7,7 +7,6 @@ import type { HistoriqueCorrige } from "@/lib/types";
 import { CopieViewer } from "./CopieViewer";
 import { CopierBouton } from "./CopierBouton";
 import { MenuOutils } from "./MenuOutils";
-import { OptionsAffichage } from "./OptionsAffichage";
 
 export type VueDocument = "lecture" | "source";
 
@@ -47,7 +46,26 @@ function Entete({ entete }: { entete: EnteteCorrige }) {
   );
 }
 
-export function DocumentPanneau({
+/** PDF et source LaTeX, en boutons compacts ; le libellé long reste le nom accessible. */
+function LiensFichiers({ pdf, latex }: { pdf: LienPdf | null; latex: LienPdf | null }) {
+  if (!pdf && !latex) return null;
+  return (
+    <div className="barre-document__actions" role="group" aria-label="Fichiers">
+      {pdf ? (
+        <a href={pdf.href} className="bouton" target="_blank" rel="noopener noreferrer" aria-label={pdf.label}>
+          PDF
+        </a>
+      ) : null}
+      {latex ? (
+        <a href={latex.href} className="bouton" target="_blank" rel="noopener noreferrer" aria-label={latex.label}>
+          Source LaTeX
+        </a>
+      ) : null}
+    </div>
+  );
+}
+
+function DocumentPanneau({
   contenu,
   baseHref,
   vue,
@@ -74,7 +92,6 @@ export function DocumentPanneau({
     <Link
       href={v === "source" ? `${baseHref}&vue=source` : baseHref}
       aria-current={vue === v ? "page" : undefined}
-      aria-pressed={vue === v}
       className="selecteur__option"
     >
       {label}
@@ -87,10 +104,8 @@ export function DocumentPanneau({
         {lien("lecture", "Lecture")}
         {lien("source", "Markdown")}
       </div>
-      <div className="barre-document__actions">
-        <OptionsAffichage corps={null} pdf={pdf} latex={latex} />
-        <CopierBouton texte={contenu} />
-      </div>
+      <LiensFichiers pdf={pdf} latex={latex} />
+      <CopierBouton texte={contenu} />
     </>
   );
 
@@ -140,7 +155,7 @@ export function DocumentOuPdf({
   return (
     <div className={entete ? "document-corrige" : undefined}>
       {entete ? <Entete entete={entete} /> : null}
-      <OptionsAffichage corps={null} pdf={pdf} latex={latex} />
+      <LiensFichiers pdf={pdf} latex={latex} />
     </div>
   );
 }

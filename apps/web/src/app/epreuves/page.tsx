@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { lireFacettes, lirePageCatalogue } from "@/lib/api";
-import { TITRE_ACCUEIL_VISIBLE } from "@/lib/arbitrages";
 import {
   estCatalogueEntier,
   etatDesFiltres,
@@ -90,21 +89,16 @@ export default async function Catalogue({
   const epreuves = vue.fenetre?.results ?? [];
   const count = vue.fenetre?.count ?? 0;
   const galerie = etat.affichage === "galerie";
-  const baseVide =
-    vue.facettes.annees.length === 0 && vue.facettes.concours.length === 0 && !vue.facettes.avecCorrige;
+  // API muette ou base vide : un message public, sans consigne de développement.
+  const indisponible =
+    vue.horsLigne ||
+    (vue.facettes.annees.length === 0 && vue.facettes.concours.length === 0 && !vue.facettes.avecCorrige);
 
   return (
     <div className="cadre page-catalogue">
-      <h1 className={TITRE_ACCUEIL_VISIBLE ? "titre-page" : "sr-only"}>{TITRE_CATALOGUE}</h1>
-      {vue.horsLigne ? (
-        <p className="texte-aide m-0">
-          Le catalogue n&apos;a pas répondu. Lancez <code>make dev</code> (API sur le port 8000),
-          puis rechargez.
-        </p>
-      ) : baseVide ? (
-        <p className="texte-aide m-0">
-          Aucune épreuve en base. <code>make dev</code> sème la démo et le catalogue Maths A.
-        </p>
+      <h1 className="titre-page">{TITRE_CATALOGUE}</h1>
+      {indisponible ? (
+        <p className="texte-aide m-0">Le catalogue est momentanément indisponible. Réessayez dans un instant.</p>
       ) : (
         <>
           <FiltresCatalogue options={options} familles={familles} etat={etat} nombre={count} page={page} />

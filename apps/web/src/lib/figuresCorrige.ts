@@ -69,7 +69,7 @@ export function figure(p: Element, img: Element): Element | null {
     children: [texte("Ouvrir en grand")],
   };
   const legende: ElementContent[] = alt
-    ? [{ type: "element", tagName: "span", properties: { className: ["figure-corrige__texte"] }, children: [texte(alt)] }, texte(" "), lien]
+    ? [texte(alt), texte(" "), lien]
     : [lien];
   return {
     type: "element",

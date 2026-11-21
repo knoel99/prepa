@@ -1,11 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRetourCopie } from "./useRetourCopie";
 
 /**
- * Copie un texte (la source Markdown/LaTeX d'un document) dans le presse-papiers,
- * avec retour visuel : vert si copié, rouge si refus du navigateur. Pensé pour
- * « coller dans un chatbot tiers » : un clic, tout le document, aucune sélection.
+ * Copie un texte (la source Markdown/LaTeX d'un document) dans le presse-papiers.
+ * Pensé pour « coller dans un chatbot tiers » : un clic, tout le document, aucune sélection.
  */
 export function CopierBouton({
   texte,
@@ -17,34 +16,9 @@ export function CopierBouton({
   /** Ce qui est copié, lu par les lecteurs d'écran après le libellé. */
   cible?: string;
 }) {
-  const [etat, setEtat] = useState<"repos" | "copie" | "erreur">("repos");
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => () => {
-    if (timer.current) clearTimeout(timer.current);
-  }, []);
-
-  async function copier() {
-    try {
-      await navigator.clipboard.writeText(texte);
-      setEtat("copie");
-    } catch {
-      setEtat("erreur");
-    }
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => setEtat("repos"), 2000);
-  }
-
-  const variante =
-    etat === "copie" ? " bouton--valide" : etat === "erreur" ? " bouton--erreur" : "";
-
+  const { etat, copier, classe } = useRetourCopie();
   return (
-    <button
-      type="button"
-      onClick={copier}
-      className={`bouton${variante}`}
-      aria-live="polite"
-    >
+    <button type="button" onClick={() => copier(texte)} className={classe} aria-live="polite">
       {etat === "copie" ? (
         "Copié ✓"
       ) : etat === "erreur" ? (

@@ -31,6 +31,20 @@ describe("reprise des appels API", () => {
     assert.deepEqual(vus, ["no-store|", "no-store|2"]);
   });
 
+  it("garde l'option de cache de l'appel en reprise (page prérendue reste statique)", async () => {
+    const vus: unknown[] = [];
+    const fetchImpl = async (_url: string, init?: { cache?: RequestCache; next?: { revalidate?: number | false } }) => {
+      vus.push([init?.cache ?? null, init?.next?.revalidate ?? null]);
+      if (vus.length === 1) throw new TypeError("fetch failed");
+      return new Response("ok", { status: 200 });
+    };
+    await fetchAvecReprise("http://api.test/catalog/", { next: { revalidate: 60 } }, { attendre, fetchImpl });
+    assert.deepEqual(vus, [
+      [null, 60],
+      [null, 60],
+    ]);
+  });
+
   it("ne reprend pas un 401", async () => {
     let appels = 0;
     const fetchImpl = async () => {

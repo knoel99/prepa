@@ -4,22 +4,22 @@ Trois choix : **Système** (défaut, suit `prefers-color-scheme`), **Clair**, **
 
 ## Fonctionnement
 
-- Sélecteur : `components/SelecteurTheme.tsx`, groupe nommé « Thème d'affichage » de trois
-  boutons `aria-pressed` (clavier : Tab + Entrée/Espace). Icônes seules (libellés lus par les
-  lecteurs d'écran) dans la barre dès 900 px ; avec libellés dans le menu en dessous.
-- Mémoire : cookie `theme` = `systeme | clair | sombre` (un an, `SameSite=Lax`, `Secure` en
-  HTTPS, non HttpOnly : c'est le navigateur qui l'écrit). Toute autre valeur vaut `systeme`
-  (`lib/theme.ts`, testé dans `lib/theme.test.ts`).
-- Premier rendu : le layout racine lit le cookie (`cookies()`) et pose `data-theme="light"` ou
-  `"dark"` sur `<html>` ; en mode Système, aucun attribut, et le bloc
-  `@media (prefers-color-scheme: dark)` de `globals.css` s'applique. **Aucun script inline** :
-  pas de flash, rien à ajouter à la CSP. Le layout lisait déjà la session (barre), toutes les
-  routes étaient déjà dynamiques : le mode de rendu ne change pas.
-- `generateViewport` pose `theme-color` (une couleur forcée, ou deux avec `media` en mode
-  Système) et la méta `color-scheme` ; la CSS pose `color-scheme` sur `<html>` (contrôles natifs,
-  barres de défilement). Au clic, le sélecteur met ces méta à jour sans recharger.
+- Sélecteur : `components/SelecteurTheme.tsx`, un seul, dans le pied de page : groupe nommé
+  « Thème d'affichage » de trois boutons `aria-pressed` (clavier : Tab + Entrée/Espace), en
+  icônes (libellés lus par les lecteurs d'écran).
+- Mémoire : `localStorage`, clé `theme` = `systeme | clair | sombre`. Toute autre valeur vaut
+  `systeme` (`lib/theme.ts`, testé dans `lib/theme.test.ts`). Rien ne part au serveur : le site
+  ne pose aucun cookie, et les pages sans paramètres restent statiques (ISR).
+- Premier rendu : un script inline du `<head>` (`SCRIPT_THEME`, guide Next « Preventing flash
+  before hydration ») lit le choix et pose `data-theme="light"` ou `"dark"` sur `<html>` avant la
+  première peinture ; en mode Système, aucun attribut, et le bloc
+  `@media (prefers-color-scheme: dark)` de `globals.css` s'applique.
+- Le layout pose `theme-color` (deux couleurs avec `media`) et la méta `color-scheme` du mode
+  Système ; la CSS pose `color-scheme` sur `<html>` (contrôles natifs, barres de défilement). Le
+  sélecteur ajuste ces méta au chargement et au clic, sans recharger.
 - Jetons : toutes les couleurs passent par `globals.css`. Le bloc sombre est écrit deux fois
-  (choix forcé, préférence système) ; un test garde les deux identiques. Nouveaux jetons :
+  (choix forcé, préférence système) ; le parcours `theme` de verify-site vérifie qu'ils donnent
+  les mêmes couleurs. Nouveaux jetons :
   `--color-sur-encre`, `--color-encre-survol`, `--color-sur-accent`, `--color-voile`,
   `--shadow-barre-basse` (remplacent les `#fff`, `#262626` et `rgba(...)` en dur).
 - Exceptions voulues : les **figures des corrigés** restent sur carte blanche (SVG dessinés
@@ -78,6 +78,6 @@ Non-régression du thème clair : comparaison pixel à pixel avec `master` (mêm
 tailles). Au téléphone, les 6 captures sont identiques ; au bureau, la seule zone qui diffère est
 le sélecteur ajouté dans la barre (x 879–973, y 11–45). Les captures `master` ne sont pas versionnées.
 
-Vérifié aussi dans Chromium : sélection au clavier (Tab + Entrée) → `aria-pressed`, `data-theme`
-et cookie posés ; après rechargement, le serveur rend directement `data-theme="dark"` ; retour à
-Système → attribut retiré, cookie `systeme`.
+Vérifié aussi dans Chromium (parcours `theme` de verify-site) : un clic sur Sombre pose
+`aria-pressed` et `data-theme` ; après rechargement, le script d'en-tête rend directement
+`data-theme="dark"`, sans cookie.

@@ -3,16 +3,16 @@ import { test } from "node:test";
 
 import {
   attributTheme,
-  choixDepuisCookies,
-  cookieTheme,
+  CHOIX_THEME,
   COULEUR_FOND_CLAIR,
   COULEUR_FOND_SOMBRE,
   couleursTheme,
   lireChoixTheme,
   schemaCouleurs,
+  SCRIPT_THEME,
 } from "./theme.ts";
 
-test("sans cookie, le choix initial est Système", () => {
+test("sans choix mémorisé, le thème est Système", () => {
   assert.equal(lireChoixTheme(undefined), "systeme");
   assert.equal(lireChoixTheme(null), "systeme");
   assert.equal(lireChoixTheme(""), "systeme");
@@ -50,19 +50,20 @@ test("theme-color : une couleur forcée, deux avec media en mode Système", () =
   assert.ok(systeme.every((c) => c.media?.startsWith("(prefers-color-scheme")));
 });
 
-test("le cookie écrit est relu à l'identique", () => {
-  for (const choix of ["systeme", "clair", "sombre"] as const) {
-    const ligne = cookieTheme(choix, true);
-    assert.match(ligne, /Path=\/; Max-Age=\d+; SameSite=Lax; Secure$/);
-    const paire = ligne.split(";")[0];
-    assert.equal(choixDepuisCookies(`a=1; ${paire}; b=2`), choix);
+test("le script d'en-tête pose le même data-theme que le sélecteur, et rien sinon", () => {
+  for (const choix of CHOIX_THEME) {
+    const racine = { dataset: {} as Record<string, string> };
+    const localStorage = { getItem: () => choix };
+    new Function("document", "localStorage", SCRIPT_THEME)({ documentElement: racine }, localStorage);
+    assert.equal(racine.dataset.theme, attributTheme(choix), choix);
   }
-  assert.doesNotMatch(cookieTheme("clair", false), /Secure/);
-});
-
-test("lecture d'un en-tête Cookie : absent, autre nom, préfixe proche", () => {
-  assert.equal(choixDepuisCookies(undefined), "systeme");
-  assert.equal(choixDepuisCookies("bellecopie_session=abc"), "systeme");
-  assert.equal(choixDepuisCookies("themes=sombre; montheme=clair"), "systeme");
-  assert.equal(choixDepuisCookies("theme=sombre"), "sombre");
+  // Stockage inaccessible : pas d'erreur, pas d'attribut.
+  const racine = { dataset: {} as Record<string, string> };
+  const refuse = {
+    getItem: () => {
+      throw new Error("SecurityError");
+    },
+  };
+  new Function("document", "localStorage", SCRIPT_THEME)({ documentElement: racine }, refuse);
+  assert.equal(racine.dataset.theme, undefined);
 });

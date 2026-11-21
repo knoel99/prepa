@@ -2,6 +2,8 @@ import { toText } from "hast-util-to-text";
 import type { Element, ElementContent, Root, RootContent, Text } from "hast";
 import { SKIP, visit } from "unist-util-visit";
 
+import { CLASSE_REPLIABLE } from "./replis.ts";
+
 /**
  * Encadrés des corrigés (docs/CORRIGES.md) : alertes de style GitHub
  * `> [!INDICATION]`, `> [!METHODE]`, `> [!PIEGE]`, `> [!JURY]`.
@@ -29,9 +31,6 @@ export const TITRES_ALERTE: Record<TypeAlerte, string> = {
   piege: "Piège",
   jury: "Attentes du jury",
 };
-
-/** Classe posée sur tout ce qui se replie : le bouton « Tout déplier » la vise. */
-export const CLASSE_REPLIABLE = "repliable";
 
 const MARQUEUR = /^\s*\[!(INDICATION|METHODE|PIEGE|JURY)\][ \t]*(?:\r?\n)?/i;
 const TITRES = new Set(["h1", "h2", "h3", "h4", "h5", "h6"]);

@@ -21,7 +21,10 @@ export function lienDonValide(brut: string | undefined | null): string | null {
   return url.href;
 }
 
-/** Lecture à l'exécution (la page appelle `connection()` avant). */
+/**
+ * Lecture de la variable au rendu : à chaque requête sur `/soutenir` (qui appelle
+ * `connection()`), au build ou à la régénération pour le lien du pied de page.
+ */
 export function lienDon(): string | null {
   return lienDonValide(process.env.BELLECOPIE_LIEN_DON);
 }

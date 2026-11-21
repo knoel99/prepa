@@ -1,3 +1,6 @@
+// Lectures du catalogue par le serveur Next (composants serveur, sitemap, MCP).
+// Le navigateur ne passe pas par ici : il lit `/api/catalog` à travers `src/proxy.ts`
+// (`apiFiltres.ts`).
 import { cache } from "react";
 import {
   concoursEffectifs,
@@ -17,18 +20,7 @@ import { poserSecretFront } from "./secretFront";
 
 const DELAI_API_MS = 20_000;
 
-function entetesCatalogue(): Headers {
-  const entetes = new Headers();
-  poserSecretFront(entetes);
-  return entetes;
-}
-
-function baseUrl(): string {
-  if (typeof window !== "undefined") return "/api";
-  return `${origineApi()}/api`;
-}
-
-class ApiException extends Error {
+export class ApiException extends Error {
   status: number;
   body: ApiError;
 
@@ -39,56 +31,80 @@ class ApiException extends Error {
   }
 }
 
-async function parseJson<T>(r: Response): Promise<T> {
-  if (!r.ok) {
-    let body: ApiError = {};
-    try {
-      body = await r.json();
-    } catch {
-      body = { detail: r.statusText };
-    }
-    throw new ApiException(r.status, body);
+/** Appel GET de `/api/catalog/<chemin>`, secret front posé, données en cache 60 s. */
+function appeler(chemin: string, accept?: string): Promise<Response> {
+  const entetes = new Headers();
+  poserSecretFront(entetes);
+  if (accept) entetes.set("Accept", accept);
+  return fetchAvecReprise(
+    `${origineApi()}/api/catalog/${chemin}`,
+    { headers: entetes, next: { revalidate: 60 } },
+    { delaiMs: DELAI_API_MS },
+  );
+}
+
+async function echec(r: Response): Promise<never> {
+  let body: ApiError;
+  try {
+    body = await r.json();
+  } catch {
+    body = { detail: r.statusText };
   }
-  if (r.status === 204) return undefined as T;
+  throw new ApiException(r.status, body);
+}
+
+async function json<T>(chemin: string): Promise<T> {
+  const r = await appeler(chemin);
+  if (!r.ok) await echec(r);
   return r.json() as Promise<T>;
 }
 
-function qs(params: URLSearchParams | Record<string, string | number | undefined>): string {
-  if (params instanceof URLSearchParams) {
-    const serie = params.toString();
-    return serie ? `?${serie}` : "";
-  }
-  const sp = new URLSearchParams();
-  for (const [k, v] of Object.entries(params)) {
-    if (v !== undefined && v !== "") sp.set(k, String(v));
-  }
-  const s = sp.toString();
-  return s ? `?${s}` : "";
+/** Texte d'un document ; `null` s'il n'existe pas ou s'il est vide. */
+async function texte(chemin: string, accept?: string): Promise<string | null> {
+  const r = await appeler(chemin, accept);
+  if (r.status === 404) return null;
+  if (!r.ok) await echec(r);
+  const corps = await r.text();
+  return corps.trim() ? corps : null;
 }
 
-// --- Catalogue (lecture seule, en-tête posé côté serveur) ---------------------
+const fiche = (slug: string, suite = "") => `epreuves/${encodeURIComponent(slug)}/${suite}`;
 
-export async function listerEpreuves(
-  filtres: URLSearchParams | Record<string, string | number | undefined> = {},
-): Promise<Paginated<EpreuveList>> {
-  const r = await fetchAvecReprise(`${baseUrl()}/catalog/epreuves/${qs(filtres)}`, {
-    headers: entetesCatalogue(),
-    next: { revalidate: 60 },
-  }, { delaiMs: DELAI_API_MS });
-  return parseJson(r);
+export function listerEpreuves(params = new URLSearchParams()): Promise<Paginated<EpreuveList>> {
+  const serie = params.toString();
+  return json(`epreuves/${serie ? `?${serie}` : ""}`);
 }
 
 /** Accueil : effectifs par concours (`GET accueil/`). */
-export async function lireAccueil(): Promise<unknown> {
-  const r = await fetchAvecReprise(
-    `${baseUrl()}/catalog/accueil/`,
-    { headers: entetesCatalogue(), next: { revalidate: 60 } },
-    { delaiMs: DELAI_API_MS },
-  );
-  return parseJson(r);
+export function lireAccueil(): Promise<unknown> {
+  return json("accueil/");
+}
+
+export function lireFacettes(concours: readonly string[], filiere: readonly string[]): Promise<FacettesBrutes> {
+  return json(`epreuves/facettes/?${parametresFacettes(concours, filiere)}`);
 }
 
 export type Voisine = { slug: string; matiere: string; annee: number };
+
+export function lireVoisines(slug: string): Promise<{ precedente: Voisine | null; suivante: Voisine | null }> {
+  return json(fiche(slug, "voisines/"));
+}
+
+export const detailEpreuve = cache((slug: string): Promise<EpreuveDetail> => json(fiche(slug)));
+
+/** Onglet « Prompt » : documents à joindre et prompts brut / guidé (même cache que la fiche). */
+export const lirePrompt = cache((slug: string): Promise<PromptPublic> => json(fiche(slug, "prompt/")));
+
+export function lireTexte(slug: string, adresse: AdresseTexte): Promise<string | null> {
+  if (adresse.sorte === "fichier") return texte(fiche(slug, `${adresse.role}/markdown`));
+  if (adresse.sorte === "variante") return texte(`documents/${adresse.cle}`, "text/markdown");
+  return texte(fiche(slug, `texte/${adresse.mode}`), "text/markdown");
+}
+
+/** Lien same-origin vers un document du store. Le navigateur suit le 302 (fichier local ou URL signée). */
+export function hrefDocument(cle: string): string {
+  return `/api/catalog/documents/${cle}`;
+}
 
 export type PageCatalogue = {
   horsLigne: boolean;
@@ -104,18 +120,6 @@ const FACETTES_VIDES: OptionsFiltres = {
   annees: [],
   avecCorrige: false,
 };
-
-export async function lireFacettes(
-  concours: readonly string[],
-  filiere: readonly string[],
-): Promise<FacettesBrutes> {
-  const r = await fetchAvecReprise(
-    `${baseUrl()}/catalog/epreuves/facettes/${qs(parametresFacettes(concours, filiere))}`,
-    { headers: entetesCatalogue(), next: { revalidate: 60 } },
-    { delaiMs: DELAI_API_MS },
-  );
-  return parseJson(r);
-}
 
 export async function lirePageCatalogue(etat: EtatFiltres, page: number): Promise<PageCatalogue> {
   const params = parametresCatalogue(etat, page);
@@ -140,94 +144,3 @@ export async function lirePageCatalogue(etat: EtatFiltres, page: number): Promis
   if (!fenetre || !facettes) return { horsLigne: true, fenetre: null, facettes: FACETTES_VIDES };
   return { horsLigne: false, fenetre, facettes: optionsDepuisFacettes(facettes) };
 }
-
-export async function lireVoisines(slug: string): Promise<{
-  precedente: Voisine | null;
-  suivante: Voisine | null;
-}> {
-  const r = await fetchAvecReprise(
-    `${baseUrl()}/catalog/epreuves/${encodeURIComponent(slug)}/voisines/`,
-    { headers: entetesCatalogue(), next: { revalidate: 60 } },
-    { delaiMs: DELAI_API_MS },
-  );
-  return parseJson(r);
-}
-
-export const detailEpreuve = cache(async (slug: string): Promise<EpreuveDetail> => {
-  const r = await fetchAvecReprise(`${baseUrl()}/catalog/epreuves/${slug}/`, {
-    headers: entetesCatalogue(),
-    next: { revalidate: 60 },
-  }, { delaiMs: DELAI_API_MS });
-  return parseJson(r);
-});
-
-/** Lien same-origin vers un PDF du store. Le navigateur suit le 302 (fichier local ou URL signée). */
-export function hrefDocument(cle: string): string {
-  return `/api/catalog/documents/${cle}`;
-}
-
-export type RoleMarkdown = "sujet" | "rapport" | "copie";
-
-export const lireMarkdownFiche = cache(async (slug: string, role: RoleMarkdown): Promise<string | null> => {
-  const r = await fetchAvecReprise(
-    `${baseUrl()}/catalog/epreuves/${encodeURIComponent(slug)}/${role}/markdown`,
-    { headers: entetesCatalogue(), next: { revalidate: 60 } },
-    { delaiMs: DELAI_API_MS },
-  );
-  if (r.status === 404) return null;
-  if (!r.ok) {
-    let body: ApiError = {};
-    try {
-      body = await r.json();
-    } catch {
-      body = { detail: r.statusText };
-    }
-    throw new ApiException(r.status, body);
-  }
-  return r.text();
-});
-
-async function lireTexteHttp(url: string): Promise<string | null> {
-  const entetes = entetesCatalogue();
-  entetes.set("Accept", "text/markdown");
-  const r = await fetchAvecReprise(
-    url,
-    { headers: entetes, next: { revalidate: 60 } },
-    { delaiMs: DELAI_API_MS },
-  );
-  if (r.status === 404) return null;
-  if (!r.ok) {
-    let body: ApiError = {};
-    try {
-      body = await r.json();
-    } catch {
-      body = { detail: r.statusText };
-    }
-    throw new ApiException(r.status, body);
-  }
-  const texte = await r.text();
-  return texte.trim() ? texte : null;
-}
-
-export async function lireTexte(slug: string, adresse: AdresseTexte): Promise<string | null> {
-  if (adresse.sorte === "fichier") return lireMarkdownFiche(slug, adresse.role);
-  if (adresse.sorte === "variante") {
-    return lireTexteHttp(`${baseUrl()}/catalog/documents/${adresse.cle}`);
-  }
-  const segment = adresse.sorte === "mode" ? adresse.mode : `copie-${adresse.id}`;
-  return lireTexteHttp(
-    `${baseUrl()}/catalog/epreuves/${encodeURIComponent(slug)}/texte/${encodeURIComponent(segment)}`,
-  );
-}
-
-export { ApiException };
-
-/** Onglet « Prompt » : documents à joindre et prompts brut / guidé (même cache que la fiche). */
-export const lirePrompt = cache(async (slug: string): Promise<PromptPublic> => {
-  const r = await fetchAvecReprise(
-    `${baseUrl()}/catalog/epreuves/${encodeURIComponent(slug)}/prompt/`,
-    { headers: entetesCatalogue(), next: { revalidate: 60 } },
-    { delaiMs: DELAI_API_MS },
-  );
-  return parseJson(r);
-});

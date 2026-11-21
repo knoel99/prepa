@@ -2,7 +2,9 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import {
+  CLES_ANCIEN_ACCUEIL,
   REDIRECTIONS_RETRAITS,
+  redirectionsAncienAccueil,
   redirectionsRetraits,
   redirectionsSlugs,
   SLUGS_RENOMMES,
@@ -39,5 +41,16 @@ describe("redirections des pages retirées", () => {
       assert.match(ancien, /^hec_ecg_[a-z0-9-]+_2025$/);
       assert.match(nouveau, /^bce_ec[gt]_[a-z0-9-]+_2025$/);
     }
+  });
+});
+
+describe("ancien catalogue sur l'accueil", () => {
+  it("renvoie / vers /epreuves dès qu'un paramètre de filtre est présent, requête recopiée", () => {
+    const regles = redirectionsAncienAccueil();
+    assert.deepEqual(
+      regles.map((r) => r.has[0]?.key),
+      [...CLES_ANCIEN_ACCUEIL],
+    );
+    assert.ok(regles.every((r) => r.source === "/" && r.destination === "/epreuves" && r.permanent));
   });
 });

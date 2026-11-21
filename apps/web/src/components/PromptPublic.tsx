@@ -1,6 +1,4 @@
-import Link from "next/link";
-
-import { LIBELLES_MODE, MODES_CORRIGE, type ModeCorrige } from "@/lib/corriges";
+import { LIBELLES_MODE, type ModeCorrige } from "@/lib/corriges";
 import { SITE_URL } from "@/lib/marque";
 import {
   CHAPO_PROMPT,
@@ -12,6 +10,7 @@ import {
   texteDocuments,
   type PromptPublic as Donnees,
 } from "@/lib/promptPublic";
+import { BasculeMode } from "./BasculeMode";
 import { CopierBouton } from "./CopierBouton";
 
 /**
@@ -74,23 +73,14 @@ export function PromptPublic({
           <h3 id="prompt-texte" className="prompt-public__titre">
             2. {libelleModePrompt(mode)}
           </h3>
-          <CopierBouton texte={prompt} label="Copier le prompt" cible={libelleModePrompt(mode).toLowerCase()} />
+          <CopierBouton texte={prompt} label="Copier le prompt" cible={LIBELLES_MODE[mode].toLowerCase()} />
         </div>
-        <div className="bascule-corrige">
-          <div className="selecteur" role="group" aria-label="Type de corrigé visé">
-            {MODES_CORRIGE.map((m) => (
-              <Link
-                key={m}
-                href={hrefPrompt(slug, m)}
-                aria-current={m === mode ? "page" : undefined}
-                className="selecteur__option"
-              >
-                {LIBELLES_MODE[m]}
-              </Link>
-            ))}
-          </div>
-          <p className="bascule-corrige__usage">{USAGE_MODE_PROMPT[mode]}</p>
-        </div>
+        <BasculeMode
+          libelle="Type de corrigé visé"
+          mode={mode}
+          hrefDe={(m) => hrefPrompt(slug, m)}
+          usage={USAGE_MODE_PROMPT[mode]}
+        />
         <pre className="prompt-public__prompt" tabIndex={0} aria-label={libelleModePrompt(mode)}>
           {prompt}
         </pre>

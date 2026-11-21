@@ -1,24 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { cookies } from "next/headers";
 import "./globals.css";
 import { BarreNavigation } from "@/components/BarreNavigation";
 import { PiedDePage } from "@/components/PiedDePage";
 import { lienDon } from "@/lib/don";
-import { DESCRIPTION_SITE, SITE_URL } from "@/lib/seo";
-import {
-  attributTheme,
-  couleursTheme,
-  lireChoixTheme,
-  NOM_COOKIE_THEME,
-  schemaCouleurs,
-  type ChoixTheme,
-} from "@/lib/theme";
 import { MARQUE } from "@/lib/marque";
-
-/** Le thème choisi est relu à chaque requête : toutes les pages sont rendues à la demande. */
-async function choixTheme(): Promise<ChoixTheme> {
-  return lireChoixTheme((await cookies()).get(NOM_COOKIE_THEME)?.value);
-}
+import { DESCRIPTION_SITE, SITE_URL } from "@/lib/seo";
+import { CHOIX_THEME_DEFAUT, couleursTheme, schemaCouleurs, SCRIPT_THEME } from "@/lib/theme";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -39,31 +26,34 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export async function generateViewport(): Promise<Viewport> {
-  const choix = await choixTheme();
-  return { themeColor: couleursTheme(choix), colorScheme: schemaCouleurs(choix) };
-}
+// Le serveur ne connaît pas le thème choisi (`localStorage`) : il sert celui du système.
+export const viewport: Viewport = {
+  themeColor: couleursTheme(CHOIX_THEME_DEFAUT),
+  colorScheme: schemaCouleurs(CHOIX_THEME_DEFAUT),
+};
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const choix = await choixTheme();
+  // Lu au rendu de la page (build ou régénération), pas à chaque requête.
   const don = lienDon() !== null;
   return (
-    <html lang="fr" className="h-full" data-theme={attributTheme(choix)}>
+    // `data-theme` est posé par le script avant l'hydratation : React garde le DOM.
+    <html lang="fr" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_THEME }} />
+      </head>
       <body>
         <a href="#contenu" className="evitement capsule">
           Aller au contenu
         </a>
-        <div className="coque">
-          <BarreNavigation theme={choix} soutenir={don} />
-          <main id="contenu" tabIndex={-1} className="coque__contenu">
-            {children}
-            <PiedDePage theme={choix} soutenir={don} />
-          </main>
-        </div>
+        <BarreNavigation soutenir={don} />
+        <main id="contenu" tabIndex={-1}>
+          {children}
+        </main>
+        <PiedDePage soutenir={don} />
       </body>
     </html>
   );

@@ -89,22 +89,3 @@ export function organiserAnnuaireEntier(epreuves: readonly EpreuveList[]): Annua
     familles: grouperParFamille(epreuves),
   };
 }
-
-/** Voisines dans la même famille, dans l'ordre du tableau groupé. */
-export function voisinesDansLaFamille(
-  epreuves: readonly EpreuveList[],
-  slug: string,
-): { precedente: EpreuveList | null; suivante: EpreuveList | null } {
-  const courante = epreuves.find((ep) => ep.slug === slug);
-  if (!courante) return { precedente: null, suivante: null };
-  const famille = libelleBanque(courante.concours);
-  const liste =
-    grouperParFamille(epreuves.filter((ep) => libelleBanque(ep.concours) === famille))[0]
-      ?.epreuves ?? [];
-  const index = liste.findIndex((ep) => ep.slug === slug);
-  if (index < 0) return { precedente: null, suivante: null };
-  return {
-    precedente: index > 0 ? (liste[index - 1] ?? null) : null,
-    suivante: index < liste.length - 1 ? (liste[index + 1] ?? null) : null,
-  };
-}

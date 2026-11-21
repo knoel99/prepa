@@ -24,6 +24,10 @@ const BASE: EpreuveList = {
   copies_commentees: [],
   nb_copies: 2,
   has_corrige: true,
+  has_corrige_brut_tex: false,
+  has_corrige_guide_pdf: false,
+  has_corrige_guide_tex: false,
+  has_sujet_tex: false,
   has_corrige_brut: true,
   has_corrige_guide: true,
   has_corrige_brut_pdf: true,
@@ -33,6 +37,9 @@ const BASE: EpreuveList = {
 
 const DETAIL: EpreuveDetail = {
   ...BASE,
+  historique_corrige: null,
+  cle_sujet_pdf: "annales/x/mp/maths-a/2024/sujet.pdf",
+  cle_rapport_pdf: "annales/x/mp/maths-a/2024/rapport.pdf",
   copies: [
     { id: 1, type: "corrigé", nature: "corrige_brut", avec_rapport_jury: true, provider: "opus", model: "m", published: true, cout_usd: null, a_texte: true },
     { id: 2, type: "corrigé", nature: "corrige_guide", avec_rapport_jury: true, provider: "opus", model: "m", published: true, cout_usd: null, a_texte: true },

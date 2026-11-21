@@ -13,77 +13,10 @@ import {
   LIENS_NAV,
   PLACEHOLDER_RECHERCHE,
 } from "@/lib/accueil";
-import { ariaCourant, type SectionRail } from "@/lib/sectionRail";
-import type { ChoixTheme } from "@/lib/theme";
-
-import { SelecteurTheme, useChoixThemePartage } from "./SelecteurTheme";
 import { MARQUE } from "@/lib/marque";
+import { ariaCourant, type SectionRail } from "@/lib/sectionRail";
 
-function IconeMenu({ ouvert }: { ouvert: boolean }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      aria-hidden="true"
-    >
-      {ouvert ? (
-        <>
-          <path d="M6 6 18 18" />
-          <path d="M18 6 6 18" />
-        </>
-      ) : (
-        <>
-          <path d="M4 7h16" />
-          <path d="M4 12h16" />
-          <path d="M4 17h16" />
-        </>
-      )}
-    </svg>
-  );
-}
-
-function Loupe({ taille = 15 }: { taille?: number }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={taille}
-      height={taille}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      aria-hidden="true"
-    >
-      <circle cx="11" cy="11" r="6.5" />
-      <path d="m16 16 4.5 4.5" />
-    </svg>
-  );
-}
-
-function Plus() {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="13"
-      height="13"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.4"
-      strokeLinecap="round"
-      aria-hidden="true"
-    >
-      <path d="M12 5v14M5 12h14" />
-    </svg>
-  );
-}
+import { IconeLoupe, IconeMenu, IconePlus } from "./Icones";
 
 /**
  * Formulaire GET vers le catalogue, avec le paramètre `q` qu'il lit déjà :
@@ -104,7 +37,7 @@ function FormulaireRecherche({
         Rechercher une épreuve
       </label>
       <span className="entete__recherche-loupe">
-        <Loupe />
+        <IconeLoupe />
       </span>
       <input
         ref={champ}
@@ -145,13 +78,13 @@ function LienBarre({
 
 type Panneau = "menu" | "recherche" | null;
 
-/** `soutenir` : un lien de don est configuré (`lib/don.ts`) ; sinon, pas de lien Soutenir. */
-export function BarreNavigation({ theme, soutenir }: { theme: ChoixTheme; soutenir: boolean }) {
+/**
+ * Barre collante du haut (`position: sticky`, la page défile dans le document).
+ * `soutenir` : un lien de don est configuré (`lib/don.ts`) ; sinon, pas de lien Soutenir.
+ */
+export function BarreNavigation({ soutenir }: { soutenir: boolean }) {
   const chemin = usePathname() ?? "";
   const [panneau, setPanneau] = useState<Panneau>(null);
-  const [masquee, setMasquee] = useState(false);
-  const [choixTheme, setChoixTheme] = useState<ChoixTheme>(theme);
-  useChoixThemePartage(setChoixTheme);
   const racine = useRef<HTMLElement>(null);
   const burger = useRef<HTMLButtonElement>(null);
   const loupe = useRef<HTMLAnchorElement>(null);
@@ -162,29 +95,7 @@ export function BarreNavigation({ theme, soutenir }: { theme: ChoixTheme; souten
   if (chemin !== cheminPanneau) {
     setCheminPanneau(chemin);
     setPanneau(null);
-    setMasquee(false);
   }
-
-  useEffect(() => {
-    const contenu = document.getElementById("contenu");
-    const barre = racine.current;
-    if (!contenu || !barre) return;
-
-    let repere = contenu.scrollTop;
-    const suivreDefilement = () => {
-      const position = contenu.scrollTop;
-      if (position <= barre.offsetHeight) {
-        setMasquee(false);
-      } else if (Math.abs(position - repere) >= 8) {
-        setMasquee(position > repere);
-      } else {
-        return;
-      }
-      repere = position;
-    };
-    contenu.addEventListener("scroll", suivreDefilement, { passive: true });
-    return () => contenu.removeEventListener("scroll", suivreDefilement);
-  }, [chemin]);
 
   useEffect(() => {
     if (panneau === "recherche") champMobile.current?.focus();
@@ -213,7 +124,7 @@ export function BarreNavigation({ theme, soutenir }: { theme: ChoixTheme; souten
   }, [panneau]);
 
   return (
-    <header className="entete" ref={racine} data-masquee={masquee && !panneau ? "true" : undefined}>
+    <header className="entete" ref={racine}>
       {panneau ? (
         <button
           type="button"
@@ -239,7 +150,7 @@ export function BarreNavigation({ theme, soutenir }: { theme: ChoixTheme; souten
           Annales
         </LienBarre>
         <LienBarre href={HREF_CONTRIBUER} section="contribuer" chemin={chemin} className="capsule entete__cta entete__bureau">
-          <Plus />
+          <IconePlus />
           {LIBELLE_CONTRIBUER}
         </LienBarre>
         {/* Téléphone : un lien vers le catalogue sans JavaScript, le champ sous la barre avec. */}
@@ -261,7 +172,7 @@ export function BarreNavigation({ theme, soutenir }: { theme: ChoixTheme; souten
             setPanneau((p) => (p === "recherche" ? null : "recherche"));
           }}
         >
-          <Loupe taille={18} />
+          <IconeLoupe taille={18} />
           <span className="sr-only">{panneau === "recherche" ? "Fermer la recherche" : "Rechercher une épreuve"}</span>
         </Link>
         <button
@@ -306,7 +217,6 @@ export function BarreNavigation({ theme, soutenir }: { theme: ChoixTheme; souten
               {LIBELLE_SOUTENIR}
             </LienBarre>
           ) : null}
-          <SelecteurTheme choix={choixTheme} onChoix={setChoixTheme} className="entete__theme-menu" />
         </nav>
       ) : null}
     </header>

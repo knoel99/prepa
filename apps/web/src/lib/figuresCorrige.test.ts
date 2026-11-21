@@ -13,7 +13,7 @@ describe("figures des corrigés", () => {
     assert.match(html, /<img [^>]*alt="Figure 1 — Circuit RLC"/);
     assert.match(html, /loading="lazy"/);
     assert.match(html, /decoding="async"/);
-    assert.match(html, /<figcaption class="figure-corrige__legende"><span[^>]*>Figure 1 — Circuit RLC<\/span>/);
+    assert.match(html, /<figcaption class="figure-corrige__legende">Figure 1 — Circuit RLC <a /);
     assert.match(html, new RegExp(`<a href="${URL_FIG}" target="_blank" rel="noopener"[^>]*>Ouvrir en grand</a>`));
     // Pas de <p> autour de la figure.
     assert.equal(/<p[^>]*>\s*<figure/.test(html), false);

@@ -20,17 +20,17 @@ export interface EpreuveList {
   copies_commentees: CopieCommentee[];
   nb_copies: number;
   has_corrige: boolean;
-  /** Corrigé brut publié (`nature=corrige_brut`). Absent : réponse antérieure. */
-  has_corrige_brut?: boolean;
+  /** Corrigé brut publié (`nature=corrige_brut`). */
+  has_corrige_brut: boolean;
   /** Corrigé guidé publié (`nature=corrige_guide`). */
-  has_corrige_guide?: boolean;
-  /** Exports du corrigé (`corriges/<slug>/<mode>.pdf|.tex` dans le store). Absent : faux. */
-  has_corrige_brut_pdf?: boolean;
-  has_corrige_brut_tex?: boolean;
-  has_corrige_guide_pdf?: boolean;
-  has_corrige_guide_tex?: boolean;
-  /** Sujet transcrit en LaTeX (`annales/<slug>/sujet.tex` dans le store). Absent : faux. */
-  has_sujet_tex?: boolean;
+  has_corrige_guide: boolean;
+  /** Exports du corrigé (`corriges/<slug>/<mode>.pdf|.tex` dans le store). */
+  has_corrige_brut_pdf: boolean;
+  has_corrige_brut_tex: boolean;
+  has_corrige_guide_pdf: boolean;
+  has_corrige_guide_tex: boolean;
+  /** Sujet transcrit en LaTeX (`annales/<slug>/sujet.tex` dans le store). */
+  has_sujet_tex: boolean;
   sujet_url: string | null;
   rapport_url: string | null;
 }
@@ -47,8 +47,7 @@ export type NatureCopie = "copie" | "corrige_brut" | "corrige_guide";
 export interface CopieDetail {
   id: number;
   type: "corrigé" | "copie IA";
-  /** Absent sur une réponse antérieure au champ : vaut `copie`. */
-  nature?: NatureCopie;
+  nature: NatureCopie;
   avec_rapport_jury: boolean;
   provider: string;
   model: string;
@@ -60,10 +59,11 @@ export interface CopieDetail {
 
 export interface EpreuveDetail extends EpreuveList {
   copies: CopieDetail[];
-  historique_corrige?: HistoriqueCorrige | null;
-  /** Clé du PDF, toujours ``annales/<concours>/<filière>/<matière>/<année>/….pdf``. */
-  cle_sujet_pdf?: string | null;
-  cle_rapport_pdf?: string | null;
+  /** Révision publiée sur le dépôt public ; `null` sans corrigé publié. */
+  historique_corrige: HistoriqueCorrige | null;
+  /** Clé du PDF, toujours `annales/<concours>/<filière>/<matière>/<année>/<rôle>.pdf` (calculée par l'API). */
+  cle_sujet_pdf: string;
+  cle_rapport_pdf: string;
 }
 
 export interface HistoriqueCorrige {

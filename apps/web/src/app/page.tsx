@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { permanentRedirect } from "next/navigation";
 
-import { IconeFleche } from "@/components/IconesAccueil";
+import { IconeFleche } from "@/components/Icones";
 import { JsonLd } from "@/components/JsonLd";
 import { LogoBanque } from "@/components/LogoBanque";
 import { Pastille } from "@/components/Pastille";
@@ -24,7 +23,6 @@ import { lireAccueil, listerEpreuves } from "@/lib/api";
 import { MENTION_LOGOS } from "@/lib/logos";
 import { groupesTuiles, lireConcoursAccueil, tuilesConcours } from "@/lib/tuiles";
 import { libelleBanque } from "@/lib/banques";
-import { cibleAncienCatalogue } from "@/lib/filtres";
 import { libelleFiliere } from "@/lib/filieres";
 import { libelleMatiere } from "@/lib/libelleMatiere";
 import { DESCRIPTION_SITE, donneesOrganisation, IMAGE_ACCUEIL_META, metaPage } from "@/lib/seo";
@@ -38,15 +36,11 @@ export const metadata: Metadata = metaPage({
   image: IMAGE_ACCUEIL_META,
 });
 
-export default async function Accueil({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
-  const sp = await searchParams;
-  const ancienne = cibleAncienCatalogue(sp);
-  if (ancienne) permanentRedirect(ancienne);
-
+export default async function Accueil() {
+  // Page statique régénérée chaque minute (cache des appels au catalogue).
+  // ponytail : prérendue au build sans l'API (réseau privé absent au build Render), elle
+  // montre « hors ligne » jusqu'à la première régénération après un déploiement ; passer
+  // en rendu à la demande si c'est gênant.
   // Première page du catalogue (triée -annee) et effectifs par concours, en parallèle.
   const [page, accueil] = await Promise.all([
     listerEpreuves().catch(() => null),

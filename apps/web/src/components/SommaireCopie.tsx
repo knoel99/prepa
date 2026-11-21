@@ -11,12 +11,8 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 
-import {
-  arborescence,
-  hrefAncre,
-  type EntreeSommaire,
-  type NoeudSommaire,
-} from "@/lib/sommaireCopie";
+import { deplierVers } from "@/lib/replis";
+import { arborescence, hrefAncre, type EntreeSommaire, type NoeudSommaire } from "@/lib/sommaireCopie";
 
 /**
  * Volet des parties et questions.
@@ -24,9 +20,12 @@ import {
  * Le contenu du sommaire ne dépend pas de la largeur : les mêmes ancres
  * à 390 px et à 1280 px. Seul le chrome change. En dessous de 1280 px,
  * le volet est un tiroir fermé par défaut (la copie reste visible), ancré
- * au bord du rail. Au-dessus, il passe dans la colonne de marge que la
+ * au bord gauche. Au-dessus, il passe dans la colonne de marge que la
  * fiche réserve (`#fiche-marge`) et y reste collant.
  */
+
+/** Sous la barre du haut et le `scroll-mt-24` des titres : le dernier titre passé cette ligne est courant. */
+const LIGNE_COURANTE = 96;
 
 const REQUETE_LARGE = "(min-width: 1280px)";
 
@@ -62,7 +61,7 @@ function Liste({
   return (
     <ol className="sommaire__liste">
       {noeuds.map((noeud) => (
-        <li key={noeud.cle} className={`sommaire__item sommaire__item--h${noeud.niveau}`}>
+        <li key={noeud.cle} className={`sommaire__item--h${noeud.niveau}`}>
           <a
             href={hrefAncre(noeud.id)}
             className="sommaire__lien"
@@ -70,10 +69,9 @@ function Liste({
             aria-current={courant === noeud.id ? "location" : undefined}
             onClick={(event) => onAller(event, noeud.id)}
             title={noeud.titre}
-            aria-label={noeud.titreHtml ? noeud.titre : undefined}
           >
             {noeud.titreHtml ? (
-              // HTML produit par KaTeX et texte échappé (`sommaireCopie.ts`), comme l'article.
+              // HTML du titre de la copie (KaTeX compris, MathML pour les lecteurs d'écran), comme l'article.
               <span className="sommaire__libelle" dangerouslySetInnerHTML={{ __html: noeud.titreHtml }} />
             ) : (
               noeud.titre
@@ -107,9 +105,7 @@ export function SommaireCopie({
   const arbre = arborescence(entrees);
 
   useEffect(() => {
-    const article = articleRef.current;
-    if (!article || entrees.length === 0) return;
-    const scroller = article.closest("main");
+    if (!articleRef.current || entrees.length === 0) return;
     const cibles = () => {
       const vus = new Set<string>();
       const liste: HTMLElement[] = [];
@@ -126,22 +122,18 @@ export function SommaireCopie({
     const mesurer = () => {
       const liste = cibles();
       if (liste.length === 0) return;
-      const racine = scroller instanceof HTMLElement ? scroller.getBoundingClientRect().top : 0;
-      // Sous le `scroll-mt-24` des titres : le dernier titre passé cette ligne.
-      const ligne = racine + 96;
       let choisi = liste[0]!.id;
       for (const el of liste) {
-        if (el.getBoundingClientRect().top <= ligne) choisi = el.id;
+        if (el.getBoundingClientRect().top <= LIGNE_COURANTE) choisi = el.id;
         else break;
       }
       setCourant((prev) => (prev === choisi ? prev : choisi));
     };
     mesurer();
-    const cibleScroll: HTMLElement | Window = scroller instanceof HTMLElement ? scroller : window;
-    cibleScroll.addEventListener("scroll", mesurer, { passive: true });
+    window.addEventListener("scroll", mesurer, { passive: true });
     window.addEventListener("resize", mesurer);
     return () => {
-      cibleScroll.removeEventListener("scroll", mesurer);
+      window.removeEventListener("scroll", mesurer);
       window.removeEventListener("resize", mesurer);
     };
   }, [articleRef, entrees]);
@@ -174,7 +166,7 @@ export function SommaireCopie({
     const cible = document.getElementById(id);
     if (cible) {
       // Corrigé guidé : la solution visée est repliée, on ouvre ses `<details>`.
-      for (let p = cible.closest("details"); p; p = p.parentElement?.closest("details") ?? null) p.open = true;
+      deplierVers(cible);
       cible.scrollIntoView({ block: "start" });
       if (!cible.hasAttribute("tabindex")) cible.setAttribute("tabindex", "-1");
       cible.focus({ preventScroll: true });

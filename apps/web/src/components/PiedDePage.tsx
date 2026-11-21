@@ -2,22 +2,21 @@ import Link from "next/link";
 
 import { HREF_CONTRIBUER, HREF_SOUTENIR, LIBELLE_CONTRIBUER, LIBELLE_SOUTENIR } from "@/lib/accueil";
 import { LIENS_LEGAUX } from "@/lib/pagesLegales";
-import type { ChoixTheme } from "@/lib/theme";
 
-import { ThemePied } from "./ThemePied";
+import { SelecteurTheme } from "./SelecteurTheme";
 
 /**
- * Liens du site et légaux, puis le thème (il a quitté le bandeau au bureau).
+ * Liens du site et légaux, puis le seul sélecteur de thème du site.
  * « Soutenir » seulement si un lien de don est configuré ; /soutenir reste accessible par URL.
  */
-export function PiedDePage({ theme, soutenir }: { theme: ChoixTheme; soutenir: boolean }) {
+export function PiedDePage({ soutenir }: { soutenir: boolean }) {
   const liens = [
     { href: HREF_CONTRIBUER, libelle: LIBELLE_CONTRIBUER },
     ...(soutenir ? [{ href: HREF_SOUTENIR, libelle: LIBELLE_SOUTENIR }] : []),
     ...LIENS_LEGAUX,
   ];
   return (
-    <footer className="coque__pied">
+    <footer className="pied">
       <nav aria-label="Pied de page">
         <ul className="pied__liens">
           {liens.map((lien) => (
@@ -29,7 +28,7 @@ export function PiedDePage({ theme, soutenir }: { theme: ChoixTheme; soutenir: b
           ))}
         </ul>
       </nav>
-      <ThemePied theme={theme} />
+      <SelecteurTheme className="pied__theme" />
     </footer>
   );
 }

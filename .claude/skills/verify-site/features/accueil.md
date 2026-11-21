@@ -9,7 +9,7 @@
 - Catalogue : la banque choisie apparaît dans la rangée de filtres actifs. Sans JavaScript, les liens par catégorie et par banque restent accessibles.
 - Mention « Logos : propriété de leurs titulaires, à titre d'identification » sous les tuiles et en bas du catalogue.
 - INSP, ENM, Réseau ScPo (IEP) et Geipi Polytech ont leurs logos officiels, conservés localement avec source et date dans le registre.
-- ENS réunit les visuels des quatre écoles : ENS-PSL, Lyon, Paris-Saclay et Rennes ; BEL ceux d'ENS-PSL et Lyon. ATS affiche Arts et Métiers avec la précision « organisateur » dans le titre et le texte alternatif. L'ancien libellé HEC utilise le logo BCE. Les trois concours Agrégation, CAPES et Concours général gardent un sigle : aucun logo propre identifié, et le logotype ministériel nécessite une autorisation préalable.
+- ENS réunit les visuels des quatre écoles : ENS-PSL, Lyon, Paris-Saclay et Rennes ; BEL ceux d'ENS-PSL et Lyon. ATS affiche Arts et Métiers avec la précision « organisateur » dans le titre et le texte alternatif. Les trois concours Agrégation, CAPES et Concours général gardent un sigle : aucun logo propre identifié, et le logotype ministériel nécessite une autorisation préalable.
 
 ## How to get to it (user POV)
 Ouvrir l’accueil, déplier « Par concours », puis cliquer sur une tuile.
@@ -21,7 +21,7 @@ Par défaut, l'instance n'a pas de lien de don, comme la prod. Pour prouver le c
 
 Le parcours vérifie aussi que le panneau de filtres occupe tout l’écran à 320 px.
 
-Le bandeau du téléphone affiche un lien direct vers les annales. Le parcours ouvre le menu (Méthode, Contribuer, puis Soutenir seulement avec un lien de don, jamais Connexion) et vérifie que le bandeau se replie en descendant et revient quand on remonte la page.
+Le bandeau du téléphone affiche un lien direct vers les annales. Le parcours ouvre le menu (Méthode, Contribuer, puis Soutenir seulement avec un lien de don, jamais Connexion, ni le thème : un seul sélecteur, dans le pied de page) et vérifie que la page défile dans le document, bandeau collé en haut (plus de masquage au défilement).
 
 ## Gotchas
 - La base de l'instance n'a que X-ENS (corpus local) et la Démo : une seule tuile. Pour voir plusieurs familles, poser des fiches temporaires dans la base de l'instance (comme le parcours `familles`), puis attendre 60 s (cache des appels au catalogue).

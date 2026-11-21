@@ -16,10 +16,10 @@ describe("ancienne adresse d'une épreuve commune", () => {
       hrefAliasEpreuve(ANCIEN, SIMPLE, { doc: "copie", vue: "source", corrige: "claude-code" }),
       `/epreuves/${SIMPLE}?doc=copie&vue=source&corrige=claude-code`,
     );
-    // Ancien nom du paramètre, encore accepté.
+    // `?variante=` (ancien nom de `corrige`) n'est plus lu : il tombe.
     assert.equal(
       hrefAliasEpreuve(ANCIEN, SIMPLE, { doc: "copie", vue: "source", variante: "claude-code" }),
-      `/epreuves/${SIMPLE}?doc=copie&vue=source&variante=claude-code`,
+      `/epreuves/${SIMPLE}?doc=copie&vue=source`,
     );
   });
 

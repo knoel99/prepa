@@ -33,11 +33,11 @@ export default function Confidentialite() {
         </section>
 
         <section className="surface p-5">
-          <h2 className="titre-section">Cookie</h2>
+          <h2 className="titre-section">Cookies et stockage</h2>
           <p className="mt-3">
-            Le seul cookie est <code>theme</code>. Il garde le thème clair ou sombre que vous avez
-            choisi, dure un an et n&apos;est pas transmis à un tiers. Il n&apos;existe que si vous
-            changez le thème.
+            Le site ne pose aucun cookie. Si vous choisissez un thème clair ou sombre, ce choix est
+            gardé dans votre navigateur (stockage local, clé <code>theme</code>) : il n&apos;est
+            jamais envoyé au serveur ni à un tiers, et vous l&apos;effacez avec les données du site.
           </p>
         </section>
 

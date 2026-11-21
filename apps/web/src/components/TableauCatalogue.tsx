@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useId, useState } from "react";
 
-import { DENSITE_CATALOGUE } from "@/lib/arbitrages";
 import { etiquetteCopieCommentee } from "@/lib/copiesAffichage";
 import { libelleFiliere } from "@/lib/filieres";
 import { ANNEE_DEFAUT } from "@/lib/filtres";
@@ -15,6 +14,7 @@ import {
 import { libelleMatiere } from "@/lib/libelleMatiere";
 import type { EpreuveList } from "@/lib/types";
 
+import { IconeChevron, IconeCoche } from "./Icones";
 import { Pastille } from "./Pastille";
 
 /**
@@ -72,46 +72,6 @@ function CelluleCopie({ ep }: { ep: EpreuveList }) {
 function RapportAbsent({ annee }: { annee: number }) {
   if (String(annee) === ANNEE_DEFAUT) return <Pastille>À paraître</Pastille>;
   return <Tiret />;
-}
-
-function Chevron() {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="12"
-      height="12"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className="catalogue__groupe-chevron"
-    >
-      <path d="m6 9 6 6 6-6" />
-    </svg>
-  );
-}
-
-/** Glyphe des groupes mis en avant : une coche, dessinée ici. */
-function Coche() {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="12"
-      height="12"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M5 12.5 10 17.5 19 7" />
-    </svg>
-  );
 }
 
 function LigneEpreuve({ ep, repliee = false }: { ep: EpreuveList; repliee?: boolean }) {
@@ -177,8 +137,8 @@ function GroupeFamille({
             onClick={() => setOuvert((valeur) => !valeur)}
           >
             <span className="catalogue__groupe-label">
-              <Chevron />
-              {surbrillance ? <Coche /> : null}
+              <IconeChevron className="catalogue__groupe-chevron" />
+              {surbrillance ? <IconeCoche /> : null}
               <span>{famille}</span>
               <span className="catalogue__groupe-nombre">{nombre}</span>
               <span className="sr-only">{nombre === 1 ? "épreuve" : "épreuves"}</span>
@@ -211,7 +171,6 @@ function CadreCatalogue({ blocs }: { blocs: Bloc[] }) {
   return (
     <div
       className="catalogue rounded-lg border border-filet bg-surface"
-      data-densite={DENSITE_CATALOGUE}
     >
       {/* Sans JavaScript, une famille repliée ne peut pas s'ouvrir : tout est déplié. */}
       <noscript>

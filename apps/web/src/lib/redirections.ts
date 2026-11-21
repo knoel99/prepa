@@ -31,6 +31,22 @@ export const SLUGS_RENOMMES: Readonly<Record<string, string>> = {
   hec_ecg_management_2025: "bce_ect_management-hec_2025",
 };
 
+/**
+ * Ancien catalogue sur l'accueil (`/?q=…`) : 308 vers `/epreuves`, une règle par
+ * paramètre de filtre (les conditions `has` d'une règle se cumulent). Next recopie
+ * la requête telle quelle ; un accueil sans filtre (`/?utm=…`) reste sur place.
+ */
+export const CLES_ANCIEN_ACCUEIL = ["famille", "concours", "filiere", "matiere", "annee", "q", "corrige", "page"] as const;
+
+export function redirectionsAncienAccueil() {
+  return CLES_ANCIEN_ACCUEIL.map((cle) => ({
+    source: "/",
+    has: [{ type: "query" as const, key: cle }],
+    destination: "/epreuves",
+    permanent: true as const,
+  }));
+}
+
 export function redirectionsRetraits() {
   return REDIRECTIONS_RETRAITS.map((r) => ({ ...r, permanent: true as const }));
 }

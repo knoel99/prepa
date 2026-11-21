@@ -12,7 +12,22 @@ import {
   normaliserMaths,
   reparerConversion,
   reparerFormule,
+  urlSure,
 } from "./htmlCopie.ts";
+
+describe("contrôle des URL de la copie", () => {
+  it("garde les liens relatifs, les ancres et les protocoles sûrs", () => {
+    for (const url of ["/epreuves/x", "#question-1", "figures/a.svg", "https://ex.fr/a?b=c:d", "mailto:a@b.fr", "a/b:c", "?q=x:y"]) {
+      assert.equal(urlSure(url), url);
+    }
+  });
+
+  it("vide tout autre protocole, quelle qu'en soit la casse", () => {
+    for (const url of ["javascript:alert(1)", "JavaScript:alert(1)", "data:text/html,x", "vbscript:x", "file:///etc"]) {
+      assert.equal(urlSure(url), "");
+    }
+  });
+});
 
 describe("html d'une copie", () => {
   it("ancre, MathML, et aucun nœud hast dans le HTML", () => {
