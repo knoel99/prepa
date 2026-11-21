@@ -18,12 +18,12 @@ export function VoisinesEpreuve({
   return (
     <nav className="voisines" aria-label="Épreuves de la même famille">
       {precedente ? (
-        <Link href={`/epreuves/${precedente.slug}`} prefetch={false} className="bouton" rel="prev">
+        <Link href={`/epreuves/${precedente.slug}`} prefetch={false} className="lien" rel="prev">
           <span aria-hidden="true">←</span> {libelleMatiere(precedente.matiere)} {precedente.annee}
         </Link>
       ) : null}
       {suivante ? (
-        <Link href={`/epreuves/${suivante.slug}`} prefetch={false} className="bouton" rel="next">
+        <Link href={`/epreuves/${suivante.slug}`} prefetch={false} className="lien" rel="next">
           {libelleMatiere(suivante.matiere)} {suivante.annee} <span aria-hidden="true">→</span>
         </Link>
       ) : null}

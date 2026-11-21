@@ -13,7 +13,9 @@
 Ouvrir l'accueil, cliquer une tuile de concours.
 
 ## Driving it with Playwright
-`parcours.mjs accueil` : compte les tuiles, vérifie que chaque `<img>` de logo se charge et porte un `alt`, la mention, le titre de la section des fiches ; clique la première tuile et attend le badge actif de la même banque ; sans JavaScript, clique un badge de `/epreuves?famille=ingenieurs`. `parcours.mjs telephoneAccueil` : à 375 px, ni l'accueil ni le catalogue filtré ne défilent horizontalement.
+`parcours.mjs accueil` compte les tuiles et vérifie les logos, leur texte alternatif, la mention et le titre de la section des fiches. Il clique sur la première tuile et vérifie que la banque est sélectionnée dans le catalogue. Il teste aussi le filtrage par banque sans JavaScript. `parcours.mjs telephoneAccueil` vérifie à 320 px que le contenu principal de l’accueil et du catalogue, avec ou sans filtre de famille, tient dans la largeur disponible.
+
+Dans le catalogue sans filtre de famille ou de banque, la liste des banques est repliée au chargement. Le parcours l’ouvre avant de mesurer la largeur.
 
 ## Gotchas
 - La base de l'instance n'a que X-ENS (corpus local) et la Démo : une seule tuile. Pour voir plusieurs familles, poser des fiches temporaires dans la base de l'instance (comme le parcours `familles`), puis attendre 60 s (cache des appels au catalogue).

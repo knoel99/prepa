@@ -308,28 +308,31 @@ export function FiltresCatalogue({ options, familles, etat, nombre }: Props) {
         </nav>
       )}
       {montrerBanques && (
-        <nav className="barre__banques" aria-label="Banque de concours">
-          <ul className="badges-banques" role="list">
-            {options.concours.map((valeur) => {
-              const libelle = libelleBanque(valeur);
-              const actif = choisie === libelle;
-              return (
-                <li key={valeur}>
-                  <Link
-                    href={hrefFiltres(etatBanque(etat, valeur))}
-                    className="badge-banque"
-                    aria-current={actif ? "page" : undefined}
-                    data-concours={libelle}
-                    scroll={false}
-                  >
-                    <LogoBanque concours={valeur} taille="petit" />
-                    <span className="badge-banque__nom">{libelle}</span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
+        <details className="barre__banques" open={Boolean(etat.famille || etat.concours.length)}>
+          <summary>Banques de concours</summary>
+          <nav aria-label="Banque de concours">
+            <ul className="badges-banques" role="list">
+              {options.concours.map((valeur) => {
+                const libelle = libelleBanque(valeur);
+                const actif = choisie === libelle;
+                return (
+                  <li key={valeur}>
+                    <Link
+                      href={hrefFiltres(etatBanque(etat, valeur))}
+                      className="badge-banque"
+                      aria-current={actif ? "page" : undefined}
+                      data-concours={libelle}
+                      scroll={false}
+                    >
+                      <LogoBanque concours={valeur} taille="petit" />
+                      <span className="badge-banque__nom">{libelle}</span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        </details>
       )}
       <form
         className="barre__rangee"

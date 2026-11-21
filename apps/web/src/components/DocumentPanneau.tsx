@@ -29,7 +29,7 @@ function Entete({ entete }: { entete: EnteteCorrige }) {
         </p>
       ) : null}
       {historique ? (
-        <p className="m-0 basis-full text-xs leading-relaxed wrap-anywhere">
+        <p className="m-0 basis-full text-xs leading-relaxed wrap-anywhere text-gris">
           {historique.modele ? <>Révisé par <strong>{historique.modele}</strong>{" "}</> : null}
           {historique.date ? (
             <>
@@ -38,9 +38,12 @@ function Entete({ entete }: { entete: EnteteCorrige }) {
             </>
           ) : null}
           {DEPOT_CORRIGES_OUVERT ? (
-            <a className="lien block" href={`${DEPOT_CORRIGES_URL}/commits/master/${historique.dossier}`}>
-              Historique sur GitHub
-            </a>
+            <>
+              {historique.modele || historique.date ? " · " : null}
+              <a className="lien" href={`${DEPOT_CORRIGES_URL}/commits/master/${historique.dossier}`}>
+                Historique sur GitHub
+              </a>
+            </>
           ) : null}
         </p>
       ) : null}
@@ -105,7 +108,7 @@ export function DocumentPanneau({
         <MenuOutils libelle="Formats">{outils}</MenuOutils>
       </div>
 
-      <div className="surface feuille">
+      <div className="feuille">
         {vue === "lecture" ? (
           <CopieViewer contenu={contenu} slug={slug} connecte={connecte} guide={guide} />
         ) : (

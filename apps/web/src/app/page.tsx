@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { permanentRedirect } from "next/navigation";
 
-import { IconeCoche, IconeFleche, IconeUsage } from "@/components/IconesAccueil";
+import { IconeFleche, IconeUsage } from "@/components/IconesAccueil";
 import { JsonLd } from "@/components/JsonLd";
 import { LogoBanque } from "@/components/LogoBanque";
 import { Pastille } from "@/components/Pastille";
@@ -29,10 +29,8 @@ import {
   MODES_ACCUEIL,
   NOTE_MODES,
   PASTILLE_SORTIE,
-  REPERES_ACCUEIL,
   SOURCES_CORRIGE,
   TITRE_ACCUEIL,
-  TITRE_APPEL,
   TITRE_COMPTE,
   TITRE_LIMITES,
   TITRE_METHODE,
@@ -40,7 +38,6 @@ import {
   TITRE_RECENTES,
   TITRE_SORTIE,
   VIDE_RECENTES,
-  DETAIL_APPEL,
   USAGES_COMPTE,
   lireCatalogueAccueil,
   lienSpecimen,
@@ -109,18 +106,10 @@ export default async function Accueil({
             <Link href={HREF_CATALOGUE} className="capsule accueil__cta">
               {LIBELLE_LECTURE}
             </Link>
-            <Link href={HREF_CONTRIBUER} className="bouton accueil__cta accueil__cta--second">
+            <Link href={HREF_CONTRIBUER} className="lien accueil__second">
               {LIBELLE_CONTRIBUER}
             </Link>
           </div>
-          <ul className="accueil__reperes" role="list">
-            {REPERES_ACCUEIL.map((texte) => (
-              <li key={texte}>
-                <IconeCoche />
-                {texte}
-              </li>
-            ))}
-          </ul>
         </div>
         {specimen ? <SpecimenCorrige specimen={specimen} lien={lienSpecimen(guide)} /> : null}
       </section>
@@ -311,22 +300,6 @@ export default async function Accueil({
         </div>
       </section>
 
-      <section className="accueil__appel" aria-labelledby="appel">
-        <div>
-          <h2 id="appel" className="accueil__h2">
-            {TITRE_APPEL}
-          </h2>
-          <p className="accueil__lead">{DETAIL_APPEL}</p>
-        </div>
-        <div className="accueil__actions">
-          <Link href={HREF_CATALOGUE} className="capsule accueil__cta">
-            {LIBELLE_LECTURE}
-          </Link>
-          <Link href={HREF_SOUTENIR} className="lien accueil__second">
-            {LIBELLE_DON}
-          </Link>
-        </div>
-      </section>
     </div>
   );
 }

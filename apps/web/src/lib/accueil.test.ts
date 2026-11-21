@@ -9,7 +9,6 @@ import {
   ETIQUETTE_ENONCE,
   ETIQUETTE_JURY,
   HORS_LIGNE_RECENTES,
-  DETAIL_APPEL,
   HREF_CATALOGUE,
   HREF_CONTRIBUER,
   HREF_SOUTENIR,
@@ -32,11 +31,9 @@ import {
   PASTILLE_SORTIE,
   PASTILLE_SPECIMEN,
   PRECISION_JURY,
-  REPERES_ACCUEIL,
   SOURCES_CORRIGE,
   SURTITRE_ACCUEIL,
   TITRE_ACCUEIL,
-  TITRE_APPEL,
   TITRE_COMPTE,
   TITRE_LIMITES,
   TITRE_METHODE,
@@ -88,7 +85,6 @@ function textesAccueil(): string {
     LIBELLE_SOUTENIR,
     PLACEHOLDER_RECHERCHE,
     ...LIENS_NAV.map((lien) => lien.libelle),
-    ...REPERES_ACCUEIL,
     TITRE_SPECIMEN,
     PASTILLE_SPECIMEN,
     CONSIGNE_SPECIMEN,
@@ -121,8 +117,6 @@ function textesAccueil(): string {
     LIBELLE_DON,
     TITRE_QUESTIONS,
     ...questionsAccueil().flatMap((q) => [q.question, q.reponse]),
-    TITRE_APPEL,
-    DETAIL_APPEL,
   ].join("\n");
 }
 
@@ -207,7 +201,7 @@ describe("honnêteté", () => {
     assert.match(CHAPO_ACCUEIL, /rédigés par IA/);
     assert.match(CHAPO_ACCUEIL, /une fois parus/);
     assert.doesNotMatch(CHAPO_ACCUEIL, /chaque corrigé/i);
-    assert.ok(REPERES_ACCUEIL.some((r) => r.includes("non officiels")));
+    assert.match(CHAPO_ACCUEIL, /corrigés non officiels/);
   });
 
   it("signale le spécimen comme démonstration", () => {
@@ -245,7 +239,7 @@ describe("honnêteté", () => {
     assert.equal(USAGES_COMPTE[1]?.lien?.href, HREF_CONTRIBUER);
     assert.match(USAGES_COMPTE[1]!.detail, /bouton «.Modifier.»/);
     assert.ok(LEAD_COMPTE.startsWith("La lecture reste libre."));
-    assert.ok(DETAIL_APPEL.startsWith("Les sujets se lisent dès maintenant"));
+    assert.match(CHAPO_ACCUEIL, /sans compte/);
   });
 
   it("la provenance des énoncés n'est pas attribuée à la seule banque", () => {

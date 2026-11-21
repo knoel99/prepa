@@ -28,8 +28,8 @@ export const LIBELLES_THEME: Record<ChoixTheme, string> = {
 };
 
 /** Couleur de la barre du navigateur : celle de `--color-fond` dans chaque thème. */
-export const COULEUR_FOND_CLAIR = "#fafafa";
-export const COULEUR_FOND_SOMBRE = "#121315";
+export const COULEUR_FOND_CLAIR = "#ffffff";
+export const COULEUR_FOND_SOMBRE = "#151617";
 
 export function estChoixTheme(valeur: unknown): valeur is ChoixTheme {
   return typeof valeur === "string" && (CHOIX_THEME as readonly string[]).includes(valeur);
