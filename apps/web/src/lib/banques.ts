@@ -87,6 +87,9 @@ export const FAMILLES = [
   { id: "lettres", libelle: "Lettres et sciences sociales" },
   { id: "post-bac", libelle: "Post-bac et lycée" },
   { id: "examens-scolaires", libelle: "Examens scolaires" },
+  { id: "diplomes-professionnels", libelle: "Diplômes professionnels" },
+  { id: "arts-culture", libelle: "Arts et culture" },
+  { id: "competitions-scolaires", libelle: "Compétitions scolaires" },
 ] as const;
 
 export type Famille = (typeof FAMILLES)[number]["id"];
@@ -95,8 +98,8 @@ export type Famille = (typeof FAMILLES)[number]["id"];
  * Seul endroit qui range une banque dans une famille, par libellé d'écran
  * (toutes les graphies stockées d'une banque y mènent). Les ENS vont avec les
  * ingénieurs : leurs épreuves sont celles des CPGE scientifiques, passées par
- * les mêmes candidats que X-ENS ; « Enseignement » est réservé à l'agrégation
- * et au CAPES. La Démo est un sujet MP. HEC est l'ancien nom de la banque BCE.
+ * les mêmes candidats que X-ENS. La Démo est un sujet MP.
+ * HEC est l'ancien nom de la banque BCE.
  * Une banque absente d'ici n'apparaît que sous « Tous les concours ».
  */
 const FAMILLE_DE_BANQUE: Readonly<Record<string, Famille>> = {
@@ -125,6 +128,44 @@ const FAMILLE_DE_BANQUE: Readonly<Record<string, Famille>> = {
   "Concours général": "post-bac",
   DNB: "examens-scolaires",
   BIA: "examens-scolaires",
+  "CFG": "examens-scolaires",
+  "Bac général": "examens-scolaires",
+  "Bac technologique": "examens-scolaires",
+  "Bac professionnel": "examens-scolaires",
+  "CAP": "examens-scolaires",
+  "BP": "examens-scolaires",
+  "BMA": "examens-scolaires",
+  "CS": "examens-scolaires",
+  "BTS": "diplomes-professionnels",
+  "BTSA": "diplomes-professionnels",
+  "BTS maritime": "diplomes-professionnels",
+  "CAPa": "diplomes-professionnels",
+  "ENS Louis-Lumière": "arts-culture",
+  "La Fémis": "arts-culture",
+  "ENSATT": "arts-culture",
+  "CNSMD de Paris": "arts-culture",
+  "CNSMD de Lyon": "arts-culture",
+  "Castor informatique": "competitions-scolaires",
+  "Concours général des métiers": "competitions-scolaires",
+  "Olympiades nationales de mathématiques": "competitions-scolaires",
+  "Olympiades internationales de mathématiques": "competitions-scolaires",
+  "Olympiades internationales de chimie": "competitions-scolaires",
+  "Olympiades nationales de la chimie": "competitions-scolaires",
+  "Olympiades nationales de géosciences": "competitions-scolaires",
+  "CAPET": "enseignement",
+  "CAPLP": "enseignement",
+  "CAPEPS": "enseignement",
+  "CPE": "enseignement",
+  "PsyEN": "enseignement",
+  "Douanes": "fonction-publique",
+  "Greffier": "fonction-publique",
+  "DSGJ": "fonction-publique",
+  "CPIP": "fonction-publique",
+  "DGFiP": "fonction-publique",
+  "Gendarmerie": "fonction-publique",
+  "Rédacteur territorial": "fonction-publique",
+  "INP": "fonction-publique",
+  "CNG": "fonction-publique",
 };
 
 /** Lit le paramètre d'adresse ; une valeur inconnue vaut « tous les concours ». */

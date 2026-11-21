@@ -80,6 +80,9 @@ describe("familles de concours", () => {
         "Lettres et sciences sociales",
         "Post-bac et lycée",
         "Examens scolaires",
+        "Diplômes professionnels",
+        "Arts et culture",
+        "Compétitions scolaires",
       ],
     );
     assert.equal(libelleFamille("fonction-publique"), "Fonction publique");
@@ -93,7 +96,7 @@ describe("familles de concours", () => {
       for (const banque of banquesDeFamille(id))
         assert.equal(familleBanque(banque), id);
     }
-    assert.deepEqual(banquesDeFamille("enseignement"), ["Agrégation", "CAPES", "CRPE"]);
+    assert.deepEqual(banquesDeFamille("enseignement"), ["Agrégation", "CAPEPS", "CAPES", "CAPET", "CAPLP", "CPE", "CRPE", "PsyEN"]);
     assert.deepEqual(banquesDeFamille("commerce"), ["BCE", "ECRICOME", "HEC"]);
   });
 
