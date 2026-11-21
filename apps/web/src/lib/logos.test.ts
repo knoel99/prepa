@@ -70,6 +70,7 @@ describe("registre des logos", () => {
         "CAPa",
         "TCF",
         "DELF",
+        "DALF",
         "ENS Louis-Lumière",
         "La Fémis",
         "ENSATT",

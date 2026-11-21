@@ -107,6 +107,7 @@ def test_matieres_du_registre():
         "ESH",
         "HGGMC",
         "Synthèse de textes",
+        "Synthèse de documents",  # DALF
         "Résumé de texte",
         "Management",
         "Question contemporaine",  # INSP (note de réflexion)

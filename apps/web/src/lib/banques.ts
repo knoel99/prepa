@@ -143,6 +143,7 @@ const FAMILLE_DE_BANQUE: Readonly<Record<string, Famille>> = {
   "CAPa": "diplomes-professionnels",
   "TCF": "certifications",
   "DELF": "certifications",
+  "DALF": "certifications",
   "ENS Louis-Lumière": "arts-culture",
   "La Fémis": "arts-culture",
   "ENSATT": "arts-culture",
