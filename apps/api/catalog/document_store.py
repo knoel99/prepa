@@ -206,13 +206,19 @@ def _creer_client_s3(*, endpoint_url: str, access_key_id: str, secret_access_key
 
 
 def client_r2():
-    """Client R2 construit depuis les settings. N'est pas appelé en mode local."""
+    """``(client, bucket)`` construits depuis les settings. Lève si la config est incomplète."""
     params = parametres_r2()
-    return client_s3(
+    client = client_s3(
         endpoint_url=params["endpoint_url"],
         access_key_id=params["access_key_id"],
         secret_access_key=params["secret_access_key"],
     )
+    return client, params["bucket"]
+
+
+def store_r2() -> R2DocumentStore:
+    """Store R2 des settings (TTL déjà borné par ``settings._env_int``)."""
+    return R2DocumentStore(**parametres_r2(), presign_ttl=settings.R2_PRESIGN_TTL_SECONDS)
 
 
 def _est_absent(exc: BaseException) -> bool:
@@ -320,22 +326,6 @@ class R2DocumentStore:
         secret_access_key: str,
         presign_ttl: int = 3600,
     ):
-        manquants = [
-            nom
-            for nom, valeur in (
-                ("R2_BUCKET", bucket),
-                ("R2_ENDPOINT_URL", endpoint_url),
-                ("R2_ACCESS_KEY_ID", access_key_id),
-                ("R2_SECRET_ACCESS_KEY", secret_access_key),
-            )
-            if not (valeur or "").strip()
-        ]
-        if manquants:
-            raise ImproperlyConfigured(
-                "Stockage R2 incomplet, variables manquantes : " + ", ".join(manquants)
-            )
-        if presign_ttl < 1:
-            raise ImproperlyConfigured("R2_PRESIGN_TTL_SECONDS doit être un entier positif.")
         self.bucket = bucket
         self.endpoint_url = endpoint_url
         self.access_key_id = access_key_id
@@ -425,13 +415,7 @@ def get_document_store() -> LocalDocumentStore | R2DocumentStore:
     if mode == "local":
         return LocalDocumentStore(settings.BELLECOPIE_DOCUMENTS_DIR)
     if mode == "r2":
-        return R2DocumentStore(
-            bucket=settings.R2_BUCKET,
-            endpoint_url=settings.R2_ENDPOINT_URL,
-            access_key_id=settings.R2_ACCESS_KEY_ID,
-            secret_access_key=settings.R2_SECRET_ACCESS_KEY,
-            presign_ttl=settings.R2_PRESIGN_TTL_SECONDS,
-        )
+        return store_r2()
     raise ImproperlyConfigured("DOCUMENT_STORAGE doit valoir « local » ou « r2 ».")
 
 

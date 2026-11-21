@@ -13,31 +13,27 @@ le middleware) et même ``Cache-Control`` public court.
 from __future__ import annotations
 
 from django.http import Http404
-from rest_framework import generics
+from django.urls import reverse
 from rest_framework.response import Response
+from rest_framework.views import APIView
 
 from bellecopie.generation.prompt_public import Production, prompt_public
 
-from .cles import cle_pdf_fiche
+from .fiches import Role, cle_pdf, epreuve_par_slug, queryset_fiche, url_officielle
 from .models import ExamContext, GeneratedCopy, NatureCopie
-from .serializers import ExamContextListSerializer
-from .texte import queryset_fiche
-from .views import (
-    TYPE_RAPPORT,
-    _CachePublicMixin,
-    _url_officielle,
-    epreuve_par_slug,
-)
-
-PREFIXE_DOCUMENTS = "/api/catalog/documents/"
+from .presence import PresenceDocuments, presence_fiche
+from .views import _CachePublicMixin
 
 
-def _lien(officiel: str | None, present: bool, cle: str) -> str | None:
+def _lien(epreuve: ExamContext, presence: PresenceDocuments, role: Role) -> str | None:
     """URL officielle de la banque, sinon le PDF hébergé s'il existe."""
+    officiel = url_officielle(epreuve, role)
     if officiel:
         return officiel
+    present = presence.sujet_pdf if role == "sujet" else presence.rapport_pdf
+    cle = cle_pdf(epreuve, role)
     if present and cle:
-        return PREFIXE_DOCUMENTS + cle
+        return reverse("catalog:document", kwargs={"cle": cle})
     return None
 
 
@@ -85,39 +81,22 @@ def rapport_precedent(epreuve: ExamContext) -> str | None:
     ).first()
     if precedente is None:
         return None
-    return _url_officielle(precedente, TYPE_RAPPORT) or None
+    return url_officielle(precedente, "rapport")
 
 
-class PromptEpreuveView(_CachePublicMixin, generics.GenericAPIView):
-    serializer_class = ExamContextListSerializer
-    lookup_field = "slug"
-
-    def get_queryset(self):
-        return queryset_fiche()
-
-    def get(self, request, *args, **kwargs):
-        epreuve = epreuve_par_slug(self.get_queryset(), kwargs["slug"])
+class PromptEpreuveView(_CachePublicMixin, APIView):
+    def get(self, request, slug: str):
+        epreuve = epreuve_par_slug(queryset_fiche(), slug)
         if epreuve is None:
             raise Http404
-        donnees = self.get_serializer(epreuve).data
-        cles = {
-            role: cle_pdf_fiche(
-                epreuve.concours,
-                epreuve.filiere,
-                epreuve.matiere,
-                epreuve.annee,
-                epreuve.cles_annales,
-                role,
-            )
-            for role in ("sujet", "rapport")
-        }
-        rapport = _lien(donnees.get("rapport_url"), donnees.get("has_rapport_pdf"), cles["rapport"])
+        presence = presence_fiche(epreuve)
+        rapport = _lien(epreuve, presence, "rapport")
         corps = prompt_public(
             concours=epreuve.concours,
             filiere=epreuve.filiere,
             matiere=epreuve.matiere,
             annee=epreuve.annee,
-            sujet_url=_lien(donnees.get("sujet_url"), donnees.get("has_sujet_pdf"), cles["sujet"]),
+            sujet_url=_lien(epreuve, presence, "sujet"),
             rapport_url=rapport,
             rapport_anterieur_url=None if rapport else rapport_precedent(epreuve),
             production=production_de(list(getattr(epreuve, "copies_publiees", []))),

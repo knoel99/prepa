@@ -1,11 +1,11 @@
-"""Une fiche par épreuve du registre (`catalog.fiches_registre`, `ingest_annales --registre`)."""
+"""Une fiche par épreuve du registre (`catalog.fiches_registre`, `ingest_annales`)."""
 
 from __future__ import annotations
 
 from io import StringIO
 from unittest.mock import patch
 
-from django.core.management import CommandError, call_command
+from django.core.management import call_command
 from django.db import connection
 from django.test import SimpleTestCase, TestCase
 from django.test.utils import CaptureQueriesContext
@@ -13,7 +13,6 @@ from django.test.utils import CaptureQueriesContext
 from bellecopie.corpus import urls
 from bellecopie.corpus.banques import BANQUES_EXTERNES, EpreuveExterne
 from bellecopie.corpus.index import slug as slug_epreuve
-from catalog.annales_dossiers import analyser_nom
 from catalog.client_front import AvecFront
 from catalog.fiches_registre import (
     creer_fiches_registre,
@@ -63,26 +62,12 @@ class RegistreTests(SimpleTestCase):
 
 
 class DossiersSlugRegistreTests(SimpleTestCase):
-    """``ingest_annales --dir`` : le nom de dossier du registre redonne son slug et ses
-    libellés (bogue « CentraleSupélec » → ``centralesupelec_…`` sans URL)."""
+    """Le dossier d'une épreuve du registre est son slug (sinon pas d'URL officielle)."""
 
-    def test_slug_recalcule_egal_au_slug_du_registre_pour_toutes_les_epreuves(self):
+    def test_dossier_egal_au_slug_pour_toutes_les_epreuves(self):
         for ep in BANQUES_EXTERNES:
             nom = ep.dossier.removeprefix("annales/")
-            identite = analyser_nom(nom)
-            self.assertIsNotNone(identite, nom)
-            concours, _filiere, matiere, annee, sg = identite
-            self.assertEqual(sg, nom, ep)
-            self.assertEqual(annee, ep.annee)
-            self.assertEqual(concours, ep.concours, nom)
-            self.assertEqual(matiere, ep.matiere, nom)
-
-    def test_centrale_supelec(self):
-        identite = analyser_nom("centrale-supelec_mp_maths-1_2023")
-        self.assertEqual(identite[0], "Centrale-Supélec")
-        self.assertEqual(identite[4], "centrale-supelec_mp_maths-1_2023")
-        identite = analyser_nom("centrale-supelec_mp-mpi-pc-psi_redaction_2026")
-        self.assertEqual(identite[:3], ("Centrale-Supélec", "MP-MPI-PC-PSI", "Rédaction"))
+            self.assertEqual(slug_epreuve(ep.concours, ep.filiere, ep.matiere, ep.annee), nom, ep)
 
 
 class CreationFichesRegistreTests(AvecFront, TestCase):
@@ -199,50 +184,30 @@ class CreationFichesRegistreTests(AvecFront, TestCase):
 class IngestAnnalesRegistreTests(AvecFront, TestCase):
     def test_commande_sur_base_vide_puis_idempotente(self):
         sortie = StringIO()
-        call_command("ingest_annales", "--registre", stdout=sortie)
+        call_command("ingest_annales", stdout=sortie)
         self.assertIn("Registre :", sortie.getvalue())
         # Manifeste Maths A, plus le registre (Maths A 2026 en commun).
         self.assertTrue(ExamContext.objects.filter(slug="x-ens_mp_maths-a_2022").exists())
         self.assertTrue(ExamContext.objects.filter(slug=MATHS_1_MPI).exists())
         self.assertEqual(fiches_absentes(), [])
         total = ExamContext.objects.count()
-        call_command("ingest_annales", "--registre", stdout=StringIO())
+        call_command("ingest_annales", stdout=StringIO())
         self.assertEqual(ExamContext.objects.count(), total)
 
     def test_dry_run_n_ecrit_rien(self):
         sortie = StringIO()
-        call_command("ingest_annales", "--registre", "--dry-run", stdout=sortie)
+        call_command("ingest_annales", "--dry-run", stdout=sortie)
         self.assertEqual(ExamContext.objects.count(), 0)
         self.assertIn(f"[dry] créer {MATHS_1_MPI}", sortie.getvalue())
-
-    def test_registre_par_defaut_sans_option(self):
-        """Sans option (ancien `buildCommand` d'un Blueprint non resynchronisé), les fiches
-        du registre sont créées : elles ne dépendent plus de `render.yaml`."""
-        sortie = StringIO()
-        call_command("ingest_annales", stdout=sortie)
-        self.assertIn("Registre :", sortie.getvalue())
-        self.assertTrue(ExamContext.objects.filter(slug="x-ens_mp_maths-a_2022").exists())
-        self.assertTrue(ExamContext.objects.filter(slug=MATHS_1_MPI).exists())
-        self.assertEqual(fiches_absentes(), [])
-        total = ExamContext.objects.count()
-        call_command("ingest_annales", "--registre", stdout=StringIO())  # no-op compatible
-        self.assertEqual(ExamContext.objects.count(), total)
-
-    def test_sans_registre_manifeste_seul(self):
-        call_command("ingest_annales", "--sans-registre", stdout=StringIO())
-        self.assertTrue(ExamContext.objects.filter(slug="x-ens_mp_maths-a_2022").exists())
-        self.assertFalse(ExamContext.objects.filter(slug=MATHS_1_MPI).exists())
-        with self.assertRaises(CommandError):
-            call_command("ingest_annales", "--registre", "--sans-registre", stdout=StringIO())
-
-    def test_refuse_avec_dir(self):
-        with self.assertRaises(CommandError):
-            call_command("ingest_annales", "--registre", "--dir", ".", stdout=StringIO())
 
 
 class SyncNeSupprimePasLeRegistreTests(TestCase):
     def test_fiches_du_registre_sans_objet_r2_restent(self):
+        from catalog.presence import aligner_presence
+
         creer_fiches_registre()
+        # Présence déjà alignée, comme après le premier déploiement.
+        aligner_presence(frozenset({"annales/note.txt", "copies/note.txt"}))
         avant = set(ExamContext.objects.values_list("slug", flat=True))
         with CaptureQueriesContext(connection) as requetes:
             sortie, _ = _commande({"annales/note.txt"}, {"copies/note.txt"})

@@ -46,10 +46,9 @@ class ExamContext(models.Model):
     chemin_rapport_md = models.CharField(max_length=1024, blank=True, default="")
     chemin_copie_md = models.CharField(max_length=1024, blank=True, default="")
     # Clés de copies, une par fichier déjà nommé. Vide : rien n'est inventé.
-    # Remplie plus tard ; cette migration n'écrit pas les lignes du catalogue.
     cles_copies = models.JSONField(blank=True, default=list)
     # Épreuve commune : les sigles qui partagent le fichier, première = clé canonique.
-    # Vide pour une épreuve simple. Le sync du process web remplit ces listes.
+    # Vide pour une épreuve simple. La synchro R2 remplit ces listes.
     filieres_liees = models.JSONField(blank=True, default=list)
     # Clés d'annales réellement servies (souvent la filière canonique). Vide :
     # la présence se déduit du chemin de la ligne.
@@ -57,9 +56,6 @@ class ExamContext(models.Model):
     # Drapeaux de fichiers tenus par la synchro R2. Null : pas encore aligné.
     # Les vues lisent cette colonne et ne listent pas le seau.
     presence = models.JSONField(null=True, blank=True)
-    # Visiteurs uniques de la fiche, tous onglets confondus (`catalog/vues.py`).
-    # Compteur dénormalisé, incrémenté par `F()` : les listes le lisent sans jointure.
-    nb_vues = models.PositiveIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -91,47 +87,6 @@ class ExamContext(models.Model):
         return f"{self.concours} {self.filiere} {self.matiere} {self.annee}"
 
 
-class EmpreinteR2(models.Model):
-    """Empreinte du dernier inventaire R2 appliqué (clé, ETag, LastModified).
-
-    Une seule ligne. Un passage dont l'empreinte n'a pas bougé n'écrit rien.
-    """
-
-    empreinte = models.CharField(max_length=64)
-    relevee_le = models.DateTimeField(auto_now=True)
-
-    class Meta:
-        db_table = "catalogue_empreinte_r2"
-
-    def __str__(self) -> str:
-        return self.empreinte
-
-
-class VueEpreuve(models.Model):
-    """Dernier passage d'un visiteur sur une fiche, pour la déduplication des vues.
-
-    `visiteur` est un HMAC de l'identifiant du cookie, jamais l'identifiant
-    lui-même, ni une adresse IP, ni un compte. Une ligne plus vieille que la
-    fenêtre de `catalog/vues.py` ne sert plus à rien : la purge l'efface.
-    """
-
-    epreuve = models.ForeignKey(ExamContext, on_delete=models.CASCADE, related_name="vues")
-    visiteur = models.CharField(max_length=64)
-    derniere_vue = models.DateTimeField()
-
-    class Meta:
-        db_table = "catalogue_vue_epreuve"
-        constraints = [
-            models.UniqueConstraint(
-                fields=["epreuve", "visiteur"], name="catalogue_vue_epreuve_unique"
-            )
-        ]
-        indexes = [models.Index(fields=["derniere_vue"], name="catalogue_vue_derniere")]
-
-    def __str__(self) -> str:
-        return f"Vue {self.epreuve_id} ({self.derniere_vue:%Y-%m-%d %H:%M})"
-
-
 class NatureCopie(models.TextChoices):
     """Ce que la ligne publie : la copie IA d'origine ou l'un des deux corrigés.
 
@@ -149,7 +104,7 @@ NATURES_CORRIGE = (NatureCopie.CORRIGE_BRUT, NatureCopie.CORRIGE_GUIDE)
 
 
 class GeneratedCopy(models.Model):
-    """Une copie IA pré-générée (gratuite) rattachée à une épreuve.
+    """Une copie IA pré-générée rattachée à une épreuve.
 
     Une épreuve peut avoir plusieurs copies (une par provider/run) ; une seule est
     typiquement publiée. `nature` dit ce que la ligne publie (copie IA d'origine,
@@ -191,11 +146,11 @@ class GeneratedCopy(models.Model):
 
 
 class ValidationCorrige(models.Model):
-    """Validation humaine d'un corrigé : qui, quand, et l'annulation éventuelle.
+    """Validation d'un corrigé par un compte vérifié, fonction retirée du site.
 
-    Une seule validation active par copie (`annulee_le` vide). L'annulation
-    garde la ligne et retire le badge. Le compte qui valide peut disparaître :
-    la validation reste, sans nom public.
+    Gardée jusqu'à l'export du propriétaire (docs/POSTGRES-ET-EXPORT.md) ; aucun
+    code ne la lit. Le modèle reste déclaré pour que Django supprime ces lignes en
+    cascade avec leur copie : sans lui, la clé étrangère bloquerait la suppression.
     """
 
     copie = models.ForeignKey(

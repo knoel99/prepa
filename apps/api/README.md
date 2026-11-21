@@ -4,9 +4,8 @@ Surcouche web du moteur `bellecopie`. Le catalogue est en lecture, réservé au
 serveur Next (`X-Bellecopie-Front` / `BELLECOPIE_FRONT_SECRET`).
 Le moteur (sous `src/bellecopie/`) génère les copies IA hors-ligne ; une pipeline
 d'ingestion indépendante pousse documents et copies en base ; cette API les **sert**.
-Les comptes V1 (`/api/auth/`, mot de passe, SimpleJWT) sont appelés par le BFF Next,
-pas par le navigateur. Le site est gratuit : pas d'abonnement, pas d'IA
-intégrée (aucun appel modèle depuis l'API).
+Le site est gratuit et en lecture seule : ni compte, ni abonnement, ni IA intégrée
+(aucun appel modèle depuis l'API). Les contributions passent par GitHub.
 
 ## Architecture
 
@@ -15,13 +14,14 @@ apps/api/
 ├── config/        projet Django : settings, urls, wsgi
 ├── catalog/       épreuves (ExamContext), copies IA (GeneratedCopy),
 │                  API REST lecture seule
-├── comptes/       inscription, jetons, export, suppression, schémas Postgres
-└── discussions/   fils et messages par épreuve (lecture publique, écriture par compte)
+├── comptes/       fonction retirée : modèles et migrations gardés jusqu'à l'export
+└── discussions/   fonction retirée : modèles et migrations gardés jusqu'à l'export
 ```
 
-`depots/`, `entrainement/` et `ia_gratuite/` ne contiennent plus que `apps.py` et
-`migrations/` : leur dernière migration supprime leurs tables (fonctions retirées).
-À retirer d'`INSTALLED_APPS` après déploiement de la migration de suppression.
+`comptes`, `discussions` et le modèle `catalog.ValidationCorrige` ne sont plus lus
+ni écrits ; leurs données attendent l'export du propriétaire, puis une PR les
+supprime ([`../../docs/POSTGRES-ET-EXPORT.md`](../../docs/POSTGRES-ET-EXPORT.md)).
+Les schémas Postgres et le rôle du process web vivent dans `catalog/postgres.py`.
 
 - **`catalog`** — deux modèles. `ExamContext` = une épreuve (concours × filière ×
   matière × année), identifiée par le `slug` canonique du moteur
@@ -35,21 +35,10 @@ apps/api/
 - **API** sous `/api/catalog/` (DRF) : liste paginée annotée (aucun N+1) des épreuves
   ingérées (Maths A comme les autres banques, et le semis Démo), recherche `?q=`,
   filtres `concours` / `filiere` / `matiere` / `annee`, filtre `?corrige=1`, détail avec
-  copies publiées. `sujet` et `rapport` redirigent vers l'URL officielle stockée en base
-  (repli manifeste). Le Markdown sujet/rapport n'est pas réhébergé (404). `Cache-Control`
-  public sur les GET réussis, avec `Vary: X-Bellecopie-Front`. Sans l'en-tête, 403.
-- **`discussions`** — `DiscussionThread` (table `discussion_thread`) et
-  `DiscussionMessage` (`discussion_message`), schéma Postgres `catalogue`. Un fil
-  vise une épreuve par `epreuve_slug` (slug canonique, vérifié à la création).
-  Routes sous `/api/catalog/discussions/`, donc derrière le secret du front :
-  `GET|POST epreuves/<slug>/` (fils, le plus actif d'abord ; création avec le premier
-  message), `GET|DELETE fils/<id>/`, `GET|POST fils/<id>/messages/`,
-  `DELETE|PATCH messages/<id>/`, `GET messages/signales/`, `GET compteurs/`
-  (`{slug: nombre de fils visibles}`, colonne de l'accueil). Lecture sans compte ;
-  écriture avec le jeton d'accès du compte (`Authorization: Bearer`, posé par le BFF).
-  DELETE = soft-delete par l'auteur ou le staff ; `signale` lu et écrit par le staff
-  seulement (`is_staff`), jamais exposé au public. `Cache-Control: no-store`.
-  Plafond d'écriture par compte : `API_THROTTLE_DISCUSSION` (défaut `20/min`).
+  copies publiées (`sujet_url` / `rapport_url` : URL stockée, sinon registre), et
+  `instantane/`, tout le catalogue en un JSON (contrat dans `catalog/instantane.py`).
+  `Cache-Control` public sur les GET réussis, avec `Vary: X-Bellecopie-Front`. Sans
+  l'en-tête, 403.
 - **`config`** — settings 12-factor (variables d'env, repli SQLite en dev,
   `DJANGO_SECRET_KEY` obligatoire hors DEBUG, throttling anonyme) ; `/healthz` pour la
   sonde Render (200 seulement si Postgres répond à `SELECT 1`, sinon 503).
@@ -57,17 +46,13 @@ apps/api/
 ## Pipeline d'alimentation (indépendante du site)
 
 ```bash
-python manage.py ingest_documents          # n'écrit rien (compatibilité)
-python manage.py ingest_documents --r2      # corpus local → R2 (clés canoniques)
-python manage.py sync_docs_to_r2 --canonique
+python manage.py sync_docs_to_r2 --canonique   # corpus local → R2 (clés canoniques)
 python manage.py ingest_catalog             # copies générées   → GeneratedCopy
-python manage.py ingest_annales             # manifeste Maths A → ExamContext
-python manage.py ingest_annales --dir … --dry-run   # dossiers locaux, n'écrit rien
+python manage.py ingest_annales             # manifeste Maths A + registre → ExamContext
 python manage.py seed_demo                  # contenu de démonstration versionné (idempotent)
 ```
 
 Flux complet : [`../../docs/PIPELINE.md`](../../docs/PIPELINE.md).
-Relevé de couverture : [`../../docs/COUVERTURE-V1.md`](../../docs/COUVERTURE-V1.md).
 Déploiement Render (web + Postgres, région Frankfurt) : `../../render.yaml` —
 le build lance `migrate` puis `ingest_annales` (catalogue V1). Les corrigés
 sont publiés hors ligne depuis le dépôt public, puis synchronisés depuis R2
@@ -80,9 +65,7 @@ Depuis la **racine du dépôt**, avec le venv actif (`make setup` une fois) :
 ```bash
 cd apps/api
 python manage.py migrate
-python manage.py ingest_annales          # Maths A 2010–2026, URL du manifeste, aucun téléchargement
-# Dossiers locaux (dry-run, n'écrit rien) : python manage.py ingest_annales --dir ../../data/sources/annales --dry-run
-python manage.py couverture_v1           # relevé sujet / rapport / PDF / corrigés
+python manage.py ingest_annales          # manifeste Maths A + registre, aucun téléchargement
 python manage.py runserver 127.0.0.1:8000
 ```
 
@@ -94,20 +77,20 @@ curl -s -H "X-Bellecopie-Front: $BELLECOPIE_FRONT_SECRET" \
   'http://127.0.0.1:8000/api/catalog/epreuves/?matiere=Maths%20A' | head
 curl -s -H "X-Bellecopie-Front: $BELLECOPIE_FRONT_SECRET" \
   http://127.0.0.1:8000/api/catalog/epreuves/x-ens_mp_maths-a_2022/
-curl -sI -H "X-Bellecopie-Front: $BELLECOPIE_FRONT_SECRET" \
-  http://127.0.0.1:8000/api/catalog/epreuves/x-ens_mp_maths-a_2022/sujet
+curl -s -H "X-Bellecopie-Front: $BELLECOPIE_FRONT_SECRET" \
+  http://127.0.0.1:8000/api/catalog/instantane/ | head -c 400
 curl -s -H "X-Bellecopie-Front: $BELLECOPIE_FRONT_SECRET" \
   'http://127.0.0.1:8000/api/catalog/epreuves/?corrige=1'
 ```
 
-La liste, le détail et les redirections renvoient les épreuves en base (manifeste,
-dossiers ingérés avec `--dir`, semis Démo). Les query params restent les filtres.
-Le corps d'un corrigé est le champ `copies[].contenu` (Markdown) une fois
-`ingest_catalog` passé sur `data/generated/copies/`. Sujet et rapport : en-tête
-`Location` vers la banque, pas de PDF en base. Postgres en local est optionnel :
+La liste, le détail et l'instantané renvoient les épreuves en base (manifeste,
+registre, semis Démo). Les query params restent les filtres. Le corps d'une copie
+part sur `epreuves/<slug>/texte/<adresse>` une fois `ingest_catalog` passé sur
+`data/generated/copies/`. Sujet et rapport : `sujet_url` / `rapport_url` vers la
+banque, pas de PDF en base. Postgres en local est optionnel :
 SQLite suffit (`DATABASE_URL` absent).
 
-`make dev` enchaîne migrate, `ingest_annales` (manifeste, sans `--dir`) et le semis
+`make dev` enchaîne migrate, `ingest_annales` et le semis
 de démo, puis l'API :8000 et le front :3000. Le semis « Démo » reste lisible.
 
 Pour reproduire la prod, exporter `DATABASE_URL` (Postgres) et `DJANGO_DEBUG=false`.

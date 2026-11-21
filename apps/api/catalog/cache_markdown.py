@@ -5,8 +5,8 @@ Un process, un cache. Durée de vie d'environ 60 s, comme le
 d'octets et d'entrées : une rafale de fiches ne retient pas tout le seau.
 
 Le cache est thread-safe (worker gthread). Il ne couvre que le texte R2,
-pas la réponse entière : une copie publiée en base ou une validation
-restent lues à chaque requête. ``sync_catalog_from_r2`` le vide après une
+pas la réponse entière : une copie publiée en base reste lue à chaque
+requête. ``sync_catalog_from_r2`` le vide après une
 écriture. Les autres workers, eux, attendent au plus le TTL — pas de cache
 partagé, rien à payer.
 """

@@ -10,11 +10,12 @@ import tempfile
 from pathlib import Path
 from unittest.mock import patch
 
+from config.middleware import ReseauPriveMiddleware
 from django.conf import settings
 from django.db.utils import OperationalError
 from django.http import HttpResponse
 from django.middleware.security import SecurityMiddleware
-from django.test import RequestFactory, TestCase, override_settings
+from django.test import RequestFactory, SimpleTestCase, TestCase, override_settings
 
 from catalog.models import ExamContext
 
@@ -103,20 +104,6 @@ class FrontSecretTests(TestCase):
         self.assertEqual(detail.headers["Cache-Control"], "public, max-age=60")
         self.assertIn("x-bellecopie-front", detail.headers["Vary"].lower())
 
-    def test_redirections_sujet_et_rapport(self):
-        for chemin, cible in (
-            (f"/api/catalog/epreuves/{SLUG}/sujet", "https://banque.example/sujet.pdf"),
-            (f"/api/catalog/epreuves/{SLUG}/rapport", "https://banque.example/rapport.pdf"),
-        ):
-            with self.subTest(chemin=chemin):
-                refuse = self.client.get(chemin)
-                self.assertEqual(refuse.status_code, 403)
-                self.assertNotIn("Location", refuse.headers)
-                ok = self._ok(chemin)
-                self.assertEqual(ok.status_code, 302)
-                self.assertEqual(ok.headers["Location"], cible)
-                self.assertIn("x-bellecopie-front", ok.headers["Vary"].lower())
-
     def test_document_sans_entete_refuse(self):
         r = self.client.get(f"/api/catalog/documents/annales/{SLUG}/sujet.md")
         self.assertEqual(r.status_code, 403)
@@ -163,8 +150,26 @@ class FrontSecretTests(TestCase):
             redirection = autre(RequestFactory().get("/compte"))
         self.assertEqual(redirection.status_code, 301)
 
-    def test_auth_sans_cet_entete(self):
-        moi = self.client.get("/api/auth/moi/")
-        self.assertEqual(moi.status_code, 401)
-        fournisseurs = self.client.get("/api/auth/fournisseurs/")
-        self.assertEqual(fournisseurs.status_code, 200)
+
+class ReseauPriveTests(SimpleTestCase):
+    """Le serveur Next parle au nom interne : l'hôte public le remplace hors DEBUG."""
+
+    def _hote(self, **meta) -> tuple[str, str]:
+        vu = {}
+
+        def vue(requete):
+            vu["hote"] = requete.META["HTTP_HOST"]
+            vu["proto"] = requete.META.get("HTTP_X_FORWARDED_PROTO", "")
+            return HttpResponse("ok")
+
+        ReseauPriveMiddleware(vue)(RequestFactory().get("/", HTTP_HOST="api-interne:10000", **meta))
+        return vu["hote"], vu["proto"]
+
+    @override_settings(DEBUG=False)
+    def test_reseau_prive_prend_l_hote_public(self):
+        with patch.dict("os.environ", {"RENDER_EXTERNAL_HOSTNAME": "bellecopie-web.onrender.com"}):
+            self.assertEqual(self._hote(), ("bellecopie-web.onrender.com", "https"))
+            # Passé par le proxy public : rien n'est réécrit.
+            self.assertEqual(
+                self._hote(HTTP_X_FORWARDED_FOR="203.0.113.8"), ("api-interne:10000", "")
+            )

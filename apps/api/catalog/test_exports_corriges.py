@@ -133,12 +133,6 @@ class VueExportsTests(AvecFront, SimpleTestCase):
         )
         self.assertEqual(r["X-Content-Type-Options"], "nosniff")
         self.assertEqual(r.content.decode(), "\\section{Présentation}\n")
-        self.assertEqual(
-            self.client.get(
-                f"/api/catalog/documents/corriges/{SLUG_DEMO}/guide.tex?format=url"
-            ).status_code,
-            400,
-        )
 
     def test_absent_404(self):
         r = self.client.get(f"/api/catalog/documents/corriges/{SLUG_DEMO}/guide.pdf")

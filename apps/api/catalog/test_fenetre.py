@@ -8,9 +8,9 @@ from django.test import TestCase
 from catalog.client_front import AvecFront
 from catalog.fenetre import (
     _PLUS_LONG_TIRET_LIBELLE,
-    lire_normes,
+    Selection,
     normaliser_comparaison,
-    plus_long_tiret,
+    queryset_catalogue,
 )
 from catalog.models import ExamContext, GeneratedCopy, NatureCopie
 
@@ -20,10 +20,9 @@ def _epreuve(**champs) -> ExamContext:
 
 
 class NormeTests(TestCase):
-    def test_sql_et_python_lisent_la_meme_table(self):
-        for indice, matiere in enumerate(
-            ("X", "physique-b", "Française", "physique-b---chimie", "Agro-Véto")
-        ):
+    def test_le_sql_retrouve_la_forme_python(self):
+        matieres = ("X", "physique-b", "Française", "physique-b---chimie", "Agro-Véto")
+        for indice, matiere in enumerate(matieres):
             _epreuve(
                 concours=matiere,
                 filiere="MP",
@@ -31,15 +30,18 @@ class NormeTests(TestCase):
                 annee=2000 + indice,
                 slug=f"norme_{indice}",
             )
-        for brut_concours, brut_matiere, concours_norm, matiere_norm in lire_normes():
-            self.assertEqual(concours_norm, normaliser_comparaison(brut_concours))
-            self.assertEqual(matiere_norm, normaliser_comparaison(brut_matiere))
+        for indice, matiere in enumerate(matieres):
+            with self.subTest(matiere=matiere):
+                selection = Selection((), (), (normaliser_comparaison(matiere),), None, "", False)
+                slugs = list(queryset_catalogue(selection).values_list("slug", flat=True))
+                self.assertEqual(slugs, [f"norme_{indice}"])
 
     def test_le_plus_long_tiret_est_celui_des_libelles(self):
         racine = Path(__file__).resolve().parents[3]
         source = (racine / "apps/web/src/lib/libelleMatiere.ts").read_text(encoding="utf-8")
         cles = re.findall(r'"([^"\\]*)"\s*:', source)
-        self.assertEqual(max(plus_long_tiret(cle) for cle in cles), _PLUS_LONG_TIRET_LIBELLE)
+        plus_long = max(len(tirets) for cle in cles for tirets in re.findall("-+", cle) or [""])
+        self.assertEqual(plus_long, _PLUS_LONG_TIRET_LIBELLE)
         self.assertEqual(normaliser_comparaison("physique-b---chimie"), "physique b chimie")
 
 

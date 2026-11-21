@@ -34,7 +34,7 @@ l'état local du corpus.
 | 2026  | ✅    | ❓      |                | polytechnique.edu — rapport pas encore publié (automne 2026) |
 
 > Couverture V1 (manifeste, sans téléchargement) : [`docs/COUVERTURE-V1.md`](docs/COUVERTURE-V1.md),
-> relevé `python manage.py couverture_v1` depuis `apps/api/`. Maths A 2010–2025 : sujet + rapport
+> relevé archivé (`bellecopie.corpus.couverture`). Maths A 2010–2025 : sujet + rapport
 > au manifeste (2019 : rapport bibmath.net). **2026** : sujet seul, rapport non publié.
 > Les PDF et les corrigés générés ne sont pas dans le dépôt.
 

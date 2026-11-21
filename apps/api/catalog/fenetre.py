@@ -4,13 +4,14 @@ import re
 from dataclasses import dataclass
 
 from django.db import connection
-from django.db.models import Count, Exists, OuterRef, Q
+from django.db.models import Q
 from django.db.models.functions import Lower
 from django.http import Http404
 
+from .fiches import annoter, document_disponible, epreuve_par_slug
 from .filieres import retient_filiere
-from .models import NATURES_CORRIGE, ExamContext, GeneratedCopy, NatureCopie
-from .serializers import ExamContextListSerializer
+from .models import ExamContext
+from .presence import presence_fiche
 
 SUBSTITUTIONS: tuple[tuple[str, str], ...] = (
     ("à", "a"),
@@ -75,23 +76,6 @@ SUBSTITUTIONS: tuple[tuple[str, str], ...] = (
 )
 
 
-def _tirets_vers_espace() -> frozenset[str]:
-    return frozenset(source for source, destination in SUBSTITUTIONS if destination == " ")
-
-
-def plus_long_tiret(valeur: str) -> int:
-    tirets = _tirets_vers_espace()
-    meilleur = 0
-    courant = 0
-    for car in valeur:
-        if car in tirets:
-            courant += 1
-            meilleur = max(meilleur, courant)
-        else:
-            courant = 0
-    return meilleur
-
-
 def passes_espaces(longueur: int) -> int:
     restant = longueur
     n = 0
@@ -101,6 +85,8 @@ def passes_espaces(longueur: int) -> int:
     return n
 
 
+# Un libellé compte au plus trois tirets consécutifs (`physique-b---chimie`) : autant
+# d'espaces après substitution, que ces passes ramènent à un seul.
 _PLUS_LONG_TIRET_LIBELLE = 3
 PASSES_ESPACES = passes_espaces(_PLUS_LONG_TIRET_LIBELLE)
 
@@ -135,23 +121,6 @@ class Voisine:
     slug: str
     matiere: str
     annee: int
-
-
-def annoter(qs):
-    publiees = Q(copies__published=True, copies__nature=NatureCopie.COPIE)
-
-    def _existe(**filtre):
-        return Exists(
-            GeneratedCopy.objects.filter(epreuve=OuterRef("pk"), published=True, **filtre)
-        )
-
-    return qs.annotate(
-        nb_copies_annote=Count("copies", filter=publiees),
-        has_corrige_brut_annote=_existe(nature=NatureCopie.CORRIGE_BRUT),
-        has_corrige_guide_annote=_existe(nature=NatureCopie.CORRIGE_GUIDE),
-        has_corrige_annote=_existe(nature__in=NATURES_CORRIGE)
-        | _existe(nature=NatureCopie.COPIE, avec_rapport_jury=True),
-    )
 
 
 def normaliser_comparaison(valeur: str) -> str:
@@ -227,14 +196,6 @@ def _chaine(
         colonnes.append(f"trim({expr}) AS {champ}_norm")
     ctes.append(f"nfin AS (SELECT {', '.join(colonnes)} FROM n{len(paliers) - 1})")
     return "WITH " + ", ".join(ctes), "nfin", params
-
-
-def lire_normes() -> list[tuple[str, str, str, str]]:
-    with_sql, fin, params = _chaine(("matiere", "concours"), ("matiere", "concours"), "", [])
-    sql = f"{with_sql} SELECT concours, matiere, concours_norm, matiere_norm FROM {fin}"
-    with connection.cursor() as curseur:
-        curseur.execute(sql, params)
-        return list(curseur.fetchall())
 
 
 def _valeurs(params, cle: str) -> tuple[str, ...]:
@@ -370,7 +331,6 @@ def queryset_catalogue(selection: Selection):
             return qs.none()
         qs = qs.filter(pk__in=ids)
     if selection.sujet or selection.rapport:
-        serialiseur = ExamContextListSerializer()
         candidats = qs.order_by().only(
             "slug",
             "concours",
@@ -385,12 +345,13 @@ def queryset_catalogue(selection: Selection):
             "cles_copies",
             "cles_annales",
         )
-        ids_documents = [
-            epreuve.pk
-            for epreuve in candidats.iterator()
-            if (not selection.sujet or serialiseur.sujet_disponible(epreuve))
-            and (not selection.rapport or serialiseur.rapport_disponible(epreuve))
-        ]
+        ids_documents = []
+        for epreuve in candidats.iterator():
+            presence = presence_fiche(epreuve)
+            if (not selection.sujet or document_disponible(epreuve, presence, "sujet")) and (
+                not selection.rapport or document_disponible(epreuve, presence, "rapport")
+            ):
+                ids_documents.append(epreuve.pk)
         qs = qs.filter(pk__in=ids_documents)
     return qs.order_by("-annee", "concours", Lower("filiere"), Lower("matiere"), "slug")
 
@@ -431,8 +392,6 @@ def voisines_epreuve(slug: str) -> tuple[Voisine | None, Voisine | None]:
     X et X-ENS restent deux familles. L'ordre est l'année décroissante, puis la
     matière, puis la filière, sur la forme normalisée. Au plus deux lignes sortent.
     """
-    from .views import epreuve_par_slug
-
     epreuve = epreuve_par_slug(ExamContext.objects.all(), slug)
     if epreuve is None:
         raise Http404

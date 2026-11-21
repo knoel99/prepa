@@ -8,7 +8,7 @@ from django.conf import settings
 
 
 class ReseauPriveMiddleware:
-    """Le BFF parle HTTP au nom interne. Ce nom n'est pas dans ALLOWED_HOSTS.
+    """Le serveur Next parle HTTP au nom interne. Ce nom n'est pas dans ALLOWED_HOSTS.
 
     Le proxy public pose X-Forwarded-For. Une requête sans cet en-tête vient du
     réseau privé : on présente l'hôte public (RENDER_EXTERNAL_HOSTNAME) et on

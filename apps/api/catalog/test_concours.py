@@ -5,7 +5,7 @@ from __future__ import annotations
 from django.db import IntegrityError
 from django.test import TestCase
 
-from catalog.concours import JETONS_INTERDITS, concours_canonique, facettes_concours
+from catalog.concours import JETONS_INTERDITS, concours_canonique
 from catalog.models import ExamContext
 
 
@@ -36,7 +36,14 @@ class ConcoursCanoniqueTests(TestCase):
             sorted(ExamContext.objects.values_list("concours", flat=True)),
             ["X", "X", "X-ENS", "X-ENS"],
         )
-        self.assertEqual(facettes_concours(), ["X", "X-ENS"])
+        self.assertEqual(
+            list(
+                ExamContext.objects.order_by("concours")
+                .values_list("concours", flat=True)
+                .distinct()
+            ),
+            ["X", "X-ENS"],
+        )
 
     def test_la_contrainte_refuse_le_segment(self):
         with self.assertRaises(IntegrityError):

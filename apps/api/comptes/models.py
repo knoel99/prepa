@@ -1,10 +1,7 @@
-"""Identité externe, confirmation d'adresse et réinitialisation du mot de passe.
+"""Tables des comptes retirés, gardées jusqu'à l'export du propriétaire.
 
-Le sujet du fournisseur, pas l'e-mail, est la clé stable d'une identité externe.
-La confirmation d'adresse est un autre fait : un lien à usage unique, puis une
-ligne `VerificationEmail` qui seule peut porter le rôle vérifié.
-Le lien de réinitialisation est un troisième fait, distinct : il change le mot
-de passe, pas le rôle.
+Aucun code ne les lit ni ne les écrit. Procédure d'export puis de suppression :
+docs/POSTGRES-ET-EXPORT.md. Préfixe `auth_` : schéma Postgres `auth`.
 """
 
 from __future__ import annotations
@@ -14,12 +11,6 @@ from django.db import models
 
 
 class IdentiteExterne(models.Model):
-    """Lien entre un compte local et un sujet déjà vérifié chez un fournisseur.
-
-    L'e-mail n'est pas une clé : un même e-mail peut changer de propriétaire.
-    Le rattachement à un compte mot de passe existant n'est pas décidé ici.
-    """
-
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
@@ -32,7 +23,6 @@ class IdentiteExterne(models.Model):
     cree_le = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        # Préfixe auth_ : le schéma Postgres `auth` (voir comptes.postgres).
         db_table = "auth_identite_externe"
         constraints = [
             models.UniqueConstraint(
@@ -43,13 +33,6 @@ class IdentiteExterne(models.Model):
 
 
 class JetonVerificationEmail(models.Model):
-    """Lien de confirmation : l'empreinte du secret, jamais le secret lui-même.
-
-    La signature Django porte l'identifiant et le secret, avec une date.
-    `utilise_le` rend le lien à usage unique. Un nouveau lien invalide les
-    précédents encore ouverts.
-    """
-
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
@@ -66,12 +49,6 @@ class JetonVerificationEmail(models.Model):
 
 
 class VerificationEmail(models.Model):
-    """Adresse confirmée par le clic. Une ligne par compte.
-
-    Le rôle vérifié se déduit de cette ligne, de l'adresse actuelle du compte
-    et de la liste de domaines. Il n'est pas recopié ailleurs.
-    """
-
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
@@ -85,12 +62,6 @@ class VerificationEmail(models.Model):
 
 
 class JetonReinitialisation(models.Model):
-    """Lien « mot de passe oublié » : empreinte du secret, usage unique, expiration.
-
-    Même forme que le lien de confirmation d'adresse. Un nouveau lien invalide
-    les précédents encore ouverts. Le secret ne quitte pas la signature.
-    """
-
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,

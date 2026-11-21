@@ -15,8 +15,7 @@ from django.test.utils import captured_stdout
 from bellecopie import config
 from bellecopie.corpus.index import chemins_epreuve
 from bellecopie.generation.meta import construire_meta
-from catalog.document_store import FichierLocal
-from catalog.models import ExamContext, GeneratedCopy
+from catalog.models import ExamContext
 from catalog.publication import plan_canonique
 
 
@@ -227,7 +226,7 @@ class SyncCanoniqueTests(TestCase):
                 R2_ACCESS_KEY_ID="",
                 R2_SECRET_ACCESS_KEY="",
             ),
-            patch("catalog.management.commands.sync_docs_to_r2.client_s3") as fabrique,
+            patch("catalog.document_store.client_s3") as fabrique,
             captured_stdout() as sortie,
         ):
             call_command("sync_docs_to_r2", *self._args(), "--dry-run")
@@ -249,7 +248,7 @@ class SyncCanoniqueTests(TestCase):
                 R2_SECRET_ACCESS_KEY="sec",
                 DOCUMENT_STORAGE="local",
             ),
-            patch("catalog.management.commands.sync_docs_to_r2.client_s3", return_value=client),
+            patch("catalog.document_store.client_s3", return_value=client),
         ):
             call_command("sync_docs_to_r2", *self._args(), "--prefix", "backup")
         cles = [appel.args[2] for appel in client.upload_file.call_args_list]
@@ -286,28 +285,3 @@ class SyncCanoniqueTests(TestCase):
                 str(self.racine / "absent"),
                 "--dry-run",
             )
-
-
-class IngestDocumentsR2Tests(TestCase):
-    def test_sans_r2_n_ecrit_ni_base_ni_store(self):
-        with patch("catalog.management.commands.sync_docs_to_r2.client_s3") as fabrique:
-            call_command("ingest_documents")
-            call_command("ingest_documents", "--dry-run")
-        fabrique.assert_not_called()
-        self.assertEqual(ExamContext.objects.count(), 0)
-        self.assertEqual(GeneratedCopy.objects.count(), 0)
-
-    def test_r2_dry_run_delegue_sans_ecrire_la_base(self):
-        with (
-            patch("catalog.management.commands.sync_docs_to_r2.client_s3") as fabrique,
-            patch(
-                "catalog.management.commands.sync_docs_to_r2.plan_canonique",
-                return_value=([FichierLocal("copies/x.md", Path("/tmp/x.md"))], []),
-            ),
-            captured_stdout() as sortie,
-        ):
-            call_command("ingest_documents", "--r2", "--dry-run")
-        fabrique.assert_not_called()
-        self.assertIn("copies/x.md", sortie.getvalue())
-        self.assertEqual(ExamContext.objects.count(), 0)
-        self.assertEqual(GeneratedCopy.objects.count(), 0)

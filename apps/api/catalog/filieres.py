@@ -7,6 +7,8 @@ Les autres lignes ne font que référencer cette clé.
 
 from __future__ import annotations
 
+import re
+
 # Du plus long au plus court : le découpage s'arrête à un tiret ou à la fin.
 _CONNUES: tuple[str, ...] = (
     "bcpst",
@@ -82,12 +84,27 @@ def decouper_liste(segment: str) -> tuple[str, ...] | None:
     return tuple(trouvees)
 
 
+# Segment inconnu court et en minuscules (`lv1`, `info`) : un sigle, mis en capitales.
+_SIGLE_INCONNU = re.compile(r"[a-z0-9]{1,5}")
+
+
+def _libelle_morceau(morceau: str) -> str:
+    connu = LIBELLES.get(morceau.lower())
+    if connu is not None:
+        return connu
+    return morceau.upper() if _SIGLE_INCONNU.fullmatch(morceau) else morceau
+
+
 def libelle_filiere(segment: str) -> str:
-    """Graphie du menu. Un sigle connu garde sa casse, le reste passe en capitales."""
+    """Graphie du menu, même règle que ``libelleFiliere`` du front.
+
+    Un sigle connu garde sa casse, un segment court en minuscules passe en
+    capitales ; une filière en toutes lettres (« Inspecteur externe ») reste telle quelle.
+    """
     morceaux = [morceau for morceau in (segment or "").strip().split("-") if morceau]
     if not morceaux:
         return (segment or "").strip()
-    return "-".join(LIBELLES.get(morceau.lower(), morceau.upper()) for morceau in morceaux)
+    return "-".join(_libelle_morceau(morceau) for morceau in morceaux)
 
 
 def retient_filiere(stockee: str, demandees: tuple[str, ...]) -> bool:
@@ -99,8 +116,8 @@ def retient_filiere(stockee: str, demandees: tuple[str, ...]) -> bool:
         return True
     liste = decouper_liste(stockee)
     presentes = [LIBELLES[sigle] for sigle in liste] if liste else [libelle_filiere(stockee)]
-    voulus = {libelle_filiere(demande) for demande in demandees}
-    return any(presente in voulus for presente in presentes)
+    voulus = {libelle_filiere(demande).casefold() for demande in demandees}
+    return any(presente.casefold() in voulus for presente in presentes)
 
 
 def est_simple(segment: str) -> bool:

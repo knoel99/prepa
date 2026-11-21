@@ -135,9 +135,9 @@ class AncienSlugHecTests(AvecFront, TestCase):
         self.assertEqual(r.status_code, 200)
         self.assertEqual(r.json()["slug"], "bce_ect_management-hec_2025")
 
-    def test_sujet_de_l_ancien_slug_redirige_vers_la_bce(self):
-        r = self.client.get("/api/catalog/epreuves/hec_ecg_management_2025/sujet")
-        self.assertEqual(r.status_code, 302)
+    def test_sujet_de_l_ancien_slug_est_celui_de_la_bce(self):
+        r = self.client.get("/api/catalog/epreuves/hec_ecg_management_2025/")
         self.assertEqual(
-            r["Location"], "https://www.concours-bce.com/sites/default/files/2025-04/299.pdf"
+            r.json()["sujet_url"],
+            "https://www.concours-bce.com/sites/default/files/2025-04/299.pdf",
         )

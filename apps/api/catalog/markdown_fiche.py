@@ -18,9 +18,9 @@ from .document_store import (
     DocumentIllisible,
     DocumentIntrouvable,
     LocalDocumentStore,
-    R2DocumentStore,
     StockageIndisponible,
     normaliser_cle,
+    store_r2,
     variables_r2_manquantes,
 )
 
@@ -72,14 +72,7 @@ def _lire_r2(cle: str) -> str | None:
     if trouve is not None:
         return trouve
     try:
-        store = R2DocumentStore(
-            bucket=settings.R2_BUCKET,
-            endpoint_url=settings.R2_ENDPOINT_URL,
-            access_key_id=settings.R2_ACCESS_KEY_ID,
-            secret_access_key=settings.R2_SECRET_ACCESS_KEY,
-            presign_ttl=settings.R2_PRESIGN_TTL_SECONDS,
-        )
-        texte = store.lire_texte(cle)
+        texte = store_r2().lire_texte(cle)
     except (
         CleInvalide,
         DocumentIllisible,
