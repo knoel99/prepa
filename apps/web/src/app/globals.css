@@ -236,23 +236,24 @@ a {
 }
 
 .coque {
-  display: grid;
+  --hauteur-barre-visible: var(--hauteur-barre);
   height: 100dvh;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: var(--hauteur-barre) minmax(0, 1fr);
-  grid-template-areas:
-    "entete"
-    "contenu";
+}
+
+.coque:has(.entete[data-masquee]:not(:has(:focus-visible))) {
+  --hauteur-barre-visible: 0px;
 }
 
 .coque__contenu {
   display: flex;
   flex-direction: column;
-  grid-area: contenu;
+  height: 100%;
   min-width: 0;
   min-height: 0;
   max-width: 100%;
   overflow-y: auto;
+  padding-top: var(--hauteur-barre);
+  scroll-padding-top: var(--hauteur-barre-visible);
   background: var(--color-fond);
 }
 
@@ -320,19 +321,24 @@ a {
 /* En-tête : logo, liens, compte. Le menu ne s'ouvre qu'en dessous de 900 px.
    Le nom n'est pas `.barre` : cette classe est la barre d'outils du catalogue. */
 .entete {
-  position: relative;
+  position: fixed;
+  inset: 0 0 auto;
   z-index: 40;
   display: flex;
   flex-direction: row;
   align-items: center;
   gap: 0.25rem;
-  grid-area: entete;
   min-width: 0;
   height: var(--hauteur-barre);
   padding: 0 var(--cadre-pad-x);
   box-sizing: border-box;
   border-bottom: 1px solid var(--color-filet);
   background: var(--color-fond);
+  transition: translate var(--duree-rapide) var(--ease-standard);
+}
+
+.entete[data-masquee]:not(:has(:focus-visible)) {
+  translate: 0 -100%;
 }
 
 .entete__marque {
@@ -2423,7 +2429,7 @@ td.catalogue__annee {
  */
 .sommaire-barre {
   position: sticky;
-  top: 0;
+  top: var(--hauteur-barre-visible);
   z-index: 20;
   margin: -0.25rem 0 0.75rem;
   padding: 0.25rem 0;
@@ -2438,7 +2444,7 @@ td.catalogue__annee {
 .sommaire-fond {
   position: fixed;
   z-index: 27;
-  inset: var(--hauteur-barre) 0 0 0;
+  inset: var(--hauteur-barre-visible) 0 0 0;
   border: 0;
   padding: 0;
   background: var(--color-voile);
@@ -2448,7 +2454,7 @@ td.catalogue__annee {
 .sommaire {
   position: fixed;
   z-index: 28;
-  top: var(--hauteur-barre);
+  top: var(--hauteur-barre-visible);
   bottom: 0;
   left: var(--largeur-rail);
   display: flex;
@@ -2475,12 +2481,12 @@ td.catalogue__annee {
 
 .sommaire--marge {
   position: sticky;
-  top: var(--cadre-pad-y);
+  top: calc(var(--hauteur-barre-visible) + var(--cadre-pad-y));
   bottom: auto;
   left: auto;
   z-index: 1;
   width: 100%;
-  max-height: calc(100dvh - 2 * var(--cadre-pad-y));
+  max-height: calc(100dvh - var(--hauteur-barre-visible) - 2 * var(--cadre-pad-y));
   border: 0;
   border-inline-end: 1px solid var(--color-filet);
   background: transparent;
@@ -2605,22 +2611,14 @@ td.catalogue__annee {
 }
 
 /* --------------------------------------------------------------- Accueil */
-/*
- * Accroche + spécimen de corrigé guidé, puis blocs séparés par un filet.
- * Couleurs : jetons uniquement. La règle `.entete__marque` (420 px) qui
- * suit n'est pas propre à l'accueil : elle reste en place.
- */
-
 .accueil {
-  --accueil-espace: clamp(3rem, 1.5rem + 4.5vw, 5.5rem);
-  --accueil-h1: clamp(2.125rem, 1.25rem + 2.5vw, 3.375rem);
   --accueil-h2: clamp(1.25rem, 1rem + 0.9vw, 1.625rem);
   --accueil-chapo: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
   display: flex;
   flex-direction: column;
-  gap: var(--accueil-espace);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
   width: 100%;
-  max-width: calc(72rem + 2 * var(--cadre-pad-x));
+  max-width: calc(64rem + 2 * var(--cadre-pad-x));
   margin-inline: auto;
 }
 
@@ -2631,86 +2629,55 @@ td.catalogue__annee {
   list-style: none;
 }
 
-/* Accroche */
+/* Accroche et recherche */
 .accueil__hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.75rem;
-  align-items: start;
-}
-
-@media (min-width: 1024px) {
-  .accueil__hero {
-    grid-template-columns: minmax(28rem, 5fr) minmax(0, 6fr);
-    column-gap: clamp(2.5rem, 4vw, 3.5rem);
-  }
-
-  .accueil__hero--seul {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .accueil__accroche {
-    padding-top: 2.25rem;
-  }
-}
-
-.accueil__sur {
-  margin: 0 0 0.75rem;
-  color: var(--color-gris);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.4;
-  font-variant-numeric: tabular-nums;
+  justify-items: center;
+  gap: 0.875rem;
+  padding-block: clamp(1.25rem, 5vh, 3.5rem) clamp(0.5rem, 2vh, 1.25rem);
+  text-align: center;
 }
 
 .accueil__titre {
   margin: 0;
-  max-width: 20ch;
-  font-size: var(--accueil-h1);
-  font-weight: 650;
-  letter-spacing: -0.045em;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
   line-height: 1.08;
   text-wrap: balance;
 }
 
 .accueil__chapo {
-  margin: 1rem 0 0;
-  max-width: 46ch;
+  margin: 0;
+  max-width: 54ch;
   color: var(--color-encre-douce);
   font-size: var(--accueil-chapo);
   line-height: 1.55;
   text-wrap: pretty;
 }
 
-.accueil__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.625rem 0.75rem;
-  margin-top: 1.5rem;
+.accueil__recherche {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  width: min(100%, 34rem);
+  margin-top: 0.5rem;
 }
 
-/* Posée sur .capsule ou .bouton : cible tactile de 44 px partout. */
-.accueil__cta {
+.accueil__recherche :is(.champ, .capsule) {
+  min-width: 0;
+  min-height: 48px;
+}
+
+.accueil__concours > summary {
+  align-content: center;
   min-height: 44px;
-  padding-inline: 1.125rem;
-  font-size: 14px;
+  cursor: pointer;
 }
 
-.accueil__second {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--color-encre);
-  font-size: 14px;
-  font-weight: 600;
-  text-underline-offset: 4px;
-}
-
-@media (max-width: 479.98px) {
-  .accueil__actions > .accueil__cta {
-    flex: 1 1 100%;
-  }
+.accueil__methode {
+  margin: 0;
 }
 
 /* Spécimen de corrigé guidé. */
@@ -2899,14 +2866,6 @@ td.catalogue__annee {
 .accueil__bloc {
   padding-top: clamp(1.75rem, 1rem + 2vw, 2.5rem);
   border-top: 1px solid var(--color-filet);
-}
-
-.accueil__tete {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.25rem 1.5rem;
 }
 
 .accueil__h2 {
@@ -3191,97 +3150,6 @@ td.catalogue__annee {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 1.5rem;
   }
-}
-
-/* Compte */
-.accueil__compte {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "tete" "usages" "action";
-  gap: 1.25rem;
-}
-
-@media (min-width: 900px) {
-  .accueil__compte {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-rows: auto 1fr;
-    grid-template-areas: "tete usages" "action usages";
-    column-gap: clamp(2rem, 4vw, 4rem);
-  }
-}
-
-.accueil__compte-tete {
-  grid-area: tete;
-}
-
-.accueil__compte-action {
-  grid-area: action;
-  align-self: start;
-}
-
-.accueil__compte-action .accueil__actions {
-  margin-top: 0;
-}
-
-.accueil__micro {
-  margin: 0.5rem 0 0;
-  color: var(--color-gris);
-  font-size: 13px;
-  line-height: 1.45;
-}
-
-.usages {
-  grid-area: usages;
-  display: grid;
-  align-content: start;
-  gap: 0.75rem;
-}
-
-.usages__item {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 0.25rem 0.875rem;
-  padding: 1rem 1.125rem;
-  border: 1px solid var(--color-filet);
-  border-radius: 8px;
-  background: var(--color-surface);
-}
-
-.usages__icone {
-  grid-row: 1 / span 3;
-  width: 20px;
-  height: 20px;
-  margin-top: 0.125rem;
-  color: var(--color-gris-pale);
-}
-
-.usages__titre,
-.usages__texte,
-.usages__lien {
-  grid-column: 2;
-}
-
-.usages__titre {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.35;
-}
-
-.usages__texte {
-  margin: 0;
-  color: var(--color-encre-douce);
-  font-size: 14px;
-  line-height: 1.55;
-}
-
-.usages__lien {
-  justify-self: start;
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
-  font-size: 13px;
-  font-weight: 600;
 }
 
 /* Questions */

@@ -115,7 +115,12 @@ const parcours = {
     await mobile.goto(`${WEB}/epreuves?famille=ingenieurs&q=demo&affichage=galerie`, { waitUntil: "networkidle" });
     await mobile.getByRole("button", { name: "Session", exact: true }).click();
     const panneau = mobile.getByRole("dialog");
+    const choix = panneau.locator(".panneau-filtres__option > span");
+    const sessions = await choix.allTextContents();
     await panneau.getByRole("checkbox", { name: "2024", exact: true }).check();
+    verifier("catalogue", "les sessions restent croissantes après avoir coché une année",
+      sessions.length > 1 && sessions.every((annee, i) => !i || Number(sessions[i - 1]) < Number(annee)) &&
+      JSON.stringify(await choix.allTextContents()) === JSON.stringify(sessions));
     verifier("catalogue", "la session cochée reste en brouillon", !new URL(mobile.url()).searchParams.has("annee"));
     await panneau.getByRole("button", { name: "Valider la sélection" }).click();
     await panneau.getByRole("button", { name: "Afficher 1 épreuve", exact: true }).click();
@@ -128,6 +133,8 @@ const parcours = {
     verifier("catalogue", "poser et retirer un filtre conserve la galerie", new URL(mobile.url()).searchParams.get("affichage") === "galerie" && await galerie.getByRole("link", { name: /Maths A/ }).count() > 0);
 
     await mobile.getByRole("button", { name: "Documents", exact: true }).click();
+    verifier("catalogue", "documents en ordre alphabétique",
+      (await choix.allTextContents()).join("|") === "Avec corrigé|Avec rapport du jury|Avec sujet");
     await panneau.getByRole("checkbox", { name: "Avec corrigé", exact: true }).check();
     await panneau.getByRole("checkbox", { name: "Corrigé guidé", exact: true }).check();
     await mobile.screenshot({ path: join(preuves, "catalogue-documents-mobile.png") });
@@ -185,6 +192,11 @@ const parcours = {
     await avecJs.goto(`${WEB}/epreuves?famille=ingenieurs&filiere=MP&annee=2026`, { waitUntil: "networkidle" });
     await avecJs.getByRole("button", { name: "Ingénieurs", exact: true }).click();
     const dialogue = avecJs.getByRole("dialog");
+    const [reinitialiser, ...categories] = await dialogue.locator(".panneau-filtres__option > span").allTextContents();
+    const comparer = new Intl.Collator("fr", { sensitivity: "base" }).compare;
+    verifier("familles", "catégories en ordre alphabétique après Toutes les catégories",
+      reinitialiser === "Toutes les catégories" && categories.length > 1 &&
+      categories.every((nom, i) => !i || comparer(categories[i - 1], nom) <= 0));
     await dialogue.getByRole("radio", { name: "Enseignement", exact: true }).check();
     await dialogue.getByRole("button", { name: "Valider la sélection" }).click();
     await dialogue.getByRole("button", { name: /^Discipline/ }).click();
@@ -309,6 +321,9 @@ const parcours = {
     const page = await navigateur.newPage({ viewport: { width: 1280, height: 900 } });
     await page.goto(`${WEB}/`, { waitUntil: "networkidle" });
     const tuiles = page.locator("a.tuile");
+    const ouverture = page.locator("#concours > summary");
+    verifier("accueil", "les concours sont repliés à l’arrivée", !(await tuiles.first().isVisible()));
+    await ouverture.click();
     const nombre = await tuiles.count();
     verifier("accueil", "tuiles de concours présentes", nombre > 0, `${nombre} tuiles`);
     const familles = await page.locator(".tuiles__famille").allInnerTexts();
@@ -319,7 +334,7 @@ const parcours = {
       await logo.scrollIntoViewIfNeeded();
       await logo.evaluate((img) => img.decode());
     }
-    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.locator("main").evaluate((el) => el.scrollTo(0, 0));
     const images = await page.locator("a.tuile img").evaluateAll((imgs) =>
       imgs.map((img) => ({ alt: img.alt, ok: img.complete && img.naturalWidth > 0, src: img.getAttribute("src") })),
     );
@@ -355,6 +370,18 @@ const parcours = {
     const cible = await badge.getAttribute("data-concours");
     await Promise.all([sansJs.waitForURL(/concours=/), badge.click()]);
     verifier("accueil", "sans JS, un badge filtre par banque", (await sansJs.locator(`.badge-banque[aria-current="page"]`).getAttribute("data-concours")) === cible, sansJs.url());
+    await sansJs.goto(`${WEB}/`);
+    const recherche = sansJs.getByRole("search", { name: "Chercher dans les annales" });
+    await recherche.getByRole("searchbox").fill("démo");
+    await Promise.all([
+      sansJs.waitForURL((url) => url.pathname === "/epreuves" && url.searchParams.get("q") === "démo"),
+      recherche.getByRole("button", { name: "Rechercher" }).click(),
+    ]);
+    verifier("accueil", "la recherche d’annales fonctionne sans JavaScript", true, sansJs.url());
+    await sansJs.goto(`${WEB}/methode`);
+    verifier("accueil", "la méthode reste accessible sur une page dédiée",
+      await sansJs.getByRole("heading", { level: 1, name: "Comment un corrigé est rédigé" }).isVisible() &&
+      await sansJs.locator(".specimen").isVisible());
     await ctx.close();
   },
 
@@ -454,6 +481,16 @@ const parcours = {
       verifier("telephoneAccueil", `${chemin} : aucun défilement horizontal à 320 px`, large <= vue, `${large} px pour ${vue}`);
       await page.screenshot({ path: join(preuves, capture), fullPage: true });
     }
+    await page.goto(`${WEB}/methode`, { waitUntil: "networkidle" });
+    const main = page.locator("main");
+    await main.evaluate((el) => el.scrollTo(0, 400));
+    await page.waitForFunction(() => document.querySelector("header.entete").getBoundingClientRect().bottom <= 1);
+    verifier("telephoneAccueil", "le bandeau se masque en descendant, le contenu occupe toute la hauteur",
+      (await main.boundingBox())?.y === 0 && (await main.boundingBox())?.height === 800);
+    await main.evaluate((el) => el.scrollBy(0, -80));
+    await page.waitForFunction(() => document.querySelector("header.entete").getBoundingClientRect().top >= -1);
+    verifier("telephoneAccueil", "le bandeau revient en remontant sans retourner en haut",
+      await main.evaluate((el) => el.scrollTop > 100));
     await ctx.close();
   },
 };

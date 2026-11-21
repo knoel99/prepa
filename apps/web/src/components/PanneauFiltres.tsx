@@ -6,6 +6,7 @@ import { compterEpreuves, lireFacettes } from "@/lib/apiFiltres";
 import { libelleFamille, type Famille } from "@/lib/banques";
 import {
   alignerMatieres,
+  comparerLibellesFiltres,
   concoursEffectifs,
   correspondFiltreListe,
   effacerFiltres,
@@ -35,9 +36,9 @@ const TITRES: Record<RubriqueFiltre, string> = {
   documents: "Documents disponibles",
 };
 const DOCUMENTS = [
-  ["sujet", "Avec sujet"],
   ["corrige", "Avec corrigé"],
   ["rapport", "Avec rapport du jury"],
+  ["sujet", "Avec sujet"],
 ] as const;
 
 function libelleRubrique(rubrique: RubriqueFiltre, famille: Famille | undefined) {
@@ -87,7 +88,9 @@ function DetailFiltre({
 
   const publiees = valeursFiltre(options, rubrique);
   const cochees = casesCochees(etat, rubrique, publiees);
-  const valeurs = [...new Set([...cochees, ...publiees])];
+  const valeurs = [...new Set([...cochees, ...publiees])].sort((a, b) =>
+    comparerLibellesFiltres(libelleOptionFiltre(rubrique, a), libelleOptionFiltre(rubrique, b)),
+  );
   const visibles = valeurs.filter((valeur) =>
     correspondFiltreListe(libelleOptionFiltre(rubrique, valeur), valeur, recherche),
   );
@@ -243,7 +246,7 @@ export function PanneauFiltres({
         {rubrique === "famille" && (
           <fieldset className="panneau-filtres__choix">
             <legend className="sr-only">Catégorie</legend>
-            {[undefined, ...familles].map((famille) => (
+            {[undefined, ...[...familles].sort((a, b) => comparerLibellesFiltres(libelleFamille(a), libelleFamille(b)))].map((famille) => (
               <label className="panneau-filtres__option" key={famille ?? "toutes"}>
                 <span>{famille ? libelleFamille(famille) : "Toutes les catégories"}</span>
                 <input type="radio" name="categorie" checked={brouillon.famille === famille}

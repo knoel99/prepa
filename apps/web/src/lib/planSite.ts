@@ -10,6 +10,7 @@ export type UrlPlan = { loc: string; changeFrequency: string; priority: string }
 const PAGES_FIXES: UrlPlan[] = [
   { loc: SITE_URL, changeFrequency: "weekly", priority: "1" },
   { loc: `${SITE_URL}/epreuves`, changeFrequency: "weekly", priority: "0.8" },
+  { loc: `${SITE_URL}/methode`, changeFrequency: "monthly", priority: "0.5" },
   { loc: `${SITE_URL}/contribuer`, changeFrequency: "monthly", priority: "0.5" },
   { loc: `${SITE_URL}/soutenir`, changeFrequency: "monthly", priority: "0.5" },
   ...LIENS_LEGAUX.map((lien) => ({
