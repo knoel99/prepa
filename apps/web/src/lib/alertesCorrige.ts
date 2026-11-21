@@ -76,14 +76,6 @@ function encadre(type: TypeAlerte, corps: ElementContent[]): Element {
   );
 }
 
-function titreDe(noeud: Element): string {
-  // Le titre porte aussi le lien « Commenter » : seul le lien d'ancre compte.
-  const ancre = noeud.children.find(
-    (c): c is Element => c.type === "element" && classes(c).includes("ancre-titre"),
-  );
-  return toText(ancre ?? noeud).trim();
-}
-
 function estTitre(noeud: RootContent | ElementContent): noeud is Element {
   if (noeud.type !== "element") return false;
   return TITRES.has(noeud.tagName) || classes(noeud).includes("document__titre");
@@ -99,7 +91,7 @@ function estSolution(noeud: RootContent | ElementContent): noeud is Element {
   return (
     noeud.type === "element" &&
     (noeud.tagName === "h4" || noeud.tagName === "h5") &&
-    /^solution\b/i.test(titreDe(noeud))
+    /^solution\b/i.test(toText(noeud).trim())
   );
 }
 

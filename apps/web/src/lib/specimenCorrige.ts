@@ -42,7 +42,7 @@ let memoire: SpecimenHtml | null | undefined;
 
 /**
  * HTML prêt à poser, mêmes rendus que la fiche (corrigé en mode guidé).
- * Aucun `slug` : pas de lien « Commenter ». `null` si les fixtures sont illisibles.
+ * `null` si les fixtures sont illisibles.
  */
 export function lireSpecimen(): SpecimenHtml | null {
   if (memoire !== undefined) return memoire;

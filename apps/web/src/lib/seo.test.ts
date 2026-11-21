@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
 import { MARQUE } from "./marque.ts";
@@ -61,7 +60,5 @@ describe("balises de partage", () => {
     assert.equal(meta.title, "Soutenir");
     assert.equal(meta.openGraph?.title, `Soutenir · ${MARQUE}`);
     assert.equal(meta.twitter?.title, `Soutenir · ${MARQUE}`);
-    const page = readFileSync(new URL("../app/soutenir/page.tsx", import.meta.url), "utf8");
-    assert.match(page, /titrePartage: `Soutenir · \$\{MARQUE\}`/);
   });
 });

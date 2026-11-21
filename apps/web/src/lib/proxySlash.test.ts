@@ -176,7 +176,7 @@ describe("slash du proxy /api", { timeout: 180_000 }, () => {
     }
   });
 
-  it("ne boucle pas, ne relaie que le catalogue, et garde le 308 des pages", async () => {
+  it("ne boucle pas, ne relaie que la lecture du catalogue, et garde le 308 des pages", async () => {
     const base = `http://127.0.0.1:${portFront}`;
 
     const listeSlash = await chaine(`${base}/api/catalog/epreuves/`);
@@ -218,7 +218,10 @@ describe("slash du proxy /api", { timeout: 180_000 }, () => {
       const ferme = await chaine(`${base}${chemin}`);
       assert.deepEqual(ferme.map((saut) => saut.status), [404], `${chemin} ${detail(ferme)}`);
     }
-    assert.equal(recus.length, nbAvantFermes, "aucune voie hors catalogue ne doit atteindre Django");
+    // Le catalogue se lit seulement : un POST (voie de vue de Django) ne part pas.
+    const ecriture = await chaine(`${base}/api/catalog/epreuves/demo/vue/`, "POST");
+    assert.deepEqual(ecriture.map((saut) => saut.status), [405], detail(ecriture));
+    assert.equal(recus.length, nbAvantFermes, "ni voie hors catalogue ni écriture ne doit atteindre Django");
 
     const catalogue = await chaine(`${base}/api/catalog/epreuves/?q=1`);
     assert.deepEqual(

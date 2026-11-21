@@ -63,9 +63,20 @@ describe("sondes Render", () => {
     assert.match(front, /healthCheckPath:\s*\/healthz/);
     assert.match(front, /keepAliveTimeout 65000/);
     assert.doesNotMatch(front, /healthCheckPath:\s*\/\s*(?:\n|$)/);
-    const route = readFileSync(new URL("../app/healthz/route.ts", import.meta.url), "utf8");
-    assert.match(route, /status:\s*"ok"/);
-    assert.doesNotMatch(route, /origineApi|listerCatalogue/);
+  });
+
+  it("/healthz répond ok sans interroger l'API", async () => {
+    const { GET } = await import("../app/healthz/route.ts");
+    const fetchAvant = globalThis.fetch;
+    globalThis.fetch = () => Promise.reject(new Error("la sonde ne doit pas appeler l'API"));
+    try {
+      const reponse = GET();
+      assert.equal(reponse.status, 200);
+      assert.equal(reponse.headers.get("cache-control"), "no-store");
+      assert.deepEqual(await reponse.json(), { status: "ok" });
+    } finally {
+      globalThis.fetch = fetchAvant;
+    }
   });
 
   it("gunicorn survit au basculement sans heartbeat sur disque", () => {

@@ -133,6 +133,20 @@ describe("proxy serveur", () => {
     });
   });
 
+  it("ne relaie le catalogue qu'en lecture", () => {
+    const vue = "https://front.exemple/api/catalog/epreuves/demo_mp_maths-a_2024/vue/";
+    for (const method of ["POST", "PUT", "PATCH", "DELETE", "OPTIONS"]) {
+      const reponse = proxy(new NextRequest(vue, { method }));
+      assert.equal(reponse.status, 405, method);
+      assert.equal(reponse.headers.get("allow"), "GET, HEAD", method);
+      assert.equal(reponse.headers.get("x-middleware-rewrite"), null, method);
+    }
+    for (const method of ["GET", "HEAD"]) {
+      const reponse = proxy(new NextRequest("https://front.exemple/api/catalog/epreuves/", { method }));
+      assert.notEqual(reponse.headers.get("x-middleware-rewrite"), null, method);
+    }
+  });
+
   it("ne relaie que le catalogue", () => {
     for (const chemin of ["/api/schema/", "/api/auth/jeton/", "/api/%61uth/", "/api/catalog%2Fx/"]) {
       const reponse = proxy(new NextRequest(`https://front.exemple${chemin}`));

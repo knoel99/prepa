@@ -8,7 +8,9 @@ import { poserSecretFront } from "@/lib/secretFront";
  * `skipTrailingSlashRedirect` est global : Next ne retire plus le slash tout seul.
  * Hors `/api`, on refait le 308 historique (trailingSlash false).
  * Sous `/api`, seul le catalogue est relayé (PDF des documents, facettes du panneau
- * Filtres) : on réécrit vers Django en gardant le chemin reçu, slash compris.
+ * Filtres), et seulement en lecture (GET, HEAD) : le navigateur n'a rien à y écrire,
+ * et une voie d'écriture de Django ne doit pas recevoir le secret front.
+ * On réécrit vers Django en gardant le chemin reçu, slash compris.
  * Un rewrite `next.config` (`/api/:path*`) perd ce slash : `:path*` ne le capture
  * pas, Django répond 301, et le 308 de Next referme la boucle.
  * Le secret front part avec la requête réécrite, pas dans la réponse.
@@ -28,6 +30,12 @@ export function proxy(request: NextRequest) {
   if (sous(pathname, "/api")) {
     if (!sous(pathname, "/api/catalog")) {
       return NextResponse.json({ detail: "Cette voie n'est pas publique." }, { status: 404 });
+    }
+    if (request.method !== "GET" && request.method !== "HEAD") {
+      return NextResponse.json(
+        { detail: "Le catalogue est en lecture seule." },
+        { status: 405, headers: { Allow: "GET, HEAD" } },
+      );
     }
     const entetes = new Headers(request.headers);
     const client = cleClient(request.headers);

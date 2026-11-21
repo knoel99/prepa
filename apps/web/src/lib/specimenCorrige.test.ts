@@ -39,7 +39,7 @@ describe("spécimen de l'accueil (fixtures réelles)", () => {
     assert.ok(source.jury.includes("noyaux"));
   });
 
-  it("rend le HTML des corrigés guidés, sans lien Commenter", () => {
+  it("rend le HTML des corrigés guidés", () => {
     const specimen = lireSpecimen();
     assert.ok(specimen);
     assert.equal(specimen.question, QUESTION_SPECIMEN);
@@ -47,8 +47,6 @@ describe("spécimen de l'accueil (fixtures réelles)", () => {
       assert.ok(specimen.corrige.includes(attendu), attendu);
     }
     for (const html of [specimen.notations, specimen.enonce, specimen.corrige, specimen.jury]) {
-      assert.equal(html.includes("Commenter"), false);
-      assert.equal(html.includes("ancre-commentaire"), false);
       assert.equal(html.includes("katex-error"), false);
     }
     assert.ok(specimen.jury.includes("katex"));

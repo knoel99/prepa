@@ -5,15 +5,14 @@
 import type { ModeCorrige } from "./corriges.ts";
 import { DEPOT_CORRIGES_URL, SITE_URL } from "./marque.ts";
 
-export type DocumentSignale = "Corrigé brut" | "Corrigé guidé" | "Autre";
-
-export const DOCUMENT_DU_MODE: Record<ModeCorrige, DocumentSignale> = {
+// Options du champ `document` de `erreur.yml`.
+const DOCUMENT_DU_MODE: Record<ModeCorrige, string> = {
   brut: "Corrigé brut",
   guide: "Corrigé guidé",
 };
 
 /** Adresse absolue de la fiche, celle que le lecteur a sous les yeux. */
-export function lienFiche(slug: string): string {
+function lienFiche(slug: string): string {
   return `${SITE_URL}/epreuves/${slug}`;
 }
 
@@ -25,13 +24,16 @@ function formulaire(modele: string, champs: Record<string, string>): string {
   return `${DEPOT_CORRIGES_URL}/issues/new?${requete}`;
 }
 
-/** Formulaire « Signaler une erreur », prérempli pour l'épreuve et le document affiché. */
-export function hrefSignalerErreur(slug: string, document: DocumentSignale): string {
+/**
+ * Formulaire « Signaler une erreur », prérempli pour l'épreuve. `mode` : corrigé publié
+ * affiché ; sinon (ancienne copie, sujet, rapport), le document vaut « Autre ».
+ */
+export function hrefSignalerErreur(slug: string, mode: ModeCorrige | null): string {
   return formulaire("erreur.yml", {
     title: `[erreur] ${slug}`,
     epreuve: slug,
     lien: lienFiche(slug),
-    document,
+    document: mode ? DOCUMENT_DU_MODE[mode] : "Autre",
   });
 }
 

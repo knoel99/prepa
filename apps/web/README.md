@@ -61,10 +61,13 @@ n'intègre aucune IA.
 Le corrigé et la copie se lisent en Markdown (KaTeX) ou en source. Sujet et rapport
 ouvrent l'URL officielle de la banque.
 
-Contributions : la fiche propose « Signaler une erreur » et « Proposer une correction »
-quand un corrigé publié est affiché, « Proposer un corrigé » sinon, et « Contributions sur
-GitHub ». Les adresses (formulaires `erreur.yml` et `corrige.yml`, édition directe)
-viennent de `src/lib/github.ts`.
+Contributions : toute fiche qui a un corrigé ou une copie propose « Signaler une erreur »
+(document prérempli quand un corrigé publié est affiché, « Autre » sinon). Un corrigé publié
+affiché ajoute « Proposer une correction » ; sans corrigé publié, la fiche propose « Proposer
+un corrigé ». « Contributions sur GitHub » est toujours là. Les adresses (formulaires
+`erreur.yml` et `corrige.yml` du dépôt public, édition directe) viennent de `src/lib/github.ts`.
+
+Le proxy (`src/proxy.ts`) ne relaie que `/api/catalog`, et seulement en GET et HEAD.
 
 ## Production
 

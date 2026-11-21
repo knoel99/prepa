@@ -1,4 +1,4 @@
-export const ORIGINE_API_LOCALE = "http://127.0.0.1:8000";
+const ORIGINE_API_LOCALE = "http://127.0.0.1:8000";
 
 function httpDepuisHostport(hotePort: string): string {
   return `http://${hotePort}`;

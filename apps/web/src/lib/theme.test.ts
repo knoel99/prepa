@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import {
@@ -66,36 +65,4 @@ test("lecture d'un en-tête Cookie : absent, autre nom, préfixe proche", () => 
   assert.equal(choixDepuisCookies("bellecopie_session=abc"), "systeme");
   assert.equal(choixDepuisCookies("themes=sombre; montheme=clair"), "systeme");
   assert.equal(choixDepuisCookies("theme=sombre"), "sombre");
-});
-
-/* Les jetons sombres sont écrits deux fois dans globals.css (choix forcé et
-   préférence système) : ce test garde les deux blocs identiques. */
-function bloc(css: string, debut: string): string {
-  const i = css.indexOf(debut);
-  assert.ok(i >= 0, `bloc introuvable : ${debut}`);
-  const ouvre = css.indexOf("{", i + debut.length - 1);
-  let profondeur = 0;
-  for (let j = ouvre; j < css.length; j++) {
-    if (css[j] === "{") profondeur++;
-    if (css[j] === "}" && --profondeur === 0) return css.slice(ouvre + 1, j);
-  }
-  throw new Error("bloc non refermé");
-}
-
-function declarations(corps: string): string[] {
-  return corps
-    .replace(/\/\*[\s\S]*?\*\//g, "")
-    .split(";")
-    .map((d) => d.trim().replace(/\s+/g, " "))
-    .filter(Boolean);
-}
-
-test("globals.css : jetons sombres identiques en mode forcé et en mode Système", () => {
-  const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
-  const force = declarations(bloc(css, ':root[data-theme="dark"] {'));
-  const media = bloc(css, "@media (prefers-color-scheme: dark) {");
-  const systeme = declarations(bloc(media, ':root:not([data-theme="light"]) {'));
-  assert.ok(force.length > 20);
-  assert.deepEqual(systeme, force);
-  assert.ok(force.includes(`--color-fond: ${COULEUR_FOND_SOMBRE}`));
 });

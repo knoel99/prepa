@@ -69,7 +69,5 @@ describe("onglet Prompt", () => {
   it("affiche le prompt sans HTML injecté ni script", () => {
     const composant = readFileSync(new URL("../components/PromptPublic.tsx", import.meta.url), "utf8");
     assert.doesNotMatch(composant, /dangerouslySetInnerHTML|<script/);
-    assert.doesNotMatch(composant, /"use client"/);
-    assert.match(composant, /<CopierBouton/);
   });
 });

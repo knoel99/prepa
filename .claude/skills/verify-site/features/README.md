@@ -8,6 +8,7 @@
 | Figures SVG des corrigés | [figures.md](figures.md) | `figures` |
 | Redirections des pages retirées | [redirections.md](redirections.md) | `redirections` |
 | Lecture au téléphone | [telephone.md](telephone.md) | `telephone` |
-| Accueil par concours, badges de banque | [accueil.md](accueil.md) | `accueil`, `telephoneAccueil` |
+| Accueil par concours, badges de banque, Soutenir | [accueil.md](accueil.md) | `accueil`, `telephoneAccueil` |
+| Thème clair/sombre | [theme.md](theme.md) | `theme` |
 
-Pas encore cartographiés : page `/soutenir` avec un lien de don configuré, thème clair/sombre. Comptes, discussions, « Modifier un passage », validation par un compte vérifié et compteur de vues ont été retirés du site : les contributions passent par GitHub (`fiche`).
+Comptes, discussions, « Modifier un passage », validation par un compte vérifié et compteur de vues ont été retirés du site : les contributions passent par GitHub (`fiche`).

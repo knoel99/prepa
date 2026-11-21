@@ -17,13 +17,7 @@ import {
   modeCorrige,
   natureDe,
 } from "@/lib/corriges";
-import {
-  DOCUMENT_DU_MODE,
-  hrefContributions,
-  hrefEditerCorrige,
-  hrefProposerCorrige,
-  hrefSignalerErreur,
-} from "@/lib/github";
+import { hrefContributions, hrefEditerCorrige, hrefProposerCorrige, hrefSignalerErreur } from "@/lib/github";
 import { hrefPrompt } from "@/lib/promptPublic";
 import {
   ongletDisponible,
@@ -170,8 +164,9 @@ export function EpreuveTabs({
   const ongletChoisi = (id: Onglet) => (id === "copie" ? sectionCopie : actif === id);
   const aucunChoisi = panneauAPart || !onglets.some(([id]) => ongletChoisi(id));
   const href = (id: Onglet) => `/epreuves/${slug}?doc=${id}`;
-  // Corrigé publié affiché : on signale une erreur sur ce mode, ou on corrige le fichier
-  // du dépôt public. Sans corrigé publié, on propose d'en rédiger un.
+  // « Signaler une erreur » sur toute fiche qui a un corrigé ou une copie, depuis chaque
+  // onglet ; le document est prérempli quand un corrigé publié est affiché, et ce fichier
+  // s'édite alors directement sur le dépôt public. Sans corrigé publié, on propose d'en rédiger un.
   const corriges = corrigesPublies(copies);
   const modeAffiche = sectionCorrige ? modeCorrige(mode, corriges) : null;
   const affiche = modeAffiche ? corriges[modeAffiche] : null;
@@ -212,8 +207,8 @@ export function EpreuveTabs({
             Préparer un prompt
           </Link>
         ) : null}
-        {modeAffiche ? (
-          <a href={hrefSignalerErreur(slug, DOCUMENT_DU_MODE[modeAffiche])} className="bouton">
+        {voirCopie ? (
+          <a href={hrefSignalerErreur(slug, modeAffiche)} className="bouton">
             Signaler une erreur
           </a>
         ) : null}

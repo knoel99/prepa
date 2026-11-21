@@ -1,7 +1,7 @@
 /**
  * Pages retirées (site gratuit, sans IA intégrée ni compte), encore indexées :
  * redirections permanentes (308) vers la page qui les remplace. Lues par
- * `next.config.ts`. Les comptes ont cédé la place aux contributions sur GitHub.
+ * `next.config.ts`.
  */
 export const REDIRECTIONS_RETRAITS = [
   { source: "/tarifs", destination: "/soutenir" },

@@ -6,7 +6,7 @@
  * client. Un seul processus Next sert le site : pas d'état partagé nécessaire.
  */
 
-export const FENETRE_MS = 60_000;
+const FENETRE_MS = 60_000;
 export const MAX_PAR_FENETRE = 60;
 const MAX_CLES = 5_000;
 

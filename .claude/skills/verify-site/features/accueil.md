@@ -15,11 +15,13 @@
 Ouvrir l’accueil, déplier « Par concours », puis cliquer sur une tuile.
 
 ## Driving it with Playwright
-`parcours.mjs accueil` compte les tuiles et vérifie les logos, leur texte alternatif, la mention, le titre « Épreuves récentes » et l'ordre des tuiles par nombre d'épreuves. Il vérifie le bouton Contribuer du bandeau et l'absence de Connexion et de Soutenir (l'instance n'a pas de lien de don). Il clique sur la première tuile et vérifie que la banque est sélectionnée dans le catalogue. Il teste aussi le filtrage par banque sans JavaScript, puis ouvre `/soutenir` et `/contribuer` (lien du dépôt, adresse du serveur MCP). `parcours.mjs telephoneAccueil` vérifie à 320 px que le contenu principal de l’accueil et du catalogue, avec ou sans filtre de famille, tient dans la largeur disponible.
+`parcours.mjs accueil` compte les tuiles et vérifie les logos, leur texte alternatif, la mention, le titre « Épreuves récentes » et l'ordre des tuiles par nombre d'épreuves. Il vérifie le bouton Contribuer du bandeau, sans Connexion ni Soutenir, et « Soutenir » dans le pied de page selon le lien de don de l'instance. Il clique sur la première tuile et vérifie que la banque est sélectionnée dans le catalogue. Il teste aussi le filtrage par banque sans JavaScript, puis ouvre `/soutenir` (titre de partage « Soutenir · <marque> », bouton « Faire un don » vers le lien configuré ou « Les dons ouvriront bientôt. ») et `/contribuer` (lien du dépôt, adresse du serveur MCP). Il vérifie enfin qu'aucune page servie (accueil, catalogue, fiche, pages fixes, `llms.txt`) ne montre l'ancienne marque.
+
+Par défaut, l'instance n'a pas de lien de don, comme la prod. Pour prouver le cas configuré, relancer l'instance avec un lien de test : `VERIFY_LIEN_DON=https://buy.stripe.com/test_verification .claude/skills/verify-site/scripts/lancer.sh`, puis `parcours.mjs accueil telephoneAccueil`. `parcours.mjs telephoneAccueil` vérifie à 320 px que le contenu principal de l’accueil et du catalogue, avec ou sans filtre de famille, tient dans la largeur disponible.
 
 Le parcours vérifie aussi que le panneau de filtres occupe tout l’écran à 320 px.
 
-Le bandeau du téléphone affiche un lien direct vers les annales. Le parcours ouvre le menu (Méthode, Contribuer, sans Connexion ni Soutenir) et vérifie que le bandeau se replie en descendant et revient quand on remonte la page.
+Le bandeau du téléphone affiche un lien direct vers les annales. Le parcours ouvre le menu (Méthode, Contribuer, puis Soutenir seulement avec un lien de don, jamais Connexion) et vérifie que le bandeau se replie en descendant et revient quand on remonte la page.
 
 ## Gotchas
 - La base de l'instance n'a que X-ENS (corpus local) et la Démo : une seule tuile. Pour voir plusieurs familles, poser des fiches temporaires dans la base de l'instance (comme le parcours `familles`), puis attendre 60 s (cache des appels au catalogue).
