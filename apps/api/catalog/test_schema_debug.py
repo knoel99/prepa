@@ -9,7 +9,7 @@ from __future__ import annotations
 from django.test import SimpleTestCase, override_settings
 
 # Présents dans le document quand il est servi, absents de la 404.
-_MARQUEURS = (b"/api/catalog/discussions/", b"/api/auth/")
+_MARQUEURS = (b"/api/catalog/epreuves/", b"/api/catalog/accueil/")
 
 
 class SchemaDebugTests(SimpleTestCase):

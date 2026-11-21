@@ -9,7 +9,7 @@ from django.db.models.functions import Length, Trim
 from django.db.models.lookups import GreaterThan
 from django.http import Http404
 
-from .models import ExamContext, GeneratedCopy, NatureCopie, ValidationCorrige
+from .models import ExamContext, GeneratedCopy, NatureCopie
 
 _COPIE = re.compile(r"^copie-(\d+)\Z")
 
@@ -36,15 +36,6 @@ def copies_meta():
         GeneratedCopy.objects.filter(published=True)
         .defer("contenu", "analyse")
         .annotate(a_texte=_a_texte())
-        .prefetch_related(
-            Prefetch(
-                "validations",
-                queryset=ValidationCorrige.objects.filter(annulee_le__isnull=True).order_by(
-                    "-validee_le"
-                ),
-                to_attr="validations_actives",
-            )
-        )
     )
 
 

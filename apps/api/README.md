@@ -4,9 +4,8 @@ Surcouche web du moteur `bellecopie`. Le catalogue est en lecture, réservé au
 serveur Next (`X-Bellecopie-Front` / `BELLECOPIE_FRONT_SECRET`).
 Le moteur (sous `src/bellecopie/`) génère les copies IA hors-ligne ; une pipeline
 d'ingestion indépendante pousse documents et copies en base ; cette API les **sert**.
-Les comptes V1 (`/api/auth/`, mot de passe, SimpleJWT) sont appelés par le BFF Next,
-pas par le navigateur. Le site est gratuit : pas d'abonnement, pas d'IA
-intégrée (aucun appel modèle depuis l'API).
+Le site est gratuit et en lecture seule : ni compte, ni abonnement, ni IA intégrée
+(aucun appel modèle depuis l'API). Les contributions passent par GitHub.
 
 ## Architecture
 
@@ -15,13 +14,14 @@ apps/api/
 ├── config/        projet Django : settings, urls, wsgi
 ├── catalog/       épreuves (ExamContext), copies IA (GeneratedCopy),
 │                  API REST lecture seule
-├── comptes/       inscription, jetons, export, suppression, schémas Postgres
-└── discussions/   fils et messages par épreuve (lecture publique, écriture par compte)
+├── comptes/       fonction retirée : modèles et migrations gardés jusqu'à l'export
+└── discussions/   fonction retirée : modèles et migrations gardés jusqu'à l'export
 ```
 
-`depots/`, `entrainement/` et `ia_gratuite/` ne contiennent plus que `apps.py` et
-`migrations/` : leur dernière migration supprime leurs tables (fonctions retirées).
-À retirer d'`INSTALLED_APPS` après déploiement de la migration de suppression.
+`comptes`, `discussions` et le modèle `catalog.ValidationCorrige` ne sont plus lus
+ni écrits ; leurs données attendent l'export du propriétaire, puis une PR les
+supprime ([`../../docs/POSTGRES-ET-EXPORT.md`](../../docs/POSTGRES-ET-EXPORT.md)).
+Les schémas Postgres et le rôle du process web vivent dans `catalog/postgres.py`.
 
 - **`catalog`** — deux modèles. `ExamContext` = une épreuve (concours × filière ×
   matière × année), identifiée par le `slug` canonique du moteur
@@ -38,18 +38,6 @@ apps/api/
   copies publiées. `sujet` et `rapport` redirigent vers l'URL officielle stockée en base
   (repli manifeste). Le Markdown sujet/rapport n'est pas réhébergé (404). `Cache-Control`
   public sur les GET réussis, avec `Vary: X-Bellecopie-Front`. Sans l'en-tête, 403.
-- **`discussions`** — `DiscussionThread` (table `discussion_thread`) et
-  `DiscussionMessage` (`discussion_message`), schéma Postgres `catalogue`. Un fil
-  vise une épreuve par `epreuve_slug` (slug canonique, vérifié à la création).
-  Routes sous `/api/catalog/discussions/`, donc derrière le secret du front :
-  `GET|POST epreuves/<slug>/` (fils, le plus actif d'abord ; création avec le premier
-  message), `GET|DELETE fils/<id>/`, `GET|POST fils/<id>/messages/`,
-  `DELETE|PATCH messages/<id>/`, `GET messages/signales/`, `GET compteurs/`
-  (`{slug: nombre de fils visibles}`, colonne de l'accueil). Lecture sans compte ;
-  écriture avec le jeton d'accès du compte (`Authorization: Bearer`, posé par le BFF).
-  DELETE = soft-delete par l'auteur ou le staff ; `signale` lu et écrit par le staff
-  seulement (`is_staff`), jamais exposé au public. `Cache-Control: no-store`.
-  Plafond d'écriture par compte : `API_THROTTLE_DISCUSSION` (défaut `20/min`).
 - **`config`** — settings 12-factor (variables d'env, repli SQLite en dev,
   `DJANGO_SECRET_KEY` obligatoire hors DEBUG, throttling anonyme) ; `/healthz` pour la
   sonde Render (200 seulement si Postgres répond à `SELECT 1`, sinon 503).

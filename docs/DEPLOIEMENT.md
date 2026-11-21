@@ -65,7 +65,7 @@ Render fabriquerait deux valeurs différentes.
 
 > `DJANGO_ALLOWED_HOSTS` (API) = hôte **public** (`bellecopie-web.onrender.com`).
 > `API_ORIGIN` (front) = adresse **privée** (Connect → Internal / `fromService.hostport`),
-> jamais `https://…onrender.com` : sinon l'auth BFF reçoit `X-Forwarded-For` et échoue.
+> jamais `https://…onrender.com` : le relais du catalogue reste sur le réseau privé.
 
 ## 3. Premier déploiement
 
@@ -93,30 +93,26 @@ Puis ouvrir l'URL du service **front** (`https://bellecopie-front.onrender.com`)
 > interne. Pas de `DJANGO_CSRF_TRUSTED_ORIGINS` à configurer pour le catalogue
 > public ; ne l'ajouter que si tu exposes l'admin Django derrière un domaine.
 
-## Comptes V1
+## Base et rôle du process web
 
-Le front est le BFF (`/compte`). `API_ORIGIN` vient du hostport privé de
-`bellecopie-api` (Blueprint, `fromService.hostport`). Sans cette variable,
-le process Next appelle `http://127.0.0.1:8000`. `AUTH_SESSION_SECRET` est
-généré par Render.
-Les schémas `auth` / `catalogue` et les rôles `bellecopie_runtime` /
-`bellecopie_lecture` s'appliquent au `migrate`. Le process web ne devient le rôle
-runtime que lorsque `DATABASE_URL_RUNTIME` est posée dans le dashboard — procédure
-et flux de login : [`COMPTES-ET-RENDER.md`](COMPTES-ET-RENDER.md). Pas de deuxième
-base, pas de secret dans le dépôt.
+`API_ORIGIN` vient du hostport privé de `bellecopie-api` (Blueprint,
+`fromService.hostport`). Sans cette variable, le process Next appelle
+`http://127.0.0.1:8000`.
+Les schémas `auth` / `catalogue` et le rôle `bellecopie_runtime` s'appliquent au
+`migrate`. Le process web ne devient le rôle runtime que lorsque
+`DATABASE_URL_RUNTIME` est posée dans le dashboard — procédure, et export des données
+des comptes et discussions retirés : [`POSTGRES-ET-EXPORT.md`](POSTGRES-ET-EXPORT.md).
+Pas de deuxième base, pas de secret dans le dépôt.
 
 ## 4 bis. Domaine canonique et ancien domaine
 
-- Domaine canonique : **`sujet-corriges.ai`** (`SITE_URL` dans `apps/web/src/lib/marque.ts`,
-  `BELLECOPIE_SITE_URL` dans `apps/api/config/settings.py`).
+- Domaine canonique : **`sujet-corriges.ai`** (`SITE_URL` dans `apps/web/src/lib/marque.ts`).
 - L'ancien domaine `labellecopie.fr` (et `www.`) reste attaché au front : Next le redirige
   en **301** vers `https://sujet-corriges.ai`, chemin et query conservés
   (`redirectionsDomaine()`, `next.config.ts`). Ne sont **pas** redirigés : `/api/*`
   (relais du catalogue), `/healthz` et `/_next/*`.
-- L'API accepte les deux domaines dans `ALLOWED_HOSTS` et `CSRF_TRUSTED_ORIGINS`
-  (ajoutés à la liste du dashboard). Elle n'a pas de CORS : le navigateur ne parle qu'au front.
-- Les e-mails partent sous le nom « Sujets et corrigés.ai », adresse
-  `ne-pas-repondre@labellecopie.fr` (seul domaine dont l'envoi est configuré).
+- L'API ajoute `sujet-corriges.ai` (et `www.`) à `ALLOWED_HOSTS`, en plus de la liste du
+  dashboard. Elle n'a pas de CORS : le navigateur ne parle qu'au front.
 
 ## 5. Coûts et option économique
 

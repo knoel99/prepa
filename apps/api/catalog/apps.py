@@ -9,7 +9,15 @@ class CatalogConfig(AppConfig):
     verbose_name = "Catalogue d'annales et copies IA"
 
     def ready(self) -> None:
+        from django.db.models.signals import post_migrate
+
         from . import checks  # noqa: F401
+        from .postgres import deplacer_tables_et_droits
 
-
-# pin-redeploy after reversing accidental dry merge (fa247ba)
+        # Idempotent : range dans son schéma toute table créée par migrate.
+        # sender : un seul passage par migrate, pas un par application.
+        post_migrate.connect(
+            deplacer_tables_et_droits,
+            sender=self,
+            dispatch_uid="catalog.deplacer_tables_et_droits",
+        )

@@ -18,7 +18,7 @@ def healthz(_request):
     """Sonde de disponibilité pour Render.
 
     Un 200 sans requête signifie seulement que le process écoute. Render
-    bascule alors le trafic, et le login (qui lit Postgres) échoue alors que
+    bascule alors le trafic, et le catalogue (qui lit Postgres) échoue alors que
     la sonde est déjà verte. ``SELECT 1`` refuse ce basculement tant que la
     base ne répond pas. Le message ne reprend pas l'erreur du moteur.
     """
@@ -35,12 +35,7 @@ def healthz(_request):
 
 
 class _ReserveAuDebug:
-    """Hors DEBUG, le document n'est pas servi.
-
-    Le schéma liste des routes que le secret du front ferme déjà
-    (discussions, authentification). En développement, le comportement
-    reste celui de drf-spectacular.
-    """
+    """Hors DEBUG, le document n'est pas servi : seul le développement le lit."""
 
     def dispatch(self, request, *args, **kwargs):
         if not settings.DEBUG:
@@ -59,10 +54,7 @@ class DocsSiDebug(_ReserveAuDebug, SpectacularSwaggerView):
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("healthz", healthz),
-    # Avant le catalogue : même préfixe, donc même secret du front (middleware).
-    path("api/catalog/discussions/", include("discussions.urls")),
     path("api/catalog/", include("catalog.urls")),
-    path("api/auth/", include("comptes.urls")),
     path("api/schema/", SchemaSiDebug.as_view(), name="schema"),
     path("api/docs/", DocsSiDebug.as_view(url_name="schema"), name="swagger-ui"),
 ]

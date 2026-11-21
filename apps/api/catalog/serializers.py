@@ -17,10 +17,6 @@ class _VarianteListeSerializer(serializers.Serializer):
     cle_pdf = serializers.CharField(allow_null=True)
 
 
-class _ValidationActiveSerializer(serializers.Serializer):
-    validee_le = serializers.DateTimeField()
-
-
 class _HistoriqueSerializer(serializers.Serializer):
     dossier = serializers.CharField()
     date = serializers.DateField(allow_null=True)
@@ -31,12 +27,10 @@ class CopieDetailSerializer(serializers.ModelSerializer):
     """Métadonnées d'une copie publiée. Le corps part sur ``/texte/``.
 
     Le JSON `meta` (jetons, effort, noms de fichiers du run) reste en base et
-    dans l'admin. Il ne part pas sur le catalogue public. `validation` est
-    nulle sans validation active : pas de nom de relecteur dans la réponse.
+    dans l'admin. Il ne part pas sur le catalogue public.
     """
 
     type = serializers.CharField(read_only=True)
-    validation = serializers.SerializerMethodField()
     a_texte = serializers.SerializerMethodField()
 
     class Meta:
@@ -50,20 +44,8 @@ class CopieDetailSerializer(serializers.ModelSerializer):
             "model",
             "published",
             "cout_usd",
-            "validation",
             "a_texte",
         )
-
-    @extend_schema_field(_ValidationActiveSerializer(allow_null=True))
-    def get_validation(self, obj: GeneratedCopy) -> dict | None:
-        actives = getattr(obj, "validations_actives", None)
-        if actives is None:
-            active = obj.validations.filter(annulee_le__isnull=True).order_by("-validee_le").first()
-        else:
-            active = actives[0] if actives else None
-        if active is None:
-            return None
-        return {"validee_le": active.validee_le}
 
     @extend_schema_field(serializers.BooleanField())
     def get_a_texte(self, obj: GeneratedCopy) -> bool:
@@ -125,8 +107,6 @@ class ExamContextListSerializer(serializers.ModelSerializer):
             "sujet_url",
             "rapport_url",
             "nb_copies",
-            # Colonne dénormalisée (`catalog/vues.py`) : aucune requête de plus.
-            "nb_vues",
         )
 
     def _presence(self, obj: ExamContext) -> PresenceDocuments:

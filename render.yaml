@@ -15,8 +15,8 @@
 #   bellecopie-api   : DJANGO_ALLOWED_HOSTS = bellecopie-web.onrender.com
 #   bellecopie-api   : DATABASE_URL_RUNTIME = URL du rôle bellecopie_runtime
 #     (absente = le process web garde le propriétaire, le temps de lancer
-#      `configurer_roles_db` — voir docs/COMPTES-ET-RENDER.md). Ne pas commiter l'URL.
-#   (DJANGO_SECRET_KEY, DATABASE_URL et AUTH_SESSION_SECRET sont générés par le Blueprint)
+#      `configurer_roles_db` — voir docs/POSTGRES-ET-EXPORT.md). Ne pas commiter l'URL.
+#   (DJANGO_SECRET_KEY et DATABASE_URL sont générés par le Blueprint)
 #   bellecopie-api et bellecopie-front : BELLECOPIE_FRONT_SECRET, la MÊME valeur,
 #     saisie au dashboard (sync: false, pas de generateValue — Render en ferait deux).
 #   bellecopie-front : BELLECOPIE_LIEN_DON = lien de paiement Stripe des dons
@@ -82,7 +82,7 @@ services:
       - key: BELLECOPIE_FRONT_SECRET       # même valeur que bellecopie-front, dashboard
         sync: false
 
-  # Front Next.js (App Router, SSR). Sert les pages, le BFF /compte et proxifie /api/* vers l'API interne.
+  # Front Next.js (App Router, SSR). Sert les pages et relaie /api/catalog/* vers l'API interne.
   - type: web
     name: bellecopie-front
     runtime: node
@@ -119,8 +119,6 @@ services:
           name: bellecopie-api
           type: web
           property: hostport
-      - key: AUTH_SESSION_SECRET           # sceau JWE du cookie HttpOnly (généré, pas dans git)
-        generateValue: true
       - key: BELLECOPIE_FRONT_SECRET       # même valeur que bellecopie-api, dashboard
         sync: false
 

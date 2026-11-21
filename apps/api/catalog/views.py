@@ -16,6 +16,7 @@ Le fichier adressé par sa clé reste `GET /api/catalog/documents/<clé>`.
 from __future__ import annotations
 
 from config.limitation import limiter_lecture
+from django.db.models import Count, Exists, OuterRef, Q
 from django.http import Http404, HttpResponse, HttpResponseRedirect
 from rest_framework import generics
 from rest_framework.response import Response
@@ -29,7 +30,7 @@ from .corpus_v1 import urls_officielles
 from .fenetre import facettes_catalogue, lire_selection, queryset_catalogue, voisines_epreuve
 from .filieres import decouper_liste
 from .markdown_fiche import lire_markdown
-from .models import ExamContext
+from .models import NATURES_CORRIGE, ExamContext, GeneratedCopy
 from .serializers import ExamContextDetailSerializer, ExamContextListSerializer
 from .texte import lire_texte, parser_adresse, queryset_fiche
 
@@ -87,6 +88,32 @@ class FacettesCatalogueView(_CachePublicMixin, APIView):
                 "avec_corrige": facettes.avec_corrige,
             }
         )
+
+
+class AccueilCatalogueView(_CachePublicMixin, APIView):
+    """Tuiles de l'accueil : épreuves et épreuves corrigées par concours, en une requête.
+
+    Les plus fournis d'abord. Les épreuves récentes viennent de la liste.
+    """
+
+    def get(self, request):
+        # Même définition que `has_corrige` des listes, sans la jointure de `annoter`.
+        corrigee = Exists(
+            GeneratedCopy.objects.filter(epreuve=OuterRef("pk"), published=True).filter(
+                Q(nature__in=NATURES_CORRIGE) | Q(avec_rapport_jury=True)
+            )
+        )
+        lignes = (
+            ExamContext.objects.annotate(corrigee=corrigee)
+            .order_by()
+            .values("concours")
+            .annotate(
+                nb_epreuves=Count("pk"),
+                nb_corrigees=Count("pk", filter=Q(corrigee=True)),
+            )
+            .order_by("-nb_epreuves", "concours")
+        )
+        return Response({"concours": list(lignes)})
 
 
 class VoisinesEpreuveView(_CachePublicMixin, APIView):

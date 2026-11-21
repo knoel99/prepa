@@ -12,9 +12,7 @@ from __future__ import annotations
 import os
 import re
 from collections.abc import Mapping
-from datetime import timedelta
 from pathlib import Path
-from urllib.parse import urlsplit
 
 import dj_database_url
 from django.core.exceptions import ImproperlyConfigured
@@ -67,33 +65,20 @@ ALLOWED_HOSTS = [
 _hote_render = (os.getenv("RENDER_EXTERNAL_HOSTNAME") or "").strip()
 if _hote_render and _hote_render not in ALLOWED_HOSTS and "*" not in ALLOWED_HOSTS:
     ALLOWED_HOSTS.append(_hote_render)
-# Marque affichée (e-mails, titres, schéma OpenAPI) et origine publique par défaut.
-# Changer la graphie ici suffit côté API ; côté front : apps/web/src/lib/marque.ts.
+# Marque affichée (titre du schéma OpenAPI). Côté front : apps/web/src/lib/marque.ts.
 # Les identifiants techniques (`bellecopie`, `BELLECOPIE_*`) ne changent pas.
 BELLECOPIE_MARQUE = "Sujets et corrigés.ai"
-BELLECOPIE_SITE_URL = "https://sujet-corriges.ai"
-# Domaines publics servis par le front : le nouveau et l'ancien (redirigé en 301).
-DOMAINES_PUBLICS = (
-    "sujet-corriges.ai",
-    "www.sujet-corriges.ai",
-    "labellecopie.fr",
-    "www.labellecopie.fr",
-)
-# Le front relaie /api/* : les hôtes publics sont acceptés
-# en plus de la liste saisie au dashboard.
+# Domaine public du front, accepté en plus de la liste du dashboard. Le relais du front
+# arrive sans X-Forwarded-For : ReseauPriveMiddleware présente alors l'hôte Render.
+# ponytail : gardé sans preuve d'usage — le retirer si les journaux Render ne montrent
+# aucun 400 DisallowedHost sur ce nom. L'ancien domaine (labellecopie.fr) n'est plus listé.
+DOMAINES_PUBLICS = ("sujet-corriges.ai", "www.sujet-corriges.ai")
 for _hote in DOMAINES_PUBLICS:
     if _hote not in ALLOWED_HOSTS and "*" not in ALLOWED_HOSTS:
         ALLOWED_HOSTS.append(_hote)
-_csrf_env = [o for o in os.getenv("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",") if o]
-# Front Next.js (proxy /api) : origine du navigateur en dev et en prod.
-CSRF_TRUSTED_ORIGINS = _csrf_env or (
-    ["http://localhost:3000", "http://127.0.0.1:3000"] if DEBUG else []
-)
-# Les deux domaines publics restent de confiance, même si la variable est posée.
-for _origine in (f"https://{h}" for h in DOMAINES_PUBLICS):
-    if _origine not in CSRF_TRUSTED_ORIGINS:
-        CSRF_TRUSTED_ORIGINS.append(_origine)
-SESSION_COOKIE_SAMESITE = "Lax"
+# Seuls les formulaires de l'admin passent par le CSRF : les vues DRF n'authentifient
+# personne. À poser seulement si l'admin est servi derrière un autre domaine.
+CSRF_TRUSTED_ORIGINS = [o for o in os.getenv("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",") if o]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -103,9 +88,10 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "rest_framework",
-    "rest_framework_simplejwt.token_blacklist",
     "drf_spectacular",
     "catalog",
+    # Fonctions retirées : modèles et migrations gardés jusqu'à l'export du propriétaire
+    # (docs/POSTGRES-ET-EXPORT.md). Rien ne les lit ni ne les écrit.
     "comptes",
     "discussions",
 ]
@@ -113,14 +99,11 @@ INSTALLED_APPS = [
 # Même valeur que sur bellecopie-front. Vide : /api/catalog/ est refusé.
 # Pas de repli AllowAny, pas de generateValue (Render en fabriquerait deux).
 BELLECOPIE_FRONT_SECRET = (os.getenv("BELLECOPIE_FRONT_SECRET") or "").strip()
-# Clé du HMAC des visiteurs du compteur de vues (`catalog/vues.py`). Facultative :
-# vide, la clé est dérivée de SECRET_KEY (aucune variable de plus à poser).
-BELLECOPIE_VUES_CLE = (os.getenv("BELLECOPIE_VUES_CLE") or "").strip()
 
 MIDDLEWARE = [
     # Dernier sur la réponse.
     "config.compression.GzipJsonMiddleware",
-    "comptes.middleware.ReseauPriveMiddleware",
+    "config.middleware.ReseauPriveMiddleware",
     "catalog.middleware.FrontSecretMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
@@ -169,8 +152,7 @@ if (_base_de_donnees.get("ENGINE") or "").endswith("postgresql"):
     if "search_path" not in _libpq:
         _options["options"] = f"{_libpq} -c search_path=auth,catalogue,public".strip()
 # conn_max_age garde la socket. Postgres (ou l'arrêt de l'instance précédente)
-# peut la fermer : sans ce contrôle, la requête suivante — souvent le login —
-# lève OperationalError et le BFF l'affichait comme un mot de passe faux.
+# peut la fermer : sans ce contrôle, la requête suivante lève OperationalError.
 _base_de_donnees["CONN_HEALTH_CHECKS"] = True
 DATABASES = {"default": _base_de_donnees}
 
@@ -240,74 +222,26 @@ R2_ACCESS_KEY_ID = _config_r2["access_key_id"]
 R2_SECRET_ACCESS_KEY = _config_r2["secret_access_key"]
 R2_PRESIGN_TTL_SECONDS = _env_int("R2_PRESIGN_TTL_SECONDS", 3600, minimum=1, maximum=604800)
 
-# AllowAny reste le défaut DRF : /api/auth/ pose ses propres classes, et
-# /healthz n'est pas une vue DRF. /api/catalog/ est refusé sans
-# X-Bellecopie-Front (middleware), y compris si BELLECOPIE_FRONT_SECRET est vide.
-# Le plafond anonyme ne remplace pas ce secret. Le navigateur n'envoie pas de JWT :
-# Next les garde dans un cookie HttpOnly.
+# /api/catalog/ est refusé sans X-Bellecopie-Front (middleware), y compris si
+# BELLECOPIE_FRONT_SECRET est vide. Le plafond de débit ne remplace pas ce secret.
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [],
-    "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.AllowAny"],
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     # 80 : une page HTML de /epreuves reste sous 100 Ko avec des URL de banque.
     # Mesuré 102877 octets pour 100 lignes, 2026-11-12.
     "PAGE_SIZE": 80,
-    "DEFAULT_THROTTLE_CLASSES": ["config.limitation.LectureAnonyme"],
-    "EXCEPTION_HANDLER": "config.limitation.gestionnaire_exceptions",
+    "DEFAULT_THROTTLE_CLASSES": [
+        "config.limitation.LectureVisiteur",
+        "config.limitation.LectureServeur",
+    ],
     "DEFAULT_THROTTLE_RATES": {
-        # Lecture du catalogue, par visiteur (X-Bellecopie-Client). Large : un étudiant
-        # ne doit pas s'y heurter. Les vues fonction (sujet, document) partagent
-        # cette portée.
+        # Par visiteur (X-Bellecopie-Client). Large : un étudiant ne doit pas s'y heurter.
         "anon": os.getenv("API_THROTTLE_ANON", "600/min"),
-        # Appels du serveur Next sans adresse de visiteur (rendu serveur, MCP, balise),
-        # tous ensemble. Haut : le cache Next (revalidate) absorbe déjà l'essentiel.
+        # Appels du serveur Next sans adresse de visiteur (rendu serveur, MCP), tous
+        # ensemble. Haut : le cache Next (revalidate) absorbe déjà l'essentiel.
         "anon_serveur": os.getenv("API_THROTTLE_ANON_SERVEUR", "6000/min"),
-        # Lien de confirmation et lien de réinitialisation consommé, par IP.
-        # Ces gestes sont rares ; le BFF n'y distingue pas les clients.
-        "auth": os.getenv("API_THROTTLE_AUTH", "30/min"),
-        # Échecs de POST /api/auth/jeton/, par adresse e-mail. Un succès ne compte pas.
-        "connexion": os.getenv("API_THROTTLE_CONNEXION", "10/min"),
-        # Inscription, connexion et demande de réinitialisation, tous clients
-        # confondus. Le BFF partage une IP : la clé n'est pas l'adresse du client.
-        "auth_anonyme": os.getenv("API_THROTTLE_AUTH_ANONYME", "300/min"),
-        # POST /api/auth/inscription/, par adresse e-mail.
-        "inscription": os.getenv("API_THROTTLE_INSCRIPTION", "10/min"),
-        # POST /api/auth/mot-de-passe/oublie/, par adresse e-mail.
-        "reinitialisation": os.getenv("API_THROTTLE_REINITIALISATION", "5/min"),
-        # POST /api/auth/jeton/rafraichir/, par empreinte du jeton.
-        "rafraichissement": os.getenv("API_THROTTLE_RAFRAICHISSEMENT", "30/min"),
-        # POST /api/auth/jeton/revoquer/, par empreinte du jeton.
-        "revocation": os.getenv("API_THROTTLE_REVOCATION", "30/min"),
-        # Connexion fournisseur, par IP du BFF.
-        "fournisseur": os.getenv("API_THROTTLE_FOURNISSEUR", "120/min"),
-        # GET /api/auth/export/, par compte.
-        "export": os.getenv("API_THROTTLE_EXPORT", "10/min"),
-        # Essais faux du mot de passe actuel, par compte, partagés entre
-        # POST /api/auth/mot-de-passe/ et DELETE /api/auth/compte/.
-        # Bas : une session volée ne doit pas servir d'oracle illimité.
-        "changement_mot_de_passe": os.getenv("API_THROTTLE_CHANGEMENT_MOT_DE_PASSE", "5/min"),
-        # Demandes de lien de confirmation, par compte. Le BFF partage une IP.
-        "verification_email": os.getenv("API_THROTTLE_VERIFICATION_EMAIL", "5/min"),
-        # Écritures des discussions, par compte (le BFF partage une seule IP).
-        "discussion": os.getenv("API_THROTTLE_DISCUSSION", "20/min"),
-        # Validation ou annulation d'un corrigé, par compte vérifié.
-        "validation": os.getenv("API_THROTTLE_VALIDATION", "30/min"),
-        # Balise du compteur de vues, tous visiteurs confondus (le BFF partage une IP).
-        # La route Next `/vues/<slug>` limite déjà par adresse du visiteur.
-        "vue": os.getenv("API_THROTTLE_VUE", "3000/min"),
     },
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
-}
-
-# Révocation réelle au logout : rotation + blacklist. Sans ça un refresh copié
-# resterait valide jusqu'à son exp. Durées : défauts SimpleJWT (5 min / 1 jour).
-SIMPLE_JWT = {
-    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=5),
-    "REFRESH_TOKEN_LIFETIME": timedelta(days=1),
-    "ROTATE_REFRESH_TOKENS": True,
-    "BLACKLIST_AFTER_ROTATION": True,
-    "UPDATE_LAST_LOGIN": True,
-    "AUTH_HEADER_TYPES": ("Bearer",),
 }
 
 # Schéma OpenAPI + Swagger UI (drf-spectacular) : introspection des vues DRF.
@@ -334,81 +268,3 @@ if not DEBUG:
     # HSTS prudent (1 h) : tout passe déjà en TLS chez Render. Monter la durée
     # (et inclure les sous-domaines) une fois le domaine définitif stabilisé.
     SECURE_HSTS_SECONDS = int(os.getenv("DJANGO_HSTS_SECONDS", "3600"))
-
-
-# Domaines dont la confirmation d'adresse attribue le rôle « verifie ».
-# `ac-*.fr` : une académie et ses sous-domaines (`ac-paris.fr`, `lycee.ac-paris.fr`).
-# Pour compléter sans retirer les défauts :
-#   BELLECOPIE_DOMAINES_EMAIL_VERIFIE=+ens.psl.eu,polytechnique.edu
-# Pour remplacer toute la liste : la même variable, sans « + ».
-_DOMAINES_EMAIL_VERIFIE_DEFAUT = (
-    "ac-*.fr",
-    "education.gouv.fr",
-    "enseignementsup-recherche.gouv.fr",
-    "cnrs.fr",
-    "inria.fr",
-    "inserm.fr",
-    "cea.fr",
-)
-
-
-def _liste_domaines(brut: str) -> list[str]:
-    texte = brut.strip()
-    if not texte:
-        return list(_DOMAINES_EMAIL_VERIFIE_DEFAUT)
-    if texte.startswith("+"):
-        extra = [motif.strip().lower() for motif in texte[1:].split(",") if motif.strip()]
-        return [*_DOMAINES_EMAIL_VERIFIE_DEFAUT, *extra]
-    return [motif.strip().lower() for motif in texte.split(",") if motif.strip()]
-
-
-DOMAINES_EMAIL_VERIFIE = _liste_domaines(os.getenv("BELLECOPIE_DOMAINES_EMAIL_VERIFIE") or "")
-
-# Durée de vie du lien de confirmation (signature et colonne `expire_le`).
-VERIFICATION_EMAIL_MAX_AGE_SECONDS = _env_int(
-    "VERIFICATION_EMAIL_MAX_AGE_SECONDS",
-    86_400,
-    minimum=60,
-    maximum=604_800,
-)
-
-
-def _origine_publique() -> str:
-    """Origine du lien envoyé par e-mail. Jamais lue dans la requête (pas d'URL ouverte)."""
-    brut = (os.getenv("BELLECOPIE_ORIGINE_PUBLIQUE") or "").strip().rstrip("/")
-    if not brut:
-        brut = "http://127.0.0.1:3000" if DEBUG else BELLECOPIE_SITE_URL
-    morceaux = urlsplit(brut)
-    if morceaux.scheme not in {"http", "https"} or not morceaux.hostname:
-        raise ImproperlyConfigured("BELLECOPIE_ORIGINE_PUBLIQUE doit être une origine http(s).")
-    if morceaux.username or morceaux.password or morceaux.query or morceaux.fragment:
-        raise ImproperlyConfigured("BELLECOPIE_ORIGINE_PUBLIQUE ne porte ni secret ni requête.")
-    if morceaux.path not in {"", "/"}:
-        raise ImproperlyConfigured("BELLECOPIE_ORIGINE_PUBLIQUE est une origine, pas un chemin.")
-    return brut
-
-
-BELLECOPIE_ORIGINE_PUBLIQUE = _origine_publique()
-
-# Envoi : console en DEBUG si rien n'est posé (le lien s'affiche dans le terminal).
-# Hors DEBUG, SMTP Django. Render n'a pas de service d'e-mail : sans EMAIL_HOST,
-# l'envoi échoue et le rôle n'est pas attribué. Aucun compte tiers n'est créé ici.
-_backend_email = (os.getenv("DJANGO_EMAIL_BACKEND") or "").strip()
-if not _backend_email:
-    _backend_email = (
-        "django.core.mail.backends.console.EmailBackend"
-        if DEBUG
-        else "django.core.mail.backends.smtp.EmailBackend"
-    )
-EMAIL_BACKEND = _backend_email
-EMAIL_HOST = (os.getenv("EMAIL_HOST") or "").strip()
-EMAIL_PORT = _env_int("EMAIL_PORT", 587, minimum=1, maximum=65535)
-EMAIL_HOST_USER = (os.getenv("EMAIL_HOST_USER") or "").strip()
-EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD") or ""
-EMAIL_USE_TLS = _env_bool("EMAIL_USE_TLS", default=True)
-EMAIL_TIMEOUT = _env_int("EMAIL_TIMEOUT", 10, minimum=1, maximum=120)
-# Adresse sur l'ancien domaine : c'est le seul dont l'envoi est configuré.
-# Seul le nom affiché suit la marque.
-DEFAULT_FROM_EMAIL = (
-    os.getenv("DEFAULT_FROM_EMAIL") or f"{BELLECOPIE_MARQUE} <ne-pas-repondre@labellecopie.fr>"
-).strip()

@@ -28,9 +28,6 @@ web = [                                  # site de consultation : apps/api/ (Dja
     "whitenoise>=6.7",
     "psycopg[binary]>=3.1",              # driver Postgres (prod) ; dj-database-url ne le tire pas seul
     "boto3>=1.34",                       # documents : Cloudflare R2 (API S3, région auto)
-    "djangorestframework-simplejwt>=5.4",  # jetons d'API (cookie HttpOnly posé par Next, pas par le navigateur)
-    "google-auth[requests]>=2.36",       # jeton GIS ; transport.requests exige l'extra requests
-    "cryptography>=42",                  # signature ES256 du secret client Apple
 ]
 capacite = ["sympy>=1.12"]               # grading symbolique/numérique (bellecopie.benchmark.capacite)
 # Fournisseurs compatibles OpenAI (openai, gemini, mistral, deepseek, zai, nvidia, kimi).

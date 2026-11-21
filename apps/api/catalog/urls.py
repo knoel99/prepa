@@ -4,8 +4,8 @@ from django.urls import path
 
 from .document_views import document_contenu, figure_corrige
 from .prompt_vue import PromptEpreuveView
-from .validation_vues import ValidationCopieView, ValidationsEpreuveView
 from .views import (
+    AccueilCatalogueView,
     ExamContextDetailView,
     ExamContextListView,
     FacettesCatalogueView,
@@ -17,7 +17,6 @@ from .views import (
     sujet_pdf,
     texte_epreuve,
 )
-from .vues_api import AccueilCatalogueView, VueEpreuveView
 
 app_name = "catalog"
 
@@ -32,20 +31,8 @@ urlpatterns = [
         VoisinesEpreuveView.as_view(),
         name="epreuve-voisines",
     ),
-    # Compteur de vues : relayé par la route Next `/vues/<slug>`, jamais par le proxy /api.
-    path("epreuves/<slug:slug>/vue/", VueEpreuveView.as_view(), name="epreuve-vue"),
     # Onglet « Prompt » : documents à joindre et prompts pour reproduire le corrigé.
     path("epreuves/<slug:slug>/prompt/", PromptEpreuveView.as_view(), name="epreuve-prompt"),
-    path(
-        "epreuves/<slug:slug>/validations/",
-        ValidationsEpreuveView.as_view(),
-        name="epreuve-validations",
-    ),
-    path(
-        "epreuves/<slug:slug>/copies/<int:copie_id>/validation/",
-        ValidationCopieView.as_view(),
-        name="copie-validation",
-    ),
     # Sans slash final : évite la boucle de redirection Next (retire le /) ↔ Django
     # (APPEND_SLASH le rajoute) pour une navigation navigateur via le proxy /api.
     path("epreuves/<slug:slug>/sujet", sujet_pdf, name="epreuve-sujet"),
