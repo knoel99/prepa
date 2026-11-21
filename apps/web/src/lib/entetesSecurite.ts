@@ -6,13 +6,9 @@ type DirectiveCsp = {
 /**
  * Politique active limitée à l'anti-iframe.
  * Le reste est en Report-Only : l'appliquer bloquerait les scripts inline de
- * Next, les attributs `style` de KaTeX et le script du bouton Google.
+ * Next et les attributs `style` de KaTeX.
  */
 const POLITIQUE_CADRES = "frame-ancestors 'none'";
-
-const GOOGLE = "https://accounts.google.com";
-const APPLE_SCRIPT = "https://appleid.cdn-apple.com";
-const APPLE_AUTH = "https://appleid.apple.com";
 
 const DIRECTIVES_RAPPORT: readonly DirectiveCsp[] = [
   { nom: "default-src", sources: ["'self'"] },
@@ -20,25 +16,12 @@ const DIRECTIVES_RAPPORT: readonly DirectiveCsp[] = [
   { nom: "form-action", sources: ["'self'"] },
   { nom: "frame-ancestors", sources: ["'none'"] },
   { nom: "object-src", sources: ["'none'"] },
-  {
-    nom: "script-src",
-    sources: ["'self'", "'unsafe-inline'", GOOGLE, APPLE_SCRIPT],
-  },
-  { nom: "style-src", sources: ["'self'", "'unsafe-inline'", GOOGLE] },
-  {
-    nom: "img-src",
-    sources: [
-      "'self'",
-      "data:",
-      "blob:",
-      GOOGLE,
-      "https://*.gstatic.com",
-      "https://*.googleusercontent.com",
-    ],
-  },
+  { nom: "script-src", sources: ["'self'", "'unsafe-inline'"] },
+  { nom: "style-src", sources: ["'self'", "'unsafe-inline'"] },
+  { nom: "img-src", sources: ["'self'", "data:", "blob:"] },
   { nom: "font-src", sources: ["'self'", "data:"] },
-  { nom: "connect-src", sources: ["'self'", GOOGLE, APPLE_AUTH] },
-  { nom: "frame-src", sources: ["'self'", GOOGLE, APPLE_AUTH] },
+  { nom: "connect-src", sources: ["'self'"] },
+  { nom: "frame-src", sources: ["'self'"] },
 ];
 
 function joindre(directives: readonly DirectiveCsp[]): string {

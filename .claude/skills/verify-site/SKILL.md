@@ -1,6 +1,6 @@
 ---
 name: verify-site
-description: Lance une instance isolée du site Sujets et corrigés.ai (API Django + front Next.js, données de démo) et la pilote comme un visiteur avec Playwright pour prouver un comportement : catalogue et recherche, fiche à onglets (Corrigé IA Brut/Guidé, Prompt, Discussions), figures SVG, redirections, affichage téléphone. À utiliser après toute modification de apps/web ou de l'API catalogue, avant de déclarer le travail fini.
+description: Lance une instance isolée du site Sujets et corrigés.ai (API Django + front Next.js, données de démo) et la pilote comme un visiteur avec Playwright pour prouver un comportement : catalogue et recherche, fiche à onglets (Corrigé IA Brut/Guidé, Prompt, liens de contribution GitHub), figures SVG, redirections, affichage téléphone. À utiliser après toute modification de apps/web ou de l'API catalogue, avant de déclarer le travail fini.
 ---
 
 # Vérifier le site en le pilotant
@@ -32,7 +32,7 @@ node .claude/skills/verify-site/scripts/parcours.mjs                 # tout
 node .claude/skills/verify-site/scripts/parcours.mjs fiche figures   # une sélection
 ```
 
-Fonctionnalités : `catalogue`, `familles`, `fiche`, `figures`, `redirections`, `telephone`, `accueil`, `vues`, `telephoneAccueil`. Le détail de chacune est dans [`features/`](features/README.md). Le script utilise le Playwright de `apps/web`. S'il ne trouve pas son navigateur, passer un Chromium déjà installé : `VERIFY_CHROMIUM=/opt/pw-browsers/chromium node …`. Ne pas lancer `playwright install`.
+Fonctionnalités : `catalogue`, `familles`, `fiche`, `figures`, `redirections`, `telephone`, `accueil`, `telephoneAccueil`. Le détail de chacune est dans [`features/`](features/README.md). Le script utilise le Playwright de `apps/web`. S'il ne trouve pas son navigateur, passer un Chromium déjà installé : `VERIFY_CHROMIUM=/opt/pw-browsers/chromium node …`. Ne pas lancer `playwright install`.
 
 Le code de sortie vaut 1 dès qu'un constat est KO. Un KO décrit dans les « Gotchas » d'une fonctionnalité est un défaut connu du produit : on le signale, et on n'affaiblit jamais le parcours pour le faire passer.
 

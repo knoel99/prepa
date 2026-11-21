@@ -10,13 +10,13 @@ L'adresse d'une épreuve est `/epreuves/{slug}`. Quand un énoncé est lié et q
 
 - [Accueil](https://sujet-corriges.ai/): présentation et épreuves récentes
 - [Annales corrigées](https://sujet-corriges.ai/epreuves): liste des épreuves publiées
-- [Contribuer](https://sujet-corriges.ai/contribuer): signaler une erreur, proposer une modification
+- [Contribuer](https://sujet-corriges.ai/contribuer): signaler une erreur, corriger ou réserver un corrigé sur GitHub
 - [Soutenir](https://sujet-corriges.ai/soutenir): le site est gratuit, financé par des dons
 
 ## Informations légales
 
 - [Mentions légales](https://sujet-corriges.ai/mentions-legales): éditeur, adresse, contact et hébergeur
-- [Confidentialité](https://sujet-corriges.ai/confidentialite): données du compte et des discussions
+- [Confidentialité](https://sujet-corriges.ai/confidentialite): pas de compte ni de mesure d'audience
 
 ## Optional
 

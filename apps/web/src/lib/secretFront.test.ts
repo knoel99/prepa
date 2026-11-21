@@ -65,6 +65,7 @@ describe("secret du front", () => {
   });
 });
 
+// Invariant de sécurité : le secret part dans la requête réécrite vers Django, jamais dans la réponse.
 describe("rewrite et lectures SSR", () => {
   it("posent l'en-tête côté serveur, pas dans la réponse au navigateur", () => {
     const proxy = readFileSync(new URL("../proxy.ts", import.meta.url), "utf8");
@@ -75,32 +76,5 @@ describe("rewrite et lectures SSR", () => {
     const lectures = readFileSync(new URL("./api.ts", import.meta.url), "utf8");
     assert.match(lectures, /poserSecretFront\(entetes\)/);
     assert.match(lectures, /headers: entetesCatalogue\(\)/);
-
-    const route = readFileSync(new URL("../app/api/[...path]/route.ts", import.meta.url), "utf8");
-    assert.match(route, /path\[0\] === "catalog"\) poserSecretFront\(entetesRequete\)/);
-    assert.match(route, /cible\.delete\("x-bellecopie-front"\)/);
-  });
-});
-
-describe("le secret du BFF compte", () => {
-  it("origine.ts pose le secret ; les autres modules compte ne le lisent pas", () => {
-    const origine = readFileSync(new URL("./origine.ts", import.meta.url), "utf8");
-    assert.match(origine, /poserSecretFront\(entetes\)/);
-    assert.match(origine, /x-forwarded-for/);
-
-    const fichiers = [
-      "../lib/session.ts",
-      "../app/compte/actions.ts",
-      "../app/compte/actions-fournisseurs.ts",
-      "../app/compte/export/route.ts",
-      "../lib/oauth.ts",
-      "../lib/configCompte.ts",
-    ];
-    for (const relatif of fichiers) {
-      const source = readFileSync(new URL(relatif, import.meta.url), "utf8");
-      assert.equal(source.includes("BELLECOPIE_FRONT_SECRET"), false, relatif);
-      assert.equal(source.includes("poserSecretFront"), false, relatif);
-      assert.equal(source.includes(NOM_ENTETE_FRONT), false, relatif);
-    }
   });
 });

@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { ANCRE_MARKDOWN, type LienPdf } from "@/lib/affichageFiche";
-import { DEPOT_CORRIGES_OUVERT, DEPOT_CORRIGES_URL } from "@/lib/marque";
+import { DEPOT_CORRIGES_URL } from "@/lib/marque";
 import type { HistoriqueCorrige } from "@/lib/types";
 
 import { CopieViewer } from "./CopieViewer";
@@ -11,7 +11,7 @@ import { OptionsAffichage } from "./OptionsAffichage";
 
 export type VueDocument = "lecture" | "source";
 
-/** En-tête d'un corrigé : badge déjà calculé, lien vers le fil existant. */
+/** En-tête d'un corrigé : badge IA et révision publiée. */
 export type EnteteCorrige = {
   badge: string | null;
   historique?: HistoriqueCorrige | null;
@@ -37,14 +37,10 @@ function Entete({ entete }: { entete: EnteteCorrige }) {
               <time dateTime={historique.date}>{formatDate.format(new Date(historique.date))}</time>
             </>
           ) : null}
-          {DEPOT_CORRIGES_OUVERT ? (
-            <>
-              {historique.modele || historique.date ? " · " : null}
-              <a className="lien" href={`${DEPOT_CORRIGES_URL}/commits/master/${historique.dossier}`}>
-                Historique sur GitHub
-              </a>
-            </>
-          ) : null}
+          {historique.modele || historique.date ? " · " : null}
+          <a className="lien" href={`${DEPOT_CORRIGES_URL}/commits/master/${historique.dossier}`}>
+            Historique sur GitHub
+          </a>
         </p>
       ) : null}
     </div>
@@ -57,8 +53,7 @@ export function DocumentPanneau({
   vue,
   pdf = null,
   latex = null,
-  slug,
-  connecte = false,
+  sommaire = false,
   entete = null,
   guide = false,
 }: {
@@ -68,11 +63,9 @@ export function DocumentPanneau({
   pdf?: LienPdf | null;
   /** Source LaTeX (corrigé publié), à côté du PDF. */
   latex?: LienPdf | null;
-  /** Présent sur une copie : les titres portent un lien « Commenter ». */
-  slug?: string;
-  /** Compte ouvert : la question sur une sélection peut être publiée. */
-  connecte?: boolean;
-  /** Badge de validation éditoriale. */
+  /** Corrigé : sommaire des titres. */
+  sommaire?: boolean;
+  /** Badge IA et révision publiée. */
   entete?: EnteteCorrige | null;
   /** Corrigé guidé : indications et solutions repliées en vue Lecture. */
   guide?: boolean;
@@ -110,7 +103,7 @@ export function DocumentPanneau({
 
       <div className="feuille">
         {vue === "lecture" ? (
-          <CopieViewer contenu={contenu} slug={slug} connecte={connecte} guide={guide} />
+          <CopieViewer contenu={contenu} sommaire={sommaire} guide={guide} />
         ) : (
           <pre className="text-[0.9rem] leading-relaxed whitespace-pre-wrap wrap-anywhere">
             {contenu}
@@ -137,8 +130,7 @@ export function DocumentOuPdf({
   latex?: LienPdf | null;
   baseHref: string;
   vue: VueDocument;
-  slug?: string;
-  connecte?: boolean;
+  sommaire?: boolean;
   entete?: EnteteCorrige | null;
   guide?: boolean;
 }) {

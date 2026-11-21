@@ -19,16 +19,13 @@ import {
 } from "@/lib/sommaireCopie";
 
 /**
- * Volet des parties et questions (issue #157).
+ * Volet des parties et questions.
  *
  * Le contenu du sommaire ne dépend pas de la largeur : les mêmes ancres
  * à 390 px et à 1280 px. Seul le chrome change. En dessous de 1280 px,
  * le volet est un tiroir fermé par défaut (la copie reste visible), ancré
  * au bord du rail. Au-dessus, il passe dans la colonne de marge que la
  * fiche réserve (`#fiche-marge`) et y reste collant.
- *
- * Il vit hors de l'article : un clic ici ne sélectionne pas un bloc et
- * ne passe pas au-dessus de la barre `QuestionBlocs`.
  */
 
 const REQUETE_LARGE = "(min-width: 1280px)";

@@ -6,7 +6,7 @@ import { SKIP, visit } from "unist-util-visit";
  * Encadrés des corrigés (docs/CORRIGES.md) : alertes de style GitHub
  * `> [!INDICATION]`, `> [!METHODE]`, `> [!PIEGE]`, `> [!JURY]`.
  *
- * Passe rehype, après KaTeX et après les ancres / blocs de `htmlCopie` :
+ * Passe rehype, après KaTeX et après les ancres de `htmlCopie` :
  * les formules sont déjà rendues, on ne fait que déplacer des nœuds.
  *
  * - Toujours : chaque alerte devient un encadré `<aside role="note">` titré
@@ -63,13 +63,8 @@ function lireAlerte(bq: Element): TypeAlerte | null {
   if (!m) return null;
   premier.value = premier.value.slice(m[0].length);
   if (!premier.value) p.children.shift();
-  // Ligne `[!TYPE]` seule (mode blocs) : le paragraphe vide disparaît.
-  if (p.children.every(estVide)) {
-    bq.children.splice(bq.children.indexOf(p), 1);
-    // Le paragraphe suivant ouvre maintenant l'encadré : ce n'est plus une suite.
-    const suivant = bq.children.find((c): c is Element => c.type === "element");
-    if (suivant) suivant.properties.className = classes(suivant).filter((c) => c !== "bloc-suite");
-  }
+  // Marqueur seul dans son paragraphe : le paragraphe vide disparaît.
+  if (p.children.every(estVide)) bq.children.splice(bq.children.indexOf(p), 1);
   return m[1]!.toLowerCase() as TypeAlerte;
 }
 

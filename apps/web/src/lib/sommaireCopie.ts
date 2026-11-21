@@ -1,10 +1,10 @@
 /**
- * Sommaire d'une copie commentée (issue #157).
+ * Sommaire d'un corrigé.
  *
  * Les entrées sont les titres déjà rendus (`h2`, `h3`, `h4`) : le `id`
- * est celui posé par `htmlCopie` (le même que `data-ancre` sur le bloc).
+ * est celui posé par `htmlCopie`.
  * Aucun slug n'est recalculé. Le volet ne fait que pointer vers ces ancres.
- * Le libellé ignore le lien « Commenter » et le MathML de KaTeX.
+ * Le libellé ignore le MathML de KaTeX.
  *
  * Deux libellés par entrée :
  * - `titre`, texte brut lisible (`O_n(ℝ)`, jamais `\mathrm{O}_n(\mathbb{R})`),
@@ -161,11 +161,7 @@ function propre(texte: string): string {
 }
 
 function libelles(fragment: string, rendre?: RenduFormule): { titre: string; titreHtml?: string } {
-  const sansCommentaire = fragment.replace(
-    /<a\b[^>]*\bancre-commentaire\b[^>]*>[\s\S]*?<\/a>/gi,
-    "",
-  );
-  const liste = morceaux(sansCommentaire);
+  const liste = morceaux(fragment);
   const titre = propre(liste.map((m) => (m.tex ? texteDeTex(m.valeur) : m.valeur)).join(""));
   if (!rendre || !liste.some((m) => m.tex) || !titre) return { titre };
   // Espaces de bord retirés comme pour `titre`, sans toucher l'intérieur des formules.

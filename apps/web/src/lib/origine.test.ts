@@ -127,9 +127,17 @@ describe("proxy serveur", () => {
 
   it("réécrit vers le repli local quand API_ORIGIN est absente", () => {
     avecOrigine(undefined, () => {
-      const requete = new NextRequest("https://front.exemple/api/schema/");
+      const requete = new NextRequest("https://front.exemple/api/catalog/epreuves/facettes/");
       const rewrite = proxy(requete).headers.get("x-middleware-rewrite");
-      assert.equal(rewrite, `${REPLI_LOCAL}/api/schema/`);
+      assert.equal(rewrite, `${REPLI_LOCAL}/api/catalog/epreuves/facettes/`);
     });
+  });
+
+  it("ne relaie que le catalogue", () => {
+    for (const chemin of ["/api/schema/", "/api/auth/jeton/", "/api/%61uth/", "/api/catalog%2Fx/"]) {
+      const reponse = proxy(new NextRequest(`https://front.exemple${chemin}`));
+      assert.equal(reponse.status, 404, chemin);
+      assert.equal(reponse.headers.get("x-middleware-rewrite"), null, chemin);
+    }
   });
 });

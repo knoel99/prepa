@@ -1,19 +1,6 @@
-import { headers } from "next/headers";
-
 import { poserSecretFront } from "./secretFront";
 
-export { ORIGINE_API_LOCALE, cibleApi, origineApi } from "./origineApi";
-
-/** Origine vue par le navigateur, pour les redirect_uri des fournisseurs. */
-export async function origineNavigateur(): Promise<string> {
-  const entetes = await headers();
-  const hote = (entetes.get("x-forwarded-host") ?? entetes.get("host") ?? "").split(",")[0].trim();
-  const proto = (entetes.get("x-forwarded-proto") ?? "http").split(",")[0].trim();
-  if (!hote || /[\s/\\]/.test(hote) || (proto !== "http" && proto !== "https")) {
-    throw new Error("Origine du navigateur illisible.");
-  }
-  return `${proto}://${hote}`;
-}
+export { origineApi } from "./origineApi";
 
 /** En-têtes BFF → Django : secret front, sans relayer les X-Forwarded-* du navigateur. */
 export function entetesInternes(init?: HeadersInit): Headers {

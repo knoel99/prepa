@@ -1,10 +1,9 @@
 /**
- * Reprises des appels BFF → API pendant le basculement Render.
+ * Reprises des lectures du serveur Next vers l'API pendant le basculement Render.
  *
  * Au déploiement, l'ancienne instance est vidée pendant que la sonde de la
  * nouvelle répond déjà 200. Le proxy renvoie alors 502/503/504, ou la socket
- * keep-alive est coupée. Ce n'est pas un mot de passe faux, ni une session
- * à effacer.
+ * keep-alive est coupée : on réessaie.
  */
 
 const STATUTS_A_REPRENDRE = new Set([500, 502, 503, 504]);
@@ -17,26 +16,6 @@ export type InitInterne = RequestInit & {
 
 export function statutAReprendre(statut: number): boolean {
   return STATUTS_A_REPRENDRE.has(statut);
-}
-
-/** 401 : identifiants rejetés. Le reste n'est pas un échec de mot de passe. */
-export function messageConnexion(statut: number): string | null {
-  if (statut === 401) return "Identifiants invalides.";
-  if (statut === 429) return "Trop de tentatives. Réessayez dans un instant.";
-  if (statutAReprendre(statut)) {
-    return "Le service est momentanément indisponible. Réessayez.";
-  }
-  return null;
-}
-
-export const MESSAGE_INDISPONIBLE = "Le service est momentanément indisponible. Réessayez.";
-
-/**
- * Le refresh n'est vraiment refusé qu'en 401/403. Un 502 au déploiement
- * ne doit pas supprimer le cookie : le compte est encore valable.
- */
-export function effacerSessionApresRafraichissement(statut: number): boolean {
-  return statut === 401 || statut === 403;
 }
 
 function reprendreErreur(erreur: unknown, parent: AbortSignal | null | undefined): boolean {

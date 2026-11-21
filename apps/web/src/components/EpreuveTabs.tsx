@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { hrefDocument } from "@/lib/api";
 import { hrefPdfAnnale, type IdentiteEpreuve } from "@/lib/clePdf";
 import { hoteDocument, type LienPdf } from "@/lib/affichageFiche";
-import { badgeVariante, hrefSignalerErreur, texteBadgeIa } from "@/lib/badgeCorrige";
+import { badgeVariante, texteBadgeIa } from "@/lib/badgeCorrige";
 import { corrigeOuvert, hrefCorrige, libelleCorrige, modeAffichageCopies } from "@/lib/copiesAffichage";
 import {
   LIBELLES_MODE,
@@ -15,8 +15,15 @@ import {
   exportsCorrige,
   hrefModeCorrige,
   modeCorrige,
+  natureDe,
 } from "@/lib/corriges";
-import { hrefDiscussions } from "@/lib/discussions";
+import {
+  DOCUMENT_DU_MODE,
+  hrefContributions,
+  hrefEditerCorrige,
+  hrefProposerCorrige,
+  hrefSignalerErreur,
+} from "@/lib/github";
 import { hrefPrompt } from "@/lib/promptPublic";
 import {
   ongletDisponible,
@@ -24,9 +31,7 @@ import {
   type Onglet,
   type StockDocuments,
 } from "@/lib/onglets";
-import type { SessionPublique } from "@/lib/session";
 import type { CopieCommentee, CopieDetail, HistoriqueCorrige } from "@/lib/types";
-import { PanneauValidation } from "./ValidationCorrige";
 import { DocumentOuPdf, type EnteteCorrige, type VueDocument } from "./DocumentPanneau";
 import { MenuOutils } from "./MenuOutils";
 import { OngletsClavier } from "./OngletsClavier";
@@ -107,11 +112,8 @@ export function EpreuveTabs({
   vue,
   corrige,
   mode,
-  nbFils = null,
   actionsFiche,
-  discussions = null,
   prompt = null,
-  session = null,
 }: {
   slug: string;
   identite: IdentiteEpreuve;
@@ -130,20 +132,11 @@ export function EpreuveTabs({
   corrige?: string;
   /** Mode du corrigé publié demandé (`?mode=brut|guide`). */
   mode?: string;
-  /** Nombre de fils de l'épreuve, affiché dans l'onglet. Null : inconnu (API muette). */
-  nbFils?: number | null;
   actionsFiche: ReactNode;
-  /** Panneau Discussions quand `?doc=discussions` est demandé, sinon null. */
-  discussions?: ReactNode;
   /** Panneau Prompt quand `?doc=prompt` est demandé, sinon null. */
   prompt?: ReactNode;
-  /** Session publique : le bouton de validation ne s'affiche que pour le rôle vérifié. */
-  session?: SessionPublique | null;
 }) {
-  // Discussions et Prompt sont des panneaux à part : l'un ou l'autre, jamais les deux.
-  const discussionsOuvertes = discussions !== null && discussions !== undefined;
-  const promptOuvert = !discussionsOuvertes && prompt !== null && prompt !== undefined;
-  const panneauAPart = discussionsOuvertes || promptOuvert;
+  const panneauAPart = prompt !== null && prompt !== undefined;
   const dispo = ongletDisponible(sujetUrl, rapportUrl, copies, stock, copiesCommentees);
   const modeCopies = modeAffichageCopies(copiesCommentees.length);
   // Corrigés brut / guidé publiés : un seul onglet « Corrigé IA » à deux modes
@@ -170,7 +163,6 @@ export function EpreuveTabs({
           ],
         ]
   ).filter(([, , present]) => present) as [Onglet, string, boolean, string][];
-  const libelleDiscussions = nbFils ? `Discussions ${nbFils}` : "Discussions";
 
   const sectionCorrige = !panneauAPart && publies && actif === "corrige";
   const sectionCopie =
@@ -178,7 +170,16 @@ export function EpreuveTabs({
   const ongletChoisi = (id: Onglet) => (id === "copie" ? sectionCopie : actif === id);
   const aucunChoisi = panneauAPart || !onglets.some(([id]) => ongletChoisi(id));
   const href = (id: Onglet) => `/epreuves/${slug}?doc=${id}`;
-  const connecte = session !== null;
+  // Corrigé publié affiché : on signale une erreur sur ce mode, ou on corrige le fichier
+  // du dépôt public. Sans corrigé publié, on propose d'en rédiger un.
+  const corriges = corrigesPublies(copies);
+  const modeAffiche = sectionCorrige ? modeCorrige(mode, corriges) : null;
+  const affiche = modeAffiche ? corriges[modeAffiche] : null;
+  // Pas de lien d'édition sans dossier publié, ni pour une ancienne copie qui tient lieu de brut.
+  const hrefEdition =
+    modeAffiche && affiche && historique?.dossier && natureDe(affiche) === `corrige_${modeAffiche}`
+      ? hrefEditerCorrige(historique.dossier, modeAffiche)
+      : null;
   const pdfStock: LienPdf | null = stock.copiePdf
     ? { href: hrefDocument(`copies/${slug}.pdf`), label: "Ouvrir le PDF de la copie" }
     : null;
@@ -207,23 +208,33 @@ export function EpreuveTabs({
       </OngletsClavier>
       <MenuOutils>
         {dispo.sujet ? (
-          <Link href={hrefPrompt(slug)} aria-current={promptOuvert ? "page" : undefined} className="bouton">
+          <Link href={hrefPrompt(slug)} aria-current={panneauAPart ? "page" : undefined} className="bouton">
             Préparer un prompt
           </Link>
         ) : null}
-        <Link href={hrefDiscussions(slug)} aria-current={discussionsOuvertes ? "page" : undefined} className="bouton">
-          {libelleDiscussions}
-        </Link>
-        {voirCopie ? <Link href={hrefSignalerErreur(slug)} className="bouton">Signaler une erreur</Link> : null}
+        {modeAffiche ? (
+          <a href={hrefSignalerErreur(slug, DOCUMENT_DU_MODE[modeAffiche])} className="bouton">
+            Signaler une erreur
+          </a>
+        ) : null}
+        {hrefEdition ? (
+          <a href={hrefEdition} className="bouton">
+            Proposer une correction
+          </a>
+        ) : null}
+        {publies ? null : (
+          <a href={hrefProposerCorrige(slug)} className="bouton">
+            Proposer un corrigé
+          </a>
+        )}
         {actionsFiche}
+        <a href={hrefContributions(slug)} className="lien text-[13px]">
+          Contributions sur GitHub
+        </a>
       </MenuOutils>
       </div>
 
-      {discussionsOuvertes ? (
-        <div role="tabpanel" className="pt-4" data-doc="discussions">
-          {discussions}
-        </div>
-      ) : promptOuvert ? (
+      {panneauAPart ? (
         <div role="tabpanel" className="pt-4" data-doc="prompt">
           {prompt}
         </div>
@@ -240,7 +251,6 @@ export function EpreuveTabs({
               demande={mode}
               corps={corps}
               vue={vue}
-              connecte={connecte}
               stock={stock}
             />
           </>
@@ -289,26 +299,13 @@ export function EpreuveTabs({
             )}
           </>
         )}
-        {sectionCopie && (
-          <PanneauValidation
-            slug={slug}
-            copies={origine.map(({ id, avec_rapport_jury, validation }) => ({
-              id,
-              avec_rapport_jury,
-              validation,
-            }))}
-            role={session?.role ?? null}
-          />
-        )}
         {sectionCopie && modeCopies === "direct" && (
           <VarianteDirecte
-            slug={slug}
             variante={copiesCommentees[0]}
             copies={origine}
             corps={corps}
             baseHref={href("copie")}
             vue={vue}
-            connecte={session !== null}
           />
         )}
         {sectionCopie && modeCopies === "liste" && (
@@ -319,7 +316,6 @@ export function EpreuveTabs({
             demandee={corrige}
             corps={corps}
             vue={vue}
-            connecte={session !== null}
           />
         )}
         {sectionCopie && modeCopies === "aucune" && (
@@ -331,7 +327,6 @@ export function EpreuveTabs({
             demandee={corrige}
             baseHref={href(actif === "corrige" ? "corrige" : "copie")}
             vue={vue}
-            connecte={session !== null}
           />
         )}
       </div>
@@ -352,7 +347,6 @@ function CorrigesPublies({
   demande,
   corps,
   vue,
-  connecte,
   stock,
 }: {
   slug: string;
@@ -361,7 +355,6 @@ function CorrigesPublies({
   demande: string | undefined;
   corps: string | null;
   vue: VueDocument;
-  connecte: boolean;
   stock: StockDocuments;
 }) {
   const dispo = corrigesPublies(copies);
@@ -405,8 +398,7 @@ function CorrigesPublies({
         latex={exports.latex}
         baseHref={hrefModeCorrige(slug, mode)}
         vue={vue}
-        slug={slug}
-        connecte={connecte}
+        sommaire
         guide={mode === "guide"}
         entete={{ badge: texteBadgeIa(choisi), historique }}
       />
@@ -415,21 +407,17 @@ function CorrigesPublies({
 }
 
 function VarianteDirecte({
-  slug,
   variante,
   copies,
   corps,
   baseHref,
   vue,
-  connecte,
 }: {
-  slug: string;
   variante: CopieCommentee | undefined;
   copies: CopieDetail[];
   corps: string | null;
   baseHref: string;
   vue: VueDocument;
-  connecte: boolean;
 }) {
   if (!variante) return null;
   const pdf = pdfDe(variante.cle_pdf);
@@ -439,8 +427,7 @@ function VarianteDirecte({
       pdf={pdf}
       baseHref={baseHref}
       vue={vue}
-      slug={slug}
-      connecte={connecte}
+      sommaire
       entete={enteteCorrige(badgeVariante(variante.variante, copies))}
     />
   );
@@ -453,7 +440,6 @@ function ListeVariantes({
   demandee,
   corps,
   vue,
-  connecte,
 }: {
   slug: string;
   copies: CopieDetail[];
@@ -461,7 +447,6 @@ function ListeVariantes({
   demandee: string | undefined;
   corps: string | null;
   vue: VueDocument;
-  connecte: boolean;
 }) {
   const ouverte = corrigeOuvert(copiesCommentees, demandee);
   const choisie = copiesCommentees.find((item) => item.variante === ouverte) ?? null;
@@ -480,8 +465,7 @@ function ListeVariantes({
           pdf={pdfDe(choisie.cle_pdf)}
           baseHref={hrefCorrige(slug, choisie.variante)}
           vue={vue}
-          slug={slug}
-          connecte={connecte}
+          sommaire
           entete={enteteCorrige(badgeVariante(choisie.variante, copies))}
         />
       )}
@@ -497,7 +481,6 @@ function CopiesSansCle({
   demandee,
   baseHref,
   vue,
-  connecte,
 }: {
   slug: string;
   copies: CopieDetail[];
@@ -506,7 +489,6 @@ function CopiesSansCle({
   demandee: string | undefined;
   baseHref: string;
   vue: VueDocument;
-  connecte: boolean;
 }) {
   const avecTexte = copies.filter((copie) => copie.a_texte);
   if (avecTexte.length > 1) {
@@ -527,8 +509,7 @@ function CopiesSansCle({
             pdf={pdf}
             baseHref={hrefCorrige(slug, String(choisie.id))}
             vue={vue}
-            slug={slug}
-            connecte={connecte}
+            sommaire
             entete={enteteCorrige(texteBadgeIa(choisie))}
           />
         )}
@@ -543,8 +524,7 @@ function CopiesSansCle({
       pdf={pdf}
       baseHref={baseHref}
       vue={vue}
-      slug={slug}
-      connecte={connecte}
+      sommaire
       entete={enteteCorrige(avecTexte[0] ? texteBadgeIa(avecTexte[0]) : null)}
     />
   );

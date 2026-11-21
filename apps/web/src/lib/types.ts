@@ -33,8 +33,6 @@ export interface EpreuveList {
   has_sujet_tex?: boolean;
   sujet_url: string | null;
   rapport_url: string | null;
-  /** Visiteurs uniques de la fiche (fenêtre de 30 min). Absent : réponse antérieure. */
-  nb_vues?: number;
 }
 
 export interface CopieCommentee {
@@ -58,8 +56,6 @@ export interface CopieDetail {
   cout_usd: string | null;
   /** Le corps n'est pas dans ce JSON. Vrai si `Trim(contenu)` n'est pas vide. */
   a_texte: boolean;
-  /** Date de la validation active. Null ou absent : pas de badge. */
-  validation?: { validee_le: string } | null;
 }
 
 export interface EpreuveDetail extends EpreuveList {
@@ -87,32 +83,3 @@ export interface ApiError {
   detail?: string;
   [key: string]: unknown;
 }
-
-// --- Discussions (/api/catalog/discussions/, apps/api/discussions/serializers.py) ---
-
-/** Fil d'une épreuve. `nb_messages` ne compte que les messages visibles. */
-export interface DiscussionFil {
-  id: number;
-  epreuve_slug: string;
-  titre: string;
-  /** Id du titre visé (`h2`, `h3` ou `h4`). Vide : le fil porte sur l'épreuve entière. */
-  ancre_question: string;
-  /** Ids `data-bloc` visés (`l12`, `l13-17`), ordre du document. Vide : pas une sélection. */
-  blocs: string[];
-  /** Null si le compte a été supprimé. Pas de pseudonyme côté API. */
-  auteur_id: number | null;
-  cree_a: string;
-  dernier_message_a: string;
-  nb_messages: number;
-}
-
-export interface DiscussionMessage {
-  id: number;
-  thread_id: number;
-  auteur_id: number | null;
-  corps: string;
-  cree_a: string;
-}
-
-/** `GET compteurs/` : slug → nombre de fils visibles. Les épreuves sans fil sont absentes. */
-export type CompteursDiscussions = Record<string, number>;

@@ -1,6 +1,7 @@
 /**
- * Pages retirées (site gratuit, sans IA intégrée), encore indexées : redirections
- * permanentes (308) vers la page qui les remplace. Lues par `next.config.ts`.
+ * Pages retirées (site gratuit, sans IA intégrée ni compte), encore indexées :
+ * redirections permanentes (308) vers la page qui les remplace. Lues par
+ * `next.config.ts`. Les comptes ont cédé la place aux contributions sur GitHub.
  */
 export const REDIRECTIONS_RETRAITS = [
   { source: "/tarifs", destination: "/soutenir" },
@@ -8,7 +9,8 @@ export const REDIRECTIONS_RETRAITS = [
   { source: "/entrainement", destination: "/epreuves" },
   { source: "/entrainement/:chemin*", destination: "/epreuves" },
   { source: "/cgv", destination: "/mentions-legales" },
-  { source: "/compte/depots/:chemin*", destination: "/compte" },
+  { source: "/compte", destination: "/contribuer" },
+  { source: "/compte/:chemin*", destination: "/contribuer" },
 ] as const;
 
 /**

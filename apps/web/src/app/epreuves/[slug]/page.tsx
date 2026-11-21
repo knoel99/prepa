@@ -1,29 +1,16 @@
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
-import {
-  ApiException,
-  detailEpreuve,
-  lirePrompt,
-  lireTexte,
-  lireValidations,
-  lireVoisines,
-  listerFils,
-} from "@/lib/api";
-import { appliquerValidations } from "@/lib/validationCorrige";
+import { ApiException, detailEpreuve, lirePrompt, lireTexte, lireVoisines } from "@/lib/api";
 import { hrefAliasEpreuve } from "@/lib/adresseEpreuve";
 import { libelleBanque } from "@/lib/banques";
 import { libelleFiliere } from "@/lib/filieres";
 import { CHEMIN_CATALOGUE, hrefFiltres, toutSupprimer } from "@/lib/filtres";
 import { libelleMatiere } from "@/lib/libelleMatiere";
-import { DOC_DISCUSSIONS, hrefDiscussions, lireAncreQuestion, lireIdFil } from "@/lib/discussions";
-import { lireSessionPublique } from "@/lib/session";
 import { BoutonPartager } from "@/components/BoutonPartager";
-import { Discussions } from "@/components/Discussions";
 import { PromptPublic } from "@/components/PromptPublic";
 import { DOC_PROMPT, hrefPrompt, modePrompt, type PromptPublic as DonneesPrompt } from "@/lib/promptPublic";
 import { JsonLd } from "@/components/JsonLd";
-import { CompteurVues } from "@/components/CompteurVues";
 import { EpreuveTabs } from "@/components/EpreuveTabs";
 import { VoisinesEpreuve } from "@/components/VoisinesEpreuve";
 import type { VueDocument } from "@/components/DocumentPanneau";
@@ -75,15 +62,6 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const sp = await searchParams;
   try {
     const ep = await detailEpreuve(slug);
-    if (premierParam(sp.doc) === DOC_DISCUSSIONS) {
-      // Contenu des membres, vivant et non modéré a priori : pas d'indexation.
-      return metaPage({
-        titre: `Discussions — ${titreEpreuve(ep)}`,
-        description: `Questions et échanges sur ${titreEpreuve(ep)}.`,
-        canonical: hrefDiscussions(ep.slug, lireIdFil(sp.thread), lireAncreQuestion(sp.ancre_question)),
-        noindex: true,
-      });
-    }
     if (premierParam(sp.doc) === DOC_PROMPT) {
       // Variante d'outil de la fiche : lisible, pas proposée à l'indexation.
       return metaPage({
@@ -124,51 +102,21 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
   const alias = hrefAliasEpreuve(slug, ep.slug, sp);
   if (alias) permanentRedirect(alias);
 
-  const ref = referencementEpreuve(ep.slug, doc, dispoDe(ep));
-  const ongletDiscussions = doc === DOC_DISCUSSIONS;
+  const dispo = dispoDe(ep);
+  const ref = referencementEpreuve(ep.slug, doc, dispo);
   // L'onglet Prompt n'existe que pour une fiche qui a un sujet.
-  const ongletPrompt = doc === DOC_PROMPT && dispoDe(ep).sujet;
-  const panneauAPart = ongletDiscussions || ongletPrompt;
+  const ongletPrompt = doc === DOC_PROMPT && dispo.sujet;
   const demandeCorrige = premierParam(sp.corrige) ?? premierParam(sp.variante);
-  const adresse = panneauAPart ? null : adresseDuDocument(ep, ref.actif, premierParam(sp.mode), demandeCorrige);
-  const corps = adresse ? await lireTexte(ep.slug, adresse) : null;
-  let donneesPrompt: DonneesPrompt | null = null;
-  if (ongletPrompt) {
-    try {
-      donneesPrompt = await lirePrompt(ep.slug);
-    } catch {
-      donneesPrompt = null;
-    }
-  }
-  const session = await lireSessionPublique();
-  let copies = ep.copies;
-  if (!panneauAPart && ep.copies.some((copie) => copie.avec_rapport_jury)) {
-    try {
-      copies = appliquerValidations(ep.copies, await lireValidations(ep.slug));
-    } catch {
-      copies = ep.copies;
-    }
-  }
-  let nbFils: number | null = null;
-  try {
-    nbFils = (await listerFils(ep.slug)).count;
-  } catch {
-    nbFils = null;
-  }
-  let precedente = null;
-  let suivante = null;
-  try {
-    const voisines = await lireVoisines(ep.slug);
-    precedente = voisines.precedente;
-    suivante = voisines.suivante;
-  } catch {
-    precedente = null;
-    suivante = null;
-  }
+  const adresse = ongletPrompt ? null : adresseDuDocument(ep, ref.actif, premierParam(sp.mode), demandeCorrige);
+  const [corps, donneesPrompt, voisines] = await Promise.all([
+    adresse ? lireTexte(ep.slug, adresse) : null,
+    ongletPrompt ? lirePrompt(ep.slug).catch((): DonneesPrompt | null => null) : null,
+    lireVoisines(ep.slug).catch(() => ({ precedente: null, suivante: null })),
+  ]);
 
   // Copie lue en vue Lecture : la fiche réserve une colonne de marge au sommaire (≥ 1280 px).
   const avecMarge =
-    !panneauAPart && (ref.actif === "copie" || ref.actif === "corrige") && vue === "lecture";
+    !ongletPrompt && (ref.actif === "copie" || ref.actif === "corrige") && vue === "lecture";
   const banque = libelleBanque(ep.concours);
   const filiere = libelleFiliere(ep.filiere);
   const parBanque = { ...toutSupprimer(), concours: [ep.concours] };
@@ -178,7 +126,7 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
       <div className={avecMarge ? "fiche fiche--avec-marge" : "fiche"}>
         {avecMarge ? <div id="fiche-marge" className="fiche__marge" /> : null}
         <div className="min-w-0">
-          {!ref.noindex && !panneauAPart && (
+          {!ref.noindex && !ongletPrompt && (
             <JsonLd data={donneesFilAriane(`${ep.matiere} ${ep.annee}`, ref.canonical)} />
           )}
           <nav aria-label="Fil d'Ariane">
@@ -198,8 +146,6 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
             <h1 className="titre-page">{libelleMatiere(ep.matiere)}</h1>
             <p className="fiche__pastilles">
               <span>Session {ep.annee}</span>
-              {/* Un visiteur compte une fois pour toute la fiche, quel que soit l'onglet. */}
-              <CompteurVues slug={ep.slug} initial={ep.nb_vues} />
             </p>
           </header>
           <EpreuveTabs
@@ -215,8 +161,7 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
             historique={ep.historique_corrige}
             cleSujetPdf={ep.cle_sujet_pdf}
             cleRapportPdf={ep.cle_rapport_pdf}
-            copies={copies}
-            session={session}
+            copies={ep.copies}
             copiesCommentees={ep.copies_commentees}
             stock={stockDe(ep)}
             corps={corps}
@@ -224,26 +169,15 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
             vue={vue}
             corrige={demandeCorrige}
             mode={premierParam(sp.mode)}
-            nbFils={nbFils}
             actionsFiche={
               <>
                 <BoutonPartager chemin={ref.canonical} titre={titreEpreuve(ep)} />
-                <VoisinesEpreuve precedente={precedente} suivante={suivante} />
+                <VoisinesEpreuve precedente={voisines.precedente} suivante={voisines.suivante} />
               </>
             }
             prompt={
               ongletPrompt ? (
                 <PromptPublic slug={ep.slug} donnees={donneesPrompt} mode={modePrompt(premierParam(sp.mode))} />
-              ) : null
-            }
-            discussions={
-              ongletDiscussions ? (
-                <Discussions
-                  slug={ep.slug}
-                  fil={lireIdFil(sp.thread)}
-                  ancreQuestion={lireAncreQuestion(sp.ancre_question)}
-                  session={session}
-                />
               ) : null
             }
           />

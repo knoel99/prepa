@@ -39,15 +39,5 @@ export function redirectionsDomaine() {
   ]);
 }
 
-/**
- * Adresse d'envoi des e-mails : reste sur l'ancien domaine, le seul dont
- * l'envoi est configuré. Seul le nom affiché (MARQUE) a changé.
- */
-export const ADRESSE_EXPEDITEUR = "ne-pas-repondre@labellecopie.fr";
-
-/**
- * Dépôt GitHub public des corrigés, annoncé sur /contribuer. Tant que
- * `DEPOT_CORRIGES_OUVERT` est faux, la page dit « bientôt », sans lien ni licence.
- */
+/** Dépôt GitHub public des corrigés : contributions (`lib/github.ts`, /contribuer). */
 export const DEPOT_CORRIGES_URL = "https://github.com/knoel99/corriges-concours";
-export const DEPOT_CORRIGES_OUVERT: boolean = true;

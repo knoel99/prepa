@@ -9,12 +9,12 @@ const POLITIQUE_RAPPORT = [
   "form-action 'self'",
   "frame-ancestors 'none'",
   "object-src 'none'",
-  "script-src 'self' 'unsafe-inline' https://accounts.google.com https://appleid.cdn-apple.com",
-  "style-src 'self' 'unsafe-inline' https://accounts.google.com",
-  "img-src 'self' data: blob: https://accounts.google.com https://*.gstatic.com https://*.googleusercontent.com",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
   "font-src 'self' data:",
-  "connect-src 'self' https://accounts.google.com https://appleid.apple.com",
-  "frame-src 'self' https://accounts.google.com https://appleid.apple.com",
+  "connect-src 'self'",
+  "frame-src 'self'",
 ].join("; ");
 
 describe("en-têtes de sécurité", () => {

@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
 import {
@@ -10,9 +9,11 @@ import {
   ETIQUETTE_JURY,
   HORS_LIGNE_RECENTES,
   HREF_CATALOGUE,
+  HREF_CONTRIBUER,
   HREF_SOUTENIR,
   LEAD_METHODE,
   LEGENDE_SORTIE,
+  LIBELLE_CONTRIBUER,
   LIBELLE_LECTURE,
   LIBELLE_SOUTENIR,
   LIBELLE_SPECIMEN_REPLI,
@@ -69,6 +70,7 @@ function textesAccueil(): string {
     TITRE_ACCUEIL,
     CHAPO_ACCUEIL,
     LIBELLE_LECTURE,
+    LIBELLE_CONTRIBUER,
     LIBELLE_SOUTENIR,
     PLACEHOLDER_RECHERCHE,
     ...LIENS_NAV.map((lien) => lien.libelle),
@@ -199,6 +201,7 @@ describe("honnêteté", () => {
   it("ne vend rien : ni prix, ni forfait, ni IA intégrée", () => {
     const tout = textesPublics();
     assert.doesNotMatch(tout, /€|forfait|abonnement|tarif|S'entraîner|Déposer|Demander à l'IA|Commencer gratuitement/i);
+    assert.doesNotMatch(tout, /compte pour (écrire|publier)|discussions publiques|vérifié le/i);
     assert.match(questionsAccueil()[0]!.reponse, /dons/);
   });
 
@@ -213,17 +216,18 @@ describe("honnêteté", () => {
 });
 
 describe("liens de l'accueil", () => {
-  it("lecture d'abord ; le bandeau mène aux annales, à la méthode et à la contribution", () => {
+  it("lecture d'abord ; le bandeau mène aux annales et à la méthode, le bouton à la contribution", () => {
     assert.equal(LIBELLE_LECTURE, "Voir les annales corrigées");
     assert.equal(HREF_CATALOGUE, "/epreuves");
     assert.equal(HREF_SOUTENIR, "/soutenir");
     assert.equal(LIBELLE_SOUTENIR, "Soutenir");
+    assert.equal(HREF_CONTRIBUER, "/contribuer");
+    assert.equal(LIBELLE_CONTRIBUER, "Contribuer");
     assert.deepEqual(
       LIENS_NAV.map((lien) => [lien.href, lien.libelle]),
       [
         ["/epreuves", "Annales"],
         ["/methode", "Méthode"],
-        ["/contribuer", "Contribuer"],
       ],
     );
   });
@@ -316,69 +320,4 @@ describe("fonctions de l'accueil", () => {
     assert.match(lien.libelle, /Maths A, X-ENS MP 2024$/);
   });
 
-});
-
-describe("sources des pages", () => {
-  const accueil = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
-
-  it("l’accueil charge les annales côté serveur et propose une recherche GET", () => {
-    for (const appel of [
-      /listerEpreuves\(/,
-      /lireCatalogueAccueil\(page\)/,
-      /action=\{HREF_CATALOGUE\} method="get"/,
-      /href=\{HREF_METHODE\}/,
-    ]) {
-      assert.match(accueil, appel);
-    }
-    assert.equal(accueil.match(/<h1\b/g)?.length, 1);
-    for (const absent of [
-      /use client/,
-      /landing__/,
-      /LIENS_PIED/,
-      /grille-forfaits/,
-      /paiementOuvert\(/,
-      /aideActive\(/,
-      /prixMinimumPayant\(/,
-      /HREF_INSCRIPTION/,
-      /listerCatalogueComplet/,
-    ]) {
-      assert.doesNotMatch(accueil, absent);
-    }
-  });
-
-  it("le spécimen est un composant serveur qui porte le vrai badge", () => {
-    const methode = readFileSync(new URL("../app/methode/page.tsx", import.meta.url), "utf8");
-    assert.match(methode, /lireSpecimen\(/);
-    const specimen = readFileSync(new URL("../components/SpecimenCorrige.tsx", import.meta.url), "utf8");
-    assert.doesNotMatch(specimen, /use client/);
-    assert.match(specimen, /BADGE_IA_NON_VERIFIE/);
-    assert.match(specimen, /<details className="specimen__jury"/);
-  });
-
-  it("accueil.ts reste importable par un composant client", () => {
-    const textes = readFileSync(new URL("./accueil.ts", import.meta.url), "utf8");
-    assert.doesNotMatch(textes, /node:fs/);
-    assert.doesNotMatch(textes, /htmlCopie/);
-  });
-
-  it("le catalogue suit les pages et la barre garde ses liens", () => {
-    const catalogue = readFileSync(new URL("../app/epreuves/page.tsx", import.meta.url), "utf8");
-    assert.match(catalogue, /lirePageCatalogue/);
-    assert.doesNotMatch(catalogue, /listerCatalogueComplet/);
-    assert.doesNotMatch(catalogue, /filtrerCatalogue/);
-    assert.match(catalogue, /canonical: "\/epreuves"/);
-    assert.doesNotMatch(catalogue, /const PAGE_SIZE/);
-    const barre = readFileSync(new URL("../components/BarreNavigation.tsx", import.meta.url), "utf8");
-    assert.match(barre, /LIBELLE_SOUTENIR/);
-    assert.match(barre, /capsule entete__cta/);
-    assert.match(barre, /role="search"/);
-    assert.match(barre, /action=\{HREF_CATALOGUE\} method="get"/);
-    assert.match(barre, /name="q"/);
-    assert.match(barre, /Se déconnecter/);
-    assert.match(barre, /href=\{HREF_COMPTE\}/);
-    assert.doesNotMatch(barre, /LIBELLE_CTA|HREF_INSCRIPTION/);
-    // Le paramètre lu par le catalogue est bien `q`.
-    const filtres = readFileSync(new URL("./filtres.ts", import.meta.url), "utf8");
-    assert.match(filtres, /lireValeurs\(sp, "q"\)/);
-  });
 });

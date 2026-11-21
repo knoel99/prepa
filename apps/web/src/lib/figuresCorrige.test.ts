@@ -86,10 +86,6 @@ describe("figures des corrigés", () => {
     assert.match(html, /&#x3C;svg/);
   });
 
-  it("mode blocs : la figure garde data-bloc et la classe bloc", () => {
-    const html = htmlCopie(`Texte.\n\n![F](${URL_FIG})`, { blocs: true });
-    assert.match(html, /<figure class="figure-corrige bloc" data-ligne="3" data-bloc="l3">/);
-  });
 });
 
 describe("route des figures : validation", () => {

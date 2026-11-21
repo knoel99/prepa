@@ -1,6 +1,6 @@
 import { toText } from "hast-util-to-text";
 import { urlAttributes } from "html-url-attributes";
-import type { Element, ElementContent, Root, Text } from "hast";
+import type { Element, ElementContent, Root } from "hast";
 import katex from "katex";
 import { defaultUrlTransform } from "react-markdown";
 import rehypeKatex from "rehype-katex";
@@ -13,9 +13,7 @@ import { SKIP, visit } from "unist-util-visit";
 import type { VFile } from "vfile";
 
 import { alertesCorrige } from "./alertesCorrige.ts";
-import { carteLignes, decouperEnLignes, marquerBlocs } from "./blocsCopie.ts";
 import { figuresCorrige } from "./figuresCorrige.ts";
-import { hrefDiscussions, slugValide } from "./discussions.ts";
 
 /** Slug d'ancre partagé avec le sommaire (CopieSelector). */
 export function ancre(texte: string): string {
@@ -59,19 +57,6 @@ function rendreCliquable(noeud: Element, id: string) {
   noeud.children = [lien];
 }
 
-function ajouterCommentaire(noeud: Element, slug: string, id: string) {
-  const lien: Element = {
-    type: "element",
-    tagName: "a",
-    properties: {
-      href: hrefDiscussions(slug, null, id),
-      className: ["ancre-commentaire"],
-    },
-    children: [{ type: "text", value: "Commenter" } satisfies Text],
-  };
-  noeud.children.push(lien);
-}
-
 /**
  * Prépare l'arbre avant compilation.
  * `position` (ligne, colonne) ne part pas dans le HTML : c'était la prop `node`.
@@ -79,11 +64,10 @@ function ajouterCommentaire(noeud: Element, slug: string, id: string) {
  *
  * Les niveaux `h2` / `h3` / `h4` et leurs `id` ne dépendent pas du viewport :
  * le même Markdown donne le même HTML à 390 px et à 1280 px.
- * `h2` : slug du libellé seul, comme avant (les fils déjà posés visent cet id).
+ * `h2` : slug du libellé seul, comme avant (les liens profonds déjà partagés visent cet id).
  * `h3` et `h4` : slug du parent + libellé, puis `-2`, `-3` si le id est pris.
  */
-function preparerCopie(slug?: string, origine?: number[]) {
-  const slugOk = slug && slugValide(slug) ? slug : "";
+function preparerCopie() {
   return (arbre: Root) => {
     const pris = new Set<string>();
     let idH2 = "";
@@ -101,11 +85,9 @@ function preparerCopie(slug?: string, origine?: number[]) {
       const classesActuelles = Array.isArray(noeud.properties.className)
         ? noeud.properties.className.map(String)
         : [];
-      const suite = classesActuelles.includes("bloc-suite");
-      // `bloc-suite` est posé avant les classes de prose : on les ajoute,
-      // sans écraser un className déjà fourni (KaTeX).
-      if (classe && (noeud.properties.className == null || suite)) {
-        noeud.properties.className = suite ? [...classe.split(" "), "bloc-suite"] : classe.split(" ");
+      // Sans écraser un className déjà fourni (KaTeX).
+      if (classe && noeud.properties.className == null) {
+        noeud.properties.className = classe.split(" ");
       }
       const tag = noeud.tagName;
       if (tag === "h1") {
@@ -123,7 +105,6 @@ function preparerCopie(slug?: string, origine?: number[]) {
         pris.add(id);
         idH2 = id;
         idH3 = "";
-        if (slugOk && id) ajouterCommentaire(noeud, slugOk, id);
       } else if (tag === "h3" || tag === "h4") {
         if (noeud.properties.id == null) {
           const libelle = ancre(toText(noeud)) || "sans-titre";
@@ -134,10 +115,7 @@ function preparerCopie(slug?: string, origine?: number[]) {
         const id = String(noeud.properties.id ?? "");
         pris.add(id);
         if (tag === "h3") idH3 = id;
-        if (id) {
-          rendreCliquable(noeud, id);
-          if (slugOk) ajouterCommentaire(noeud, slugOk, id);
-        }
+        if (id) rendreCliquable(noeud, id);
       }
 
       for (const cle of Object.keys(urlAttributes)) {
@@ -148,7 +126,6 @@ function preparerCopie(slug?: string, origine?: number[]) {
         noeud.properties[cle] = defaultUrlTransform(String(valeur || ""));
       }
     });
-    if (origine) marquerBlocs(arbre, origine);
     // `position` ne part pas dans le HTML : c'était la prop `node`.
     visit(arbre, (noeud) => {
       delete noeud.position;
@@ -664,32 +641,22 @@ function collerPonctuationMaths() {
  * Formules comprises. Ce n'est pas le HTML servi :
  * CopieViewer ne l'appelle que dans un effet, après le chargement.
  *
- * `blocs` (copie commentée, issue #84) : une ligne d'origine = un
- * `[data-bloc]`. Sans l'option, le HTML reste celui d'avant.
- */
-/**
  * `guide` : corrigé guidé, indications et solutions repliées (`alertesCorrige`).
  * Sans lui, les alertes `> [!…]` restent des encadrés visibles.
  */
-export function htmlCopie(
-  contenu: string,
-  options?: { slug?: string; blocs?: boolean; guide?: boolean },
-): string {
-  const normalise = decouperCalculsLongs(normaliserMaths(contenu));
-  const origine = options?.blocs ? carteLignes(contenu, normalise) : undefined;
+export function htmlCopie(contenu: string, options?: { guide?: boolean }): string {
   const fichier = unified()
     .use(remarkParse)
     .use(remarkMath)
-    .use(decouperEnLignes, { actif: Boolean(origine) })
     .use(remarkRehype, { allowDangerousHtml: true })
     .use(preparerFormules)
     .use(rehypeKatex, optionsKatex())
     .use(collerPonctuationMaths)
-    .use(preparerCopie, options?.slug, origine)
+    .use(preparerCopie)
     .use(figuresCorrige)
     .use(alertesCorrige, { guide: options?.guide })
     .use(rehypeStringify)
-    .processSync(normalise);
+    .processSync(decouperCalculsLongs(normaliserMaths(contenu)));
 
   return String(fichier);
 }

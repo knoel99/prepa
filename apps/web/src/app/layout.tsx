@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
 import "./globals.css";
-import { Barre } from "@/components/Barre";
+import { BarreNavigation } from "@/components/BarreNavigation";
 import { PiedDePage } from "@/components/PiedDePage";
+import { lienDon } from "@/lib/don";
 import { DESCRIPTION_SITE, SITE_URL } from "@/lib/seo";
 import {
   attributTheme,
@@ -14,7 +15,7 @@ import {
 } from "@/lib/theme";
 import { MARQUE } from "@/lib/marque";
 
-/** Le layout lit déjà la session (`Barre`) : lire ce cookie ne change pas le mode de rendu. */
+/** Le thème choisi est relu à chaque requête : toutes les pages sont rendues à la demande. */
 async function choixTheme(): Promise<ChoixTheme> {
   return lireChoixTheme((await cookies()).get(NOM_COOKIE_THEME)?.value);
 }
@@ -49,6 +50,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const choix = await choixTheme();
+  const don = lienDon() !== null;
   return (
     <html lang="fr" className="h-full" data-theme={attributTheme(choix)}>
       <body>
@@ -56,10 +58,10 @@ export default async function RootLayout({
           Aller au contenu
         </a>
         <div className="coque">
-          <Barre theme={choix} />
+          <BarreNavigation theme={choix} soutenir={don} />
           <main id="contenu" tabIndex={-1} className="coque__contenu">
             {children}
-            <PiedDePage theme={choix} />
+            <PiedDePage theme={choix} soutenir={don} />
           </main>
         </div>
       </body>

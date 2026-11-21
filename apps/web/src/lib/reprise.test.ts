@@ -2,31 +2,16 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
-import {
-  MESSAGE_INDISPONIBLE,
-  effacerSessionApresRafraichissement,
-  fetchAvecReprise,
-  messageConnexion,
-  statutAReprendre,
-} from "./reprise.ts";
+import { fetchAvecReprise, statutAReprendre } from "./reprise.ts";
 
 const attendre = async () => {};
 
 describe("reprise des appels API", () => {
-  it("ne traite un 502 ni comme un mot de passe faux ni comme une session morte", () => {
+  it("reprend les erreurs de basculement, pas les refus", () => {
     assert.equal(statutAReprendre(502), true);
+    assert.equal(statutAReprendre(500), true);
     assert.equal(statutAReprendre(401), false);
-    assert.equal(messageConnexion(401), "Identifiants invalides.");
-    assert.equal(messageConnexion(502), MESSAGE_INDISPONIBLE);
-    assert.equal(messageConnexion(503), MESSAGE_INDISPONIBLE);
-    assert.equal(messageConnexion(500), MESSAGE_INDISPONIBLE);
-    assert.equal(messageConnexion(429)?.includes("Trop de tentatives"), true);
-    assert.equal(messageConnexion(400), null);
-    assert.equal(messageConnexion(403), null);
-    assert.equal(effacerSessionApresRafraichissement(401), true);
-    assert.equal(effacerSessionApresRafraichissement(403), true);
-    assert.equal(effacerSessionApresRafraichissement(502), false);
-    assert.equal(effacerSessionApresRafraichissement(500), false);
+    assert.equal(statutAReprendre(404), false);
   });
 
   it("reprend un 502 puis rend la réponse saine", async () => {
@@ -38,7 +23,7 @@ describe("reprise des appels API", () => {
       return new Response("ok", { status: 200 });
     };
     const reponse = await fetchAvecReprise(
-      "http://api.test/jeton/",
+      "http://api.test/catalog/",
       { method: "POST", cache: "no-store", headers: { Accept: "application/json" } },
       { attendre, fetchImpl },
     );
@@ -52,7 +37,7 @@ describe("reprise des appels API", () => {
       appels += 1;
       return new Response("non", { status: 401 });
     };
-    const reponse = await fetchAvecReprise("http://api.test/jeton/", {}, { attendre, fetchImpl });
+    const reponse = await fetchAvecReprise("http://api.test/catalog/", {}, { attendre, fetchImpl });
     assert.equal(reponse.status, 401);
     assert.equal(appels, 1);
   });

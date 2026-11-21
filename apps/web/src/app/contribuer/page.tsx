@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { HREF_CATALOGUE, HREF_INSCRIPTION } from "@/lib/accueil";
-import { DEPOT_CORRIGES_OUVERT, DEPOT_CORRIGES_URL, MARQUE, MCP_URL } from "@/lib/marque";
+import { HREF_CATALOGUE } from "@/lib/accueil";
+import { DEPOT_CORRIGES_URL, MARQUE, MCP_URL } from "@/lib/marque";
 import { metaPage } from "@/lib/seo";
 
 export const metadata: Metadata = metaPage({
   titre: "Contribuer",
   titrePartage: `Contribuer · ${MARQUE}`,
   description:
-    "Signaler une erreur, proposer une modification d'un passage, poser une question : comment améliorer les corrigés.",
+    "Signaler une erreur, corriger un corrigé ou en réserver un à rédiger : les contributions passent par le dépôt GitHub public des corrigés.",
   canonical: "/contribuer",
 });
 
@@ -17,17 +17,17 @@ const FACONS = [
   {
     titre: "Signaler une erreur",
     detail:
-      "Chaque corrigé porte un lien « Signaler une erreur ». Il ouvre les discussions publiques de l'épreuve : décrivez le calcul faux ou l'étape manquante, au besoin sur une question précise.",
+      "Sur la fiche d'une épreuve, ouvrez le corrigé, puis Outils et « Signaler une erreur ». Le formulaire GitHub arrive prérempli avec l'épreuve, le lien de la fiche et le corrigé affiché (brut ou guidé) : indiquez la question et ce qui ne va pas, idéalement avec la référence au sujet ou au rapport du jury.",
   },
   {
-    titre: "Proposer une modification",
+    titre: "Corriger vous-même",
     detail:
-      "Sélectionnez un ou plusieurs passages du corrigé, puis le bouton « Modifier » : vous rédigez le texte proposé, la copie publiée reste en place le temps de la relecture.",
+      "« Proposer une correction », dans le même menu, ouvre le fichier du corrigé dans l'éditeur de GitHub : GitHub crée la copie du dépôt et propose d'ouvrir la pull request. Pour une modification plus large, forkez le dépôt et modifiez brut.md et guide.md de l'épreuve, en gardant les deux cohérents.",
   },
   {
-    titre: "Poser une question",
+    titre: "Rédiger un corrigé manquant",
     detail:
-      "Une étape vous échappe ? Le bouton « Poser une question » ouvre un fil sur les passages choisis. Les fils se lisent sans compte et d'autres lecteurs peuvent répondre.",
+      "Une épreuve sans corrigé propose « Proposer un corrigé » : l'issue annonce que vous le rédigez. La réservation est acquise quand un mainteneur vous l'assigne, ce qui évite que deux personnes travaillent sur la même épreuve ; le corrigé se dépose ensuite par pull request.",
   },
 ] as const;
 
@@ -37,11 +37,8 @@ export default function Contribuer() {
       <h1 className="titre-page">Contribuer</h1>
       <p className="mt-4 max-w-xl text-[15px] leading-relaxed">
         Les corrigés sont rédigés par IA et peuvent contenir des erreurs. Les lecteurs les
-        améliorent. La lecture est libre ; écrire demande un{" "}
-        <Link href={HREF_INSCRIPTION} prefetch={false} className="lien">
-          compte
-        </Link>
-        .
+        améliorent sur GitHub, où ils sont publiés : aucun compte sur ce site, un compte GitHub
+        suffit. Chaque fiche liste ses contributions dans Outils, « Contributions sur GitHub ».
       </p>
       <div className="mt-6 flex flex-col gap-4">
         {FACONS.map((f) => (
@@ -52,24 +49,23 @@ export default function Contribuer() {
         ))}
         <section className="surface p-5">
           <h2 className="titre-section">Dépôt public des corrigés</h2>
-          {DEPOT_CORRIGES_OUVERT ? (
-            <>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-gris">
-                Les corrigés et les scripts qui les produisent sont publiés sur GitHub. Les
-                corrigés sont sous licence CC BY 4.0, les scripts sous licence MIT.
-              </p>
-              <p className="mt-3 text-sm">
-                <a href={DEPOT_CORRIGES_URL} className="lien" rel="noopener noreferrer">
-                  Voir le dépôt des corrigés
-                </a>
-              </p>
-            </>
-          ) : (
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-gris">
-              Bientôt : les corrigés seront publiés dans un dépôt GitHub public, où chacun pourra
-              proposer des corrections.
-            </p>
-          )}
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-gris">
+            Les corrigés et les scripts qui les produisent sont publiés sur GitHub. Les corrigés
+            sont sous licence CC BY 4.0, les scripts sous licence MIT. Le mode d&apos;emploi détaillé
+            (règles de forme, vérification, figures) est dans CONTRIBUTING.md. Une correction
+            fusionnée est publiée sur le site, PDF recompilé compris.
+          </p>
+          <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            <a href={DEPOT_CORRIGES_URL} className="lien">
+              Voir le dépôt des corrigés
+            </a>
+            <a href={`${DEPOT_CORRIGES_URL}/blob/master/CONTRIBUTING.md`} className="lien">
+              Lire CONTRIBUTING.md
+            </a>
+            <a href={`${DEPOT_CORRIGES_URL}/issues`} className="lien">
+              Voir les contributions en cours
+            </a>
+          </p>
         </section>
         <section className="surface p-5" id="mcp">
           <h2 className="titre-section">Brancher votre IA (MCP)</h2>

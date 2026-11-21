@@ -118,11 +118,7 @@ export default async function Catalogue({
           ) : galerie ? (
             <GalerieCatalogue epreuves={epreuves} />
           ) : (
-            <TableauCatalogue
-              epreuves={epreuves}
-              nbFils={vue.fils}
-              annuaireEntier={estCatalogueEntier(etat, options.annees)}
-            />
+            <TableauCatalogue epreuves={epreuves} annuaireEntier={estCatalogueEntier(etat, options.annees)} />
           )}
           {vue.fenetre ? <PagesCatalogue etat={etat} page={page} fenetre={vue.fenetre} /> : null}
           <p className="catalogue__mention-logos">{MENTION_LOGOS}</p>

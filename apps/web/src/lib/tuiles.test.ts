@@ -4,18 +4,10 @@ import { describe, it } from "node:test";
 import fc from "fast-check";
 
 import { lireFiltres } from "./filtres.ts";
-import {
-  comparerTuiles,
-  groupesTuiles,
-  lireAccueilVues,
-  plusVus,
-  tuilesConcours,
-  type LigneConcours,
-} from "./tuiles.ts";
-import type { EpreuveList } from "./types.ts";
+import { comparerTuiles, groupesTuiles, lireConcoursAccueil, tuilesConcours, type LigneConcours } from "./tuiles.ts";
 
-function ligne(concours: string, nb_epreuves: number, nb_corrigees: number, nb_vues: number): LigneConcours {
-  return { concours, nb_epreuves, nb_corrigees, nb_vues };
+function ligne(concours: string, nb_epreuves: number, nb_corrigees: number): LigneConcours {
+  return { concours, nb_epreuves, nb_corrigees };
 }
 
 const BANQUES = [
@@ -36,32 +28,24 @@ const BANQUES = [
 ];
 
 describe("tuiles de concours", () => {
-  it("classées par vues, puis corrigées, puis épreuves", () => {
+  it("classées par épreuves, puis par épreuves corrigées", () => {
     const tuiles = tuilesConcours([
-      ligne("CCINP", 30, 0, 0),
-      ligne("X-ENS", 10, 4, 12),
-      ligne("Mines-Ponts", 20, 2, 50),
-      ligne("BCE", 5, 5, 0),
+      ligne("CCINP", 30, 0),
+      ligne("X-ENS", 10, 4),
+      ligne("Mines-Ponts", 20, 2),
+      ligne("BCE", 10, 5),
     ]);
     assert.deepEqual(
       tuiles.map((t) => t.libelle),
-      ["Mines-Ponts", "X-ENS", "BCE", "CCINP"],
-    );
-  });
-
-  it("repli déterministe sans aucune vue : épreuves corrigées d'abord", () => {
-    const tuiles = tuilesConcours([ligne("CCINP", 30, 1, 0), ligne("X-ENS", 10, 4, 0), ligne("G2E", 3, 0, 0)]);
-    assert.deepEqual(
-      tuiles.map((t) => t.libelle),
-      ["X-ENS", "CCINP", "G2E"],
+      ["CCINP", "Mines-Ponts", "BCE", "X-ENS"],
     );
   });
 
   it("graphies fusionnées, lien vers le catalogue filtré par famille et banque", () => {
-    const [tuile] = tuilesConcours([ligne("x", 2, 1, 3), ligne("X-ENS", 4, 0, 4)]);
+    const [tuile] = tuilesConcours([ligne("x", 2, 1), ligne("X-ENS", 4, 0)]);
     assert.equal(tuile?.libelle, "X-ENS");
     assert.equal(tuile?.nbEpreuves, 6);
-    assert.equal(tuile?.nbVues, 7);
+    assert.equal(tuile?.nbCorrigees, 1);
     const url = new URL(tuile?.href ?? "", "http://site.fr");
     assert.equal(url.pathname, "/epreuves");
     const lu = lireFiltres(Object.fromEntries(url.searchParams));
@@ -71,7 +55,7 @@ describe("tuiles de concours", () => {
 
   it("commerce dans sa famille, banque inconnue dans « Autres concours »", () => {
     const groupes = groupesTuiles(
-      tuilesConcours([ligne("BCE", 2, 0, 1), ligne("X-ENS", 2, 0, 0), ligne("Inconnue", 1, 0, 9)]),
+      tuilesConcours([ligne("BCE", 2, 0), ligne("X-ENS", 2, 0), ligne("Inconnue", 1, 0)]),
     );
     assert.deepEqual(
       groupes.map((g) => g.id),
@@ -81,11 +65,11 @@ describe("tuiles de concours", () => {
 
   it("Démo écartée dès qu'une vraie banque existe", () => {
     assert.deepEqual(
-      tuilesConcours([ligne("Démo", 1, 1, 100), ligne("CCINP", 1, 0, 0)]).map((t) => t.libelle),
+      tuilesConcours([ligne("Démo", 9, 1), ligne("CCINP", 1, 0)]).map((t) => t.libelle),
       ["CCINP"],
     );
     assert.deepEqual(
-      tuilesConcours([ligne("Démo", 1, 1, 0)]).map((t) => t.libelle),
+      tuilesConcours([ligne("Démo", 1, 1)]).map((t) => t.libelle),
       ["Démo"],
     );
   });
@@ -96,7 +80,6 @@ describe("tuiles de concours", () => {
         concours: fc.constantFrom(...BANQUES),
         nb_epreuves: fc.integer({ min: 1, max: 200 }),
         nb_corrigees: fc.integer({ min: 0, max: 50 }),
-        nb_vues: fc.integer({ min: 0, max: 100_000 }),
       }),
       { maxLength: 30 },
     );
@@ -105,20 +88,20 @@ describe("tuiles de concours", () => {
         const a = tuilesConcours(lignes);
         const b = tuilesConcours([...lignes].reverse());
         assert.deepEqual(
-          a.map((t) => [t.libelle, t.nbVues]),
-          b.map((t) => [t.libelle, t.nbVues]),
+          a.map((t) => [t.libelle, t.nbEpreuves]),
+          b.map((t) => [t.libelle, t.nbEpreuves]),
         );
         for (let i = 1; i < a.length; i++) {
           const precedente = a[i - 1];
           const courante = a[i];
           if (precedente && courante) assert.ok(comparerTuiles(precedente, courante) <= 0);
         }
-        // Les groupes gardent chaque tuile une fois, classée par vues dans sa famille.
+        // Les groupes gardent chaque tuile une fois, classée par épreuves dans sa famille.
         const groupes = groupesTuiles(a);
         assert.equal(groupes.reduce((n, g) => n + g.tuiles.length, 0), a.length);
         for (const groupe of groupes) {
           for (let i = 1; i < groupe.tuiles.length; i++) {
-            assert.ok((groupe.tuiles[i - 1]?.nbVues ?? 0) >= (groupe.tuiles[i]?.nbVues ?? 0));
+            assert.ok((groupe.tuiles[i - 1]?.nbEpreuves ?? 0) >= (groupe.tuiles[i]?.nbEpreuves ?? 0));
           }
         }
       }),
@@ -126,26 +109,15 @@ describe("tuiles de concours", () => {
   });
 });
 
-function ep(slug: string, concours: string, nb_vues: number, annee = 2024): EpreuveList {
-  return { slug, concours, filiere: "MP", matiere: "Maths", annee, nb_vues } as EpreuveList;
-}
-
-describe("les plus vus", () => {
-  it("vues décroissantes, sans les fiches jamais vues, Démo écartée", () => {
-    const liste = plusVus([ep("a", "X-ENS", 3), ep("b", "CCINP", 0), ep("c", "BCE", 9), ep("d", "Démo", 50)]);
+describe("réponse de l'accueil", () => {
+  it("lecture défensive, sans dépendre des champs de vues", () => {
+    assert.equal(lireConcoursAccueil(null), null);
+    assert.equal(lireConcoursAccueil({ plus_vues: [] }), null);
     assert.deepEqual(
-      liste.map((e) => e.slug),
-      ["c", "a"],
+      lireConcoursAccueil({
+        concours: [{ concours: "X-ENS", nb_epreuves: 2, nb_corrigees: "1", nb_vues: 4 }, { concours: "" }],
+      }),
+      [ligne("X-ENS", 2, 0)],
     );
-  });
-
-  it("lecture défensive de la réponse", () => {
-    assert.equal(lireAccueilVues(null), null);
-    assert.equal(lireAccueilVues({ concours: [] }), null);
-    const lu = lireAccueilVues({
-      concours: [{ concours: "X-ENS", nb_epreuves: 2, nb_corrigees: "1", nb_vues: -4 }, { concours: "" }],
-      plus_vues: [],
-    });
-    assert.deepEqual(lu?.concours, [ligne("X-ENS", 2, 0, 0)]);
   });
 });

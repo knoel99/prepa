@@ -4,12 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 
-import { deconnecter } from "@/app/compte/actions";
 import {
   HREF_CATALOGUE,
-  HREF_COMPTE,
-  HREF_CONNEXION,
+  HREF_CONTRIBUER,
   HREF_SOUTENIR,
+  LIBELLE_CONTRIBUER,
   LIBELLE_SOUTENIR,
   LIENS_NAV,
   PLACEHOLDER_RECHERCHE,
@@ -68,17 +67,20 @@ function Loupe({ taille = 15 }: { taille?: number }) {
   );
 }
 
-function Coeur() {
+function Plus() {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       width="13"
       height="13"
       viewBox="0 0 24 24"
-      fill="currentColor"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.4"
+      strokeLinecap="round"
       aria-hidden="true"
     >
-      <path d="M12 20.5s-7.5-4.6-9.3-9.1C1.4 8 3.6 4.5 7.1 4.5c2 0 3.5 1.1 4.9 2.8 1.4-1.7 2.9-2.8 4.9-2.8 3.5 0 5.7 3.5 4.4 6.9-1.8 4.5-9.3 9.1-9.3 9.1Z" />
+      <path d="M12 5v14M5 12h14" />
     </svg>
   );
 }
@@ -143,7 +145,8 @@ function LienBarre({
 
 type Panneau = "menu" | "recherche" | null;
 
-export function BarreNavigation({ connecte, theme }: { connecte: boolean; theme: ChoixTheme }) {
+/** `soutenir` : un lien de don est configuré (`lib/don.ts`) ; sinon, pas de lien Soutenir. */
+export function BarreNavigation({ theme, soutenir }: { theme: ChoixTheme; soutenir: boolean }) {
   const chemin = usePathname() ?? "";
   const [panneau, setPanneau] = useState<Panneau>(null);
   const [masquee, setMasquee] = useState(false);
@@ -209,16 +212,6 @@ export function BarreNavigation({ connecte, theme }: { connecte: boolean; theme:
     };
   }, [panneau]);
 
-  const lienCompte = connecte ? (
-    <LienBarre href={HREF_COMPTE} section="compte" chemin={chemin} className="entete__texte">
-      Compte
-    </LienBarre>
-  ) : (
-    <LienBarre href={HREF_CONNEXION} section="connexion" chemin={chemin} className="entete__texte">
-      Connexion
-    </LienBarre>
-  );
-
   return (
     <header className="entete" ref={racine} data-masquee={masquee && !panneau ? "true" : undefined}>
       {panneau ? (
@@ -242,13 +235,12 @@ export function BarreNavigation({ connecte, theme }: { connecte: boolean; theme:
       </nav>
       <FormulaireRecherche className="entete__recherche" idChamp={`${rechercheId}-bureau`} />
       <div className="entete__actions">
-        <span className="entete__bureau">{lienCompte}</span>
         <LienBarre href={HREF_CATALOGUE} section="catalogue" chemin={chemin} className="entete__lien entete__mobile">
           Annales
         </LienBarre>
-        <LienBarre href={HREF_SOUTENIR} section="soutenir" chemin={chemin} className="capsule entete__cta entete__bureau">
-          <Coeur />
-          {LIBELLE_SOUTENIR}
+        <LienBarre href={HREF_CONTRIBUER} section="contribuer" chemin={chemin} className="capsule entete__cta entete__bureau">
+          <Plus />
+          {LIBELLE_CONTRIBUER}
         </LienBarre>
         {/* Téléphone : un lien vers le catalogue sans JavaScript, le champ sous la barre avec. */}
         <Link
@@ -306,25 +298,14 @@ export function BarreNavigation({ connecte, theme }: { connecte: boolean; theme:
               {lien.libelle}
             </LienBarre>
           ))}
-          <LienBarre href={HREF_SOUTENIR} section="soutenir" chemin={chemin} className="entete__lien">
-            {LIBELLE_SOUTENIR}
+          <LienBarre href={HREF_CONTRIBUER} section="contribuer" chemin={chemin} className="entete__lien">
+            {LIBELLE_CONTRIBUER}
           </LienBarre>
-          {connecte ? (
-            <>
-              <LienBarre href={HREF_COMPTE} section="compte" chemin={chemin} className="entete__lien">
-                Compte
-              </LienBarre>
-              <form action={deconnecter}>
-                <button type="submit" className="entete__sortie entete__sortie--menu">
-                  Se déconnecter
-                </button>
-              </form>
-            </>
-          ) : (
-            <LienBarre href={HREF_CONNEXION} section="connexion" chemin={chemin} className="entete__lien">
-              Connexion
+          {soutenir ? (
+            <LienBarre href={HREF_SOUTENIR} section="soutenir" chemin={chemin} className="entete__lien">
+              {LIBELLE_SOUTENIR}
             </LienBarre>
-          )}
+          ) : null}
           <SelecteurTheme choix={choixTheme} onChoix={setChoixTheme} className="entete__theme-menu" />
         </nav>
       ) : null}

@@ -7,7 +7,7 @@ import { fetchAvecReprise } from "@/lib/reprise";
 /**
  * GET /figures/corriges/<slug>/<nom>.svg — figure d'un corrigé, même origine.
  *
- * Relaie vers Django avec l'en-tête secret du front (comme `app/api/[...path]`).
+ * Relaie vers Django avec l'en-tête secret du front (comme le proxy de `/api/catalog`).
  * Les en-têtes de sécurité sont reposés ici, pas recopiés de l'amont :
  * un SVG ouvert dans un onglet ne doit rien exécuter.
  */

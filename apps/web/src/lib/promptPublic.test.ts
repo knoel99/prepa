@@ -65,12 +65,8 @@ describe("onglet Prompt", () => {
     assert.deepEqual(notes, ["Note finale."]);
   });
 
-  it("place l'onglet entre Corrigé IA et Discussions, seulement avec un sujet, sans script inline", () => {
-    const onglets = readFileSync(new URL("../components/EpreuveTabs.tsx", import.meta.url), "utf8");
-    const prompt = onglets.indexOf("href={hrefPrompt(slug)}");
-    const discussions = onglets.indexOf("href={hrefDiscussions(slug)}");
-    assert.ok(prompt > 0 && prompt < discussions);
-    assert.match(onglets, /\{dispo\.sujet \? \(\s*<Link\s+href=\{hrefPrompt\(slug\)\}/);
+  // Invariant de sécurité : le prompt s'affiche en texte, jamais en HTML injecté.
+  it("affiche le prompt sans HTML injecté ni script", () => {
     const composant = readFileSync(new URL("../components/PromptPublic.tsx", import.meta.url), "utf8");
     assert.doesNotMatch(composant, /dangerouslySetInnerHTML|<script/);
     assert.doesNotMatch(composant, /"use client"/);
