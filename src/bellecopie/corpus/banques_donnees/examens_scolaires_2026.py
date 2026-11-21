@@ -29,4 +29,13 @@ EPREUVES = [
         "https://formations.mer.gouv.fr/sites/default/files/2026-07/0707BTSCMFR_couleur.pdf",
         lien_seulement=True,
     ),
+    EpreuveExterne(
+        "BT",
+        "Métiers de la musique",
+        "Français",
+        2026,
+        "https://pedagogie.ac-lille.fr/lettres/wp-content/uploads/sites/36/2024/11/"
+        "BT-2026-SUJET.pdf",
+        lien_seulement=True,
+    ),
 ]

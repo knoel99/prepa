@@ -115,6 +115,9 @@ EPREUVES = [
         "https://www.education.gouv.fr/sites/default/files/document/"
         "Sujet%20de%20la%20premi%C3%A8re%20%C3%A9preuve%20%C3%A9crite%20du%20concours%20e"
         "xterne%20de%20PsyEn%20de%202026-479255.pdf",
+        "https://www.education.gouv.fr/sites/default/files/document/"
+        "rapport-du-jury-du-concours-externe-et-du-troisieme-concours-de-psyen-de-la-"
+        "session-2026-commun-aux.pdf",
     ),
     EpreuveExterne(
         "Gendarmerie",
