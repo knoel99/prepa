@@ -332,9 +332,10 @@ def _lire_cle(cle: str) -> CleHierarchique | None:
         return None
     if not _segment(concours) or not _segment(filiere) or not _segment(matiere):
         return None
-    # Le plafond de filière est celui de la colonne : une composée
-    # (« mp-mpi-pc-psi-tpc-tsi ») tient, une plus longue est ignorée.
-    if len(concours) > 64 or len(filiere) > _plafond_filiere() or len(matiere) > 64:
+    if any(
+        len(valeur) > _plafond_champ(champ)
+        for champ, valeur in (("concours", concours), ("filiere", filiere), ("matiere", matiere))
+    ):
         return None
     if not _ANNEE.fullmatch(annee_s):
         return None
@@ -836,11 +837,11 @@ def _meme_objet(source: dict, destination: dict) -> bool:
     return meme_etag and meme_taille
 
 
-def _plafond_filiere() -> int:
-    """Longueur stockable de ``ExamContext.filiere``. La découpe ne peut pas diverger."""
+def _plafond_champ(champ: str) -> int:
+    """Longueur stockable d'un libellé, partagée avec la validation des clés."""
     from catalog.models import ExamContext
 
-    return ExamContext._meta.get_field("filiere").max_length
+    return ExamContext._meta.get_field(champ).max_length
 
 
 def _segment(valeur: str) -> bool:

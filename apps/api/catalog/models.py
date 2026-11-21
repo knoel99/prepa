@@ -30,9 +30,9 @@ class ExamContext(models.Model):
     """Une épreuve de concours, indépendamment de toute copie."""
 
     concours = models.CharField(max_length=64)  # ex. "X-ENS"
-    # Sigle simple (« mp », « MP »). Une liste n'est plus une filière de ligne.
-    filiere = models.CharField(max_length=40)
-    matiere = models.CharField(max_length=64)  # ex. "Maths A"
+    # Une seule filière ou voie, désignée par son sigle ou son intitulé officiel.
+    filiere = models.CharField(max_length=128)
+    matiere = models.CharField(max_length=128)
     annee = models.PositiveIntegerField()
     slug = models.SlugField(max_length=160, unique=True)  # = bellecopie.corpus.index.slug(...)
     has_sujet = models.BooleanField(default=False)
