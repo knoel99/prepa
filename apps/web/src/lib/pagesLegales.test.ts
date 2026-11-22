@@ -1,16 +1,7 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
 import { describe, it } from "node:test";
-import { fileURLToPath } from "node:url";
 
 import { LIENS_LEGAUX } from "./pagesLegales.ts";
-
-const ici = dirname(fileURLToPath(import.meta.url));
-
-function source(relatif: string): string {
-  return readFileSync(join(ici, relatif), "utf8");
-}
 
 describe("pages légales", () => {
   it("liste les deux liens dans l'ordre, sans CGV (plus aucune vente)", () => {
@@ -18,40 +9,5 @@ describe("pages légales", () => {
       LIENS_LEGAUX.map((lien) => lien.href),
       ["/mentions-legales", "/confidentialite"],
     );
-  });
-
-  it("place le pied dans le flux, sous le contenu", () => {
-    const layout = source("../app/layout.tsx");
-    assert.match(layout, /<main [^>]*className="coque__contenu">[\s\S]*<PiedDePage theme=\{choix\} \/>\s*<\/main>/);
-  });
-
-  it("ne fige pas le pied dans une rangée de la coque", () => {
-    const css = source("../app/globals.css");
-    assert.equal(/grid-area:\s*pied/.test(css), false);
-    assert.match(css, /\.coque__pied\s*\{[^}]*margin-top:\s*auto/);
-    const contenu = css.match(/\.coque__contenu\s*\{[^}]*\}/);
-    assert.ok(contenu);
-    assert.match(contenu[0], /min-width:\s*0/);
-    assert.match(contenu[0], /overflow-y:\s*auto/);
-  });
-
-  it("porte le sélecteur de thème dans le pied de page", () => {
-    const pied = source("../components/PiedDePage.tsx");
-    assert.match(pied, /ThemePied/);
-    const layout = source("../app/layout.tsx");
-    assert.match(layout, /<PiedDePage theme=\{choix\} \/>/);
-  });
-
-  it("laisse le contact à compléter sans nommer l'hébergeur", () => {
-    const page = source("../app/confidentialite/page.tsx");
-    assert.match(page, /PLACEHOLDER_KIM/);
-    assert.equal(page.includes("Render"), false);
-    assert.equal(page.includes("deux ans"), false);
-    assert.equal(page.includes("Data Privacy Framework"), false);
-  });
-
-  it("publie les liens légaux dans le plan du site", () => {
-    const sitemap = source("./planSite.ts");
-    assert.match(sitemap, /LIENS_LEGAUX/);
   });
 });

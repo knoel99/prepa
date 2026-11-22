@@ -1,12 +1,12 @@
 import { ImageResponse } from "next/og";
 
-import { vignetteDepuisSlug } from "@/lib/vignetteEpreuve";
+import { detailEpreuve } from "@/lib/api";
+import { libelleBanque } from "@/lib/banques";
 import { MARQUE } from "@/lib/marque";
 
 export const alt = `Fiche d'épreuve — ${MARQUE}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const runtime = "nodejs";
 export const revalidate = 86_400;
 
 function tailleTitre(matiere: string): number {
@@ -37,11 +37,10 @@ function Pastille({ children }: { children: string }) {
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const vignette = vignetteDepuisSlug(slug);
-  const matiere = vignette?.matiere ?? "Épreuve";
-  const pastilles = vignette
-    ? [vignette.concours, vignette.filiere, String(vignette.annee)]
-    : [];
+  // Mêmes libellés que la fiche ; fiche introuvable ou API muette : vignette générique.
+  const ep = await detailEpreuve(slug).catch(() => null);
+  const matiere = ep ? ep.matiere_libelle : "Épreuve";
+  const pastilles = ep ? [libelleBanque(ep.concours), ep.filiere_libelle, String(ep.annee)] : [];
 
   return new ImageResponse(
     (

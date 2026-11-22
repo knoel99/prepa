@@ -1,9 +1,11 @@
 # apps/web — interface web de Sujets et corrigés.ai
 
 Application Next.js (App Router) : le **site de consultation** des sujets, rapports de
-jury et corrigés IA, et le **BFF** des comptes (`/compte`). La lecture reste publique.
-Le catalogue passe par le proxy `/api`. Les jetons Django ne sont pas proxifiés :
-Next les scelle dans un cookie HttpOnly.
+jury et corrigés IA. Il n'y a pas de compte : la lecture est publique et les
+contributions passent par le dépôt GitHub public des corrigés (`src/lib/github.ts`).
+Le catalogue est servi comme un instantané : le serveur Next lit `GET /api/catalog/instantane/`
+(`src/lib/instantane.ts`, cache 60 s) et le filtre en mémoire (`src/lib/recherche.ts`). Le navigateur
+n'atteint l'API que pour les fichiers du store, par le proxy `/api/catalog/documents/`.
 
 ## Développement local
 
@@ -45,32 +47,30 @@ proxifiées vers `API_ORIGIN` (défaut `http://127.0.0.1:8000`).
 
 | Route | Rôle |
 |-------|------|
-| `/` | Catalogue : semis de démo et Maths A (X / X-ENS), colonne Discussions (nombre de fils) |
-| `/compte` | Visiteur : boutons Inscription et Connexion. Compte connecté : export, suppression |
-| `/compte/connexion` | E-mail et mot de passe, et les fournisseurs configurés |
-| `/compte/inscription` | E-mail et mot de passe, et les fournisseurs configurés |
-| `/epreuves/[slug]` | Fiche : onglets Sujet, Rapport, Corrigé, Copie lorsqu'ils existent, et Discussions |
-| `/epreuves/[slug]?doc=discussions` | Fils de l'épreuve ; `&thread=<id>` ouvre un fil (non indexé) |
+| `/` | Accueil : recherche, catégories avec effectifs, épreuves récentes en cartes, tuiles par concours |
+| `/epreuves` | Annales corrigées : recherche du bandeau (`?q=`, tous les mots, accents ignorés), puces de filtres + panneau Filtres, tri (`sort=`), liste ou galerie de cartes, pagination numérotée |
+| `/epreuves/compte` | Route GET : nombre d'épreuves et effectifs du brouillon de filtres (panneau) |
+| `/epreuves/[slug]` | Fiche-annonce : fil d'Ariane, critères, encadré d'actions (PDF, partage, liens GitHub), navigation Sujet / Rapport / Corrigé IA / Prompt, épreuves similaires |
 | `/mentions-legales` | Éditeur, adresse, contact et hébergeur |
-| `/confidentialite` | Données du compte et des discussions ; Stripe comme prestataire des dons |
-| `/epreuves` | Annales corrigées : recherche (`?q=`, aussi depuis le bandeau), filtres |
-| `/contribuer` | Signaler une erreur, proposer une modification, poser une question ; dépôt GitHub annoncé |
+| `/confidentialite` | Pas de compte, de cookie ni de mesure d'audience ; thème gardé dans le navigateur ; Stripe pour les dons |
+| `/contribuer` | Signaler une erreur, corriger ou réserver un corrigé sur GitHub ; serveur MCP |
 | `/soutenir` | Dons : bouton vers le lien Stripe de `BELLECOPIE_LIEN_DON`, sinon « bientôt » |
 
 Pages retirées, redirigées en 308 (`src/lib/redirections.ts`) : `/tarifs` et
 `/abonnement/*` → `/soutenir`, `/entrainement*` → `/epreuves`, `/cgv` →
-`/mentions-legales`, `/compte/depots/*` → `/compte`. Le site ne vend rien et
+`/mentions-legales`, `/compte` et `/compte/*` → `/contribuer`. Le site ne vend rien et
 n'intègre aucune IA.
 
 Le corrigé et la copie se lisent en Markdown (KaTeX) ou en source. Sujet et rapport
 ouvrent l'URL officielle de la banque.
 
-Discussions : lecture publique, rendue côté serveur (`/api/catalog/discussions/`, sans
-cache). Écrire demande un compte : les Server Actions de
-`src/app/epreuves/[slug]/actionsDiscussions.ts` posent le jeton du cookie scellé en
-`Authorization: Bearer`. Le navigateur n'appelle pas Django pour écrire. Suppression
-(soft-delete) par l'auteur ou le staff ; « Signaler » réservé au staff, détecté par un
-appel à `messages/signales/` (le jeton ne porte pas `is_staff`).
+Contributions : toute fiche qui a un corrigé ou une copie propose « Signaler une erreur »
+(document prérempli quand un corrigé publié est affiché, « Autre » sinon). Un corrigé publié
+affiché ajoute « Proposer une correction » ; sans corrigé publié, la fiche propose « Proposer
+un corrigé ». « Contributions sur GitHub » est toujours là. Les adresses (formulaires
+`erreur.yml` et `corrige.yml` du dépôt public, édition directe) viennent de `src/lib/github.ts`.
+
+Le proxy (`src/proxy.ts`) ne relaie que `/api/catalog/documents/…`, et seulement en GET et HEAD.
 
 ## Production
 
@@ -79,14 +79,11 @@ Ce front est déployé comme service Node `bellecopie-front` du Blueprint Render
 
 ```
 API_ORIGIN=<hostport privé Render>   # le code préfixe http:// si le schéma manque
-AUTH_SESSION_SECRET=<généré par le Blueprint>
 BELLECOPIE_FRONT_SECRET=<même valeur que sur l'API, dashboard, pas dans git>
 ```
 
 `BELLECOPIE_FRONT_SECRET` est envoyé par le serveur dans `X-Bellecopie-Front` vers
 `/api/catalog/`. Il n'est pas préfixé `NEXT_PUBLIC_` et ne part pas dans le JS client.
-Les appels `/api/auth/` ne l'utilisent pas.
 
 `API_ORIGIN` relie le front à l'API sur le réseau privé. Le domaine perso se pose
-sur **ce** service. Runbook : `../../docs/DEPLOIEMENT.md`. Comptes :
-`../../docs/COMPTES-ET-RENDER.md`.
+sur **ce** service. Runbook : `../../docs/DEPLOIEMENT.md`.

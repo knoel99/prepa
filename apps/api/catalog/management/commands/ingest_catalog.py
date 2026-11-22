@@ -38,8 +38,8 @@ from pathlib import Path
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
+from bellecopie.corpus.urls import urls_epreuve
 from catalog.alias_identite import libelles_canoniques
-from catalog.corpus_v1 import urls_officielles
 from catalog.corriges import figures_meta, reecrire_figures, slug_source
 from catalog.filieres import slugs_par_filiere
 from catalog.models import ExamContext, GeneratedCopy, NatureCopie
@@ -72,7 +72,9 @@ def _epreuve(ep: dict) -> ExamContext:
         ep["concours"], ep["filiere"], ep["matiere"], ep["annee"]
     )
     slug = canonical_slug(concours, filiere, matiere, ep["annee"])
-    sujet_url, rapport_url = urls_officielles(concours, filiere, matiere, ep["annee"])
+    sujet_url, rapport_url = (
+        url or "" for url in urls_epreuve(concours, filiere, matiere, ep["annee"])
+    )
     epreuve, _ = ExamContext.objects.update_or_create(
         slug=slug,
         defaults=dict(

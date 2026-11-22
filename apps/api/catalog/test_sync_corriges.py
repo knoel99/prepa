@@ -12,8 +12,13 @@ from django.test.utils import CaptureQueriesContext
 
 from catalog.management.commands.sync_catalog_from_r2 import Command
 from catalog.models import ExamContext, GeneratedCopy, NatureCopie
-from catalog.sync_corriges import cle_corrige, lire_etags, rafraichir_corriges
-from catalog.sync_r2 import ListeInutilisable
+from catalog.sync_corriges import (
+    cle_corrige,
+    creer_corriges_absents,
+    etags_corriges,
+    rafraichir_corriges,
+)
+from catalog.sync_r2 import ListeInutilisable, lire_objets
 
 EPREUVE = {"concours": "Mines-Ponts", "filiere": "MP", "matiere": "Maths 2", "annee": 2026}
 SLUG = "mines-ponts_mp_maths-2_2026"
@@ -21,6 +26,19 @@ CLE_BRUT = f"corriges/{SLUG}/brut.md"
 CLE_GUIDE = f"corriges/{SLUG}/guide.md"
 ANCIEN = "# T\n\n*Corrigé rédigé par IA (La Belle Copie), non officiel.*\n"
 NOUVEAU = "# T\n\n*Corrigé rédigé par IA, non officiel.*\n\n![Figure 1](figures/{s}/schema.svg)\n"
+
+
+def _etags(client) -> dict[str, str]:
+    """ETag des corrigés, comme la commande les tire de son inventaire."""
+    return etags_corriges(lire_objets(client, "seau", "corriges"))
+
+
+def _rafraichir(client, **options):
+    return rafraichir_corriges(client, "seau", _etags(client), **options)
+
+
+def _creer(client, **options):
+    return creer_corriges_absents(client, "seau", _etags(client), **options)
 
 
 class FauxClient:
@@ -78,7 +96,7 @@ class RafraichirCorrigesTests(TestCase):
 
     def test_parcours_differe_met_a_jour_les_memes_lignes(self):
         with CaptureQueriesContext(connection) as ctx:
-            bilan = rafraichir_corriges(self._client(), "seau")
+            bilan = _rafraichir(self._client())
         self.brut.refresh_from_db()
         self.guide.refresh_from_db()
         self.assertEqual(len(bilan.mis_a_jour), 2)
@@ -97,7 +115,7 @@ class RafraichirCorrigesTests(TestCase):
 
     def test_met_a_jour_le_contenu_quand_l_etag_change(self):
         client = self._client()
-        bilan = rafraichir_corriges(client, "seau")
+        bilan = _rafraichir(client)
         self.brut.refresh_from_db()
         self.guide.refresh_from_db()
         self.assertNotIn("Belle Copie", self.brut.contenu)
@@ -108,37 +126,37 @@ class RafraichirCorrigesTests(TestCase):
         self.assertEqual(len(bilan.mis_a_jour), 2)
 
     def test_meme_etag_ne_relit_pas(self):
-        rafraichir_corriges(self._client(), "seau")
+        _rafraichir(self._client())
         client = self._client()
-        bilan = rafraichir_corriges(client, "seau")
+        bilan = _rafraichir(client)
         self.assertEqual(client.lectures, [])
         self.assertEqual(bilan.mis_a_jour, [])
 
     def test_nouvel_envoi_est_relu(self):
-        rafraichir_corriges(self._client(), "seau")
+        _rafraichir(self._client())
         client = self._client(etag="e2", texte="# T\n\nVersion 2.\n")
-        rafraichir_corriges(client, "seau")
+        _rafraichir(client)
         self.brut.refresh_from_db()
         self.assertEqual(self.brut.contenu, "# T\n\nVersion 2.\n")
         self.assertEqual(self.brut.meta["r2_etag"], "e2")
 
     def test_dry_run_n_ecrit_rien(self):
-        bilan = rafraichir_corriges(self._client(), "seau", dry_run=True)
+        bilan = _rafraichir(self._client(), dry_run=True)
         self.brut.refresh_from_db()
         self.assertEqual(self.brut.contenu, ANCIEN)
         self.assertNotIn("r2_etag", self.brut.meta)
         self.assertEqual(len(bilan.mis_a_jour), 2)
 
     def test_objet_absent_ou_vide_ne_retire_rien(self):
-        rafraichir_corriges(FauxClient({}), "seau")
-        rafraichir_corriges(FauxClient({CLE_BRUT: ("e1", "  ")}), "seau")
+        _rafraichir(FauxClient({}))
+        _rafraichir(FauxClient({CLE_BRUT: ("e1", "  ")}))
         self.brut.refresh_from_db()
         self.assertEqual(self.brut.contenu, ANCIEN)
 
     def test_liste_tronquee_leve(self):
         client = FauxClient({CLE_BRUT: ("e1", "x")}, tronque=True)
         with self.assertRaises(ListeInutilisable):
-            lire_etags(client, "seau")
+            _etags(client)
         self.brut.refresh_from_db()
         self.assertEqual(self.brut.contenu, ANCIEN)
 
@@ -146,7 +164,7 @@ class RafraichirCorrigesTests(TestCase):
         copie = GeneratedCopy.objects.create(
             epreuve=self.ep, provider="opus", model="m", contenu=ANCIEN, meta={"epreuve": EPREUVE}
         )
-        rafraichir_corriges(self._client(), "seau")
+        _rafraichir(self._client())
         copie.refresh_from_db()
         self.assertEqual(copie.contenu, ANCIEN)
 
@@ -161,8 +179,7 @@ class RafraichirCorrigesTests(TestCase):
         sortie = StringIO()
         base = "catalog.management.commands.sync_catalog_from_r2"
         with (
-            patch(f"{base}.charger_listes", return_value=(set(), set())),
-            patch(f"{base}.client_s3", return_value=client),
+            patch("catalog.document_store.client_s3", return_value=client),
             patch(f"{base}.vider_cache_markdown") as vider,
         ):
             Command(stdout=sortie, stderr=StringIO()).handle(dry_run=False)

@@ -1,11 +1,10 @@
 // Corrigés publiés d'une épreuve (docs/CORRIGES.md) : brut et guidé.
 //
 // L'API renvoie toutes les lignes publiées dans `copies`, chacune avec sa
-// `nature`. L'onglet Corrigé lit `corrige_brut` / `corrige_guide` ; l'onglet
-// Copie IA garde les copies d'origine (`nature=copie`, ou absente pour une
-// réponse antérieure au champ).
+// `nature`. L'onglet Corrigé lit `corrige_brut` / `corrige_guide` ; l'ancien
+// onglet garde les copies d'origine (`nature=copie`).
 
-import type { CopieDetail, NatureCopie } from "./types.ts";
+import type { CopieDetail, EpreuveList, NatureCopie } from "./types.ts";
 
 export type ModeCorrige = "brut" | "guide";
 
@@ -23,15 +22,11 @@ export const USAGE_MODE_CORRIGE = {
     "Cherchez d'abord seul. En cas de blocage, ouvrez une indication, réessayez, puis seulement la solution.",
 } as const satisfies Record<ModeCorrige, string>;
 
-type AvecNature = Pick<CopieDetail, "avec_rapport_jury" | "a_texte"> & { nature?: NatureCopie };
-
-export function natureDe(copie: { nature?: NatureCopie }): NatureCopie {
-  return copie.nature ?? "copie";
-}
+type AvecNature = Pick<CopieDetail, "avec_rapport_jury" | "a_texte" | "nature">;
 
 /** Copies d'origine : tout ce qui n'est pas un corrigé publié. */
-export function copiesOrigine<T extends { nature?: NatureCopie }>(copies: readonly T[]): T[] {
-  return copies.filter((copie) => natureDe(copie) === "copie");
+export function copiesOrigine<T extends { nature: NatureCopie }>(copies: readonly T[]): T[] {
+  return copies.filter((copie) => copie.nature === "copie");
 }
 
 /**
@@ -44,17 +39,17 @@ export function corrigesPublies<T extends AvecNature>(
   copies: readonly T[],
 ): Record<ModeCorrige, T | null> {
   const avecTexte = copies.filter((copie) => copie.a_texte);
-  const guide = avecTexte.find((copie) => natureDe(copie) === "corrige_guide") ?? null;
-  let brut = avecTexte.find((copie) => natureDe(copie) === "corrige_brut") ?? null;
+  const guide = avecTexte.find((copie) => copie.nature === "corrige_guide") ?? null;
+  let brut = avecTexte.find((copie) => copie.nature === "corrige_brut") ?? null;
   if (!brut && guide) {
-    brut = avecTexte.find((copie) => natureDe(copie) === "copie" && copie.avec_rapport_jury) ?? null;
+    brut = avecTexte.find((copie) => copie.nature === "copie" && copie.avec_rapport_jury) ?? null;
   }
   return { brut, guide };
 }
 
 /** Vrai si l'épreuve publie au moins un corrigé brut ou guidé. */
-export function aDesCorrigesPublies(copies: readonly { nature?: NatureCopie; a_texte: boolean }[]): boolean {
-  return copies.some((copie) => natureDe(copie) !== "copie" && copie.a_texte);
+export function aDesCorrigesPublies(copies: readonly Pick<CopieDetail, "nature" | "a_texte">[]): boolean {
+  return copies.some((copie) => copie.nature !== "copie" && copie.a_texte);
 }
 
 /** Mode affiché : la demande si elle existe, sinon `brut`, sinon l'autre. */
@@ -71,13 +66,11 @@ export function hrefModeCorrige(slug: string, mode: ModeCorrige): string {
   return `/epreuves/${slug}?doc=corrige&mode=${mode}`;
 }
 
-/** Drapeaux de fichiers d'export (`has_corrige_<mode>_<pdf|tex>` de l'API). */
-export type ExportsDisponibles = {
-  corrigeBrutPdf?: boolean;
-  corrigeBrutTex?: boolean;
-  corrigeGuidePdf?: boolean;
-  corrigeGuideTex?: boolean;
-};
+/** Drapeaux de fichiers d'export de l'API (`has_corrige_<mode>_<pdf|tex>`). */
+export type ExportsDisponibles = Pick<
+  EpreuveList,
+  "has_corrige_brut_pdf" | "has_corrige_brut_tex" | "has_corrige_guide_pdf" | "has_corrige_guide_tex"
+>;
 
 export type LienExport = { href: string; label: string };
 
@@ -92,13 +85,12 @@ export function exportsCorrige(
   mode: ModeCorrige,
   dispo: ExportsDisponibles,
 ): { pdf: LienExport | null; latex: LienExport | null } {
-  const suffixe = mode === "brut" ? "Brut" : "Guide";
   const base = `/api/catalog/documents/corriges/${slug}/${mode}`;
   return {
-    pdf: dispo[`corrige${suffixe}Pdf`]
+    pdf: dispo[`has_corrige_${mode}_pdf`]
       ? { href: `${base}.pdf`, label: `Ouvrir le PDF du ${NOM_MODE[mode]}` }
       : null,
-    latex: dispo[`corrige${suffixe}Tex`]
+    latex: dispo[`has_corrige_${mode}_tex`]
       ? { href: `${base}.tex`, label: `Ouvrir la source LaTeX du ${NOM_MODE[mode]}` }
       : null,
   };

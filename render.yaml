@@ -5,7 +5,7 @@
 # ne répond pas). Nommer le service bellecopie-web dans ce fichier ferait
 # créer un second web Starter au prochain Blueprint.
 #   bellecopie-api    API Django (gunicorn)                    — reçoit le réseau privé
-#   bellecopie-front  site Next.js (SSR, BFF, next start)      — sujet-corriges.ai
+#   bellecopie-front  site Next.js (SSR, next start)           — sujet-corriges.ai
 #   bellecopie-db     Postgres Basic déjà en place (schémas auth + catalogue)
 # Le navigateur ne parle qu'au front. Le front appelle l'API sur le réseau privé
 # (hostport interne). Free ne peut pas recevoir ce trafic : les deux services web
@@ -15,8 +15,8 @@
 #   bellecopie-api   : DJANGO_ALLOWED_HOSTS = bellecopie-web.onrender.com
 #   bellecopie-api   : DATABASE_URL_RUNTIME = URL du rôle bellecopie_runtime
 #     (absente = le process web garde le propriétaire, le temps de lancer
-#      `configurer_roles_db` — voir docs/COMPTES-ET-RENDER.md). Ne pas commiter l'URL.
-#   (DJANGO_SECRET_KEY, DATABASE_URL et AUTH_SESSION_SECRET sont générés par le Blueprint)
+#      `configurer_roles_db` — voir docs/POSTGRES-ET-EXPORT.md). Ne pas commiter l'URL.
+#   (DJANGO_SECRET_KEY et DATABASE_URL sont générés par le Blueprint)
 #   bellecopie-api et bellecopie-front : BELLECOPIE_FRONT_SECRET, la MÊME valeur,
 #     saisie au dashboard (sync: false, pas de generateValue — Render en ferait deux).
 #   bellecopie-front : BELLECOPIE_LIEN_DON = lien de paiement Stripe des dons
@@ -29,13 +29,8 @@ services:
     runtime: python
     region: frankfurt
     plan: starter
-    # ingest_annales au build : catalogue V1 Maths A (URL officielles, pas de PDF), puis
-    # une fiche par épreuve du registre (corpus/banques.py) et par filière, créée si elle
-    # manque, sans URL en base (l'API les lit dans le registre). Le registre est le
-    # comportement par défaut de la commande (`--registre` n'est plus qu'un no-op) : Render
-    # n'applique un nouveau buildCommand qu'après resynchronisation du Blueprint, on n'en
-    # dépend donc pas. Au build, après migrate et avant la synchro R2 du preDeploy.
-    # Corrigés : pipeline hors-ligne (ingest_catalog). Pas de seed_demo.
+    # ingest_annales : fiches du manifeste Maths A et du registre, sans URL en base.
+    # Après migrate, avant la synchro R2 du preDeploy. Pas de seed_demo.
     buildCommand: "pip install -e '.[web]' && python apps/api/manage.py collectstatic --noinput && python apps/api/manage.py migrate && python apps/api/manage.py ingest_annales"
     # Ne rebuild pas l'API pour un commit web-only ou docs-only.
     buildFilter:
@@ -82,7 +77,7 @@ services:
       - key: BELLECOPIE_FRONT_SECRET       # même valeur que bellecopie-front, dashboard
         sync: false
 
-  # Front Next.js (App Router, SSR). Sert les pages, le BFF /compte et proxifie /api/* vers l'API interne.
+  # Front Next.js (App Router, SSR). Sert les pages et relaie /api/catalog/* vers l'API interne.
   - type: web
     name: bellecopie-front
     runtime: node
@@ -119,8 +114,6 @@ services:
           name: bellecopie-api
           type: web
           property: hostport
-      - key: AUTH_SESSION_SECRET           # sceau JWE du cookie HttpOnly (généré, pas dans git)
-        generateValue: true
       - key: BELLECOPIE_FRONT_SECRET       # même valeur que bellecopie-api, dashboard
         sync: false
 

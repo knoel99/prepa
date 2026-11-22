@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { IconeFleche } from "@/components/IconesAccueil";
+import { IconeFleche } from "@/components/Icones";
 import { Pastille } from "@/components/Pastille";
 import { SpecimenCorrige } from "@/components/SpecimenCorrige";
 import {
@@ -15,11 +15,11 @@ import {
   TITRE_METHODE,
   TITRE_QUESTIONS,
   TITRE_SORTIE,
+  epreuveAvecGuide,
   lienSpecimen,
-  lireCatalogueAccueil,
   questionsAccueil,
 } from "@/lib/accueil";
-import { listerEpreuves } from "@/lib/api";
+import { lireInstantane } from "@/lib/instantane";
 import { metaPage } from "@/lib/seo";
 import { lireSpecimen } from "@/lib/specimenCorrige";
 
@@ -31,7 +31,7 @@ export const metadata: Metadata = metaPage({
 
 export default async function Methode() {
   const specimen = lireSpecimen();
-  const { guide } = lireCatalogueAccueil(specimen ? await listerEpreuves().catch(() => null) : null);
+  const guide = specimen ? epreuveAvecGuide((await lireInstantane()) ?? []) : null;
 
   return (
     <div className="cadre accueil">
@@ -64,7 +64,7 @@ export default async function Methode() {
           <div className="flux__fleche" aria-hidden="true">
             <IconeFleche />
           </div>
-          <div className="flux__groupe flux__groupe--sortie">
+          <div className="flux__groupe">
             <p className="flux__legende">{LEGENDE_SORTIE}</p>
             <div className="flux__piece flux__piece--ia">
               <div className="flux__haut">
@@ -103,7 +103,7 @@ export default async function Methode() {
         <h2 id="questions" className="accueil__h2">
           {TITRE_QUESTIONS}
         </h2>
-        <div className="faq">
+        <div>
           {questionsAccueil().map((q) => (
             <details key={q.question} className="faq__item">
               <summary className="faq__question">{q.question}</summary>

@@ -5,22 +5,26 @@ import { describe, it } from "node:test";
 import fc from "fast-check";
 
 import { FAMILLES, banquesDeFamille, libelleBanque } from "./banques.ts";
-import { banquesDuRegistre, imagesBanque, logoBanque, sigleDe } from "./logos.ts";
+import { imagesBanque, LOGOS, logoBanque, sigleDe } from "./logos.ts";
 
 const PUBLIC = new URL("../../public/", import.meta.url);
 const DOSSIER = new URL("logos/", PUBLIC);
 
 describe("registre des logos", () => {
-  it("couvre chaque banque rangée dans une famille", () => {
+  it("donne à chaque banque rangée dans une famille un logo ou un sigle (repli compris)", () => {
     for (const { id } of FAMILLES) {
       for (const libelle of banquesDeFamille(id)) {
-        assert.ok(logoBanque(libelle), `logo ou sigle manquant pour ${libelle}`);
+        assert.ok(imagesBanque(libelle).length > 0 || sigleDe(libelle).length > 0, libelle);
       }
     }
+    // Repli : les initiales du libellé, sans entrée au registre.
+    assert.equal(logoBanque("CAP"), null);
+    assert.equal(sigleDe("CAP"), "CAP");
+    assert.equal(sigleDe("Rédacteur territorial"), "RT");
   });
 
   it("chaque entrée : source, date, sigle ; fichier présent, ≤ 100 Ko", () => {
-    for (const libelle of banquesDuRegistre()) {
+    for (const libelle of Object.keys(LOGOS)) {
       const logo = logoBanque(libelle);
       assert.ok(logo);
       assert.match(logo.recupere, /^\d{4}-\d{2}-\d{2}$/);
@@ -43,13 +47,13 @@ describe("registre des logos", () => {
   });
 
   it("les nouvelles banques disposent de leur logo officiel", () => {
-    for (const banque of ["INSP", "IEP", "ENM", "Geipi Polytech", "ENS", "BEL", "ATS", "HEC"]) {
+    for (const banque of ["INSP", "IEP", "ENM", "Geipi Polytech", "ENS", "BEL", "ATS"]) {
       assert.ok(logoBanque(banque)?.fichier, banque);
     }
   });
 
   it("réserve le badge-sigle aux concours sans logo propre identifié et à la démo", () => {
-    assert.deepEqual(banquesDuRegistre().filter((banque) => imagesBanque(banque).length === 0),
+    assert.deepEqual(Object.keys(LOGOS).filter((banque) => imagesBanque(banque).length === 0),
       [
         "Agrégation",
         "CAPES",
@@ -57,22 +61,11 @@ describe("registre des logos", () => {
         "DNB",
         "BIA",
         "BIMer",
-        "CFG",
         "Bac général",
         "Bac technologique",
         "Bac professionnel",
-        "CAP",
-        "BP",
-        "BMA",
-        "CS",
-        "BT",
-        "BTS",
-        "BTSA",
         "BTS maritime",
         "CAPa",
-        "TCF",
-        "DELF",
-        "DALF",
         "ENS Louis-Lumière",
         "La Fémis",
         "ENSATT",
@@ -88,17 +81,9 @@ describe("registre des logos", () => {
         "CAPET",
         "CAPLP",
         "CAPEPS",
-        "CPE",
         "PsyEN",
         "Douanes",
-        "Greffier",
-        "DSGJ",
-        "CPIP",
         "DGFiP",
-        "Gendarmerie",
-        "Rédacteur territorial",
-        "INP",
-        "CNG",
         "Concours général",
         "Démo",
       ]);
@@ -107,12 +92,11 @@ describe("registre des logos", () => {
     assert.deepEqual(imagesBanque("BEL").map((image) => image.nom),
       ["ENS-PSL (Ulm)", "ENS de Lyon"]);
     assert.match(logoBanque("ATS")?.nom ?? "", /organisateur/);
-    assert.equal(logoBanque("HEC")?.fichier, logoBanque("BCE")?.fichier);
   });
 
   it("aucun fichier orphelin dans public/logos", () => {
     const servis = new Set(
-      banquesDuRegistre()
+      Object.keys(LOGOS)
         .flatMap((libelle) => imagesBanque(libelle).map((image) => image.fichier))
         .filter(Boolean),
     );

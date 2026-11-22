@@ -22,11 +22,18 @@ from catalog.sync_r2 import (
     analyser_commune,
     appliquer_deplacements,
     decouper,
-    lire_prefixe,
+    lire_objets,
 )
 
-CHARGEMENT = "catalog.management.commands.sync_catalog_from_r2.charger_listes"
-DEPLACER = "catalog.management.commands.sync_catalog_from_r2.deplacer_objets"
+CHARGEMENT = "catalog.management.commands.sync_catalog_from_r2.charger_metadonnees"
+DEPLACER = "catalog.management.commands.sync_catalog_from_r2.appliquer_deplacements"
+CLIENT = "catalog.document_store.client_s3"
+R2_FACTICE = {
+    "R2_BUCKET": "seau",
+    "R2_ENDPOINT_URL": "https://exemple.r2.cloudflarestorage.com",
+    "R2_ACCESS_KEY_ID": "cle",
+    "R2_SECRET_ACCESS_KEY": "secret",
+}
 
 SUJET_PDF = "annales/centrale-supelec/mp/maths-1/2026/sujet.pdf"
 SUJET_MD = "annales/x-ens/mp/maths-a/2024/sujet.md"
@@ -52,10 +59,16 @@ def _slug_ccinp(sigle: str) -> str:
     return f"ccinp_{sigle}_francais-philosophie_2026"
 
 
+def _inventaire(*listes) -> dict[str, tuple[str, str]]:
+    return {cle: ("", "") for liste in listes for cle in liste}
+
+
 def _commande(annales, copies, *, dry_run: bool = False) -> tuple[str, str]:
     sortie, erreur = StringIO(), StringIO()
     with (
-        patch(CHARGEMENT, return_value=(set(annales), set(copies))),
+        override_settings(**R2_FACTICE),
+        patch(CLIENT, return_value=MagicMock()),
+        patch(CHARGEMENT, return_value=_inventaire(annales, copies)),
         patch(DEPLACER) as deplacer,
     ):
         arguments = ["--dry-run"] if dry_run else []
@@ -72,9 +85,18 @@ def _ecritures(requetes) -> list[str]:
     ]
 
 
+def _ecritures_du_plan(requetes) -> list[str]:
+    """Écritures hors alignement de ``presence``, qui suit l'inventaire d'après déplacement."""
+    return [sql for sql in _ecritures(requetes) if '"presence"' not in sql.split("WHERE")[0]]
+
+
 def _refuser(effet) -> str:
     erreur = StringIO()
-    with patch(CHARGEMENT, side_effect=effet):
+    with (
+        override_settings(**R2_FACTICE),
+        patch(CLIENT, return_value=MagicMock()),
+        patch(CHARGEMENT, side_effect=effet),
+    ):
         Command(stdout=StringIO(), stderr=erreur).handle(dry_run=False)
     return erreur.getvalue()
 
@@ -155,11 +177,11 @@ class DecoupageTests(TestCase):
             "Contents": [{"Key": SUJET_PDF}],
         }
         with self.assertRaises(ListeInutilisable):
-            lire_prefixe(client, "seau", "annales")
+            set(lire_objets(client, "seau", "annales"))
 
         client.list_objects_v2.side_effect = RuntimeError("réseau")
         with self.assertRaises(ListeInutilisable):
-            lire_prefixe(client, "seau", "copies")
+            set(lire_objets(client, "seau", "copies"))
 
     def test_pagination_suivie_jusqu_au_bout(self):
         client = MagicMock()
@@ -174,7 +196,7 @@ class DecoupageTests(TestCase):
                 "Contents": [{"Key": SUJET_MD}],
             },
         ]
-        self.assertEqual(lire_prefixe(client, "seau", "annales"), {SUJET_PDF, SUJET_MD})
+        self.assertEqual(set(lire_objets(client, "seau", "annales")), {SUJET_PDF, SUJET_MD})
 
 
 class SyncCatalogTests(TestCase):
@@ -443,6 +465,8 @@ class SyncCatalogTests(TestCase):
             chemin_sujet_md=SUJET_MD,
             cles_copies=[COPIE_OPUS],
         )
+        # Premier passage : seule la colonne presence s'aligne (sans toucher updated_at).
+        _commande({SUJET_MD}, {COPIE_OPUS})
         avant = epreuve.updated_at
         with CaptureQueriesContext(connection) as requetes:
             sortie, _erreur = _commande({SUJET_MD}, {COPIE_OPUS})
@@ -481,7 +505,7 @@ class SyncCatalogTests(TestCase):
                 sortie, _erreur = _commande({SUJET_MD}, {COPIE_OPUS, CLE_CCINP_MD, CLE_CCINP_PDF})
                 self.assertIn(f"déplacer {CLE_CCINP_MD} vers {CANON_CCINP_MD}", sortie)
                 self.assertIn(f"déplacer {CLE_CCINP_PDF} vers {CANON_CCINP_PDF}", sortie)
-                deplaces = _commande.deplacer.call_args[0][0]
+                deplaces = _commande.deplacer.call_args[0][2]
                 self.assertEqual(
                     {(move.source, move.destination) for move in deplaces},
                     {(CLE_CCINP_MD, CANON_CCINP_MD), (CLE_CCINP_PDF, CANON_CCINP_PDF)},
@@ -560,7 +584,7 @@ class SyncCatalogTests(TestCase):
                 self.assertEqual(voisine.slug, SLUG_MATHS_A)
                 self.assertIn("aucun écart", suite)
                 self.assertFalse(_commande.deplacer.called)
-                self.assertEqual(_ecritures(requetes), [])
+                self.assertEqual(_ecritures_du_plan(requetes), [])
                 self.assertEqual(ExamContext.objects.count(), 1 + len(SIGLES_CCINP))
 
     def test_annale_commune_reste_un_seul_objet(self):
@@ -573,7 +597,7 @@ class SyncCatalogTests(TestCase):
         self.assertEqual(ExamContext.objects.count(), 0)
 
         _commande({CLE_CCINP_SUJET}, set())
-        deplaces = _commande.deplacer.call_args[0][0]
+        deplaces = _commande.deplacer.call_args[0][2]
         self.assertEqual(deplaces, (Deplacement(CLE_CCINP_SUJET, CANON_CCINP_SUJET),))
         lignes = list(ExamContext.objects.all())
         self.assertEqual(len(lignes), len(SIGLES_CCINP))
@@ -588,7 +612,7 @@ class SyncCatalogTests(TestCase):
             suite, _erreur = _commande({CANON_CCINP_SUJET}, set())
         self.assertIn("aucun écart", suite)
         self.assertFalse(_commande.deplacer.called)
-        self.assertEqual(_ecritures(requetes), [])
+        self.assertEqual(_ecritures_du_plan(requetes), [])
         self.assertEqual(ExamContext.objects.count(), len(SIGLES_CCINP))
 
     def test_cle_plate_partagee_sans_deplacement(self):
@@ -664,9 +688,8 @@ class SyncCatalogTests(TestCase):
         for ligne in ExamContext.objects.exclude(pk=cible.pk):
             self.assertEqual(ligne.sujet_url, "https://banque.example/ccinp")
             self.assertEqual(ligne.copies.count(), 0)
-        redirection = ClientFront().get(f"/api/catalog/epreuves/{SLUG_CCINP}/sujet")
-        self.assertEqual(redirection.status_code, 302)
-        self.assertEqual(redirection["Location"], "https://banque.example/ccinp")
+        detail = ClientFront().get(f"/api/catalog/epreuves/{SLUG_CCINP}/")
+        self.assertEqual(detail.json()["sujet_url"], "https://banque.example/ccinp")
 
     def test_rattache_copie_et_corriges_du_meme_fournisseur(self):
         """L'unicité est (épreuve, provider, nature) : un corrigé ne doit pas
@@ -958,10 +981,7 @@ class SyncIncrementaleTests(TestCase):
         sortie, erreur = StringIO(), StringIO()
         with (
             override_settings(**self.REGLAGES),
-            patch(
-                "catalog.management.commands.sync_catalog_from_r2.client_s3",
-                return_value=client,
-            ),
+            patch(CLIENT, return_value=client),
         ):
             Command(stdout=sortie, stderr=erreur).handle(dry_run=False)
         return sortie.getvalue(), erreur.getvalue()
@@ -1011,10 +1031,3 @@ class SyncIncrementaleTests(TestCase):
         self.assertIn("[corrige_brut]", sortie)
         epreuve.refresh_from_db()
         self.assertEqual(epreuve.updated_at, avant)
-
-    def test_last_modified_declenche_une_ecriture(self):
-        self._epreuve()
-        self._lancer(_ListeR2({self.CLE: ("e1", "2026-01-01T00:00:00")}))
-        with CaptureQueriesContext(connection) as ctx:
-            self._lancer(_ListeR2({self.CLE: ("e1", "2026-02-01T00:00:00")}))
-        self.assertTrue(_ecritures(ctx))

@@ -1,6 +1,7 @@
 /**
- * Pages retirées (site gratuit, sans IA intégrée), encore indexées : redirections
- * permanentes (308) vers la page qui les remplace. Lues par `next.config.ts`.
+ * Pages retirées (site gratuit, sans IA intégrée ni compte), encore indexées :
+ * redirections permanentes (308) vers la page qui les remplace. Lues par
+ * `next.config.ts`.
  */
 export const REDIRECTIONS_RETRAITS = [
   { source: "/tarifs", destination: "/soutenir" },
@@ -8,7 +9,8 @@ export const REDIRECTIONS_RETRAITS = [
   { source: "/entrainement", destination: "/epreuves" },
   { source: "/entrainement/:chemin*", destination: "/epreuves" },
   { source: "/cgv", destination: "/mentions-legales" },
-  { source: "/compte/depots/:chemin*", destination: "/compte" },
+  { source: "/compte", destination: "/contribuer" },
+  { source: "/compte/:chemin*", destination: "/contribuer" },
 ] as const;
 
 /**
@@ -28,6 +30,22 @@ export const SLUGS_RENOMMES: Readonly<Record<string, string>> = {
   "hec_ecg_synthese-de-textes_2025": "bce_ecg_synthese-de-textes-escp-hec_2025",
   hec_ecg_management_2025: "bce_ect_management-hec_2025",
 };
+
+/**
+ * Ancien catalogue sur l'accueil (`/?q=…`) : 308 vers `/epreuves`, une règle par
+ * paramètre de filtre (les conditions `has` d'une règle se cumulent). Next recopie
+ * la requête telle quelle ; un accueil sans filtre (`/?utm=…`) reste sur place.
+ */
+export const CLES_ANCIEN_ACCUEIL = ["famille", "concours", "filiere", "matiere", "annee", "q", "corrige", "page"] as const;
+
+export function redirectionsAncienAccueil() {
+  return CLES_ANCIEN_ACCUEIL.map((cle) => ({
+    source: "/",
+    has: [{ type: "query" as const, key: cle }],
+    destination: "/epreuves",
+    permanent: true as const,
+  }));
+}
 
 export function redirectionsRetraits() {
   return REDIRECTIONS_RETRAITS.map((r) => ({ ...r, permanent: true as const }));

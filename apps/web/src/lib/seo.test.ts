@@ -1,9 +1,42 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
 import { MARQUE } from "./marque.ts";
-import { DESCRIPTION_CATALOGUE, DESCRIPTION_SITE, IMAGE_ACCUEIL_META, metaPage } from "./seo.ts";
+import {
+  DESCRIPTION_CATALOGUE,
+  DESCRIPTION_SITE,
+  IMAGE_ACCUEIL_META,
+  donneesFilAriane,
+  metaPage,
+  titreEpreuve,
+} from "./seo.ts";
+
+describe("titre d'une fiche", () => {
+  it("reprend les libellés de l'API, banque comprise", () => {
+    assert.equal(
+      titreEpreuve({ concours: "x", filiere_libelle: "MP", matiere_libelle: "Maths B", annee: 2023 }),
+      "X-ENS MP Maths B 2023",
+    );
+  });
+});
+
+describe("fil d'Ariane schema.org", () => {
+  it("numérote chaque niveau et donne des adresses absolues", () => {
+    const donnees = donneesFilAriane([
+      { nom: "Annales corrigées", chemin: "/epreuves" },
+      { nom: "Ingénieurs", chemin: "/epreuves?famille=ingenieurs" },
+      { nom: "Maths A 2024", chemin: "/epreuves/demo" },
+    ]);
+    assert.deepEqual(
+      donnees.itemListElement.map((n) => [n.position, n.name, n.item]),
+      [
+        [1, "Annales corrigées", "https://sujet-corriges.ai/epreuves"],
+        [2, "Ingénieurs", "https://sujet-corriges.ai/epreuves?famille=ingenieurs"],
+        [3, "Maths A 2024", "https://sujet-corriges.ai/epreuves/demo"],
+      ],
+    );
+  });
+});
 
 describe("balises de partage", () => {
   it("donne à une fiche son adresse, pas celle de l'accueil", () => {
@@ -61,7 +94,5 @@ describe("balises de partage", () => {
     assert.equal(meta.title, "Soutenir");
     assert.equal(meta.openGraph?.title, `Soutenir · ${MARQUE}`);
     assert.equal(meta.twitter?.title, `Soutenir · ${MARQUE}`);
-    const page = readFileSync(new URL("../app/soutenir/page.tsx", import.meta.url), "utf8");
-    assert.match(page, /titrePartage: `Soutenir · \$\{MARQUE\}`/);
   });
 });

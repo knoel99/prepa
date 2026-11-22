@@ -20,21 +20,19 @@ export interface EpreuveList {
   copies_commentees: CopieCommentee[];
   nb_copies: number;
   has_corrige: boolean;
-  /** Corrigé brut publié (`nature=corrige_brut`). Absent : réponse antérieure. */
-  has_corrige_brut?: boolean;
+  /** Corrigé brut publié (`nature=corrige_brut`). */
+  has_corrige_brut: boolean;
   /** Corrigé guidé publié (`nature=corrige_guide`). */
-  has_corrige_guide?: boolean;
-  /** Exports du corrigé (`corriges/<slug>/<mode>.pdf|.tex` dans le store). Absent : faux. */
-  has_corrige_brut_pdf?: boolean;
-  has_corrige_brut_tex?: boolean;
-  has_corrige_guide_pdf?: boolean;
-  has_corrige_guide_tex?: boolean;
-  /** Sujet transcrit en LaTeX (`annales/<slug>/sujet.tex` dans le store). Absent : faux. */
-  has_sujet_tex?: boolean;
+  has_corrige_guide: boolean;
+  /** Exports du corrigé (`corriges/<slug>/<mode>.pdf|.tex` dans le store). */
+  has_corrige_brut_pdf: boolean;
+  has_corrige_brut_tex: boolean;
+  has_corrige_guide_pdf: boolean;
+  has_corrige_guide_tex: boolean;
+  /** Sujet transcrit en LaTeX (`annales/<slug>/sujet.tex` dans le store). */
+  has_sujet_tex: boolean;
   sujet_url: string | null;
   rapport_url: string | null;
-  /** Visiteurs uniques de la fiche (fenêtre de 30 min). Absent : réponse antérieure. */
-  nb_vues?: number;
 }
 
 export interface CopieCommentee {
@@ -49,8 +47,7 @@ export type NatureCopie = "copie" | "corrige_brut" | "corrige_guide";
 export interface CopieDetail {
   id: number;
   type: "corrigé" | "copie IA";
-  /** Absent sur une réponse antérieure au champ : vaut `copie`. */
-  nature?: NatureCopie;
+  nature: NatureCopie;
   avec_rapport_jury: boolean;
   provider: string;
   model: string;
@@ -58,16 +55,17 @@ export interface CopieDetail {
   cout_usd: string | null;
   /** Le corps n'est pas dans ce JSON. Vrai si `Trim(contenu)` n'est pas vide. */
   a_texte: boolean;
-  /** Date de la validation active. Null ou absent : pas de badge. */
-  validation?: { validee_le: string } | null;
 }
 
 export interface EpreuveDetail extends EpreuveList {
+  filiere_libelle: string;
+  matiere_libelle: string;
   copies: CopieDetail[];
-  historique_corrige?: HistoriqueCorrige | null;
-  /** Clé du PDF, toujours ``annales/<concours>/<filière>/<matière>/<année>/….pdf``. */
-  cle_sujet_pdf?: string | null;
-  cle_rapport_pdf?: string | null;
+  /** Révision publiée sur le dépôt public ; `null` sans corrigé publié. */
+  historique_corrige: HistoriqueCorrige | null;
+  /** Clé du PDF, toujours `annales/<concours>/<filière>/<matière>/<année>/<rôle>.pdf` (calculée par l'API). */
+  cle_sujet_pdf: string;
+  cle_rapport_pdf: string;
 }
 
 export interface HistoriqueCorrige {
@@ -76,43 +74,7 @@ export interface HistoriqueCorrige {
   modele: string | null;
 }
 
-export interface Paginated<T> {
-  count: number;
-  next: string | null;
-  previous: string | null;
-  results: T[];
-}
-
 export interface ApiError {
   detail?: string;
   [key: string]: unknown;
 }
-
-// --- Discussions (/api/catalog/discussions/, apps/api/discussions/serializers.py) ---
-
-/** Fil d'une épreuve. `nb_messages` ne compte que les messages visibles. */
-export interface DiscussionFil {
-  id: number;
-  epreuve_slug: string;
-  titre: string;
-  /** Id du titre visé (`h2`, `h3` ou `h4`). Vide : le fil porte sur l'épreuve entière. */
-  ancre_question: string;
-  /** Ids `data-bloc` visés (`l12`, `l13-17`), ordre du document. Vide : pas une sélection. */
-  blocs: string[];
-  /** Null si le compte a été supprimé. Pas de pseudonyme côté API. */
-  auteur_id: number | null;
-  cree_a: string;
-  dernier_message_a: string;
-  nb_messages: number;
-}
-
-export interface DiscussionMessage {
-  id: number;
-  thread_id: number;
-  auteur_id: number | null;
-  corps: string;
-  cree_a: string;
-}
-
-/** `GET compteurs/` : slug → nombre de fils visibles. Les épreuves sans fil sont absentes. */
-export type CompteursDiscussions = Record<string, number>;

@@ -1,11 +1,8 @@
 """GET /api/catalog/documents/<clé> — contenu PDF, Markdown ou LaTeX (local ou R2).
 
-Ne remplace pas les routes d'épreuve. `sujet` et `rapport` redirigent vers la
-banque. Le Markdown du chemin stocké est servi par `…/markdown`. Le Markdown
-des copies publiées reste `GeneratedCopy.contenu`.
 Seules les clés de l'arbre publié (annales, copies, corrigés, programmes) sont lues.
-Les exports d'un corrigé (``corriges/<slug>/{brut,guide}.{pdf,tex}``) suivent le même
-chemin : le PDF comme les autres PDF, la source LaTeX en texte brut affiché en ligne.
+Le PDF part en 302 vers une URL pré-signée (R2) ou en flux (disque), le Markdown en
+``text/markdown``, la source LaTeX d'un corrigé en texte brut affiché en ligne.
 
 GET /api/catalog/figures/corriges/<slug>/<nom>.svg — figure SVG d'un corrigé
 (clé ``corriges/<slug>/figures/<nom>.svg``), même origine, en-têtes stricts.
@@ -21,10 +18,11 @@ from config.limitation import limiter_lecture
 from django.core.exceptions import ImproperlyConfigured
 from django.http import FileResponse, HttpResponse, HttpResponseRedirect, JsonResponse
 from django.urls import reverse
-from django.utils.cache import patch_vary_headers
+from django.utils.cache import patch_cache_control
 from django.views.decorators.http import require_GET, require_safe
 
 from .cles import cle_plate_pdf, reecrire_cle_plate
+from .corriges import cle_figure, nom_valide, slug_valide
 from .document_store import (
     CleInvalide,
     DocumentIllisible,
@@ -37,32 +35,37 @@ from .document_store import (
 
 logger = logging.getLogger(__name__)
 
-_FORMATS = {"", "json", "text", "url", "stream"}
-
-
-def _json(payload: dict, status: int = 200) -> JsonResponse:
-    return JsonResponse(payload, status=status, json_dumps_params={"ensure_ascii": False})
-
-
-def _introuvable() -> JsonResponse:
-    reponse = _json({"detail": "document introuvable"}, status=404)
-    reponse["Cache-Control"] = "no-store"
-    return reponse
+# Fraîcheur publique du Markdown (le contenu ne bouge qu'à la publication).
+MAX_AGE_TEXTE = 60
+# PDF et LaTeX servis depuis le disque : une heure.
+MAX_AGE_FICHIER = 3600
 
 
 def _erreur(status: int, detail: str) -> JsonResponse:
-    return _json({"detail": detail}, status=status)
+    return JsonResponse(
+        {"detail": detail}, status=status, json_dumps_params={"ensure_ascii": False}
+    )
+
+
+def _introuvable() -> JsonResponse:
+    reponse = _erreur(404, "document introuvable")
+    reponse["Cache-Control"] = "no-store"
+    return reponse
 
 
 def _hors_index(reponse):
     """Le PDF n'est pas une page du catalogue.
 
-    En R2, la réponse par défaut est une redirection vers une URL pré-signée :
-    les en-têtes de l'objet ne sont pas les nôtres. `X-Robots-Tag` porte sur
-    cette réponse (302 ou flux), sans changer le stockage.
+    En R2, la réponse est une redirection vers une URL pré-signée : les en-têtes
+    de l'objet ne sont pas les nôtres. `X-Robots-Tag` porte sur cette réponse.
     """
     reponse["X-Robots-Tag"] = "noindex"
     return reponse
+
+
+def _sans_cache(reponse):
+    reponse["Cache-Control"] = "private, no-store"
+    return _hors_index(reponse)
 
 
 _EXPORT_CORRIGE = re.compile(r"corriges/([^/]+)/(brut|guide)\.(pdf|tex)\Z")
@@ -80,34 +83,9 @@ def _nom_fichier(cle: str) -> str:
     return propre or "document"
 
 
-def _veut_json(request, fmt: str) -> bool:
-    if fmt == "json":
-        return True
-    if fmt:
-        return False
-    return "application/json" in request.META.get("HTTP_ACCEPT", "")
-
-
-def _url_flux(request, cle: str) -> str:
-    return request.build_absolute_uri(reverse("catalog:document", kwargs={"cle": cle}))
-
-
-def _servir_pdf(request, store, cle: str, fmt: str):
-    if fmt == "text":
-        return _erreur(400, "format non applicable")
-    if fmt in ("url", "json"):
-        url = store.url_lecture(cle)
-        if url is None:
-            url = _url_flux(request, cle)
-        reponse = _json({"cle": cle, "content_type": "application/pdf", "url": url})
-        reponse["Cache-Control"] = (
-            "private, no-store" if store.mode == "r2" else "public, max-age=60"
-        )
-        return reponse
-    if fmt == "" and store.mode == "r2":
-        redirection = HttpResponseRedirect(store.url_lecture(cle))
-        redirection["Cache-Control"] = "private, no-store"
-        return _hors_index(redirection)
+def _servir_pdf(store, cle: str):
+    if store.mode == "r2":
+        return _sans_cache(HttpResponseRedirect(store.url_lecture(cle)))
     flux = store.ouvrir_binaire(cle)
     try:
         reponse = FileResponse(
@@ -122,82 +100,68 @@ def _servir_pdf(request, store, cle: str, fmt: str):
     taille = getattr(flux, "taille", None)
     if taille is not None:
         reponse["Content-Length"] = str(taille)
-    reponse["Cache-Control"] = "public, max-age=3600"
+    patch_cache_control(reponse, public=True, max_age=MAX_AGE_FICHIER)
     return _hors_index(reponse)
 
 
-def _servir_markdown(request, store, cle: str, fmt: str):
-    if fmt in ("url", "stream"):
-        return _erreur(400, "format non applicable")
-    texte = store.lire_texte(cle)
-    if _veut_json(request, fmt):
-        reponse = _json({"cle": cle, "content_type": "text/markdown", "contenu": texte})
-    else:
-        reponse = HttpResponse(texte, content_type="text/markdown; charset=utf-8")
-    reponse["Cache-Control"] = "public, max-age=60"
-    # JSON ou texte selon Accept : un cache partagé ne doit pas servir l'un pour l'autre.
-    patch_vary_headers(reponse, ["Accept"])
+def _servir_latex(store, cle: str):
+    """Source LaTeX d'un corrigé : texte brut UTF-8, affiché dans l'onglet (inline)."""
+    reponse = HttpResponse(store.lire_texte(cle), content_type="text/plain; charset=utf-8")
+    reponse["Content-Disposition"] = f'inline; filename="{_nom_fichier(cle)}"'
+    reponse["X-Content-Type-Options"] = "nosniff"
+    patch_cache_control(reponse, public=True, max_age=MAX_AGE_FICHIER)
+    return _hors_index(reponse)
+
+
+def _servir_markdown(store, cle: str):
+    reponse = HttpResponse(store.lire_texte(cle), content_type="text/markdown; charset=utf-8")
+    patch_cache_control(reponse, public=True, max_age=MAX_AGE_TEXTE)
     return reponse
 
 
-def _servir_latex(request, store, cle: str, fmt: str):
-    """Source LaTeX d'un corrigé : texte brut UTF-8, affiché dans l'onglet (inline)."""
-    if fmt in ("url", "stream"):
-        return _erreur(400, "format non applicable")
-    texte = store.lire_texte(cle)
-    if _veut_json(request, fmt):
-        reponse = _json({"cle": cle, "content_type": "text/x-tex", "contenu": texte})
-    else:
-        reponse = HttpResponse(texte, content_type="text/plain; charset=utf-8")
-        reponse["Content-Disposition"] = f'inline; filename="{_nom_fichier(cle)}"'
-        reponse["X-Content-Type-Options"] = "nosniff"
-    reponse["Cache-Control"] = "public, max-age=3600"
-    patch_vary_headers(reponse, ["Accept"])
-    return _hors_index(reponse)
+def _servir(store, cle: str):
+    type_contenu = content_type_pour(cle)
+    if type_contenu == "application/pdf":
+        return _servir_pdf(store, cle)
+    if type_contenu.startswith("text/x-tex"):
+        return _servir_latex(store, cle)
+    return _servir_markdown(store, cle)
 
 
-def _rediriger_cle_annale(request, store, cle: str):
-    """Annale absente : vers l'adresse équivalente existante, plate ou hiérarchique.
+def _alias_annale(store, cle: str):
+    """Annale absente : redirection vers l'adresse équivalente, plate ou hiérarchique.
 
-    La clé demandée prime toujours, ce qui empêche une boucle entre les deux formes.
-    Le repli hiérarchique vers plat est limité aux PDF de sujet et de rapport.
+    Appelée seulement quand la clé demandée manque, ce qui empêche une boucle entre
+    les deux formes. Le repli hiérarchique vers plat est limité aux PDF de sujet et de
+    rapport.
     """
     equivalente = reecrire_cle_plate(cle) or cle_plate_pdf(cle)
-    if not equivalente or equivalente == cle:
+    if not equivalente or equivalente == cle or not store.existe(equivalente):
         return None
-    if store.existe(cle) or not store.existe(equivalente):
-        return None
-    cible = reverse("catalog:document", kwargs={"cle": equivalente})
-    query = request.META.get("QUERY_STRING", "")
-    if query:
-        cible = f"{cible}?{query}"
-    redirection = HttpResponseRedirect(cible)
-    redirection["Cache-Control"] = "private, no-store"
-    return _hors_index(redirection)
+    return _sans_cache(
+        HttpResponseRedirect(reverse("catalog:document", kwargs={"cle": equivalente}))
+    )
 
 
 @require_GET
 @limiter_lecture
 def document_contenu(request, cle: str):
-    """Sert une clé de l'arbre publié. 404 unique pour clé interdite et objet absent."""
-    fmt = (request.GET.get("format") or "").strip().lower()
-    if fmt not in _FORMATS:
-        return _erreur(400, "format inconnu")
+    """Sert une clé de l'arbre publié. 404 unique pour clé interdite et objet absent.
+
+    Le cas courant ne fait qu'une lecture du store ; l'équivalent plat ou hiérarchique
+    n'est cherché que si la clé demandée manque.
+    """
     try:
         cle_ok = exiger_cle_publiee(cle)
         store = get_document_store()
-        alias = _rediriger_cle_annale(request, store, cle_ok)
-        if alias is not None:
+        try:
+            return _servir(store, cle_ok)
+        except DocumentIntrouvable:
+            alias = _alias_annale(store, cle_ok)
+            if alias is None:
+                raise
             return alias
-        type_contenu = content_type_pour(cle_ok)
-        if type_contenu == "application/pdf":
-            return _servir_pdf(request, store, cle_ok, fmt)
-        if type_contenu.startswith("text/x-tex"):
-            return _servir_latex(request, store, cle_ok, fmt)
-        return _servir_markdown(request, store, cle_ok, fmt)
-    except CleInvalide:
-        return _introuvable()
-    except DocumentIntrouvable:
+    except (CleInvalide, DocumentIntrouvable):
         return _introuvable()
     except DocumentIllisible:
         return _erreur(415, "document illisible")
@@ -222,8 +186,6 @@ _DEMO_FIGURES = Path(__file__).resolve().parent / "fixtures" / "demo" / "figures
 
 
 def _lire_figure(store, slug: str, nom: str) -> bytes:
-    from .corriges import cle_figure
-
     try:
         flux = store.ouvrir_binaire(cle_figure(slug, nom))
     except DocumentIntrouvable:
@@ -256,8 +218,6 @@ def figure_corrige(request, slug: str, fichier: str):
     répond 404 sans ouvrir le stockage. Lit la clé ``corriges/<slug>/figures/<nom>.svg``
     du store (disque local ou R2) et la renvoie telle quelle, même origine que le site.
     """
-    from .corriges import nom_valide, slug_valide
-
     nom = fichier[: -len(".svg")] if fichier.endswith(".svg") else ""
     if not slug_valide(slug) or not nom_valide(nom):
         return _figure_introuvable()

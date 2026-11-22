@@ -1,18 +1,6 @@
-export type TonPastille = "accent" | "neutre" | "pleine" | "jury" | "ia";
+export type TonPastille = "accent" | "neutre" | "jury" | "ia";
 
-/**
- * Étiquette en pilule. `pleine` est réservée à un seul usage à la fois ;
- * `jury` (sanguine) marque le rapport du jury, `ia` (tirets) ce que rédige l'IA.
- */
-export function Pastille({
-  ton = "neutre",
-  className,
-  children,
-}: {
-  ton?: TonPastille;
-  className?: string;
-  children: React.ReactNode;
-}) {
-  const classes = `pastille pastille--${ton}${className ? ` ${className}` : ""}`;
-  return <span className={classes}>{children}</span>;
+/** Étiquette en pilule. `jury` (sanguine) marque le rapport du jury, `ia` (tirets) ce que rédige l'IA. */
+export function Pastille({ ton = "neutre", children }: { ton?: TonPastille; children: React.ReactNode }) {
+  return <span className={`pastille pastille--${ton}`}>{children}</span>;
 }

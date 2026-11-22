@@ -6,13 +6,9 @@
 import type { SectionRail } from "./sectionRail.ts";
 import { BADGE_IA_NON_VERIFIE } from "./badgeCorrige.ts";
 import { libelleBanque } from "./banques.ts";
-import { etiquetteCopieCommentee } from "./copiesAffichage.ts";
 import { hrefModeCorrige, USAGE_MODE_CORRIGE } from "./corriges.ts";
-import { ANNEE_DEFAUT, CHEMIN_CATALOGUE } from "./filtres.ts";
-import { libelleFiliere } from "./filieres.ts";
-import { libelleMatiere } from "./libelleMatiere.ts";
-import { dispoListe } from "./seo.ts";
-import type { EpreuveList } from "./types.ts";
+import { CHEMIN_CATALOGUE } from "./filtres.ts";
+import type { FicheInstantane } from "./recherche.ts";
 
 /** Espace insécable (U+00A0). */
 const INSECABLE = " ";
@@ -24,44 +20,37 @@ export function fr(texte: string): string {
 
 // ------------------------------------------------------------------ Liens
 
-export const HREF_INSCRIPTION = "/compte/inscription";
-
 export const HREF_SOUTENIR = "/soutenir";
 
 export const HREF_CONTRIBUER = "/contribuer";
-
-export const HREF_CONNEXION = "/compte/connexion";
-
-export const HREF_COMPTE = "/compte";
 
 export const HREF_CATALOGUE = CHEMIN_CATALOGUE;
 
 export const HREF_METHODE = "/methode";
 
-/** Liens du bandeau, dans l'ordre. « Soutenir » est le bouton plein, à part. */
+/** Liens du bandeau, dans l'ordre. « Contribuer » est le bouton plein, à part. */
 export const LIENS_NAV = [
   { href: HREF_CATALOGUE, libelle: "Annales", section: "catalogue" },
   { href: HREF_METHODE, libelle: "Méthode", section: "methode" },
-  { href: HREF_CONTRIBUER, libelle: "Contribuer", section: "contribuer" },
 ] as const satisfies readonly { href: string; libelle: string; section: SectionRail }[];
 
+/** Bouton plein du bandeau (à la façon d'un « Déposer une annonce »). */
+export const LIBELLE_CONTRIBUER = "Contribuer";
+
+/** Lien de don : pied de page et menu téléphone, seulement si un lien est configuré. */
 export const LIBELLE_SOUTENIR = "Soutenir";
+
+/** Formulaires de recherche du bandeau (bureau, panneau téléphone), auxquels le catalogue rattache ses filtres. */
+export const IDS_RECHERCHE_BANDEAU = ["recherche-bandeau", "recherche-bandeau-mobile"] as const;
 
 /** Champ de recherche du bandeau (GET /epreuves?q=…). */
 export const PLACEHOLDER_RECHERCHE = "Rechercher une épreuve…";
 
 // ------------------------------------------------------------- Utilitaires
 
-type EpreuveApercu = { concours: string; filiere: string; annee: number; matiere: string };
-
 /** Le semis de démonstration (« Démo » ou slug `demo`), quelle que soit la casse. */
-export function estDemo(ep: Pick<EpreuveApercu, "concours">): boolean {
+export function estDemo(ep: Pick<FicheInstantane, "concours">): boolean {
   return libelleBanque(ep.concours).toLocaleLowerCase("fr") === "démo";
-}
-
-/** Année décroissante, puis matière en ordre alphabétique français. */
-function parRecence(a: EpreuveApercu, b: EpreuveApercu): number {
-  return b.annee - a.annee || a.matiere.localeCompare(b.matiere, "fr");
 }
 
 // ------------------------------------------------------ Accroche (§2.1)
@@ -97,21 +86,25 @@ export const MENTION_SPECIMEN = fr(
 export const LIBELLE_SPECIMEN_REPLI = "Parcourir les annales corrigées";
 
 /** Vrai corrigé guidé publié (jamais la Démo), sinon le catalogue. */
-export function lienSpecimen(ep: EpreuveList | null): { href: string; libelle: string } {
+export function lienSpecimen(ep: FicheInstantane | null): { href: string; libelle: string } {
   if (!ep) return { href: HREF_CATALOGUE, libelle: LIBELLE_SPECIMEN_REPLI };
   return {
     href: hrefModeCorrige(ep.slug, "guide"),
     libelle: fr(
-      `Lire un corrigé guidé publié : ${libelleMatiere(ep.matiere)}, ${libelleBanque(ep.concours)} ${libelleFiliere(ep.filiere)} ${ep.annee}`,
+      `Lire un corrigé guidé publié : ${ep.matiere_libelle}, ${libelleBanque(ep.concours)} ${ep.filiere_libelle} ${ep.annee}`,
     ),
   };
 }
 
 /** Épreuve réelle la plus récente avec un corrigé guidé ; celles qui ont un rapport passent devant. */
-export function epreuveAvecGuide<T extends EpreuveList>(epreuves: readonly T[]): T | null {
-  const guidees = epreuves.filter((ep) => ep.has_corrige_guide === true && !estDemo(ep));
-  const avecRapport = guidees.filter((ep) => dispoListe(ep).rapport);
-  return [...(avecRapport.length > 0 ? avecRapport : guidees)].sort(parRecence)[0] ?? null;
+export function epreuveAvecGuide(fiches: readonly FicheInstantane[]): FicheInstantane | null {
+  const guidees = fiches.filter((ep) => ep.corrige_guide && !estDemo(ep));
+  const avecRapport = guidees.filter((ep) => ep.rapport);
+  return (
+    [...(avecRapport.length > 0 ? avecRapport : guidees)].sort(
+      (a, b) => b.annee - a.annee || a.matiere_libelle.localeCompare(b.matiere_libelle, "fr"),
+    )[0] ?? null
+  );
 }
 
 // ------------------------------------------------ Épreuves récentes (§2.2)
@@ -123,89 +116,18 @@ export const HORS_LIGNE_RECENTES =
 
 export const VIDE_RECENTES = "Aucune épreuve n'est publiée pour le moment.";
 
-/** Nombre de fiches montrées sur l'accueil. Plafond d'affichage, pas un effectif. */
-export const TAILLE_APERCU = 6;
-
-export type TonPiece = "accent" | "neutre" | "jury";
-
-export type PieceEpreuve = { libelle: string; ton: TonPiece };
-
-/** Ce que la fiche publie, d'après les drapeaux de la liste. Rien n'est inventé. */
-export function piecesEpreuve(ep: EpreuveList, anneeCourante: string = ANNEE_DEFAUT): PieceEpreuve[] {
-  const pieces: PieceEpreuve[] = [];
-  if (ep.has_corrige_guide) pieces.push({ libelle: "Corrigé guidé", ton: "accent" });
-  if (ep.has_corrige_brut) pieces.push({ libelle: "Corrigé brut", ton: "accent" });
-  if (!ep.has_corrige_guide && !ep.has_corrige_brut && etiquetteCopieCommentee(ep)) {
-    pieces.push({ libelle: "Corrigé IA", ton: "accent" });
-  }
-  if (dispoListe(ep).rapport) pieces.push({ libelle: "Rapport du jury", ton: "jury" });
-  else if (String(ep.annee) === anneeCourante) {
-    pieces.push({ libelle: "Rapport pas encore en ligne", ton: "neutre" });
-  }
-  return pieces;
-}
-
-/** Récentes et variées : la plus récente de chaque couple filière-matière, puis le reste. Démo en dernier recours. */
-export function apercuEpreuves<T extends EpreuveApercu>(
-  epreuves: readonly T[],
-  taille: number = TAILLE_APERCU,
-): T[] {
-  if (!Number.isInteger(taille) || taille < 1) return [];
-  const reelles = epreuves.filter((ep) => !estDemo(ep));
-  const source = [...(reelles.length > 0 ? reelles : epreuves)].sort(parRecence);
-  const vus = new Set<string>();
-  const premiers: T[] = [];
-  const reste: T[] = [];
-  for (const ep of source) {
-    const cle = `${ep.filiere}|${ep.matiere}`;
-    (vus.has(cle) ? reste : premiers).push(ep);
-    vus.add(cle);
-  }
-  return [...premiers, ...reste].slice(0, taille);
-}
-
-export type CatalogueAccueil<T> = {
-  /** Vrai si l'API n'a pas répondu ou a répondu autre chose qu'une page de catalogue. */
-  horsLigne: boolean;
-  /** Effectif du catalogue (`count`), `null` s'il est absent ou invalide. */
-  nombre: number | null;
-  recentes: T[];
-  guide: T | null;
-};
-
-/**
- * Lit la première page du catalogue pour l'accueil. Une réponse inattendue
- * (pas de tableau `results`) compte comme hors ligne : la page reste rendue,
- * sans 500.
- */
-export function lireCatalogueAccueil<T extends EpreuveList>(page: unknown): CatalogueAccueil<T> {
-  const brut = page as { count?: unknown; results?: unknown } | null | undefined;
-  if (!brut || typeof brut !== "object" || !Array.isArray(brut.results)) {
-    return { horsLigne: true, nombre: null, recentes: [], guide: null };
-  }
-  const resultats = brut.results as T[];
-  const nombre = typeof brut.count === "number" && Number.isInteger(brut.count) ? brut.count : null;
-  return {
-    horsLigne: false,
-    nombre,
-    recentes: apercuEpreuves(resultats),
-    guide: epreuveAvecGuide(resultats),
-  };
-}
-
-// ------------------------------------------------ Concours et vues
+// ------------------------------------------------------------ Concours
 
 export const TITRE_CONCOURS = "Par concours";
 
-export const TITRE_PLUS_VUS = "Les plus vus";
+export const TITRE_CATEGORIES = "Catégories";
 
-/** Effectifs d'une tuile : « 12 épreuves · 3 corrigées · 1 234 vues ». Zéro vue : rien. */
-export function detailTuile(nbEpreuves: number, nbCorrigees: number, vues: string): string {
+/** Effectifs d'une tuile : « 12 épreuves · 3 corrigées ». */
+export function detailTuile(nbEpreuves: number, nbCorrigees: number): string {
   const morceaux = [`${nbEpreuves.toLocaleString("fr-FR")} épreuve${nbEpreuves === 1 ? "" : "s"}`];
   if (nbCorrigees > 0) {
     morceaux.push(`${nbCorrigees.toLocaleString("fr-FR")} corrigée${nbCorrigees === 1 ? "" : "s"}`);
   }
-  if (vues) morceaux.push(vues);
   return morceaux.join(" · ");
 }
 
@@ -274,17 +196,14 @@ export const LIMITES_ACCUEIL = [
     detail: "Ni la banque ni le jury n'ont écrit ou relu ces corrigés. L'énoncé et le rapport du jury font foi.",
   },
   {
-    titre: "Pas vérifié, sauf mention.",
-    detail: fr(
-      `Les corrigés brut et guidé portent la mention « ${BADGE_IA_NON_VERIFIE} » ; après une relecture enregistrée, elle devient « Rédigé par IA, vérifié le » suivi de la date.`,
-    ),
+    titre: "Pas vérifié.",
+    detail: fr(`Les corrigés brut et guidé portent la mention « ${BADGE_IA_NON_VERIFIE} ».`),
   },
   {
     titre: "Pas à l'abri d'une erreur.",
-    // Le lien mène à l'onglet Discussions de la fiche (`hrefSignalerErreur`) :
-    // plusieurs fils possibles, lecture libre, ouverture d'un fil avec un compte.
+    // Le lien ouvre le formulaire d'issue du dépôt public (`lib/github.ts`).
     detail: fr(
-      "Calcul faux, étape sautée, justification trop rapide : relisez chaque ligne. Le lien « Signaler une erreur » ouvre les discussions publiques de l'épreuve ; y écrire demande un compte.",
+      "Calcul faux, étape sautée, justification trop rapide : relisez chaque ligne. Le lien « Signaler une erreur » ouvre un formulaire sur GitHub, où la correction se discute publiquement.",
     ),
   },
   {
@@ -308,7 +227,7 @@ export function questionsAccueil(): readonly { question: string; reponse: string
     {
       question: "Qui rédige les corrigés ?",
       reponse:
-        "Une IA, à partir de l'énoncé et, selon les épreuves, du programme officiel de l'année et du rapport du jury de la même épreuve. Ces corrigés ne sont pas officiels et peuvent contenir des erreurs ; chacun porte un lien « Signaler une erreur ».",
+        "Une IA, à partir de l'énoncé et, selon les épreuves, du programme officiel de l'année et du rapport du jury de la même épreuve. Ces corrigés ne sont pas officiels et peuvent contenir des erreurs ; chacun porte un lien « Signaler une erreur » vers GitHub.",
     },
     {
       question: "Ce sont bien les sujets des concours ?",
@@ -323,7 +242,7 @@ export function questionsAccueil(): readonly { question: string; reponse: string
     {
       question: "Peut-on partager une fiche avec sa classe ?",
       reponse:
-        "Oui. Chaque fiche a une adresse stable et se lit sans compte. Le corrigé reste une aide de travail non officielle ; une erreur se signale dans les discussions publiques de l'épreuve.",
+        "Oui. Chaque fiche a une adresse stable et se lit sans compte. Le corrigé reste une aide de travail non officielle ; une erreur se signale sur GitHub, depuis la fiche.",
     },
   ].map((q) => ({ question: fr(q.question), reponse: fr(q.reponse) }));
 }

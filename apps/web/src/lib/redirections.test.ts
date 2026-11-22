@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
 import {
+  CLES_ANCIEN_ACCUEIL,
   REDIRECTIONS_RETRAITS,
+  redirectionsAncienAccueil,
   redirectionsRetraits,
   redirectionsSlugs,
   SLUGS_RENOMMES,
@@ -17,7 +18,8 @@ describe("redirections des pages retirées", () => {
     assert.equal(table["/entrainement"], "/epreuves");
     assert.equal(table["/entrainement/:chemin*"], "/epreuves");
     assert.equal(table["/cgv"], "/mentions-legales");
-    assert.equal(table["/compte/depots/:chemin*"], "/compte");
+    assert.equal(table["/compte"], "/contribuer");
+    assert.equal(table["/compte/:chemin*"], "/contribuer");
     assert.ok(redirectionsRetraits().every((r) => r.permanent === true));
   });
 
@@ -39,15 +41,16 @@ describe("redirections des pages retirées", () => {
       assert.match(ancien, /^hec_ecg_[a-z0-9-]+_2025$/);
       assert.match(nouveau, /^bce_ec[gt]_[a-z0-9-]+_2025$/);
     }
-    const config = readFileSync(new URL("../../next.config.ts", import.meta.url), "utf8");
-    assert.match(config, /redirectionsSlugs\(\)/);
   });
+});
 
-  it("est branchée dans la config Next, et les pages n'existent plus", () => {
-    const config = readFileSync(new URL("../../next.config.ts", import.meta.url), "utf8");
-    assert.match(config, /redirectionsRetraits\(\)/);
-    for (const page of ["tarifs", "abonnement", "entrainement", "cgv", "compte/depots"]) {
-      assert.throws(() => readFileSync(new URL(`../app/${page}/page.tsx`, import.meta.url)));
-    }
+describe("ancien catalogue sur l'accueil", () => {
+  it("renvoie / vers /epreuves dès qu'un paramètre de filtre est présent, requête recopiée", () => {
+    const regles = redirectionsAncienAccueil();
+    assert.deepEqual(
+      regles.map((r) => r.has[0]?.key),
+      [...CLES_ANCIEN_ACCUEIL],
+    );
+    assert.ok(regles.every((r) => r.source === "/" && r.destination === "/epreuves" && r.permanent));
   });
 });

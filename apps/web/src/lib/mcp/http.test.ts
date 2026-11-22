@@ -5,6 +5,7 @@ import { MAX_CORPS, methodeNonPermise, optionsMcp, traiterPost } from "./http.ts
 import { Limiteur } from "./limite.ts";
 import { MAX_CARACTERES } from "./texte.ts";
 import type { SourceCatalogue } from "./serveur.ts";
+import type { FicheInstantane } from "../recherche.ts";
 import type { EpreuveDetail, EpreuveList } from "../types.ts";
 
 const BASE: EpreuveList = {
@@ -24,6 +25,10 @@ const BASE: EpreuveList = {
   copies_commentees: [],
   nb_copies: 2,
   has_corrige: true,
+  has_corrige_brut_tex: false,
+  has_corrige_guide_pdf: false,
+  has_corrige_guide_tex: false,
+  has_sujet_tex: false,
   has_corrige_brut: true,
   has_corrige_guide: true,
   has_corrige_brut_pdf: true,
@@ -31,8 +36,38 @@ const BASE: EpreuveList = {
   rapport_url: null,
 };
 
+const FICHE: FicheInstantane = {
+  slug: BASE.slug,
+  concours: "X",
+  filiere: "MP",
+  filiere_libelle: "MP",
+  matiere: "maths-a",
+  matiere_libelle: "Maths A",
+  annee: 2024,
+  sujet: true,
+  rapport: false,
+  corrige_brut: true,
+  corrige_guide: true,
+  copie_ia: true,
+};
+
+/** 60 fiches de physique : la page 2 de 50 doit donner les fiches 51 à 60. */
+const AUTRES: FicheInstantane[] = Array.from({ length: 60 }, (_, i) => ({
+  ...FICHE,
+  slug: `ccinp_mp_physique-${i}_2020`,
+  concours: "CCINP",
+  matiere: `physique-${i}`,
+  matiere_libelle: `Physique ${i}`,
+  annee: 2020,
+}));
+
 const DETAIL: EpreuveDetail = {
   ...BASE,
+  filiere_libelle: "MP",
+  matiere_libelle: "Maths A",
+  historique_corrige: null,
+  cle_sujet_pdf: "annales/x/mp/maths-a/2024/sujet.pdf",
+  cle_rapport_pdf: "annales/x/mp/maths-a/2024/rapport.pdf",
   copies: [
     { id: 1, type: "corrigé", nature: "corrige_brut", avec_rapport_jury: true, provider: "opus", model: "m", published: true, cout_usd: null, a_texte: true },
     { id: 2, type: "corrigé", nature: "corrige_guide", avec_rapport_jury: true, provider: "opus", model: "m", published: true, cout_usd: null, a_texte: true },
@@ -41,11 +76,9 @@ const DETAIL: EpreuveDetail = {
 
 const GROS = "## Partie\n### Question 1\nreponse un\n" + "lorem ipsum\n".repeat(10_000) + "### Question 2\nreponse deux\n";
 
-let appelsListe: URLSearchParams[] = [];
 const source: SourceCatalogue = {
-  async lister(p) {
-    appelsListe.push(p);
-    return { count: 1, next: null, previous: null, results: [BASE] };
+  async fiches() {
+    return [FICHE, ...AUTRES];
   },
   async detail(slug) {
     if (slug !== BASE.slug) throw Object.assign(new Error("404"), { status: 404 });
@@ -98,16 +131,37 @@ describe("serveur MCP sans état", () => {
     assert.ok(liste.result.tools.every((t: { annotations: { readOnlyHint?: boolean } }) => t.annotations.readOnlyHint === true));
   });
 
-  it("rechercher_epreuves transmet les filtres à l'API", async () => {
-    appelsListe = [];
+  it("rechercher_epreuves filtre l'instantané (banque, filière, année, texte)", async () => {
     const r = await outil("rechercher_epreuves", { texte: "maths", banque: "X-ENS", filiere: "MP", annee: 2024 });
     const corps = JSON.parse(r.content[0]!.text);
+    assert.equal(corps.total, 1);
     assert.equal(corps.epreuves[0].id, BASE.slug);
-    const p = appelsListe[0]!;
-    assert.equal(p.get("q"), "maths");
-    assert.equal(p.get("concours"), "X-ENS");
-    assert.equal(p.get("filiere"), "MP");
-    assert.equal(p.get("annee"), "2024");
+    assert.equal(corps.epreuves[0].banque, "X-ENS");
+    assert.equal(corps.epreuves[0].matiere, "Maths A");
+  });
+
+  it("rechercher_epreuves : la page 2 atteint les fiches 51 à 60", async () => {
+    const p1 = JSON.parse((await outil("rechercher_epreuves", { texte: "ccinp physique", limite: 50 })).content[0]!.text);
+    const p2 = JSON.parse((await outil("rechercher_epreuves", { texte: "ccinp physique", limite: 50, page: 2 })).content[0]!.text);
+    assert.equal(p1.total, 60);
+    assert.equal(p1.epreuves.length, 50);
+    assert.equal(p1.page_suivante, true);
+    assert.equal(p2.epreuves.length, 10);
+    assert.equal(p2.page_suivante, false);
+    const vus = new Set([...p1.epreuves, ...p2.epreuves].map((e: { id: string }) => e.id));
+    assert.equal(vus.size, 60);
+  });
+
+  it("catalogue muet : message sobre", async () => {
+    const muet: SourceCatalogue = { ...source, fiches: async () => null };
+    const r = await traiterPost(
+      requete({ jsonrpc: "2.0", id: 4, method: "tools/call", params: { name: "search", arguments: { query: "maths" } } }),
+      muet,
+      new Limiteur(),
+    );
+    const corps = (await r.json()) as { result: { isError?: boolean; content: { text: string }[] } };
+    assert.equal(corps.result.isError, true);
+    assert.match(corps.result.content[0]!.text, /indisponible/);
   });
 
   it("lire_epreuve liste les documents sans inventer de Markdown", async () => {
@@ -141,7 +195,7 @@ describe("serveur MCP sans état", () => {
   });
 
   it("search et fetch suivent le format des connecteurs ChatGPT", async () => {
-    const s = JSON.parse((await outil("search", { query: "maths" })).content[0]!.text);
+    const s = JSON.parse((await outil("search", { query: "x-ens maths" })).content[0]!.text);
     assert.deepEqual(Object.keys(s.results[0]).sort(), ["id", "title", "url"]);
     const f = JSON.parse((await outil("fetch", { id: s.results[0].id })).content[0]!.text);
     assert.equal(f.id, BASE.slug);

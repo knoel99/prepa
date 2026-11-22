@@ -1,75 +1,47 @@
 import { NextRequest, NextResponse } from "next/server";
 
-import { cleClient } from "@/lib/mcp/limite";
-import { cibleApi } from "@/lib/origineApi";
-import { poserSecretFront } from "@/lib/secretFront";
-import { estVoieVueApi } from "@/lib/vues";
+import { cleClient } from "@/lib/client";
+import { entetesInternes, origineApi } from "@/lib/origine";
 
 /**
  * `skipTrailingSlashRedirect` est global : Next ne retire plus le slash tout seul.
  * Hors `/api`, on refait le 308 historique (trailingSlash false).
- * Sous `/api`, on réécrit vers Django en gardant le chemin reçu, slash compris.
+ * Sous `/api`, seuls les fichiers du store sont relayés (`/api/catalog/documents/…` :
+ * PDF, LaTeX, Markdown des liens « Ouvrir »), et seulement en lecture (GET, HEAD).
+ * Le navigateur ne lit rien d'autre : liste, facettes et compte viennent de
+ * l'instantané, filtré côté serveur Next. Une voie d'écriture de Django ne doit
+ * jamais recevoir le secret front.
+ * On réécrit vers Django en gardant le chemin reçu, slash compris.
  * Un rewrite `next.config` (`/api/:path*`) perd ce slash : `:path*` ne le capture
  * pas, Django répond 301, et le 308 de Next referme la boucle.
- * `/api/auth` reste fermé : les jetons ne sortent pas vers le navigateur.
- * Pour `/api/catalog`, l'en-tête part avec la requête réécrite, pas dans la réponse.
- * L'adresse du visiteur l'accompagne (`X-Bellecopie-Client`) : Django compte la
- * lecture par visiteur, pas pour tout le site derrière l'unique IP du BFF.
+ * Le secret front part avec la requête réécrite, pas dans la réponse.
+ * L'adresse du visiteur l'accompagne (`X-Bellecopie-Client`) : Django limite la
+ * lecture par visiteur, pas pour tout le site derrière l'unique IP du serveur Next.
+ * Le test porte sur le chemin brut : `%2F` ou `%61` ne sortent pas du préfixe.
  */
 const ENTETE_CLIENT = "x-bellecopie-client";
+const PREFIXE_DOCUMENTS = "/api/catalog/documents";
 
-function estAuth(pathname: string): boolean {
-  return pathname === "/api/auth" || pathname.startsWith("/api/auth/");
-}
-
-function estCatalogue(pathname: string): boolean {
-  return pathname === "/api/catalog" || pathname.startsWith("/api/catalog/");
-}
-
-function estApi(pathname: string): boolean {
-  return pathname === "/api" || pathname.startsWith("/api/");
-}
-
-function retirerTransmises(entetes: Headers) {
-  // Sans X-Forwarded-For, Django traite l'appel comme le réseau privé
-  // et remplace l'hôte interne, absent de ALLOWED_HOSTS.
-  entetes.delete("x-forwarded-for");
-  entetes.delete("x-forwarded-host");
-  entetes.delete("x-forwarded-proto");
-  entetes.delete("forwarded");
-}
-
-/** Chemin tel que Django le verra : gunicorn décode `PATH_INFO` (`%2F` → `/`). */
-function cheminDecode(pathname: string): string | null {
-  try {
-    return decodeURIComponent(pathname);
-  } catch {
-    return null;
-  }
+function sous(pathname: string, prefixe: string): boolean {
+  return pathname === prefixe || pathname.startsWith(`${prefixe}/`);
 }
 
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
-  const decode = cheminDecode(pathname);
 
-  // Le compteur de vues passe par `/vues/<slug>` (cookie, robots, débit) :
-  // le navigateur ne poste pas d'identifiant de son choix à Django.
-  const fermee = decode === null ? estApi(pathname) : estAuth(decode) || estVoieVueApi(decode);
-  if (fermee) {
-    return NextResponse.json({ detail: "Cette voie n'est pas publique." }, { status: 404 });
-  }
-
-  if (estApi(pathname)) {
-    const destination = cibleApi(`${pathname}${search}`);
-    const entetes = new Headers(request.headers);
-    const client = cleClient(request.headers);
-    retirerTransmises(entetes);
-    entetes.delete(ENTETE_CLIENT);
-    if (estCatalogue(pathname)) {
-      poserSecretFront(entetes);
-      entetes.set(ENTETE_CLIENT, client);
+  if (sous(pathname, "/api")) {
+    if (!pathname.startsWith(`${PREFIXE_DOCUMENTS}/`)) {
+      return NextResponse.json({ detail: "Cette voie n'est pas publique." }, { status: 404 });
     }
-    return NextResponse.rewrite(destination, { request: { headers: entetes } });
+    if (request.method !== "GET" && request.method !== "HEAD") {
+      return NextResponse.json(
+        { detail: "Le catalogue est en lecture seule." },
+        { status: 405, headers: { Allow: "GET, HEAD" } },
+      );
+    }
+    const entetes = entetesInternes(request.headers);
+    entetes.set(ENTETE_CLIENT, cleClient(request.headers));
+    return NextResponse.rewrite(new URL(`${pathname}${search}`, origineApi()), { request: { headers: entetes } });
   }
 
   if (pathname.length > 1 && pathname.endsWith("/")) {

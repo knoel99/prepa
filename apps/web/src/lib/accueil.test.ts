@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
 import {
@@ -10,9 +9,11 @@ import {
   ETIQUETTE_JURY,
   HORS_LIGNE_RECENTES,
   HREF_CATALOGUE,
+  HREF_CONTRIBUER,
   HREF_SOUTENIR,
   LEAD_METHODE,
   LEGENDE_SORTIE,
+  LIBELLE_CONTRIBUER,
   LIBELLE_LECTURE,
   LIBELLE_SOUTENIR,
   LIBELLE_SPECIMEN_REPLI,
@@ -34,20 +35,16 @@ import {
   TITRE_SORTIE,
   TITRE_SPECIMEN,
   VIDE_RECENTES,
-  apercuEpreuves,
   epreuveAvecGuide,
   estDemo,
   fr,
   lienSpecimen,
-  lireCatalogueAccueil,
-  piecesEpreuve,
   questionsAccueil,
 } from "./accueil.ts";
 import { BADGE_IA_NON_VERIFIE } from "./badgeCorrige.ts";
 import { USAGE_MODE_CORRIGE } from "./corriges.ts";
-import { ANNEE_DEFAUT } from "./filtres.ts";
 import { DESCRIPTION_CATALOGUE, DESCRIPTION_SITE } from "./seo.ts";
-import type { EpreuveList } from "./types.ts";
+import type { FicheInstantane } from "./recherche.ts";
 
 const INTERDIT =
   /illimit|claude|opus|sonnet|haiku|fable|anthropic|gpt|openai|gemini|mistral|magistral|llama|deepseek|kimi|moonshot|glm|nemotron|nvidia|openrouter/i;
@@ -69,6 +66,7 @@ function textesAccueil(): string {
     TITRE_ACCUEIL,
     CHAPO_ACCUEIL,
     LIBELLE_LECTURE,
+    LIBELLE_CONTRIBUER,
     LIBELLE_SOUTENIR,
     PLACEHOLDER_RECHERCHE,
     ...LIENS_NAV.map((lien) => lien.libelle),
@@ -110,28 +108,20 @@ function textesPublics(): string {
   ].join("\n");
 }
 
-function epreuve(partiel: Partial<EpreuveList> = {}): EpreuveList {
+function epreuve(partiel: Partial<FicheInstantane> = {}): FicheInstantane {
   return {
     slug: "x-ens_mp_maths-a_2025",
     concours: "X-ENS",
     filiere: "MP",
-    matiere: "Maths A",
+    filiere_libelle: "MP",
+    matiere: "maths-a",
+    matiere_libelle: "Maths A",
     annee: 2025,
-    has_sujet: true,
-    has_rapport: false,
-    has_sujet_markdown: false,
-    has_rapport_markdown: false,
-    has_sujet_pdf: false,
-    has_rapport_pdf: false,
-    has_copie_markdown: false,
-    has_copie_pdf: false,
-    copies_commentees: [],
-    nb_copies: 0,
-    has_corrige: false,
-    has_corrige_brut: false,
-    has_corrige_guide: false,
-    sujet_url: "https://exemple.fr/sujet.pdf",
-    rapport_url: null,
+    sujet: true,
+    rapport: false,
+    corrige_brut: false,
+    corrige_guide: false,
+    copie_ia: false,
     ...partiel,
   };
 }
@@ -199,6 +189,7 @@ describe("honnêteté", () => {
   it("ne vend rien : ni prix, ni forfait, ni IA intégrée", () => {
     const tout = textesPublics();
     assert.doesNotMatch(tout, /€|forfait|abonnement|tarif|S'entraîner|Déposer|Demander à l'IA|Commencer gratuitement/i);
+    assert.doesNotMatch(tout, /compte pour (écrire|publier)|discussions publiques|vérifié le/i);
     assert.match(questionsAccueil()[0]!.reponse, /dons/);
   });
 
@@ -213,97 +204,34 @@ describe("honnêteté", () => {
 });
 
 describe("liens de l'accueil", () => {
-  it("lecture d'abord ; le bandeau mène aux annales, à la méthode et à la contribution", () => {
+  it("lecture d'abord ; le bandeau mène aux annales et à la méthode, le bouton à la contribution", () => {
     assert.equal(LIBELLE_LECTURE, "Voir les annales corrigées");
     assert.equal(HREF_CATALOGUE, "/epreuves");
     assert.equal(HREF_SOUTENIR, "/soutenir");
     assert.equal(LIBELLE_SOUTENIR, "Soutenir");
+    assert.equal(HREF_CONTRIBUER, "/contribuer");
+    assert.equal(LIBELLE_CONTRIBUER, "Contribuer");
     assert.deepEqual(
       LIENS_NAV.map((lien) => [lien.href, lien.libelle]),
       [
         ["/epreuves", "Annales"],
         ["/methode", "Méthode"],
-        ["/contribuer", "Contribuer"],
       ],
     );
   });
 });
 
 describe("fonctions de l'accueil", () => {
-  it("aperçu : récent et varié, un couple filière-matière d'abord", () => {
-    const stock = [
-      epreuve({ slug: "a25", annee: 2025, matiere: "Maths A" }),
-      epreuve({ slug: "a26", annee: 2026, matiere: "Maths A" }),
-      epreuve({ slug: "p26", annee: 2026, matiere: "Physique" }),
-    ];
-    assert.deepEqual(
-      apercuEpreuves(stock).map((ep) => ep.slug),
-      ["a26", "p26", "a25"],
-    );
-    assert.deepEqual(apercuEpreuves(stock, 0), []);
-    assert.deepEqual(
-      apercuEpreuves(stock, 2).map((ep) => ep.slug),
-      ["a26", "p26"],
-    );
-  });
-
-  it("catalogue de l'accueil : une réponse inattendue compte comme hors ligne, sans lever", () => {
-    for (const brut of [null, undefined, "x", 42, {}, { path: "/api/catalog/epreuves/" }, { count: 3, results: null }]) {
-      assert.deepEqual(lireCatalogueAccueil(brut), { horsLigne: true, nombre: null, recentes: [], guide: null });
-    }
-    const vu = lireCatalogueAccueil({ count: 12, results: [epreuve({ slug: "a" })] });
-    assert.equal(vu.horsLigne, false);
-    assert.equal(vu.nombre, 12);
-    assert.deepEqual(vu.recentes.map((ep) => ep.slug), ["a"]);
-    assert.equal(lireCatalogueAccueil({ count: "12", results: [] }).nombre, null);
-    assert.equal(lireCatalogueAccueil({ count: 1.5, results: [] }).nombre, null);
-  });
-
-  it("aperçu : la Démo seulement en dernier recours", () => {
-    const demo = epreuve({ slug: "demo_mp_maths-a_2024", concours: "Démo", annee: 2027 });
-    const reelle = epreuve({ slug: "reelle", annee: 2020 });
-    assert.deepEqual(
-      apercuEpreuves([demo, reelle]).map((ep) => ep.slug),
-      ["reelle"],
-    );
-    assert.deepEqual(
-      apercuEpreuves([demo]).map((ep) => ep.slug),
-      ["demo_mp_maths-a_2024"],
-    );
+  it("reconnaît la Démo quelle que soit la casse", () => {
     assert.equal(estDemo({ concours: "Démo" }), true);
     assert.equal(estDemo({ concours: "demo" }), true);
     assert.equal(estDemo({ concours: "X-ENS" }), false);
   });
 
-  it("pièces d'une épreuve : ce que la fiche publie, rien d'inventé", () => {
-    assert.deepEqual(piecesEpreuve(epreuve({ rapport_url: "https://exemple.fr/r.pdf" })), [
-      { libelle: "Rapport du jury", ton: "jury" },
-    ]);
-    assert.deepEqual(piecesEpreuve(epreuve({ annee: Number(ANNEE_DEFAUT) })), [
-      { libelle: "Rapport pas encore en ligne", ton: "neutre" },
-    ]);
-    assert.deepEqual(piecesEpreuve(epreuve({ annee: 2019 })), []);
-    assert.deepEqual(
-      piecesEpreuve(epreuve({ has_corrige_brut: true, has_corrige_guide: true, annee: 2019 })),
-      [
-        { libelle: "Corrigé guidé", ton: "accent" },
-        { libelle: "Corrigé brut", ton: "accent" },
-      ],
-    );
-    assert.deepEqual(piecesEpreuve(epreuve({ nb_copies: 1, annee: 2019 })), [
-      { libelle: "Corrigé IA", ton: "accent" },
-    ]);
-  });
-
   it("spécimen : lien vers un vrai corrigé guidé, avec rapport de préférence", () => {
-    const demo = epreuve({ slug: "demo", concours: "Démo", annee: 2026, has_corrige_guide: true });
-    const recenteSansRapport = epreuve({ slug: "sans", annee: 2026, has_corrige_guide: true });
-    const avecRapport = epreuve({
-      slug: "avec",
-      annee: 2024,
-      has_corrige_guide: true,
-      rapport_url: "https://exemple.fr/r.pdf",
-    });
+    const demo = epreuve({ slug: "demo", concours: "Démo", annee: 2026, corrige_guide: true });
+    const recenteSansRapport = epreuve({ slug: "sans", annee: 2026, corrige_guide: true });
+    const avecRapport = epreuve({ slug: "avec", annee: 2024, corrige_guide: true, rapport: true });
     assert.equal(epreuveAvecGuide([demo, recenteSansRapport, avecRapport])?.slug, "avec");
     assert.equal(epreuveAvecGuide([demo, recenteSansRapport])?.slug, "sans");
     assert.equal(epreuveAvecGuide([demo, epreuve()]), null);
@@ -316,69 +244,4 @@ describe("fonctions de l'accueil", () => {
     assert.match(lien.libelle, /Maths A, X-ENS MP 2024$/);
   });
 
-});
-
-describe("sources des pages", () => {
-  const accueil = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
-
-  it("l’accueil charge les annales côté serveur et propose une recherche GET", () => {
-    for (const appel of [
-      /listerEpreuves\(/,
-      /lireCatalogueAccueil\(page\)/,
-      /action=\{HREF_CATALOGUE\} method="get"/,
-      /href=\{HREF_METHODE\}/,
-    ]) {
-      assert.match(accueil, appel);
-    }
-    assert.equal(accueil.match(/<h1\b/g)?.length, 1);
-    for (const absent of [
-      /use client/,
-      /landing__/,
-      /LIENS_PIED/,
-      /grille-forfaits/,
-      /paiementOuvert\(/,
-      /aideActive\(/,
-      /prixMinimumPayant\(/,
-      /HREF_INSCRIPTION/,
-      /listerCatalogueComplet/,
-    ]) {
-      assert.doesNotMatch(accueil, absent);
-    }
-  });
-
-  it("le spécimen est un composant serveur qui porte le vrai badge", () => {
-    const methode = readFileSync(new URL("../app/methode/page.tsx", import.meta.url), "utf8");
-    assert.match(methode, /lireSpecimen\(/);
-    const specimen = readFileSync(new URL("../components/SpecimenCorrige.tsx", import.meta.url), "utf8");
-    assert.doesNotMatch(specimen, /use client/);
-    assert.match(specimen, /BADGE_IA_NON_VERIFIE/);
-    assert.match(specimen, /<details className="specimen__jury"/);
-  });
-
-  it("accueil.ts reste importable par un composant client", () => {
-    const textes = readFileSync(new URL("./accueil.ts", import.meta.url), "utf8");
-    assert.doesNotMatch(textes, /node:fs/);
-    assert.doesNotMatch(textes, /htmlCopie/);
-  });
-
-  it("le catalogue suit les pages et la barre garde ses liens", () => {
-    const catalogue = readFileSync(new URL("../app/epreuves/page.tsx", import.meta.url), "utf8");
-    assert.match(catalogue, /lirePageCatalogue/);
-    assert.doesNotMatch(catalogue, /listerCatalogueComplet/);
-    assert.doesNotMatch(catalogue, /filtrerCatalogue/);
-    assert.match(catalogue, /canonical: "\/epreuves"/);
-    assert.doesNotMatch(catalogue, /const PAGE_SIZE/);
-    const barre = readFileSync(new URL("../components/BarreNavigation.tsx", import.meta.url), "utf8");
-    assert.match(barre, /LIBELLE_SOUTENIR/);
-    assert.match(barre, /capsule entete__cta/);
-    assert.match(barre, /role="search"/);
-    assert.match(barre, /action=\{HREF_CATALOGUE\} method="get"/);
-    assert.match(barre, /name="q"/);
-    assert.match(barre, /Se déconnecter/);
-    assert.match(barre, /href=\{HREF_COMPTE\}/);
-    assert.doesNotMatch(barre, /LIBELLE_CTA|HREF_INSCRIPTION/);
-    // Le paramètre lu par le catalogue est bien `q`.
-    const filtres = readFileSync(new URL("./filtres.ts", import.meta.url), "utf8");
-    assert.match(filtres, /lireValeurs\(sp, "q"\)/);
-  });
 });

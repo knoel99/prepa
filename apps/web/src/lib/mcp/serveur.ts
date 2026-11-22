@@ -12,16 +12,18 @@ import { z } from "zod";
 import { libelleBanque } from "../banques.ts";
 import { aDesCorrigesPublies, corrigesPublies, exportsCorrige, modeCorrige } from "../corriges.ts";
 import type { ModeCorrige } from "../corriges.ts";
-import { libelleFiliere } from "../filieres.ts";
-import { libelleMatiere } from "../libelleMatiere.ts";
+import { toutSupprimer, type EtatFiltres } from "../filtres.ts";
 import { MARQUE, SITE_URL } from "../marque.ts";
+import { SLUG_MAX, slugValide } from "../slug.ts";
 import { ongletDisponible, type AdresseTexte } from "../onglets.ts";
+import { filtrer, paginer, trier, type FicheInstantane } from "../recherche.ts";
 import { titreEpreuve } from "../seo.ts";
-import type { EpreuveDetail, EpreuveList, Paginated } from "../types.ts";
+import type { EpreuveDetail } from "../types.ts";
 import { borner, extraireQuestion, MAX_CARACTERES, sommaire } from "./texte.ts";
 
 export type SourceCatalogue = {
-  lister(params: URLSearchParams): Promise<Paginated<EpreuveList>>;
+  /** Instantané du catalogue (`lib/instantane.ts`) ; `null` si l'API ne répond pas. */
+  fiches(): Promise<FicheInstantane[] | null>;
   detail(slug: string): Promise<EpreuveDetail>;
   texte(slug: string, adresse: AdresseTexte): Promise<string | null>;
 };
@@ -71,19 +73,24 @@ export function slugDepuisId(id: string): string | null {
       return null;
     }
   }
-  return MOTIF_SLUG.test(candidat) ? candidat : null;
+  return slugValide(candidat) ? candidat : null;
 }
 
-function resume(ep: EpreuveList) {
+type Resumable = Pick<FicheInstantane, "slug" | "concours" | "filiere_libelle" | "matiere_libelle" | "annee"> & {
+  corrige_brut: boolean;
+  corrige_guide: boolean;
+};
+
+function resume(ep: Resumable) {
   return {
     id: ep.slug,
-    titre: titreEpreuve({ ...ep, matiere: libelleMatiere(ep.matiere) }),
+    titre: titreEpreuve(ep),
     banque: libelleBanque(ep.concours),
-    filiere: libelleFiliere(ep.filiere),
-    matiere: libelleMatiere(ep.matiere),
+    filiere: ep.filiere_libelle,
+    matiere: ep.matiere_libelle,
     annee: ep.annee,
-    corrige_brut: Boolean(ep.has_corrige_brut),
-    corrige_guide: Boolean(ep.has_corrige_guide),
+    corrige_brut: ep.corrige_brut,
+    corrige_guide: ep.corrige_guide,
     url: urlFiche(ep.slug),
   };
 }
@@ -94,29 +101,17 @@ function modesDisponibles(ep: EpreuveDetail): Record<ModeCorrige, boolean> {
 }
 
 function fiche(ep: EpreuveDetail) {
-  const dispo = ongletDisponible(ep.sujet_url, ep.rapport_url, ep.copies, {
-    sujetMarkdown: ep.has_sujet_markdown,
-    rapportMarkdown: ep.has_rapport_markdown,
-    sujetPdf: ep.has_sujet_pdf,
-    rapportPdf: ep.has_rapport_pdf,
-    copieMarkdown: ep.has_copie_markdown,
-    copiePdf: ep.has_copie_pdf,
-  }, ep.copies_commentees);
+  const dispo = ongletDisponible(ep);
   const modes = modesDisponibles(ep);
   const exports = (mode: ModeCorrige) => {
-    const liens = exportsCorrige(ep.slug, mode, {
-      corrigeBrutPdf: ep.has_corrige_brut_pdf,
-      corrigeBrutTex: ep.has_corrige_brut_tex,
-      corrigeGuidePdf: ep.has_corrige_guide_pdf,
-      corrigeGuideTex: ep.has_corrige_guide_tex,
-    });
+    const liens = exportsCorrige(ep.slug, mode, ep);
     return {
       pdf: liens.pdf ? `${SITE_URL}${liens.pdf.href}` : null,
       latex: liens.latex ? `${SITE_URL}${liens.latex.href}` : null,
     };
   };
   return {
-    ...resume(ep),
+    ...resume({ ...ep, corrige_brut: ep.has_corrige_brut, corrige_guide: ep.has_corrige_guide }),
     documents: {
       sujet: {
         disponible: dispo.sujet,
@@ -227,7 +222,7 @@ async function lireDocument(
   }
   const b = borner(md);
   const suite = b.tronque ? `\n\n[Tronqué à ${b.texte.length} caractères sur ${b.totalCaracteres}.]` : "";
-  return texte(`# ${nom} — ${titreEpreuve({ ...ep, matiere: libelleMatiere(ep.matiere) })}\n\nLien officiel : ${officiel ?? "indisponible"}\n\n${b.texte}${suite}`);
+  return texte(`# ${nom} — ${titreEpreuve(ep)}\n\nLien officiel : ${officiel ?? "indisponible"}\n\n${b.texte}${suite}`);
 }
 
 /** Enveloppe commune : toute erreur amont devient un message sobre, sans détail interne. */
@@ -248,32 +243,37 @@ const LECTURE_SEULE = {
   openWorldHint: false,
 } as const;
 
-/** Forme d'un slug de catalogue : jamais de « / » ni d'espace (il entre tel quel dans l'URL de l'API). */
-export const MOTIF_SLUG = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,200}$/;
-
 const slugSchema = z
   .string()
   .min(1)
-  .max(200)
-  .regex(MOTIF_SLUG, "Slug invalide.")
+  .max(SLUG_MAX)
+  .refine(slugValide, "Slug invalide.")
   .describe("Slug de l'épreuve (champ « id » des résultats de recherche).");
 
-function parametresRecherche(a: {
+type Recherche = {
   texte?: string;
   banque?: string;
   filiere?: string;
   annee?: number;
   avec_corrige?: boolean;
-  page?: number;
-}): URLSearchParams {
-  const p = new URLSearchParams();
-  if (a.texte?.trim()) p.set("q", a.texte.trim());
-  if (a.banque?.trim()) p.set("concours", a.banque.trim());
-  if (a.filiere?.trim()) p.set("filiere", a.filiere.trim());
-  if (a.annee) p.set("annee", String(a.annee));
-  if (a.avec_corrige) p.set("corrige", "1");
-  if (a.page && a.page > 1) p.set("page", String(a.page));
-  return p;
+};
+
+function etatRecherche(a: Recherche): EtatFiltres {
+  return {
+    ...toutSupprimer(),
+    q: a.texte?.trim() ?? "",
+    concours: a.banque?.trim() ? [a.banque.trim()] : [],
+    filiere: a.filiere?.trim() ? [a.filiere.trim()] : [],
+    annees: a.annee ? [String(a.annee)] : [],
+    corrige: Boolean(a.avec_corrige),
+  };
+}
+
+/** Résultats triés (plus récentes d'abord). Catalogue muet : lève, `proteger` répond sobrement. */
+async function chercher(source: SourceCatalogue, a: Recherche): Promise<FicheInstantane[]> {
+  const fiches = await source.fiches();
+  if (!fiches) throw new Error("catalogue indisponible");
+  return trier(filtrer(fiches, etatRecherche(a)));
 }
 
 export function creerServeur(source: SourceCatalogue): McpServer {
@@ -307,13 +307,15 @@ export function creerServeur(source: SourceCatalogue): McpServer {
     },
     (a) =>
       proteger(async () => {
-        const reponse = await source.lister(parametresRecherche(a));
-        const limite = a.limite ?? LIMITE_DEFAUT;
+        // La page se découpe à la taille demandée : aucune fiche n'est hors d'atteinte.
+        const resultats = await chercher(source, a);
+        const page = paginer(resultats, a.page ?? 1, a.limite ?? LIMITE_DEFAUT);
         return json({
-          total: reponse.count,
-          page: a.page ?? 1,
-          page_suivante: Boolean(reponse.next),
-          epreuves: reponse.results.slice(0, limite).map(resume),
+          total: page.total,
+          page: page.page,
+          pages: page.pages,
+          page_suivante: page.page < page.pages,
+          epreuves: page.elements.map(resume),
         });
       }),
   );
@@ -350,7 +352,7 @@ export function creerServeur(source: SourceCatalogue): McpServer {
       proteger(async () => {
         const c = await corrigeDe(source, slug, mode);
         if (estResultat(c)) return c;
-        const titre = titreEpreuve({ ...c.ep, matiere: libelleMatiere(c.ep.matiere) });
+        const titre = titreEpreuve(c.ep);
         return documentBorne(
           `# Corrigé ${LIBELLE_MODE[c.mode!]} — ${titre}\n\nSource : ${urlFiche(slug)} (corrigé rédigé par IA, à relire)`,
           c.markdown,
@@ -395,8 +397,8 @@ export function creerServeur(source: SourceCatalogue): McpServer {
     },
     ({ query }) =>
       proteger(async () => {
-        const reponse = await source.lister(parametresRecherche({ texte: query }));
-        const results = reponse.results.slice(0, LIMITE_DEFAUT).map((ep) => {
+        const resultats = await chercher(source, { texte: query });
+        const results = resultats.slice(0, LIMITE_DEFAUT).map((ep) => {
           const r = resume(ep);
           return { id: r.id, title: r.titre, url: r.url };
         });

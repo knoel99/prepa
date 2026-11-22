@@ -1,38 +1,27 @@
-import type { NextRequest } from "next/server";
-
-import { CACHE_FIGURE, CSP_FIGURE, cheminApiFigure, figureValide } from "@/lib/figures";
+import { CACHE_FIGURE, cheminApiFigure, figureValide } from "@/lib/figures";
 import { entetesInternes, origineApi } from "@/lib/origine";
 import { fetchAvecReprise } from "@/lib/reprise";
 
 /**
  * GET /figures/corriges/<slug>/<nom>.svg — figure d'un corrigé, même origine.
  *
- * Relaie vers Django avec l'en-tête secret du front (comme `app/api/[...path]`).
- * Les en-têtes de sécurité sont reposés ici, pas recopiés de l'amont :
- * un SVG ouvert dans un onglet ne doit rien exécuter.
+ * Relaie vers Django avec l'en-tête secret du front (comme le proxy de `/api/catalog`).
+ * CSP sans script et `nosniff` viennent de `next.config.ts` (règle `/figures/corriges`) :
+ * un SVG ouvert dans un onglet ne doit rien exécuter. Next sert HEAD à partir de GET.
  */
 
 const MAX_OCTETS = 2 * 1024 * 1024;
 
-function introuvable(): Response {
-  return new Response("figure introuvable", {
-    status: 404,
-    headers: {
-      "Content-Type": "text/plain; charset=utf-8",
-      "Cache-Control": "no-store",
-      "X-Content-Type-Options": "nosniff",
-    },
-  });
-}
+const sansCache = (message: string, status: number) =>
+  new Response(message, { status, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
 
-async function servir(
-  _request: NextRequest,
+export async function GET(
+  _request: Request,
   context: { params: Promise<{ slug: string; fichier: string }> },
-  avecCorps: boolean,
 ): Promise<Response> {
   const { slug, fichier } = await context.params;
   const nom = figureValide(slug, fichier);
-  if (!nom) return introuvable();
+  if (!nom) return sansCache("figure introuvable", 404);
 
   let amont: Response;
   try {
@@ -42,33 +31,15 @@ async function servir(
       { tentatives: 3 },
     );
   } catch {
-    return new Response("service momentanément indisponible", { status: 503, headers: { "Cache-Control": "no-store" } });
+    return sansCache("service momentanément indisponible", 503);
   }
-  if (amont.status === 404) return introuvable();
+  if (amont.status === 404) return sansCache("figure introuvable", 404);
   if (!amont.ok || !(amont.headers.get("content-type") ?? "").startsWith("image/svg+xml")) {
-    return new Response("figure indisponible", { status: 502, headers: { "Cache-Control": "no-store" } });
+    return sansCache("figure indisponible", 502);
   }
   const corps = await amont.arrayBuffer();
-  if (corps.byteLength > MAX_OCTETS) {
-    return new Response("figure trop lourde", { status: 502, headers: { "Cache-Control": "no-store" } });
-  }
-  return new Response(avecCorps ? corps : null, {
-    status: 200,
-    headers: {
-      "Content-Type": "image/svg+xml",
-      "Content-Length": String(corps.byteLength),
-      "X-Content-Type-Options": "nosniff",
-      "Content-Security-Policy": CSP_FIGURE,
-      "Cache-Control": CACHE_FIGURE,
-      "X-Robots-Tag": "noindex",
-    },
+  if (corps.byteLength > MAX_OCTETS) return sansCache("figure trop lourde", 502);
+  return new Response(corps, {
+    headers: { "Content-Type": "image/svg+xml", "Cache-Control": CACHE_FIGURE, "X-Robots-Tag": "noindex" },
   });
-}
-
-export function GET(request: NextRequest, context: { params: Promise<{ slug: string; fichier: string }> }) {
-  return servir(request, context, true);
-}
-
-export function HEAD(request: NextRequest, context: { params: Promise<{ slug: string; fichier: string }> }) {
-  return servir(request, context, false);
 }

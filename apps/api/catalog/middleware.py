@@ -2,8 +2,8 @@
 
 Le navigateur ne parle pas à Django : le front pose `X-Bellecopie-Front` avec
 `BELLECOPIE_FRONT_SECRET`. L'en-tête manquant, différent, ou une variable vide
-refusent la requête. Pas de repli sur AllowAny : les vues document et les
-redirections sujet/rapport ne sont pas toutes des vues DRF.
+refusent la requête. Pas de repli sur AllowAny : les vues document et texte
+ne sont pas des vues DRF.
 """
 
 from __future__ import annotations
@@ -12,6 +12,7 @@ import hmac
 
 from django.conf import settings
 from django.http import JsonResponse
+from django.utils.cache import patch_vary_headers
 
 ENTETE_FRONT = "X-Bellecopie-Front"
 _META_ENTETE = "HTTP_X_BELLECOPIE_FRONT"
@@ -40,19 +41,11 @@ def entete_accepte(request) -> bool:
 
 
 def _varier(reponse):
-    """Lie le corps au secret pour un cache partagé.
+    """Lie le corps au secret pour un cache partagé (``Cache-Control: public``).
 
-    `Cache-Control: public` autorise ce cache. Sans Vary sur l'en-tête, il
-    peut rejouer un 200 à un appelant qui ne le présente pas. Le nom de
-    l'en-tête est public ; la valeur n'est pas recopiée dans la réponse.
+    Le nom de l'en-tête est public ; la valeur n'est pas recopiée dans la réponse.
     """
-    existant = reponse.get("Vary")
-    if not existant:
-        reponse["Vary"] = ENTETE_FRONT
-        return reponse
-    noms = [morceau.strip().lower() for morceau in existant.split(",")]
-    if ENTETE_FRONT.lower() not in noms:
-        reponse["Vary"] = f"{existant}, {ENTETE_FRONT}"
+    patch_vary_headers(reponse, [ENTETE_FRONT])
     return reponse
 
 

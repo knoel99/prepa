@@ -48,7 +48,8 @@ class BilanRegistre:
     existantes: int = 0
 
 
-def _entrees() -> list[tuple[str, str, str, int]]:
+def entrees_registre() -> list[tuple[str, str, str, int]]:
+    """``(concours, filière, matière, année)`` de chaque épreuve du registre, dans l'ordre."""
     from bellecopie.corpus.banques import BANQUES_EXTERNES, EPREUVES_X_2026
 
     entrees = [(e.concours, e.filiere, e.matiere, int(e.annee)) for e in BANQUES_EXTERNES]
@@ -62,7 +63,7 @@ def fiches_du_registre() -> list[FicheRegistre]:
     Une identité source d'alias (ancienne fiche à ne plus créer) est écartée.
     """
     vues: dict[str, FicheRegistre] = {}
-    for entree in _entrees():
+    for entree in entrees_registre():
         for concours, filiere, matiere, annee, sg in identites_par_filiere(*entree):
             if sg in vues or est_source_alias(*_identite(concours, filiere, matiere, annee)[:3]):
                 continue

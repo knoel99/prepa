@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import tempfile
 import threading
-from io import BytesIO, StringIO
+from io import BytesIO
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
@@ -19,7 +19,6 @@ from catalog.cache_markdown import (
     vider_cache_markdown,
 )
 from catalog.client_front import ClientFront
-from catalog.management.commands.sync_catalog_from_r2 import Command
 from catalog.markdown_fiche import lire_markdown
 from catalog.models import ExamContext
 
@@ -27,19 +26,14 @@ SECRET = "SECRET_CACHE_NE_DOIT_PAS_FUITER"
 CLE = "annales/cache/mp/maths/2090/sujet.md"
 PHRASE = "Corps mis en cache."
 
-CHARGEMENT = "catalog.management.commands.sync_catalog_from_r2.charger_listes"
-DEPLACER = "catalog.management.commands.sync_catalog_from_r2.deplacer_objets"
 SUJET_MD = "annales/x-ens/mp/maths-a/2024/sujet.md"
 COPIE_OPUS = "copies/x-ens/mp/maths-a/2024/opus.md"
 
 
 def _commande(annales, copies, *, dry_run: bool = False) -> None:
-    with (
-        patch(CHARGEMENT, return_value=(set(annales), set(copies))),
-        patch(DEPLACER),
-    ):
-        arguments = ["--dry-run"] if dry_run else []
-        Command(stdout=StringIO(), stderr=StringIO()).handle(*arguments, dry_run=dry_run)
+    from catalog.test_sync_r2 import _commande as commande
+
+    commande(annales, copies, dry_run=dry_run)
 
 
 class CacheMarkdownTests(TestCase):

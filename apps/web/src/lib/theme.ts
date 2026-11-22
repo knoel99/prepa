@@ -1,25 +1,20 @@
 /**
- * Mode sombre : trois choix, mémorisés dans le cookie `theme`.
+ * Mode sombre : trois choix, gardés dans le navigateur (`localStorage`, clé `theme`).
  *
- * - `systeme` (défaut) : pas d'attribut sur `<html>`, la CSS suit
- *   `prefers-color-scheme` ;
- * - `clair` / `sombre` : `data-theme="light"` / `"dark"` posé par le layout
- *   serveur dès le premier rendu. Aucun script inline : pas de flash, et la
- *   CSP n'a rien à autoriser.
+ * - `systeme` (défaut) : pas d'attribut sur `<html>`, la CSS suit `prefers-color-scheme` ;
+ * - `clair` / `sombre` : `data-theme="light"` / `"dark"`, posé avant le premier rendu
+ *   par le script en tête du layout (`SCRIPT_THEME`), puis par le sélecteur.
  *
- * Le cookie n'est pas HttpOnly : le sélecteur l'écrit côté client
- * (`document.cookie`), le serveur le relit à la requête suivante.
+ * Le choix ne part jamais au serveur : les pages restent statiques et le site ne
+ * pose aucun cookie.
  */
 
-export const NOM_COOKIE_THEME = "theme";
+export const CLE_THEME = "theme";
 
 export const CHOIX_THEME = ["systeme", "clair", "sombre"] as const;
 export type ChoixTheme = (typeof CHOIX_THEME)[number];
 
 export const CHOIX_THEME_DEFAUT: ChoixTheme = "systeme";
-
-/** Un an : le choix survit aux visites espacées. */
-export const DUREE_COOKIE_THEME = 60 * 60 * 24 * 365;
 
 export const LIBELLES_THEME: Record<ChoixTheme, string> = {
   systeme: "Système",
@@ -35,7 +30,7 @@ export function estChoixTheme(valeur: unknown): valeur is ChoixTheme {
   return typeof valeur === "string" && (CHOIX_THEME as readonly string[]).includes(valeur);
 }
 
-/** Valeur brute du cookie → choix ; toute valeur inconnue retombe sur `systeme`. */
+/** Valeur mémorisée → choix ; toute valeur inconnue retombe sur `systeme`. */
 export function lireChoixTheme(valeur: string | undefined | null): ChoixTheme {
   const nette = valeur?.trim().toLowerCase();
   return estChoixTheme(nette) ? nette : CHOIX_THEME_DEFAUT;
@@ -67,21 +62,12 @@ export function couleursTheme(choix: ChoixTheme): CouleurTheme[] {
   ];
 }
 
-/** Ligne `document.cookie` qui mémorise le choix (Lax, tout le site, un an). */
-export function cookieTheme(choix: ChoixTheme, https: boolean): string {
-  const secure = https ? "; Secure" : "";
-  return `${NOM_COOKIE_THEME}=${choix}; Path=/; Max-Age=${DUREE_COOKIE_THEME}; SameSite=Lax${secure}`;
-}
-
-/** Relit le choix dans une chaîne `document.cookie` (ou un en-tête `Cookie`). */
-export function choixDepuisCookies(entete: string | undefined | null): ChoixTheme {
-  if (!entete) return CHOIX_THEME_DEFAUT;
-  for (const morceau of entete.split(";")) {
-    const egal = morceau.indexOf("=");
-    if (egal < 0) continue;
-    if (morceau.slice(0, egal).trim() === NOM_COOKIE_THEME) {
-      return lireChoixTheme(decodeURIComponent(morceau.slice(egal + 1)));
-    }
-  }
-  return CHOIX_THEME_DEFAUT;
-}
+/**
+ * Script inline du `<head>` : pose `data-theme` d'après le choix mémorisé, pendant
+ * l'analyse du HTML, avant la première peinture (pas de flash). Stockage refusé
+ * (navigation privée stricte) : on suit le système.
+ */
+export const SCRIPT_THEME =
+  `try{var t=localStorage.getItem(${JSON.stringify(CLE_THEME)});` +
+  `if(t==="clair")document.documentElement.dataset.theme="light";` +
+  `else if(t==="sombre")document.documentElement.dataset.theme="dark"}catch(e){}`;

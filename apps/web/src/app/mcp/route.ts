@@ -1,11 +1,15 @@
+import { detailEpreuve, lireTexte } from "@/lib/api";
+import { lireInstantane } from "@/lib/instantane";
 import { methodeNonPermise, optionsMcp, traiterPost } from "@/lib/mcp/http";
-import { sourceApi } from "@/lib/mcp/sourceApi";
+import type { SourceCatalogue } from "@/lib/mcp/serveur";
 
 // Serveur MCP public en lecture seule (transport HTTP « streamable », sans session).
-export const dynamic = "force-dynamic";
+// Le catalogue est lu par les appels serveur de `lib/api` (secret front posé là) ;
+// la recherche filtre l'instantané en mémoire (`lib/recherche.ts`).
+const source: SourceCatalogue = { fiches: lireInstantane, detail: detailEpreuve, texte: lireTexte };
 
 export async function POST(requete: Request): Promise<Response> {
-  return traiterPost(requete, sourceApi);
+  return traiterPost(requete, source);
 }
 
 export function GET(): Response {

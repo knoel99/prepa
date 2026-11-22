@@ -35,6 +35,10 @@ export API_ORIGIN=http://127.0.0.1:$API_PORT
 export VERIFY_API=http://127.0.0.1:$API_PORT
 export VERIFY_WEB=http://localhost:$WEB_PORT
 ENV
+# Lien de don facultatif (VERIFY_LIEN_DON) : le parcours vérifie alors « Soutenir » et /soutenir.
+if [ -n "${VERIFY_LIEN_DON:-}" ]; then
+  echo "export BELLECOPIE_LIEN_DON=$VERIFY_LIEN_DON" >>"$ETAT/env"
+fi
 # shellcheck disable=SC1091
 . "$ETAT/env"
 

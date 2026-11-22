@@ -5,7 +5,8 @@
  */
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 
-import { cleClient, Limiteur } from "./limite.ts";
+import { cleClient } from "../client.ts";
+import { Limiteur } from "./limite.ts";
 import { creerServeur, type SourceCatalogue } from "./serveur.ts";
 
 /** Taille maximale d'une requête JSON-RPC (octets). Les appels d'outils sont minuscules. */

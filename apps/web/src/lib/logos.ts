@@ -96,7 +96,8 @@ const ENS_RENNES: LogoBanque = {
   nom: "ENS Rennes",
 };
 
-const LOGOS: Readonly<Record<string, LogoBanque>> = {
+/** Registre : banques à logo, ou dont le sigle diffère du repli `sigleDe` (provenance dans `source`). */
+export const LOGOS: Readonly<Record<string, LogoBanque>> = {
   "X-ENS": logo(
     "x-ens.png",
     245,
@@ -169,11 +170,6 @@ const LOGOS: Readonly<Record<string, LogoBanque>> = {
     "https://www.concours-bce.com/themes/custom/bce/img/logo-bce.svg",
     "BCE",
   ),
-  HEC: {
-    ...logo("bce.svg", 227, 86,
-      "https://www.concours-bce.com/themes/custom/bce/img/logo-bce.svg", "HEC"),
-    nom: "BCE — ancien libellé HEC du catalogue",
-  },
   Agrégation: sigle(
     "AGRÉG",
     "Aucun logo propre identifié. Le logotype du ministère de l'Éducation nationale est soumis à autorisation préalable (education.gouv.fr/contactez-nous-469388/category/demande-d-autorisation-de-reproduction-de-visuel-ou-du-logotype).",
@@ -186,22 +182,11 @@ const LOGOS: Readonly<Record<string, LogoBanque>> = {
   DNB: sigle("DNB", "Le ministère demande une autorisation pour la reproduction de son logo."),
   BIA: sigle("BIA", "Affichage du sigle de l’examen sans reproduire le logo du ministère."),
   BIMer: sigle("BIMer", "Sigle de l’épreuve ou de son organisateur."),
-  "CFG": sigle("CFG", "Sigle de l’épreuve ou de son organisateur."),
   "Bac général": sigle("BAC", "Sigle de l’épreuve ou de son organisateur."),
   "Bac technologique": sigle("BAC", "Sigle de l’épreuve ou de son organisateur."),
   "Bac professionnel": sigle("BAC", "Sigle de l’épreuve ou de son organisateur."),
-  "CAP": sigle("CAP", "Sigle de l’épreuve ou de son organisateur."),
-  "BP": sigle("BP", "Sigle de l’épreuve ou de son organisateur."),
-  "BMA": sigle("BMA", "Sigle de l’épreuve ou de son organisateur."),
-  "CS": sigle("CS", "Sigle de l’épreuve ou de son organisateur."),
-  BT: sigle("BT", "Sigle de l’épreuve ou de son organisateur."),
-  "BTS": sigle("BTS", "Sigle de l’épreuve ou de son organisateur."),
-  "BTSA": sigle("BTSA", "Sigle de l’épreuve ou de son organisateur."),
   "BTS maritime": sigle("BTSM", "Sigle de l’épreuve ou de son organisateur."),
   "CAPa": sigle("CAPa", "Sigle de l’épreuve ou de son organisateur."),
-  "TCF": sigle("TCF", "Sigle de l’épreuve ou de son organisateur."),
-  "DELF": sigle("DELF", "Sigle du diplôme de langue."),
-  "DALF": sigle("DALF", "Sigle du diplôme de langue."),
   "ENS Louis-Lumière": sigle("ENSLL", "Sigle de l’épreuve ou de son organisateur."),
   "La Fémis": sigle("FÉMIS", "Sigle de l’épreuve ou de son organisateur."),
   "ENSATT": sigle("ENSAT", "Sigle de l’épreuve ou de son organisateur."),
@@ -217,17 +202,9 @@ const LOGOS: Readonly<Record<string, LogoBanque>> = {
   "CAPET": sigle("CAPET", "Sigle de l’épreuve ou de son organisateur."),
   "CAPLP": sigle("CAPLP", "Sigle de l’épreuve ou de son organisateur."),
   "CAPEPS": sigle("CAPEP", "Sigle de l’épreuve ou de son organisateur."),
-  "CPE": sigle("CPE", "Sigle de l’épreuve ou de son organisateur."),
   "PsyEN": sigle("PSYEN", "Sigle de l’épreuve ou de son organisateur."),
   "Douanes": sigle("DGDDI", "Sigle de l’épreuve ou de son organisateur."),
-  "Greffier": sigle("GREF", "Sigle de l’épreuve ou de son organisateur."),
-  "DSGJ": sigle("DSGJ", "Sigle de l’épreuve ou de son organisateur."),
-  "CPIP": sigle("CPIP", "Sigle de l’épreuve ou de son organisateur."),
   "DGFiP": sigle("DGFIP", "Sigle de l’épreuve ou de son organisateur."),
-  "Gendarmerie": sigle("GEND", "Sigle de l’épreuve ou de son organisateur."),
-  "Rédacteur territorial": sigle("RT", "Sigle de l’épreuve ou de son organisateur."),
-  "INP": sigle("INP", "Sigle de l’épreuve ou de son organisateur."),
-  "CNG": sigle("CNG", "Sigle de l’épreuve ou de son organisateur."),
   INSP: logo(
     "insp.svg",
     423.3,
@@ -290,11 +267,6 @@ export function imagesBanque(concours: string): readonly LogoBanque[] {
   const principal = logoBanque(concours);
   if (!principal?.fichier) return [];
   return [principal, ...(principal.associes ?? [])];
-}
-
-/** Libellés du registre (pour les tests et l'audit). */
-export function banquesDuRegistre(): string[] {
-  return Object.keys(LOGOS);
 }
 
 /** Sigle d'une banque hors registre : initiales du libellé, 4 caractères au plus. */

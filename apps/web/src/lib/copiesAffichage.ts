@@ -1,14 +1,3 @@
-import type { EpreuveList } from "./types";
-
-export type ModeCopies = "aucune" | "direct" | "liste";
-
-/** Un fichier s'ouvre seul, sans sélecteur. Plusieurs : sélecteur + un corrigé ouvert. */
-export function modeAffichageCopies(nombre: number): ModeCopies {
-  if (nombre <= 0) return "aucune";
-  if (nombre === 1) return "direct";
-  return "liste";
-}
-
 /** Date lisible dans le nom du fichier (`2026-10-05`, `20261005`), sinon null. */
 function dateDuNom(nom: string): string | null {
   const m = nom.match(/(?:^|\D)(20\d{2})-?(0[1-9]|1[0-2])-?(0[1-9]|[12]\d|3[01])(?!\d)/);
@@ -71,24 +60,4 @@ export function libelleCorrige(
     return total === 1 ? "Corrigé" : `Corrigé ${index + 1}`;
   }
   return propre;
-}
-
-/** Un seul libellé de catalogue, quelles que soient les variantes. */
-export function etiquetteCopieCommentee(
-  ep: Pick<
-    EpreuveList,
-    | "copies_commentees"
-    | "nb_copies"
-    | "has_corrige"
-    | "has_copie_markdown"
-    | "has_copie_pdf"
-  >,
-): "Corrigé IA" | null {
-  const presente =
-    ep.copies_commentees.length > 0 ||
-    ep.has_corrige ||
-    ep.nb_copies > 0 ||
-    ep.has_copie_markdown ||
-    ep.has_copie_pdf;
-  return presente ? "Corrigé IA" : null;
 }

@@ -1,11 +1,4 @@
-export type SectionRail =
-  | "catalogue"
-  | "methode"
-  | "contribuer"
-  | "soutenir"
-  | "compte"
-  | "connexion"
-  | "inscription";
+export type SectionRail = "catalogue" | "methode" | "contribuer" | "soutenir";
 
 function sous(chemin: string, racine: string): boolean {
   return chemin === racine || chemin.startsWith(`${racine}/`);
@@ -17,9 +10,6 @@ export function sectionRail(chemin: string): SectionRail | null {
   if (sous(chemin, "/methode")) return "methode";
   if (sous(chemin, "/contribuer")) return "contribuer";
   if (sous(chemin, "/soutenir")) return "soutenir";
-  if (sous(chemin, "/compte/connexion")) return "connexion";
-  if (sous(chemin, "/compte/inscription")) return "inscription";
-  if (sous(chemin, "/compte")) return "compte";
   return null;
 }
 

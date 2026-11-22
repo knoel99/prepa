@@ -1,34 +1,22 @@
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
-import {
-  ApiException,
-  detailEpreuve,
-  lirePrompt,
-  lireTexte,
-  lireValidations,
-  lireVoisines,
-  listerFils,
-} from "@/lib/api";
-import { appliquerValidations } from "@/lib/validationCorrige";
+import { ApiException, detailEpreuve, lirePrompt, lireTexte } from "@/lib/api";
 import { hrefAliasEpreuve } from "@/lib/adresseEpreuve";
-import { libelleBanque } from "@/lib/banques";
-import { libelleFiliere } from "@/lib/filieres";
-import { CHEMIN_CATALOGUE, hrefFiltres, toutSupprimer } from "@/lib/filtres";
-import { libelleMatiere } from "@/lib/libelleMatiere";
-import { DOC_DISCUSSIONS, hrefDiscussions, lireAncreQuestion, lireIdFil } from "@/lib/discussions";
-import { lireSessionPublique } from "@/lib/session";
+import { familleBanque, libelleBanque, libelleFamille } from "@/lib/banques";
+import { corrigesPublies } from "@/lib/corriges";
+import { CHEMIN_CATALOGUE, hrefFiltres, toutSupprimer, type EtatFiltres } from "@/lib/filtres";
+import { lireInstantane } from "@/lib/instantane";
+import { documentsFiche, similaires } from "@/lib/recherche";
 import { BoutonPartager } from "@/components/BoutonPartager";
-import { Discussions } from "@/components/Discussions";
+import { ListeEpreuves } from "@/components/CarteEpreuve";
+import { Pastille } from "@/components/Pastille";
 import { PromptPublic } from "@/components/PromptPublic";
 import { DOC_PROMPT, hrefPrompt, modePrompt, type PromptPublic as DonneesPrompt } from "@/lib/promptPublic";
 import { JsonLd } from "@/components/JsonLd";
-import { CompteurVues } from "@/components/CompteurVues";
 import { EpreuveTabs } from "@/components/EpreuveTabs";
-import { VoisinesEpreuve } from "@/components/VoisinesEpreuve";
 import type { VueDocument } from "@/components/DocumentPanneau";
-import { adresseDuDocument, ongletDisponible, type StockDocuments } from "@/lib/onglets";
-import type { EpreuveDetail } from "@/lib/types";
+import { adresseDuDocument, ongletDisponible } from "@/lib/onglets";
 import {
   descriptionEpreuve,
   donneesFilAriane,
@@ -44,46 +32,11 @@ type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
-function stockDe(ep: EpreuveDetail): StockDocuments {
-  return {
-    sujetMarkdown: ep.has_sujet_markdown,
-    rapportMarkdown: ep.has_rapport_markdown,
-    sujetPdf: ep.has_sujet_pdf,
-    rapportPdf: ep.has_rapport_pdf,
-    copieMarkdown: ep.has_copie_markdown,
-    copiePdf: ep.has_copie_pdf,
-    corrigeBrutPdf: Boolean(ep.has_corrige_brut_pdf),
-    corrigeBrutTex: Boolean(ep.has_corrige_brut_tex),
-    corrigeGuidePdf: Boolean(ep.has_corrige_guide_pdf),
-    corrigeGuideTex: Boolean(ep.has_corrige_guide_tex),
-    sujetTex: Boolean(ep.has_sujet_tex),
-  };
-}
-
-function dispoDe(ep: EpreuveDetail) {
-  return ongletDisponible(
-    ep.sujet_url,
-    ep.rapport_url,
-    ep.copies,
-    stockDe(ep),
-    ep.copies_commentees,
-  );
-}
-
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { slug } = await params;
   const sp = await searchParams;
   try {
     const ep = await detailEpreuve(slug);
-    if (premierParam(sp.doc) === DOC_DISCUSSIONS) {
-      // Contenu des membres, vivant et non modéré a priori : pas d'indexation.
-      return metaPage({
-        titre: `Discussions — ${titreEpreuve(ep)}`,
-        description: `Questions et échanges sur ${titreEpreuve(ep)}.`,
-        canonical: hrefDiscussions(ep.slug, lireIdFil(sp.thread), lireAncreQuestion(sp.ancre_question)),
-        noindex: true,
-      });
-    }
     if (premierParam(sp.doc) === DOC_PROMPT) {
       // Variante d'outil de la fiche : lisible, pas proposée à l'indexation.
       return metaPage({
@@ -93,7 +46,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
         noindex: true,
       });
     }
-    const ref = referencementEpreuve(ep.slug, premierParam(sp.doc), dispoDe(ep));
+    const ref = referencementEpreuve(ep.slug, premierParam(sp.doc), ongletDisponible(ep));
     return metaPage({
       titre: titreEpreuve(ep),
       description: descriptionEpreuve(ep),
@@ -110,9 +63,7 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
   const { slug } = await params;
   const sp = await searchParams;
   const doc = premierParam(sp.doc);
-  const vueDemande = sp.vue;
-  const vueBrute = Array.isArray(vueDemande) ? vueDemande[0] : vueDemande;
-  const vue: VueDocument = vueBrute === "source" ? "source" : "lecture";
+  const vue: VueDocument = premierParam(sp.vue) === "source" ? "source" : "lecture";
   let ep;
   try {
     ep = await detailEpreuve(slug);
@@ -124,129 +75,108 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
   const alias = hrefAliasEpreuve(slug, ep.slug, sp);
   if (alias) permanentRedirect(alias);
 
-  const ref = referencementEpreuve(ep.slug, doc, dispoDe(ep));
-  const ongletDiscussions = doc === DOC_DISCUSSIONS;
+  const dispo = ongletDisponible(ep);
+  const ref = referencementEpreuve(ep.slug, doc, dispo);
   // L'onglet Prompt n'existe que pour une fiche qui a un sujet.
-  const ongletPrompt = doc === DOC_PROMPT && dispoDe(ep).sujet;
-  const panneauAPart = ongletDiscussions || ongletPrompt;
-  const demandeCorrige = premierParam(sp.corrige) ?? premierParam(sp.variante);
-  const adresse = panneauAPart ? null : adresseDuDocument(ep, ref.actif, premierParam(sp.mode), demandeCorrige);
-  const corps = adresse ? await lireTexte(ep.slug, adresse) : null;
-  let donneesPrompt: DonneesPrompt | null = null;
-  if (ongletPrompt) {
-    try {
-      donneesPrompt = await lirePrompt(ep.slug);
-    } catch {
-      donneesPrompt = null;
-    }
-  }
-  const session = await lireSessionPublique();
-  let copies = ep.copies;
-  if (!panneauAPart && ep.copies.some((copie) => copie.avec_rapport_jury)) {
-    try {
-      copies = appliquerValidations(ep.copies, await lireValidations(ep.slug));
-    } catch {
-      copies = ep.copies;
-    }
-  }
-  let nbFils: number | null = null;
-  try {
-    nbFils = (await listerFils(ep.slug)).count;
-  } catch {
-    nbFils = null;
-  }
-  let precedente = null;
-  let suivante = null;
-  try {
-    const voisines = await lireVoisines(ep.slug);
-    precedente = voisines.precedente;
-    suivante = voisines.suivante;
-  } catch {
-    precedente = null;
-    suivante = null;
-  }
+  const ongletPrompt = doc === DOC_PROMPT && dispo.sujet;
+  const demandeCorrige = premierParam(sp.corrige);
+  const adresse = ongletPrompt ? null : adresseDuDocument(ep, ref.actif, premierParam(sp.mode), demandeCorrige);
+  const [corps, donneesPrompt, fiches] = await Promise.all([
+    adresse ? lireTexte(ep.slug, adresse) : null,
+    ongletPrompt ? lirePrompt(ep.slug).catch((): DonneesPrompt | null => null) : null,
+    lireInstantane(),
+  ]);
+  const proches = fiches ? similaires(fiches, ep.slug) : [];
 
   // Copie lue en vue Lecture : la fiche réserve une colonne de marge au sommaire (≥ 1280 px).
   const avecMarge =
-    !panneauAPart && (ref.actif === "copie" || ref.actif === "corrige") && vue === "lecture";
+    !ongletPrompt && (ref.actif === "copie" || ref.actif === "corrige") && vue === "lecture";
+  // Fil d'Ariane : Annales › Famille › Concours › Filière, chaque niveau vers le catalogue filtré.
   const banque = libelleBanque(ep.concours);
-  const filiere = libelleFiliere(ep.filiere);
-  const parBanque = { ...toutSupprimer(), concours: [ep.concours] };
+  const famille = familleBanque(ep.concours);
+  const base: EtatFiltres = { ...toutSupprimer(), ...(famille ? { famille } : {}) };
+  const niveaux = [
+    { nom: TITRE_CATALOGUE, chemin: CHEMIN_CATALOGUE },
+    ...(famille ? [{ nom: libelleFamille(famille), chemin: hrefFiltres(base) }] : []),
+    { nom: banque, chemin: hrefFiltres({ ...base, concours: [banque] }) },
+    { nom: ep.filiere_libelle, chemin: hrefFiltres({ ...base, concours: [banque], filiere: [ep.filiere_libelle] }) },
+  ];
+  const publies = corrigesPublies(ep.copies);
+  const pieces = documentsFiche({
+    ...ep,
+    sujet: dispo.sujet,
+    rapport: dispo.rapport,
+    corrige_brut: Boolean(publies.brut),
+    corrige_guide: Boolean(publies.guide),
+    copie_ia: dispo.copie,
+  });
 
   return (
     <div className="cadre">
       <div className={avecMarge ? "fiche fiche--avec-marge" : "fiche"}>
         {avecMarge ? <div id="fiche-marge" className="fiche__marge" /> : null}
         <div className="min-w-0">
-          {!ref.noindex && !panneauAPart && (
-            <JsonLd data={donneesFilAriane(`${ep.matiere} ${ep.annee}`, ref.canonical)} />
+          {!ref.noindex && !ongletPrompt && (
+            <JsonLd data={donneesFilAriane([...niveaux, { nom: `${ep.matiere_libelle} ${ep.annee}`, chemin: ref.canonical }])} />
           )}
           <nav aria-label="Fil d'Ariane">
             <ol className="fil-ariane">
-              <li>
-                <Link href={CHEMIN_CATALOGUE}>{TITRE_CATALOGUE}</Link>
-              </li>
-              <li>
-                <Link href={hrefFiltres(parBanque)}>{banque}</Link>
-              </li>
-              <li>
-                <Link href={hrefFiltres({ ...parBanque, filiere: [ep.filiere] })}>{filiere}</Link>
-              </li>
+              {niveaux.map((niveau) => (
+                <li key={niveau.chemin}>
+                  <Link href={niveau.chemin}>{niveau.nom}</Link>
+                </li>
+              ))}
             </ol>
           </nav>
           <header className="fiche__entete">
-            <h1 className="titre-page">{libelleMatiere(ep.matiere)}</h1>
-            <p className="fiche__pastilles">
-              <span>Session {ep.annee}</span>
-              {/* Un visiteur compte une fois pour toute la fiche, quel que soit l'onglet. */}
-              <CompteurVues slug={ep.slug} initial={ep.nb_vues} />
-            </p>
+            <h1 className="titre-page">{ep.matiere_libelle}</h1>
+            <dl className="fiche__criteres">
+              <div>
+                <dt>Concours</dt>
+                <dd>{banque}</dd>
+              </div>
+              <div>
+                <dt>Filière</dt>
+                <dd>{ep.filiere_libelle}</dd>
+              </div>
+              <div>
+                <dt>Session</dt>
+                <dd>{ep.annee}</dd>
+              </div>
+              {pieces.length > 0 && (
+                <div>
+                  <dt>Documents</dt>
+                  <dd className="fiche__documents">
+                    {pieces.map((p) => (
+                      <Pastille key={p.libelle} ton={p.ton}>
+                        {p.libelle}
+                      </Pastille>
+                    ))}
+                  </dd>
+                </div>
+              )}
+            </dl>
           </header>
           <EpreuveTabs
-            slug={ep.slug}
-            identite={{
-              concours: ep.concours,
-              filiere: ep.filiere,
-              matiere: ep.matiere,
-              annee: ep.annee,
-            }}
-            sujetUrl={ep.sujet_url}
-            rapportUrl={ep.rapport_url}
-            historique={ep.historique_corrige}
-            cleSujetPdf={ep.cle_sujet_pdf}
-            cleRapportPdf={ep.cle_rapport_pdf}
-            copies={copies}
-            session={session}
-            copiesCommentees={ep.copies_commentees}
-            stock={stockDe(ep)}
+            ep={ep}
             corps={corps}
             actif={ref.actif}
             vue={vue}
             corrige={demandeCorrige}
             mode={premierParam(sp.mode)}
-            nbFils={nbFils}
-            actionsFiche={
-              <>
-                <BoutonPartager chemin={ref.canonical} titre={titreEpreuve(ep)} />
-                <VoisinesEpreuve precedente={precedente} suivante={suivante} />
-              </>
-            }
+            actionsFiche={<BoutonPartager chemin={ref.canonical} titre={titreEpreuve(ep)} />}
             prompt={
               ongletPrompt ? (
                 <PromptPublic slug={ep.slug} donnees={donneesPrompt} mode={modePrompt(premierParam(sp.mode))} />
               ) : null
             }
-            discussions={
-              ongletDiscussions ? (
-                <Discussions
-                  slug={ep.slug}
-                  fil={lireIdFil(sp.thread)}
-                  ancreQuestion={lireAncreQuestion(sp.ancre_question)}
-                  session={session}
-                />
-              ) : null
-            }
           />
+          {proches.length > 0 && (
+            <section className="similaires" aria-labelledby="similaires">
+              <h2 id="similaires" className="similaires__titre">Épreuves similaires</h2>
+              <ListeEpreuves fiches={proches} galerie libelle="Épreuves similaires" />
+            </section>
+          )}
         </div>
       </div>
     </div>

@@ -37,21 +37,19 @@ function compter(html: string, motif: RegExp): number {
 }
 
 describe("encadrés des corrigés", () => {
-  for (const blocs of [false, true]) {
-    it(`mode guidé, blocs ${blocs ? "actifs" : "inactifs"} : replis numérotés par question`, () => {
-      const html = htmlCopie(QUESTION, blocs ? { slug: "demo_mp_maths-a_2024", blocs, guide: true } : { guide: true });
-      assert.ok(!html.includes("[!INDICATION]"), "le marqueur ne s'affiche pas");
-      assert.ok(!html.includes("<blockquote"));
-      const titres = [...html.matchAll(/<summary class="alerte__titre">([^<]+)<\/summary>/g)].map((m) => m[1]);
-      assert.deepEqual(titres, ["Indication 1", "Indication 2", "Indication 1"]);
-      assert.equal(compter(html, /<summary class="solution__resume">Voir la solution<\/summary>/g), 1);
-      // La solution s'arrête avant l'encadré Piège, qui reste visible hors du repli.
-      const solution = html.slice(html.indexOf('<details class="solution'), html.indexOf("</details>", html.indexOf('<details class="solution')));
-      assert.ok(solution.includes("katex"), "la formule reste rendue dans la solution");
-      assert.ok(!solution.includes("alerte--piege"));
-      assert.match(html, /<aside class="alerte alerte--piege" role="note" aria-label="Piège"/);
-    });
-  }
+  it("mode guidé : replis numérotés par question", () => {
+    const html = htmlCopie(QUESTION, { guide: true });
+    assert.ok(!html.includes("[!INDICATION]"), "le marqueur ne s'affiche pas");
+    assert.ok(!html.includes("<blockquote"));
+    const titres = [...html.matchAll(/<summary class="alerte__titre">([^<]+)<\/summary>/g)].map((m) => m[1]);
+    assert.deepEqual(titres, ["Indication 1", "Indication 2", "Indication 1"]);
+    assert.equal(compter(html, /<summary class="solution__resume">Voir la solution<\/summary>/g), 1);
+    // La solution s'arrête avant l'encadré Piège, qui reste visible hors du repli.
+    const solution = html.slice(html.indexOf('<details class="solution'), html.indexOf("</details>", html.indexOf('<details class="solution')));
+    assert.ok(solution.includes("katex"), "la formule reste rendue dans la solution");
+    assert.ok(!solution.includes("alerte--piege"));
+    assert.match(html, /<aside class="alerte alerte--piege" role="note" aria-label="Piège"/);
+  });
 
   it("hors mode guidé : encadrés visibles, rien de replié", () => {
     const html = htmlCopie(QUESTION);
@@ -67,7 +65,7 @@ describe("encadrés des corrigés", () => {
   });
 
   it("le corrigé guidé de la démo : tous les types, chaque solution repliée", () => {
-    const html = htmlCopie(GUIDE, { slug: "demo_mp_maths-a_2024", blocs: true, guide: true });
+    const html = htmlCopie(GUIDE, { guide: true });
     for (const type of ["methode", "piege", "jury"]) {
       assert.ok(html.includes(`alerte--${type}`), type);
     }
@@ -109,51 +107,49 @@ describe("encadrés des corrigés", () => {
     });
   }
 
-  for (const blocs of [false, true]) {
-    it(`deux sujets au choix, blocs ${blocs} : solutions H5 et indications par partie`, () => {
-      const source = [
-        "# Corrigé guidé",
-        "## Présentation du sujet",
-        "Deux sujets au choix.",
-        ...[1, 2].flatMap((n) => [
-          `## Sujet ${n} — Intitulé ${n}`,
-          "### Analyse du sujet",
-          "> [!INDICATION]\n> Interroger les termes.",
-          "##### Solution",
-          `Analyse ${n}.`,
-          "### Plan détaillé",
-          "#### Partie I — Premier argument",
-          "> [!INDICATION]\n> Trouver un exemple.",
-          "> [!INDICATION]\n> Préciser le contexte.",
-          "##### Solution",
-          `**I.1** — Argument ${n}, avec $x^2$.`,
-          "> [!METHODE]\n> Méthode visible.",
-          "#### Partie II — Second argument",
-          "> [!INDICATION]\n> Envisager une limite.",
-          "##### Solution",
-          `**II.1** — Limite ${n}.`,
-          "> [!PIEGE]\n> Piège visible.",
-          "### Bilan",
-          `Bilan ${n} visible.`,
-        ]),
-      ].join("\n\n");
-      const html = htmlCopie(source, blocs ? { slug: "iep_1a_questions-contemporaines_2026", blocs, guide: true } : { guide: true });
-      const solutions = [...html.matchAll(/<details class="solution repliable">[\s\S]*?<\/details>/g)].map((m) => m[0]);
-      assert.equal(solutions.length, 6);
-      assert.ok(solutions.every((s) => /<h5\b[^>]*>Solution<\/h5>/.test(s)));
-      assert.ok(solutions.every((s) => !s.includes("<h2") && !s.includes("<h3") && !s.includes("<h4")));
-      assert.ok(solutions.every((s) => !s.includes("alerte--piege") && !s.includes("alerte--methode")));
-      assert.ok(solutions.some((s) => s.includes("katex")));
-      const indications = [...html.matchAll(/<summary class="alerte__titre">([^<]+)<\/summary>/g)].map((m) => m[1]);
-      assert.deepEqual(indications, ["Indication 1", "Indication 1", "Indication 2", "Indication 1", "Indication 1", "Indication 1", "Indication 2", "Indication 1"]);
-      // Les deux types de repli gardent la classe visée par « Tout déplier / replier ».
-      assert.equal(compter(html, /<details class="[^"]*repliable"/g), 14);
-      for (const texte of ["Bilan 1 visible.", "Bilan 2 visible.", "Méthode visible.", "Piège visible."]) {
-        assert.ok(html.includes(texte));
-        assert.ok(solutions.every((s) => !s.includes(texte)));
-      }
-    });
-  }
+  it("deux sujets au choix : solutions H5 et indications par partie", () => {
+    const source = [
+      "# Corrigé guidé",
+      "## Présentation du sujet",
+      "Deux sujets au choix.",
+      ...[1, 2].flatMap((n) => [
+        `## Sujet ${n} — Intitulé ${n}`,
+        "### Analyse du sujet",
+        "> [!INDICATION]\n> Interroger les termes.",
+        "##### Solution",
+        `Analyse ${n}.`,
+        "### Plan détaillé",
+        "#### Partie I — Premier argument",
+        "> [!INDICATION]\n> Trouver un exemple.",
+        "> [!INDICATION]\n> Préciser le contexte.",
+        "##### Solution",
+        `**I.1** — Argument ${n}, avec $x^2$.`,
+        "> [!METHODE]\n> Méthode visible.",
+        "#### Partie II — Second argument",
+        "> [!INDICATION]\n> Envisager une limite.",
+        "##### Solution",
+        `**II.1** — Limite ${n}.`,
+        "> [!PIEGE]\n> Piège visible.",
+        "### Bilan",
+        `Bilan ${n} visible.`,
+      ]),
+    ].join("\n\n");
+    const html = htmlCopie(source, { guide: true });
+    const solutions = [...html.matchAll(/<details class="solution repliable">[\s\S]*?<\/details>/g)].map((m) => m[0]);
+    assert.equal(solutions.length, 6);
+    assert.ok(solutions.every((s) => /<h5\b[^>]*>Solution<\/h5>/.test(s)));
+    assert.ok(solutions.every((s) => !s.includes("<h2") && !s.includes("<h3") && !s.includes("<h4")));
+    assert.ok(solutions.every((s) => !s.includes("alerte--piege") && !s.includes("alerte--methode")));
+    assert.ok(solutions.some((s) => s.includes("katex")));
+    const indications = [...html.matchAll(/<summary class="alerte__titre">([^<]+)<\/summary>/g)].map((m) => m[1]);
+    assert.deepEqual(indications, ["Indication 1", "Indication 1", "Indication 2", "Indication 1", "Indication 1", "Indication 1", "Indication 2", "Indication 1"]);
+    // Les deux types de repli gardent la classe visée par « Tout déplier / replier ».
+    assert.equal(compter(html, /<details class="[^"]*repliable"/g), 14);
+    for (const texte of ["Bilan 1 visible.", "Bilan 2 visible.", "Méthode visible.", "Piège visible."]) {
+      assert.ok(html.includes(texte));
+      assert.ok(solutions.every((s) => !s.includes(texte)));
+    }
+  });
 
   it("H5 Solution se ferme au sujet suivant sans avaler son titre", () => {
     const html = htmlCopie("## Sujet 1\n\n##### Solution\n\nPremière copie.\n\n## Sujet 2\n\nSuite visible.", { guide: true });

@@ -3,7 +3,8 @@
 Depuis le 2026-11-14, le dépôt public est la **seule source** des corrigés brut et guidé publiés :
 Markdown, figures SVG et méta publique, sous CC BY 4.0 (scripts sous MIT). On ne modifie plus
 les corrigés publiés dans prepa, ni sur une branche de données. Le dépôt est annoncé sur
-`/contribuer` (`DEPOT_CORRIGES_URL`, `DEPOT_CORRIGES_OUVERT` dans `apps/web/src/lib/marque.ts`).
+`/contribuer` et dans le menu Outils de chaque fiche (`DEPOT_CORRIGES_URL` dans
+`apps/web/src/lib/marque.ts`, liens de `apps/web/src/lib/github.ts`).
 Il ne contient **ni sujets, ni rapports de jury, ni revues** : sa CI échoue si un fichier
 `revue*`, `rapport*` ou `sujet*` apparaît.
 

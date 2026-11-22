@@ -28,13 +28,6 @@ import { SKIP, visit } from "unist-util-visit";
 
 export const CLASSE_FIGURE = "figure-corrige";
 
-const CLASSES_BLOC = new Set(["bloc", "bloc-suite"]);
-
-function classesDe(noeud: Element): string[] {
-  const c = noeud.properties.className;
-  return Array.isArray(c) ? c.map(String) : typeof c === "string" ? c.split(" ") : [];
-}
-
 function texte(value: string): Text {
   return { type: "text", value };
 }
@@ -76,15 +69,12 @@ export function figure(p: Element, img: Element): Element | null {
     children: [texte("Ouvrir en grand")],
   };
   const legende: ElementContent[] = alt
-    ? [{ type: "element", tagName: "span", properties: { className: ["figure-corrige__texte"] }, children: [texte(alt)] }, texte(" "), lien]
+    ? [texte(alt), texte(" "), lien]
     : [lien];
-  // `data-bloc` / `data-ligne` (copie commentée) et les classes de bloc restent :
-  // la figure garde sa place dans le sommaire des blocs.
-  const blocs = classesDe(p).filter((c) => CLASSES_BLOC.has(c));
   return {
     type: "element",
     tagName: "figure",
-    properties: { ...p.properties, className: [CLASSE_FIGURE, ...blocs] },
+    properties: { ...p.properties, className: [CLASSE_FIGURE] },
     children: [
       { type: "element", tagName: "div", properties: { className: ["figure-corrige__carte"] }, children: [image] },
       { type: "element", tagName: "figcaption", properties: { className: ["figure-corrige__legende"] }, children: legende },

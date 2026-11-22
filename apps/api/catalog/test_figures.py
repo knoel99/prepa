@@ -361,7 +361,7 @@ class R2FiguresTests(TestCase):
                 R2_ACCESS_KEY_ID="id",
                 R2_SECRET_ACCESS_KEY="sec",
             ),
-            patch("catalog.management.commands.sync_docs_to_r2.client_s3", return_value=client),
+            patch("catalog.document_store.client_s3", return_value=client),
             captured_stdout(),
         ):
             call_command(*args)
@@ -373,27 +373,7 @@ class R2FiguresTests(TestCase):
         )
         self.assertEqual(svg[0].kwargs["ExtraArgs"]["ContentType"], "image/svg+xml")
 
-    def test_sync_periodique_ignore_corriges(self):
-        from catalog.management.commands import sync_catalog_from_r2
-
-        prefixes: list[str] = []
-
-        def lire(_client, _bucket, prefixe):
-            prefixes.append(prefixe)
-            return set()
-
-        with (
-            override_settings(
-                R2_BUCKET="b",
-                R2_ENDPOINT_URL="https://e.example",
-                R2_ACCESS_KEY_ID="id",
-                R2_SECRET_ACCESS_KEY="sec",
-            ),
-            patch.object(sync_catalog_from_r2, "client_s3", return_value=MagicMock()),
-            patch.object(sync_catalog_from_r2, "lire_prefixe", side_effect=lire),
-        ):
-            sync_catalog_from_r2.charger_listes()
-        self.assertEqual(sorted(prefixes), ["annales", "copies"])
+    def test_une_figure_n_est_pas_une_fiche(self):
         # Une clé de figure, même passée par erreur, n'est pas une fiche.
         self.assertIsNone(decouper(f"corriges/{COMPOSITE}/figures/q1-circuit.svg"))
         self.assertIsNone(decouper(f"corriges/{COMPOSITE}/brut.md"))

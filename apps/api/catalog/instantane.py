@@ -1,0 +1,85 @@
+"""Instantané JSON du catalogue : une ligne par fiche, sans corps de document.
+
+Contrat (version 1), lu par le front Next :
+``{"version": 1, "genere_le": "<ISO 8601 UTC>", "fiches": [...]}``. Chaque fiche
+porte son identité (slug, concours canonique, filière et matière stockées avec leurs
+libellés, année) et cinq drapeaux : ``sujet`` et ``rapport`` (même règle que le filtre
+« Documents »), ``corrige_brut`` et ``corrige_guide`` (corrigé publié de cette
+nature), ``copie_ia`` (au moins une copie IA publiée ou une variante).
+
+``construire_instantane`` est pure ; ``lire_instantane`` fait la seule requête.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Iterable
+from datetime import UTC, datetime
+
+from .concours import concours_canonique
+from .fenetre import annoter
+from .fiches import document_disponible, nombre_copies
+from .filieres import libelle_filiere
+from .matieres import libelle_matiere
+from .models import ExamContext
+from .presence import cles_publiees, presence_de
+
+VERSION = 1
+
+_CHAMPS = (
+    "slug",
+    "concours",
+    "filiere",
+    "matiere",
+    "annee",
+    "has_sujet",
+    "has_rapport",
+    "sujet_url",
+    "rapport_url",
+    "cles_copies",
+    "cles_annales",
+    "presence",
+)
+
+
+def fiche_instantane(epreuve, cles: frozenset[str] = frozenset()) -> dict:
+    """Ligne de l'instantané. ``epreuve`` porte les annotations de ``fenetre.annoter``."""
+    presence = presence_de(epreuve, cles)
+    return {
+        "slug": epreuve.slug,
+        "concours": concours_canonique(epreuve.concours),
+        "filiere": epreuve.filiere,
+        "filiere_libelle": libelle_filiere(epreuve.filiere),
+        "matiere": epreuve.matiere,
+        "matiere_libelle": libelle_matiere(epreuve.matiere),
+        "annee": int(epreuve.annee),
+        "sujet": document_disponible(epreuve, presence, "sujet"),
+        "rapport": document_disponible(epreuve, presence, "rapport"),
+        "corrige_brut": bool(epreuve.has_corrige_brut_annote),
+        "corrige_guide": bool(epreuve.has_corrige_guide_annote),
+        "copie_ia": nombre_copies(epreuve.nb_copies_annote, epreuve, presence) > 0,
+    }
+
+
+def _ordre(fiche: dict) -> tuple:
+    return (-fiche["annee"], fiche["concours"], fiche["filiere"], fiche["matiere"], fiche["slug"])
+
+
+def construire_instantane(
+    epreuves: Iterable, genere_le: datetime, cles: frozenset[str] = frozenset()
+) -> dict:
+    """Instantané complet, trié par année décroissante puis concours, filière, matière, slug."""
+    fiches = sorted((fiche_instantane(epreuve, cles) for epreuve in epreuves), key=_ordre)
+    horodatage = genere_le.astimezone(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
+    return {"version": VERSION, "genere_le": horodatage, "fiches": fiches}
+
+
+def queryset_instantane():
+    """Une seule requête : les champs lus et les annotations de copies."""
+    return annoter(ExamContext.objects.only(*_CHAMPS)).order_by()
+
+
+def lire_instantane() -> dict:
+    epreuves = list(queryset_instantane())
+    # Une fiche jamais alignée relit l'inventaire du store, une fois pour tout l'instantané.
+    cles = cles_publiees() if any(e.presence is None for e in epreuves) else frozenset()
+    return construire_instantane(epreuves, datetime.now(UTC), cles)

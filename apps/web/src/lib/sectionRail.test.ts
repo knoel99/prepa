@@ -10,13 +10,6 @@ describe("section active du rail", () => {
     assert.equal(sectionRail("/epreuves/x-ens_mp_maths-a_2024"), "catalogue");
   });
 
-  it("les pages du compte restent dans le compte", () => {
-    assert.equal(sectionRail("/compte"), "compte");
-    assert.equal(sectionRail("/compte/verification"), "compte");
-    assert.equal(sectionRail("/compte/connexion"), "connexion");
-    assert.equal(sectionRail("/compte/inscription"), "inscription");
-  });
-
   it("méthode, contribuer et soutenir sont leurs propres sections", () => {
     assert.equal(sectionRail("/methode"), "methode");
     assert.equal(sectionRail("/contribuer"), "contribuer");

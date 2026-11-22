@@ -7,8 +7,8 @@ module, republier un corrigé sur R2 ne changeait pas ce que le site affiche.
 
 À chaque passage de ``sync_catalog_from_r2`` :
 
-1. liste ``corriges/`` avec les ETag (liste complète ou rien : une pagination
-   coupée n'écrit rien) ;
+1. reçoit les ETag de ``corriges/`` tirés de l'inventaire complet de la commande
+   (liste complète ou rien : une pagination coupée n'écrit rien) ;
 2. pour chaque ligne ``corrige_brut`` / ``corrige_guide`` en base, la clé vient du
    slug recalculé depuis ``meta["epreuve"]``, comme à la publication ;
 3. si l'ETag diffère de ``meta["r2_etag"]``, lit l'objet, réécrit les liens de
@@ -47,7 +47,6 @@ touchée : idempotent. ``dry_run`` décrit ce qui serait créé sans rien lire n
 from __future__ import annotations
 
 import logging
-import threading
 from collections import defaultdict
 from dataclasses import dataclass, field
 
@@ -58,15 +57,11 @@ from catalog.corriges import reecrire_figures, slug_source, slug_valide
 from catalog.filieres import decouper_liste, libelle_filiere
 from catalog.libelles_registre import libelles_officiels
 from catalog.models import ExamContext, GeneratedCopy, NatureCopie
-from catalog.sync_r2 import ListeInutilisable
 
 logger = logging.getLogger(__name__)
 
 PREFIXE = "corriges/"
-_PAGES_MAX = 10_000
 _FICHIER = {NatureCopie.CORRIGE_BRUT: "brut.md", NatureCopie.CORRIGE_GUIDE: "guide.md"}
-_CLE_VERROU = (7482, 1082)
-_verrou = threading.Lock()
 
 
 #: Champs qu'``ingest_catalog`` lit dans la méta locale et que R2 ne porte pas.
@@ -91,35 +86,13 @@ class Bilan:
     erreurs: list[str] = field(default_factory=list)
 
 
-def lire_etags(client, bucket: str, prefixe: str = PREFIXE) -> dict[str, str]:
-    """``{clé: etag}`` des Markdown de corrigés. Lève ``ListeInutilisable`` si incomplet."""
-    jeton = ""
-    vus: set[str] = set()
-    etags: dict[str, str] = {}
-    for _ in range(_PAGES_MAX):
-        kwargs: dict = {"Bucket": bucket, "Prefix": prefixe}
-        if jeton:
-            kwargs["ContinuationToken"] = jeton
-        try:
-            page = client.list_objects_v2(**kwargs)
-        except Exception as exc:
-            raise ListeInutilisable(prefixe) from exc
-        if not isinstance(page, dict):
-            raise ListeInutilisable(prefixe)
-        for objet in page.get("Contents") or []:
-            if not isinstance(objet, dict):
-                continue
-            cle = objet.get("Key") or ""
-            if cle.endswith(("/brut.md", "/guide.md")):
-                etags[cle] = str(objet.get("ETag") or "").strip('"')
-        if not page.get("IsTruncated"):
-            return etags
-        suivant = page.get("NextContinuationToken") or ""
-        if not suivant or suivant in vus:
-            raise ListeInutilisable(f"{prefixe} pagination coupée")
-        vus.add(suivant)
-        jeton = suivant
-    raise ListeInutilisable(f"{prefixe} pagination coupée")
+def etags_corriges(objets: dict[str, tuple[str, str]]) -> dict[str, str]:
+    """``{clé: etag}`` des Markdown de corrigés, tirés de l'inventaire déjà lu."""
+    return {
+        cle: etag
+        for cle, (etag, _modifie) in objets.items()
+        if cle.startswith(PREFIXE) and cle.endswith(("/brut.md", "/guide.md"))
+    }
 
 
 def cle_corrige(ligne: GeneratedCopy) -> str | None:
@@ -143,44 +116,17 @@ def _lire(client, bucket: str, cle: str) -> str:
     return objet["Body"].read().decode("utf-8")
 
 
-def _prendre_verrou() -> bool:
-    from django.db import connection
-
-    if connection.vendor != "postgresql":
-        return True
-    with connection.cursor() as curseur:
-        curseur.execute("SELECT pg_try_advisory_lock(%s, %s)", list(_CLE_VERROU))
-        (pris,) = curseur.fetchone()
-    return bool(pris)
-
-
-def _relacher_verrou() -> None:
-    from django.db import connection
-
-    if connection.vendor != "postgresql":
-        return
-    with connection.cursor() as curseur:
-        curseur.execute("SELECT pg_advisory_unlock(%s, %s)", list(_CLE_VERROU))
-
-
 def _oublier_contenu(ligne: GeneratedCopy) -> None:
     ligne.__dict__.pop("contenu", None)
 
 
-def rafraichir_corriges(client, bucket: str, *, dry_run: bool = False) -> Bilan:
-    """Aligne ``contenu`` des corrigés sur R2 quand l'ETag a changé (voir le module)."""
-    with _verrou:
-        if not _prendre_verrou():
-            logger.info("rafraîchissement des corrigés déjà en cours")
-            return Bilan()
-        try:
-            return _rafraichir_corriges(client, bucket, dry_run=dry_run)
-        finally:
-            _relacher_verrou()
+def rafraichir_corriges(
+    client, bucket: str, etags: dict[str, str], *, dry_run: bool = False
+) -> Bilan:
+    """Aligne ``contenu`` des corrigés sur R2 quand l'ETag a changé (voir le module).
 
-
-def _rafraichir_corriges(client, bucket: str, *, dry_run: bool = False) -> Bilan:
-    etags = lire_etags(client, bucket)
+    ``etags`` : ``etags_corriges`` de l'inventaire complet déjà lu.
+    """
     bilan = Bilan()
     par_cle: dict[str, list[GeneratedCopy]] = defaultdict(list)
     lignes = (
@@ -328,26 +274,14 @@ def _fiche(slug_fiche: str, libelles: tuple[str, str, str], annee: int, bilan) -
 
 
 def creer_corriges_absents(
-    client, bucket: str, *, dry_run: bool = False, etags: dict[str, str] | None = None
+    client, bucket: str, etags: dict[str, str], *, dry_run: bool = False
 ) -> BilanCreation:
     """Crée les lignes des clés ``corriges/<slug>/{brut,guide}.md`` sans ligne en base.
 
-    ``etags`` : inventaire déjà lu (``{clé: etag}``), sinon la liste est relue.
-    Voir la docstring du module pour les champs et les valeurs par défaut.
+    ``etags`` : ``etags_corriges`` de l'inventaire déjà lu. Voir la docstring du module
+    pour les champs et les valeurs par défaut. Deux passages simultanés ne créent pas
+    de doublon : l'unicité (épreuve, provider, nature) fait échouer le second.
     """
-    with _verrou:
-        if not _prendre_verrou():
-            logger.info("synchronisation des corrigés déjà en cours")
-            return BilanCreation()
-        try:
-            if etags is None:
-                etags = lire_etags(client, bucket)
-            return _creer_corriges_absents(client, bucket, etags, dry_run=dry_run)
-        finally:
-            _relacher_verrou()
-
-
-def _creer_corriges_absents(client, bucket, etags, *, dry_run) -> BilanCreation:
     bilan = BilanCreation()
     par_slug: dict[str, dict[str, tuple[str, str]]] = defaultdict(dict)
     for cle, etag in etags.items():
