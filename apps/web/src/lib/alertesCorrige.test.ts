@@ -55,7 +55,7 @@ describe("encadrés des corrigés", () => {
     const html = htmlCopie(QUESTION);
     assert.equal(compter(html, /<details/g), 0);
     assert.equal(compter(html, /<aside class="alerte alerte--indication"/g), 3);
-    assert.match(html, /<p class="alerte__titre" aria-hidden="true">Indication<\/p>/);
+    assert.match(html, /<p class="alerte__titre" aria-hidden="true"[^>]*>Indication<\/p>/);
   });
 
   it("une citation ordinaire reste une citation", () => {
@@ -102,7 +102,7 @@ describe("encadrés des corrigés", () => {
       if (nom === "dissertation") {
         assert.match(html, /<aside class="alerte alerte--jury"/);
         // Les sous-parties du plan sont des puces dans la solution repliée, pas des titres.
-        assert.ok(replis.some((r) => r.includes("<li>") && r.includes("I.1")));
+        assert.ok(replis.some((r) => /<li\b/.test(r) && r.includes("I.1")));
       }
     });
   }
@@ -159,7 +159,7 @@ describe("encadrés des corrigés", () => {
   it("hors mode guidé, les solutions H5 et les indications restent visibles", () => {
     const html = htmlCopie("#### Partie I\n\n> [!INDICATION]\n> Piste.\n\n##### Solution\n\nRéponse.");
     assert.equal(compter(html, /<details/g), 0);
-    assert.match(html, /<h5>Solution<\/h5>/);
+    assert.match(html, /<h5\b[^>]*>Solution<\/h5>/);
   });
 
   it("les titres voisins et les autres niveaux ne deviennent pas des solutions", () => {
