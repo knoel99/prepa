@@ -30,6 +30,14 @@ describe("contrôle des URL de la copie", () => {
 });
 
 describe("html d'une copie", () => {
+  it("laisse chaque paragraphe et titre choisir son sens dans une copie bilingue", () => {
+    const html = htmlCopie("## Présentation\n\nUne phrase française.\n\n**عنوان عربي**\n\n٢٠٢٦، في هذه الصورة طفلة.");
+    assert.match(html, /<h2[^>]* dir="auto"[^>]*>Présentation/);
+    assert.match(html, /<p[^>]* dir="auto"[^>]*>Une phrase française/);
+    assert.match(html, /<p[^>]* dir="auto"[^>]*><strong[^>]*>عنوان عربي/);
+    assert.match(html, /<p[^>]* dir="auto"[^>]*>٢٠٢٦، في هذه الصورة طفلة/);
+  });
+
   it("ancre, MathML, et aucun nœud hast dans le HTML", () => {
     const html = htmlCopie(
       [
@@ -544,7 +552,7 @@ describe("un seul h1 par page", () => {
   it("le titre `#` du document devient un paragraphe de titre", () => {
     const html = htmlCopie("# Corrigé de l'épreuve\n\n## Partie I\n\nTexte.");
     assert.equal(html.includes("<h1"), false);
-    assert.match(html, /<p class="document__titre">Corrigé de l'épreuve<\/p>/);
+    assert.match(html, /<p class="document__titre"[^>]*>Corrigé de l'épreuve<\/p>/);
     assert.match(html, /<h2 [^>]*id="partie-i"/);
   });
 });

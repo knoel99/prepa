@@ -23,6 +23,17 @@ describe("ancienne adresse d'une épreuve commune", () => {
     );
   });
 
+  it("conserve le mode guidé demandé à une adresse commune ENS", () => {
+    const ancien = "ens_mp-mpi_maths-c_2026";
+    const canon = "ens_mp_maths-c_2026";
+    for (const mode of ["brut", "guide"]) {
+      assert.equal(
+        hrefAliasEpreuve(ancien, canon, { doc: "corrige", mode, vue: "source" }),
+        `/epreuves/${canon}?doc=corrige&mode=${mode}&vue=source`,
+      );
+    }
+  });
+
   it("laisse tomber les paramètres des discussions retirées", () => {
     assert.equal(
       hrefAliasEpreuve(ANCIEN, SIMPLE, { doc: "corrige", thread: "42", ancre_question: "q1" }),

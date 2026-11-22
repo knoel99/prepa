@@ -35,6 +35,16 @@ const CLASSES: Record<string, string> = {
   hr: "my-10 border-filet",
 };
 
+/** Le navigateur déduit le sens de chaque bloc à partir de sa première lettre forte. */
+function orienterBlocsDeTexte() {
+  const blocs = new Set(["p", "h1", "h2", "h3", "h4", "h5", "h6", "li", "figcaption"]);
+  return (arbre: Root) => {
+    visit(arbre, "element", (noeud) => {
+      if (blocs.has(noeud.tagName)) noeud.properties.dir = "auto";
+    });
+  };
+}
+
 /** Premier identifiant libre : le libellé nu, puis `-2`, `-3`, … */
 function idDisponible(base: string, pris: Set<string>): string {
   if (!pris.has(base)) return base;
@@ -626,6 +636,7 @@ export function rendreCopie(
     .use(preparerCopie, { sommaire })
     .use(figuresCorrige)
     .use(alertesCorrige, { guide: options?.guide })
+    .use(orienterBlocsDeTexte)
     .use(rehypeStringify)
     .processSync(decouperCalculsLongs(normaliserMaths(contenu)));
   return { html: String(fichier), sommaire };

@@ -120,7 +120,7 @@ function DocumentPanneau({
         {vue === "lecture" ? (
           <CopieViewer contenu={contenu} sommaire={sommaire} guide={guide} />
         ) : (
-          <pre className="text-[0.9rem] leading-relaxed whitespace-pre-wrap wrap-anywhere">
+          <pre dir="auto" className="text-[0.9rem] leading-relaxed whitespace-pre-wrap wrap-anywhere [unicode-bidi:plaintext]">
             {contenu}
           </pre>
         )}
