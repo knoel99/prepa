@@ -16,7 +16,15 @@ Les lignes déjà repérées mais non téléchargées (`bloque`, `incomplet`, `d
 | `ena.fr` | injoignable | annales ENA (avant INSP) | F |
 | `interieur.gouv.fr` | injoignable | concours de la police et de l'administration territoriale | F |
 | `agregation-chimie.fr`, `capes-math.org` | injoignables | sujets et rapports anciens d'agrégation de chimie, du CAPES de mathématiques | F |
+| `sti.eduscol.education.fr` | `Crawl-delay` de 10 s (respecté) : 330 liens relevés, non ouverts dans le temps de la session | sujets STI et ZIP d'annales 2000–2014 | A |
 | `www.ccinp.fr` | 502 (le site actuel `concours-commun-inp.fr` a servi) | anciennes annales CCP | D |
+
+## Reproductions APMEP
+
+Le lot A a classé `douteux` 1 578 sujets APMEP 2000–2014 (brevet, bac, maths) : ce sont des
+ressaisies, pas la reproduction intégrale du sujet officiel. Ils sont dans la liste manuelle
+pour que l'on cherche l'original officiel ; à défaut, ils restent des sources de travail, pas
+des sujets publiables comme officiels.
 
 ## Conséquence pour le plan
 

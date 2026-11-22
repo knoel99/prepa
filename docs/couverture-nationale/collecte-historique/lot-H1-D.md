@@ -1,6 +1,6 @@
 # Lot H1-D — ingénieurs, agro-véto, post-bac, sessions 2000–2014
 
-Relevé du 22 novembre 2026, par une session Claude. Sortie : `lot-H1-D.tsv` (748 lignes, 20 colonnes).
+Relevé du 22 novembre 2026, par une session Claude. Sortie : `lot-H1-D.tsv` (754 lignes, 20 colonnes).
 Aucun corrigé rédigé, aucun PDF committé, rien publié.
 
 ## Ce qui est couvert
@@ -12,16 +12,19 @@ Aucun corrigé rédigé, aucun PDF committé, rien publié.
 ## Absent (cherché, pas trouvé)
 Une ligne `absent` par banque, avec la page consultée : Centrale-Supélec (dès 2017), Banque PT (2017), e3a (2019), ATS (2018), G2E (2018), Agro-Véto (2015), Geipi (2021), X (2020, hors rapports ENS), CCP (avant 2014), Mines-Ponts (avant 2014), ENS (avant 2007).
 
+## Captures de l'archive web (consigne de la session de coordination)
+Pour Centrale-Supélec (2011-01-11), Banque PT (2013-01-06), CCP (2010-12-27), e3a (2010-11-13), Avenir (2014-05-17), Fesic (2013-01-04), Advance (2011-10-23) et ENAC (2013-01-02), l'API `archive.org/wayback/available` renvoie une capture d'époque : la ligne est `bloque`, son `url` est cette capture, la `remarque` commence par `archive web de <URL officielle>, capture du <date>` et dit « à récupérer à la main ». Ce sont des pages d'accueil : le PDF attendu n'est pas identifié, rien n'a été ouvert. Pas de capture ≤ 2014 pour Mines-Ponts 2000–2013 (reste `absent`), Puissance Alpha (2018), SCAV (2025) ni ENS (2020). Les écoles militaires post-bac : aucune annale ancienne repérée (une ligne `absent`).
+
 ## Hôtes et limites
 - **Archive web non joignable** : `web.archive.org` coupe la connexion depuis cet environnement, l'API CDX est refusée ; seule l'API « available » répond. Les pages officielles disparues n'ont donc pas été consultées : les `absent` ne prouvent rien sur ces sessions.
 - `www.ccinp.fr` injoignable (HTTP 502) ; le site utilisé est `concours-commun-inp.fr`.
 - Pas de rapports de TPC/MPI en 2014 sur CCP, pas d'ENS lettres (hors lot D).
 
 ## Comptes par statut
-trouve 716 · absent 11 · douteux 1 (l'ENS compte 653 trouve + 1 douteux ; CCP 63 ; Mines-Ponts 20).
+trouve 736 (ENS 653, CCP 63, Mines-Ponts 20) · bloque 8 · absent 9 · douteux 1.
 
 ## Reste à faire
-- Archive web (Internet Archive) pour Centrale-Supélec, PT, CCP, e3a, Mines-Ponts 2000–2013, depuis un poste qui y accède.
-- Banques non regardées : Avenir, Fesic, Puissance Alpha, Advance, SCAV Licence/Apprentissage, ENAC, écoles militaires (sites injoignables ou sans annales anciennes repérées).
+- Ouvrir à la main les captures `bloque` ci-dessus (Internet Archive) depuis un poste qui y accède, et en tirer les PDF.
+- Avenir, Fesic, Puissance Alpha, Advance, SCAV Licence/Apprentissage, ENAC, écoles militaires : seulement le niveau « page d accueil archivée » ; aucune annale identifiée.
 - Contrôler la correspondance épreuve / page de garde des lignes ENS ; relire le doublon `rapport` des oraux.
 - Sessions 2000–2006 de l'ENS ; ENS lettres (lot E).

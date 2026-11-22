@@ -31,3 +31,7 @@ Lignes `absent` marquées **NON CHERCHÉ** : DELF/DALF/TCF, IFSI, paramédical, 
 ## Doutes
 
 La date de création des épreuves (ECN 2004, DELF/DALF 2005, TCF 2002, DCG 2008) vient de ma connaissance générale, non d'une page consultée ; la ligne ECN 2000–2003 `non_applicable` doit être prouvée par un texte officiel avant usage.
+
+## Complément (consigne de la session de coordination)
+
+Script relancé : résultats identiques (les PDF du CNG restent des scans, donc `trouve_non_verifie`). L'API `archive.org/wayback/available` donne des captures pour le site des MOF (2012-01-11) et France Éducation international (2020-09-03 seulement) ; aucune pour la docuthèque SIEC et `education.gouv.fr/siec`. Ces captures sont posées en `bloque` (« à récupérer à la main », pages `web.archive.org` injoignables) et ne contiennent aucun sujet identifié. Les autres secteurs n'ont pas été étendus.

@@ -25,9 +25,10 @@ trouvé », pas « n'existe pas »). BCE : une ligne par session, voie et type.
 | Statut | Lignes |
 |---|---:|
 | trouve | 2 473 |
-| absent | 167 |
+| absent | 87 |
+| bloque | 82 (archive web, à récupérer à la main) |
 | douteux | 13 |
-| non_publie | 5 |
+| non_publie | 3 |
 
 ## Hôtes bloqués et limites
 

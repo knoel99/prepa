@@ -1,6 +1,6 @@
 # Lot H1-B — enseignement professionnel, sessions 2000–2014 (collecte du 22 novembre 2026)
 
-Sortie : `lot-H1-B.tsv` (1 516 lignes). Aucun corrigé rédigé, aucun PDF committé.
+Sortie : `lot-H1-B.tsv` (1 984 lignes). Aucun corrigé rédigé, aucun PDF committé.
 
 ## Périmètre réellement couvert
 
@@ -17,15 +17,17 @@ Cloudflare) → `bloque`, une ligne agrégée 2000-2014 par famille × (sujet, c
 L'archive web n'a pas été exploitée : aucune URL officielle de sujet n'a été trouvée pendant ce
 travail pour servir de point de départ. Ces lignes disent « non examiné », pas « absent ».
 
+**Éducation nationale, deuxième passe : APMEP** (`https://www.apmep.fr`, robots.txt respecté, 1,3 s d'écart). Éduscol, education.gouv.fr et les portails académiques testés répondent 403 ou ne répondent pas ; canope redirige. L'APMEP reproduit les sujets officiels de **mathématiques** : BTS 2000–2014 (pages `BTS-AAAA`, par groupement et zone), CAP et BEP 2008–2011 (pages `CAP-AAAA`, `BEP-AAAA`, par secteur). Chaque page de garde lue porte l'en-tête APMEP et l'intitulé officiel (diplôme, secteur, zone, session) : reproduction intégrale, `sujet`. 468 lignes (426 sujets, 41 corrigés `corrige_tiers` APMEP, lien seulement, licence non vérifiée). Bac pro, BP, BMA, CS/MC et les autres épreuves écrites (hors mathématiques) restent non couverts. 103 sessions ont été corrigées d'après la page de garde (la page APMEP d'une année liste des sessions de septembre/novembre de l'année précédente).
+
 ## Comptes par statut
 
 | Statut | Lignes |
 |---|---|
-| trouve (PDF téléchargé, sha256, pages, page de garde) | 1 480 |
-| absent (agriculture : sujets 2000–2010, corrigés, rapports : non listés sur la page) | 18 |
+| trouve (PDF téléchargé, sha256, pages, page de garde) : 1 480 chlorofil + 467 APMEP | 1 947 |
+| absent (agriculture : 2000–2010, corrigés, rapports non listés ; un PDF APMEP en 404) | 19 |
 | bloque (BNSEEP/Éduscol) | 18 |
 
-Les 1 480 URL ont été vérifiées par `collecter_manifeste.py` (508 empreintes distinctes : un même
+Les 1 947 URL ont été vérifiées par `collecter_manifeste.py` (508 empreintes distinctes : un même
 PDF sert plusieurs lignes quand il est commun à plusieurs diplômes). Aucune page de garde lisible
 ne contredit l'année de la ligne ; 45 PDF n'ont pas de texte extractible en page 1 (scan) : leur
 identité n'est pas confirmée par le contenu.
@@ -43,3 +45,6 @@ identité n'est pas confirmée par le contenu.
 1. Rejouer la BNSEEP quand elle répond, ou trouver une URL officielle ancienne pour l'archive web.
 2. Chercher les sujets agricoles 2000–2010 (archive web de chlorofil, anciennes adresses DGER).
 3. Ouvrir les 45 PDF sans texte ; rapprocher avec le dépôt public.
+
+4. APMEP : rapprocher groupements BTS et épreuves ; BTS hors maths, bac pro 2000–2014 : autres sources officielles à chercher (archive web d'URL trouvées).
+5. Un PDF APMEP en 404 (`BTSgrBNlleCaledooct2007.pdf`), à rechercher sur la page de l'année 2007.
