@@ -16,8 +16,7 @@ from collections.abc import Iterable
 from datetime import UTC, datetime
 
 from .concours import concours_canonique
-from .fenetre import annoter
-from .fiches import document_disponible, nombre_copies
+from .fiches import annoter, document_disponible, nombre_copies
 from .filieres import libelle_filiere
 from .matieres import libelle_matiere
 from .models import ExamContext
@@ -42,7 +41,7 @@ _CHAMPS = (
 
 
 def fiche_instantane(epreuve, cles: frozenset[str] = frozenset()) -> dict:
-    """Ligne de l'instantané. ``epreuve`` porte les annotations de ``fenetre.annoter``."""
+    """Ligne de l'instantané. ``epreuve`` porte les annotations de ``fiches.annoter``."""
     presence = presence_de(epreuve, cles)
     return {
         "slug": epreuve.slug,

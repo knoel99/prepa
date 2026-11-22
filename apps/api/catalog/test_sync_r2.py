@@ -561,15 +561,12 @@ class SyncCatalogTests(TestCase):
                 self.assertEqual(mpi.status_code, 200)
                 self.assertEqual(mpi.json()["copies_commentees"][0]["cle_md"], CANON_CCINP_MD)
 
-                liste = ClientFront().get("/api/catalog/epreuves/", {"filiere": "MP"}).json()
-                slugs = [ligne["slug"] for ligne in liste["results"]]
+                fiches = ClientFront().get("/api/catalog/instantane/").json()["fiches"]
+                slugs = [fiche["slug"] for fiche in fiches]
                 self.assertIn(_slug_ccinp("mp"), slugs)
                 self.assertIn(SLUG_MATHS_A, slugs)
                 self.assertNotIn(SLUG_CCINP, slugs)
-                self.assertNotIn(_slug_ccinp("pc"), slugs)
-                self.assertTrue(
-                    all(decouper_liste(ligne["filiere"]) is None for ligne in liste["results"])
-                )
+                self.assertTrue(all(decouper_liste(fiche["filiere"]) is None for fiche in fiches))
 
                 canon = ExamContext.objects.get(slug=_slug_ccinp("mp"))
                 avant_canon = canon.updated_at

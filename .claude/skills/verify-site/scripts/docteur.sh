@@ -14,9 +14,9 @@ done
 code=$(curl -s -o /dev/null -w '%{http_code}' "$VERIFY_API/healthz")
 [ "$code" = 200 ] && echo "ok : /healthz 200" || { echo "KO : /healthz $code"; ok=1; }
 # Le catalogue refuse sans secret et répond avec le secret de CETTE instance.
-code=$(curl -s -o /dev/null -w '%{http_code}' "$VERIFY_API/api/catalog/epreuves/")
+code=$(curl -s -o /dev/null -w '%{http_code}' "$VERIFY_API/api/catalog/instantane/")
 [ "$code" = 403 ] && echo "ok : catalogue 403 sans secret" || { echo "KO : catalogue $code sans secret"; ok=1; }
-code=$(curl -s -o /dev/null -w '%{http_code}' -H "X-Bellecopie-Front: $BELLECOPIE_FRONT_SECRET" "$VERIFY_API/api/catalog/epreuves/")
+code=$(curl -s -o /dev/null -w '%{http_code}' -H "X-Bellecopie-Front: $BELLECOPIE_FRONT_SECRET" "$VERIFY_API/api/catalog/instantane/")
 [ "$code" = 200 ] && echo "ok : catalogue 200 avec le secret de l'instance" || { echo "KO : catalogue $code avec secret (autre instance sur le port ?)"; ok=1; }
 code=$(curl -s -o /dev/null -w '%{http_code}' "$VERIFY_WEB/epreuves/demo_mp_maths-a_2024")
 [ "$code" = 200 ] && echo "ok : fiche de démo 200" || { echo "KO : fiche de démo $code"; ok=1; }

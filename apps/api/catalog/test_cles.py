@@ -109,17 +109,13 @@ class FicheVariantesTests(AvecFront, TestCase):
         )
         self.assertFalse((self.racine / "copies/x-ens/mp/maths-a/2022/copie.md").exists())
 
-        liste = self.client.get("/api/catalog/epreuves/", {"annee": 2022}).json()
-        ligne = liste["results"][0]
-        self.assertEqual(
-            [v["variante"] for v in ligne["copies_commentees"]],
-            ["haiku", "opus", "opus-latex", "sonnet"],
-        )
-        self.assertNotIn("markdown", ligne["copies_commentees"][0])
-        self.assertNotIn(PHRASE_OPUS, str(ligne))
-        self.assertEqual(ligne["nb_copies"], 4)
-        self.assertTrue(ligne["has_copie_markdown"])
-        self.assertTrue(ligne["has_copie_pdf"])
+        self.assertEqual(detail["nb_copies"], 4)
+        self.assertTrue(detail["has_copie_markdown"])
+        self.assertTrue(detail["has_copie_pdf"])
+        instantane = self.client.get("/api/catalog/instantane/")
+        (fiche,) = [f for f in instantane.json()["fiches"] if f["slug"] == SLUG_2022]
+        self.assertTrue(fiche["copie_ia"])
+        self.assertNotIn(PHRASE_OPUS, instantane.content.decode())
         self.assertEqual(ExamContext.objects.count(), self.avant_epreuves + 1)
         self.assertEqual(GeneratedCopy.objects.count(), self.avant_copies)
 

@@ -170,15 +170,13 @@ class CreationFichesRegistreTests(AvecFront, TestCase):
         self.assertEqual(corps["sujet_url"], attendu[0])
         self.assertTrue(corps["has_sujet"])
 
-        with CaptureQueriesContext(connection) as petite:
-            self.client.get("/api/catalog/epreuves/", {"concours": "Banque PT"})
-        with CaptureQueriesContext(connection) as grande:
-            liste = self.client.get("/api/catalog/epreuves/").json()
-        self.assertEqual(len(liste["results"]), 80)
-        self.assertEqual(liste["count"], ExamContext.objects.count())
-        # Requêtes de la page en nombre constant (annotées), quel que soit le nombre de fiches.
-        self.assertLessEqual(len(grande.captured_queries), len(petite.captured_queries) + 1)
-        self.assertLess(len(grande.captured_queries), 6)
+        with CaptureQueriesContext(connection) as requetes:
+            fiches = self.client.get("/api/catalog/instantane/").json()["fiches"]
+        self.assertEqual(len(fiches), ExamContext.objects.count())
+        (fiche,) = [f for f in fiches if f["slug"] == MATHS_1_MPI]
+        self.assertTrue(fiche["sujet"])
+        # Une requête annotée pour tout le registre, quel que soit le nombre de fiches.
+        self.assertLess(len(requetes.captured_queries), 6)
 
 
 class IngestAnnalesRegistreTests(AvecFront, TestCase):

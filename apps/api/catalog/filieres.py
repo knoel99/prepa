@@ -107,19 +107,6 @@ def libelle_filiere(segment: str) -> str:
     return "-".join(_libelle_morceau(morceau) for morceau in morceaux)
 
 
-def retient_filiere(stockee: str, demandees: tuple[str, ...]) -> bool:
-    """Vrai si le libellé simple, ou une partie d'une liste de sigles, est demandé.
-
-    MP retient ``mp`` et ``mp-mpi``. MP ne retient pas ``mp-info``.
-    """
-    if not demandees:
-        return True
-    liste = decouper_liste(stockee)
-    presentes = [LIBELLES[sigle] for sigle in liste] if liste else [libelle_filiere(stockee)]
-    voulus = {libelle_filiere(demande).casefold() for demande in demandees}
-    return any(presente.casefold() in voulus for presente in presentes)
-
-
 def est_simple(segment: str) -> bool:
     """Vrai pour un sigle du catalogue, pas pour une liste."""
     return (segment or "").strip().lower() in LIBELLES

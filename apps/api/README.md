@@ -32,11 +32,14 @@ Les schémas Postgres et le rôle du process web vivent dans `catalog/postgres.p
   (migration `0004`). Les fichiers hors base (PDF, Markdown) se lisent par clé via
   `GET /api/catalog/documents/<clé>` — disque en dev, Cloudflare R2 en prod
   ([`../../docs/LOCAL-DOCS-R2.md`](../../docs/LOCAL-DOCS-R2.md)).
-- **API** sous `/api/catalog/` (DRF) : liste paginée annotée (aucun N+1) des épreuves
-  ingérées (Maths A comme les autres banques, et le semis Démo), recherche `?q=`,
-  filtres `concours` / `filiere` / `matiere` / `annee`, filtre `?corrige=1`, détail avec
-  copies publiées (`sujet_url` / `rapport_url` : URL stockée, sinon registre), et
-  `instantane/`, tout le catalogue en un JSON (contrat dans `catalog/instantane.py`).
+- **API** sous `/api/catalog/` (DRF, lecture seule) : `instantane/`, tout le catalogue
+  en un JSON annoté sans N+1 (contrat dans `catalog/instantane.py`), seule source des
+  listes, de la recherche, des filtres et des épreuves similaires du front ;
+  `epreuves/<slug>/`, détail avec copies publiées (`sujet_url` / `rapport_url` : URL
+  stockée, sinon registre) ; `epreuves/<slug>/prompt/` ; `epreuves/<slug>/sujet/markdown`,
+  `rapport/markdown` et `texte/<adresse>` ; `documents/<clé>` et
+  `figures/corriges/<slug>/<nom>.svg`. Plus de liste paginée, de facettes, d'accueil ni de
+  voisines : le front calcule tout sur l'instantané (`apps/web/src/lib/recherche.ts`).
   `Cache-Control` public sur les GET réussis, avec `Vary: X-Bellecopie-Front`. Sans
   l'en-tête, 403.
 - **`config`** — settings 12-factor (variables d'env, repli SQLite en dev,
@@ -74,17 +77,13 @@ Puis :
 ```bash
 curl -s http://127.0.0.1:8000/healthz
 curl -s -H "X-Bellecopie-Front: $BELLECOPIE_FRONT_SECRET" \
-  'http://127.0.0.1:8000/api/catalog/epreuves/?matiere=Maths%20A' | head
-curl -s -H "X-Bellecopie-Front: $BELLECOPIE_FRONT_SECRET" \
-  http://127.0.0.1:8000/api/catalog/epreuves/x-ens_mp_maths-a_2022/
-curl -s -H "X-Bellecopie-Front: $BELLECOPIE_FRONT_SECRET" \
   http://127.0.0.1:8000/api/catalog/instantane/ | head -c 400
 curl -s -H "X-Bellecopie-Front: $BELLECOPIE_FRONT_SECRET" \
-  'http://127.0.0.1:8000/api/catalog/epreuves/?corrige=1'
+  http://127.0.0.1:8000/api/catalog/epreuves/x-ens_mp_maths-a_2022/
 ```
 
-La liste, le détail et l'instantané renvoient les épreuves en base (manifeste,
-registre, semis Démo). Les query params restent les filtres. Le corps d'une copie
+L'instantané et le détail renvoient les épreuves en base (manifeste, registre, semis
+Démo). Le corps d'une copie
 part sur `epreuves/<slug>/texte/<adresse>` une fois `ingest_catalog` passé sur
 `data/generated/copies/`. Sujet et rapport : `sujet_url` / `rapport_url` vers la
 banque, pas de PDF en base. Postgres en local est optionnel :

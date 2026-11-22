@@ -9,7 +9,7 @@ from unittest.mock import patch
 from django.test import Client, SimpleTestCase, TestCase
 
 from catalog.client_front import AvecFront
-from catalog.filieres import libelle_filiere, retient_filiere
+from catalog.filieres import libelle_filiere
 from catalog.instantane import construire_instantane, fiche_instantane
 from catalog.matieres import libelle_matiere
 from catalog.models import ExamContext, GeneratedCopy, NatureCopie
@@ -111,7 +111,6 @@ class LibellesTests(SimpleTestCase):
         self.assertEqual(libelle_filiere("lv1"), "LV1")
         self.assertEqual(libelle_filiere("Inspecteur externe"), "Inspecteur externe")
         self.assertEqual(libelle_filiere("inspecteur"), "inspecteur")
-        self.assertTrue(retient_filiere("Inspecteur externe", ("inspecteur externe",)))
 
     def test_matiere(self):
         self.assertEqual(libelle_matiere("maths-pc"), "Maths PC")
