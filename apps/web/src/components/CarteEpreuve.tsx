@@ -10,7 +10,7 @@ type OptionsCarte = {
 };
 
 /**
- * Carte d'une épreuve, la même partout (catalogue en liste ou en galerie, accueil,
+ * Carte d'une épreuve, la même partout (catalogue en liste, accueil,
  * épreuves similaires), à la façon d'une offre d'emploi : rien que ce qui la distingue
  * de sa voisine (`lignesCarte`). Toute la carte est un lien vers la fiche.
  */
@@ -37,20 +37,18 @@ export function CarteEpreuve({ fiche, sansBanque }: { fiche: FicheInstantane } &
   );
 }
 
-/** Liste de cartes : une colonne (`liste`), une grille (`galerie`) ou une rangée défilante (`carrousel`). */
+/** Liste de cartes : une colonne, ou une rangée défilante (`carrousel`). */
 export function ListeEpreuves({
   fiches,
-  galerie = false,
   carrousel = false,
   libelle,
   sansBanque,
 }: {
   fiches: readonly FicheInstantane[];
-  galerie?: boolean;
   carrousel?: boolean;
   libelle: string;
 } & OptionsCarte) {
-  const classe = carrousel ? " cartes-epreuves--carrousel" : galerie ? " cartes-epreuves--galerie" : "";
+  const classe = carrousel ? " cartes-epreuves--carrousel" : "";
   return (
     <ul className={`cartes-epreuves${classe}`} aria-label={libelle} role="list">
       {fiches.map((fiche) => (

@@ -34,6 +34,9 @@ export const SESSION_COURANTE = 2026;
 /** Épreuves par page du catalogue. */
 export const TAILLE_PAGE = 40;
 
+/** Tuiles par page de la vue Sessions. */
+export const TAILLE_PAGE_SESSIONS = 12;
+
 // ------------------------------------------------------------ Normalisation
 
 /**
@@ -296,6 +299,62 @@ export function lignesCarte(
     note: noteManque(f, session),
     banque: sansBanque ? null : banque,
   };
+}
+
+/** Une session d'un concours et d'une filière : la tuile de la vue Sessions. */
+export type GroupeSession = {
+  cle: string;
+  /** Libellé de la banque (« CCINP »). */
+  concours: string;
+  /** Code de l'instantané, pour le logo. */
+  code: string;
+  /** Filière, absente quand elle répète la banque. */
+  filiere: string | null;
+  session: number;
+  /** Ligne grise, seulement si elle apprend quelque chose : corrigés guidés, rapport absent. */
+  synthese: string | null;
+  fiches: FicheInstantane[];
+};
+
+function syntheseSession(fiches: readonly FicheInstantane[], session: number): string | null {
+  const parties: string[] = [];
+  const guides = fiches.filter((f) => f.corrige_guide).length;
+  // Une seule épreuve : sa coche le dit déjà.
+  if (guides > 0 && fiches.length > 1) {
+    parties.push(`${guides} corrigé${guides > 1 ? "s" : ""} guidé${guides > 1 ? "s" : ""} sur ${fiches.length}`);
+  }
+  if (fiches.every((f) => !f.rapport)) {
+    parties.push(fiches[0]?.annee === session ? "Rapport du jury à paraître" : "Sans rapport du jury");
+  }
+  return parties.length ? parties.join(" · ") : null;
+}
+
+/**
+ * Vue Sessions : les fiches (déjà filtrées et triées) regroupées par concours ·
+ * filière · session, dans l'ordre de leur première apparition (donc du tri choisi).
+ * Chaque épreuve n'apparaît qu'une fois, sans répéter concours, filière ni session.
+ */
+export function regrouperSessions(fiches: readonly FicheInstantane[], session = SESSION_COURANTE): GroupeSession[] {
+  const groupes = new Map<string, GroupeSession>();
+  for (const f of fiches) {
+    const concours = libelleBanque(f.concours);
+    const cle = `${normaliser(concours)}|${normaliser(f.filiere_libelle)}|${f.annee}`;
+    let groupe = groupes.get(cle);
+    if (!groupe) {
+      groupe = {
+        cle,
+        concours,
+        code: f.concours,
+        filiere: f.filiere_libelle && f.filiere_libelle !== concours ? f.filiere_libelle : null,
+        session: f.annee,
+        synthese: null,
+        fiches: [],
+      };
+      groupes.set(cle, groupe);
+    }
+    groupe.fiches.push(f);
+  }
+  return [...groupes.values()].map((g) => ({ ...g, synthese: syntheseSession(g.fiches, session) }));
 }
 
 /** Onglets de la fiche d'après l'instantané (même règle que `ongletDisponible`). */

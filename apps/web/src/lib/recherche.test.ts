@@ -18,6 +18,7 @@ import {
   ongletsFiche,
   paginer,
   recentes,
+  regrouperSessions,
   similaires,
   trier,
   tuilesConcours,
@@ -234,6 +235,38 @@ describe("cartes, similaires et accueil", () => {
           return textes.every((t) => !/Sujet et rapport|Corrigé disponible|Corrigé guidé et brut|Nouveau/.test(t));
         },
       ),
+    );
+  });
+
+  it("vue Sessions : une tuile par concours · filière · session, dans l'ordre du tri", () => {
+    const fiches = [
+      fiche({ slug: "ccinp_mp_maths-1_2025", concours: "CCINP", matiere_libelle: "Maths 1", annee: 2025, corrige_guide: true }),
+      fiche({ slug: "x-ens_mp_maths-a_2024", annee: 2024 }),
+      fiche({ slug: "ccinp_mp_physique_2025", concours: "CCINP", matiere_libelle: "Physique", annee: 2025 }),
+      fiche({ slug: "ccinp_pc_chimie_2025", concours: "CCINP", filiere: "PC", filiere_libelle: "PC", matiere_libelle: "Chimie", annee: 2025 }),
+      fiche({ slug: "ccinp_mp_info_2026", concours: "CCINP", matiere_libelle: "Info", annee: 2026, rapport: false }),
+    ];
+    const groupes = regrouperSessions(fiches);
+    assert.deepEqual(groupes.map((g) => [g.concours, g.filiere, g.session, g.fiches.map((f) => f.slug)]), [
+      ["CCINP", "MP", 2025, ["ccinp_mp_maths-1_2025", "ccinp_mp_physique_2025"]],
+      ["X-ENS", "MP", 2024, ["x-ens_mp_maths-a_2024"]],
+      ["CCINP", "PC", 2025, ["ccinp_pc_chimie_2025"]],
+      ["CCINP", "MP", 2026, ["ccinp_mp_info_2026"]],
+    ]);
+    assert.equal(groupes[0]!.synthese, "1 corrigé guidé sur 2");
+    assert.equal(groupes[1]!.synthese, null, "rien d'utile à dire : pas de ligne grise");
+    assert.equal(groupes[3]!.synthese, "Rapport du jury à paraître");
+    assert.equal(new Set(groupes.map((g) => g.cle)).size, groupes.length);
+  });
+
+  it("propriété : chaque fiche dans exactement une tuile, une tuile par en-tête", () => {
+    fc.assert(
+      fc.property(fc.subarray(CATALOGUE), (fiches) => {
+        const groupes = regrouperSessions(fiches);
+        const vus = groupes.flatMap((g) => g.fiches.map((f) => f.slug));
+        const entetes = groupes.map((g) => `${g.concours}·${g.filiere}·${g.session}`);
+        return vus.length === fiches.length && new Set(vus).size === vus.length && new Set(entetes).size === entetes.length;
+      }),
     );
   });
 

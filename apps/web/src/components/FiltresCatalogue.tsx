@@ -10,7 +10,6 @@ import {
   etatBanque,
   etatFamille,
   hrefFiltres,
-  hrefPage,
   nombreFiltres,
   retirerTag,
   tagsActifs,
@@ -26,7 +25,6 @@ type Props = {
   etat: EtatFiltres;
   facettes: Facettes;
   nombre: number;
-  page: number;
 };
 
 /** Puces de la première ligne : chacune ouvre sa rubrique du panneau. */
@@ -49,9 +47,9 @@ function fermerMenu(event: MouseEvent<HTMLElement>) {
  * 1. Catégorie, Concours, Filière, Session, Documents, puis le bouton rond des filtres
  *    (pastille du nombre de filtres actifs) ;
  * 2. les filtres actifs, retirables (×), puis le tri (`<details>` de liens `?sort=`, sans JS).
- * La recherche est celle du bandeau ; Liste | Galerie se règle dans le panneau.
+ * La recherche est celle du bandeau ; Liste | Sessions se règle dans le panneau.
  */
-export function FiltresCatalogue({ etat, facettes, nombre, page }: Props) {
+export function FiltresCatalogue({ etat, facettes, nombre }: Props) {
   const router = useRouter();
   const [panneau, setPanneau] = useState<RubriqueFiltre | null | false>(false);
   const actifs = nombreFiltres(etat);
@@ -139,10 +137,10 @@ export function FiltresCatalogue({ etat, facettes, nombre, page }: Props) {
           </details>
         )}
         <nav className="selecteur" aria-label="Affichage des résultats">
-          <Link href={hrefPage({ ...etat, affichage: undefined }, page)} className="selecteur__option"
+          <Link href={hrefFiltres({ ...etat, affichage: undefined })} className="selecteur__option"
             aria-current={!etat.affichage ? "page" : undefined}>Liste</Link>
-          <Link href={hrefPage({ ...etat, affichage: "galerie" }, page)} className="selecteur__option"
-            aria-current={etat.affichage ? "page" : undefined}>Galerie</Link>
+          <Link href={hrefFiltres({ ...etat, affichage: "sessions" })} className="selecteur__option"
+            aria-current={etat.affichage ? "page" : undefined}>Sessions</Link>
         </nav>
       </noscript>
 

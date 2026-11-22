@@ -211,11 +211,11 @@ export function PanneauFiltres({
           </ul>
         )}
         {rubrique === null && (
-          // Présentation des résultats (`affichage=galerie`), réglée avec les filtres comme la « Vue » d'une appli d'annonces.
+          // Présentation des résultats (`affichage=sessions`), réglée avec les filtres comme la « Vue » d'une appli d'annonces.
           <fieldset className="panneau-filtres__affichage">
             <legend>Affichage</legend>
             <div className="selecteur">
-              {([[undefined, "Liste"], ["galerie", "Galerie"]] as const).map(([valeur, libelle]) => (
+              {([[undefined, "Liste"], ["sessions", "Sessions"]] as const).map(([valeur, libelle]) => (
                 <label key={libelle} className="selecteur__option">
                   <input type="radio" name="affichage" className="sr-only" checked={brouillon.affichage === valeur}
                     onChange={() => setBrouillon({ ...brouillon, affichage: valeur })} />

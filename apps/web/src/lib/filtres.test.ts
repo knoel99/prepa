@@ -38,12 +38,13 @@ describe("adresse du catalogue", () => {
       sort: "anciennes",
       affichage: "galerie",
     });
+    assert.equal(etat.affichage, "sessions", "l'ancienne galerie devient la vue Sessions");
     assert.deepEqual(etat.concours, ["X-ENS", "CCINP"]);
     assert.deepEqual(etat.formatsCorrige, ["guide"]);
     assert.equal(etat.tri, "anciennes");
     assert.equal(
       hrefFiltres(etat),
-      "/epreuves?concours=X-ENS&concours=CCINP&filiere=MP&annee=2024&annee=2023&q=suites&sujet=1&corrige=1&format_corrige=guide&sort=anciennes&affichage=galerie",
+      "/epreuves?concours=X-ENS&concours=CCINP&filiere=MP&annee=2024&annee=2023&q=suites&sujet=1&corrige=1&format_corrige=guide&sort=anciennes&affichage=sessions",
     );
   });
 
@@ -89,8 +90,8 @@ describe("filtres actifs", () => {
   });
 
   it("Effacer garde la recherche, le tri et l'affichage", () => {
-    const etat: EtatFiltres = { ...toutSupprimer(), concours: ["X-ENS"], q: "suites", tri: "concours", affichage: "galerie", corrige: true };
-    assert.deepEqual(effacerFiltres(etat), { ...toutSupprimer(), q: "suites", tri: "concours", affichage: "galerie" });
+    const etat: EtatFiltres = { ...toutSupprimer(), concours: ["X-ENS"], q: "suites", tri: "concours", affichage: "sessions", corrige: true };
+    assert.deepEqual(effacerFiltres(etat), { ...toutSupprimer(), q: "suites", tri: "concours", affichage: "sessions" });
   });
 
   it("changer de concours retire filière et matière, en gardant les sessions", () => {

@@ -24,8 +24,8 @@ export type Tri = (typeof TRIS)[number]["id"];
 
 /** État d'adresse des filtres. Une liste vide n'ajoute pas de contrainte. */
 export type EtatFiltres = {
-  /** Variante de présentation. Absente : liste. */
-  affichage?: "galerie";
+  /** Présentation : une carte par épreuve (absente) ou une tuile par session (`sessions`). */
+  affichage?: "sessions";
   /** Ordre (`sort=`). Absent : `recentes`. */
   tri?: Exclude<Tri, "recentes">;
   /** Famille de concours (`famille=`). Absente : tous les concours. */
@@ -73,6 +73,11 @@ export function correspondFiltreListe(libelle: string, identifiant: string, requ
   return normaliser(libelle).includes(aiguille) || normaliser(identifiant).includes(aiguille);
 }
 
+/** Vue Sessions : `affichage=sessions`, et l'ancienne valeur `galerie` qui la désigne désormais. */
+export function lireAffichage(valeur: string | undefined): "sessions" | undefined {
+  return valeur === "sessions" || valeur === "galerie" ? "sessions" : undefined;
+}
+
 /** Lit la query string du catalogue. Seul `corrige=1` active le filtre corrigé. */
 export function lireFiltres(sp: Parametres): EtatFiltres {
   const famille = lireFamille(lireValeurs(sp, "famille")[0]);
@@ -81,7 +86,7 @@ export function lireFiltres(sp: Parametres): EtatFiltres {
     (valeur): valeur is FormatCorrige => valeur === "brut" || valeur === "guide",
   );
   return {
-    ...(lireValeurs(sp, "affichage")[0] === "galerie" ? { affichage: "galerie" as const } : {}),
+    ...(lireAffichage(lireValeurs(sp, "affichage")[0]) ? { affichage: "sessions" as const } : {}),
     ...(tri === "anciennes" || tri === "concours" ? { tri } : {}),
     ...(famille ? { famille } : {}),
     concours: lireValeurs(sp, "concours"),
