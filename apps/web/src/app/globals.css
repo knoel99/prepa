@@ -258,68 +258,133 @@ main:focus {
   top: 8px;
 }
 
+/* Pied de page : colonnes par famille (intitulé en capitales souligné, puis ses
+   concours), en colonnes CSS qui se remplissent comme un journal ; puis les liens. */
 .pied {
+  margin-top: 2rem;
+  border-top: 1px solid var(--color-filet);
+  background: var(--color-surface-douce);
+  font-size: 14px;
+}
+
+.pied a {
+  color: var(--color-encre);
+  text-decoration: underline;
+  text-decoration-color: var(--color-filet-fort);
+  text-underline-offset: 3px;
+}
+
+.pied a:hover {
+  text-decoration-color: currentColor;
+}
+
+.pied ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pied__colonnes {
+  columns: 2 9.5rem;
+  column-gap: 1.5rem;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: 1.5rem var(--cadre-pad-x) 0.5rem;
+}
+
+.pied__colonne {
+  break-inside: avoid;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--color-filet-fort);
+}
+
+.pied__famille {
+  margin: 0 0 0.5rem;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.pied__colonne li a {
+  display: inline-block;
+  padding-block: 0.3rem;
+}
+
+.pied__bas {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.25rem 1rem;
-  border-top: 1px solid var(--color-filet);
-}
-
-.pied__theme {
-  margin: 0.25rem var(--cadre-pad-x);
+  gap: 0.5rem 1.5rem;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: 0.75rem var(--cadre-pad-x) 1.25rem;
 }
 
 .pied__liens {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   gap: 0.25rem 1.25rem;
-  padding: 0.5rem var(--cadre-pad-x);
 }
 
 .pied__liens a {
   display: inline-flex;
   align-items: center;
   min-height: 32px;
+}
+
+.pied__marque {
+  margin: 0;
+  color: var(--color-gris);
   font-size: 13px;
 }
 
-/* En-tête : logo, liens, bouton Contribuer. Le menu ne s'ouvre qu'en dessous de 900 px.
-   Le nom n'est pas `.barre` : cette classe est la barre d'outils du catalogue. */
+/*
+ * Bandeau : un seul <header> collant à `top` négatif. La ligne de la marque
+ * (`--hauteur-marque`) sort de l'écran au défilement ; la ligne ☰ + recherche
+ * (`--hauteur-barre`) reste collée en haut. Aucun JavaScript.
+ * Le nom n'est pas `.barre` : cette classe est la barre d'outils du catalogue.
+ */
 .entete {
+  --hauteur-marque: 52px;
   position: sticky;
-  top: 0;
+  top: calc(-1 * var(--hauteur-marque));
   z-index: 40;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 0.25rem;
-  min-width: 0;
-  height: var(--hauteur-barre);
-  padding: 0 var(--cadre-pad-x);
-  border-bottom: 1px solid var(--color-filet);
   background: var(--color-fond);
 }
 
-.entete__marque {
-  flex-shrink: 0;
-  margin-right: 0.5rem;
-  color: var(--color-encre);
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  text-decoration: none;
-  white-space: nowrap;
+.entete__haut {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 0;
+  height: var(--hauteur-marque);
+  padding: 0 var(--cadre-pad-x);
 }
 
-/* À 390 px le logo, la loupe et le burger tiennent sur une ligne. */
-@media (max-width: 420px) {
-  .entete__marque {
-    margin-right: 0.25rem;
-    font-size: 13px;
-  }
+.entete__barre {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: var(--hauteur-barre);
+  padding: 0 var(--cadre-pad-x) 0 calc(var(--cadre-pad-x) - 8px);
+  border-bottom: 1px solid var(--color-filet);
+}
+
+.entete__marque {
+  flex-shrink: 1;
+  min-width: 0;
+  margin-right: 0.75rem;
+  overflow: hidden;
+  color: var(--color-encre);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .entete__liens {
@@ -356,57 +421,48 @@ main:focus {
   text-underline-offset: 0.35em;
 }
 
-.entete__actions {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 0.25rem;
-  margin-left: auto;
-  min-width: 0;
-}
-
 .entete__cta {
   flex-shrink: 0;
   gap: 0.35rem;
-  min-height: 32px;
-  margin-left: 0.25rem;
-  padding: 0 0.8rem;
-  font-size: 12.5px;
+  min-height: 34px;
+  margin-left: auto;
+  padding: 0 0.85rem;
+  font-size: 13px;
 }
 
 .entete__cta[aria-current] {
   box-shadow: inset 0 0 0 2px var(--color-accent);
 }
 
-/* Recherche du bandeau : formulaire GET vers /epreuves (paramètre q). */
+/* Recherche du bandeau : formulaire GET vers /epreuves (paramètre q), en pilule. */
 .entete__recherche {
   position: relative;
-  display: none;
-  flex: 0 1 15rem;
-  min-width: 9rem;
-  margin-left: auto;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 44rem;
 }
 
 .entete__recherche-loupe {
   position: absolute;
   top: 50%;
-  left: 11px;
+  left: 14px;
   display: inline-flex;
-  color: var(--color-gris);
+  color: var(--color-encre-douce);
   pointer-events: none;
   transform: translateY(-50%);
 }
 
+/* 16 px : iOS ne zoome pas au focus. */
 .entete__recherche-champ {
   display: block;
   width: 100%;
-  height: 32px;
-  padding: 0 12px 0 33px;
-  border: 1px solid var(--color-filet-fort);
+  height: 42px;
+  padding: 0 16px 0 42px;
+  border: 1px solid transparent;
   border-radius: 999px;
-  background: var(--color-surface);
+  background: var(--color-survol);
   color: var(--color-encre);
-  font-size: 13px;
+  font-size: 16px;
   transition: var(--transition-couleurs);
 }
 
@@ -416,98 +472,161 @@ main:focus {
 
 .entete__recherche-champ:focus {
   border-color: var(--color-accent);
-}
-
-.entete__recherche--panneau {
-  display: block;
-  flex: none;
-  margin: 0;
-}
-
-/* 16 px sur téléphone : iOS ne zoome pas au focus. */
-.entete__recherche--panneau .entete__recherche-champ {
-  height: 40px;
-  font-size: 16px;
+  background: var(--color-surface);
 }
 
 .entete__icone {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   flex-shrink: 0;
   border: 0;
-  border-radius: 6px;
+  border-radius: 8px;
   background: transparent;
   color: var(--color-encre);
   cursor: pointer;
 }
 
-.entete__icone:hover,
-.entete__icone[aria-expanded="true"] {
+.entete__icone:hover {
   background: var(--color-survol);
 }
 
-/* Voile sous la barre : assombrit la page. Le panneau, au-dessus, est opaque. */
-.entete__voile {
-  position: fixed;
-  z-index: 1;
-  top: var(--hauteur-barre);
-  right: 0;
-  bottom: 0;
-  left: 0;
-  border: 0;
-  padding: 0;
-  background: var(--color-voile);
-  cursor: pointer;
-}
-
-/* Panneaux téléphone sous la barre : menu ou champ de recherche. */
-.entete__panneau {
-  position: absolute;
-  z-index: 2;
-  top: 100%;
-  right: 0;
-  left: 0;
-  padding: 0.75rem var(--cadre-pad-x);
-  border-bottom: 1px solid var(--color-filet);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-popover);
-}
-
-.entete__menu {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding-top: 0.5rem;
-}
-
-.entete__menu .entete__lien {
-  justify-content: flex-start;
-  width: 100%;
-  min-height: 40px;
-  text-align: left;
-}
-
-/* Spécificité 0,2,0 : l'emporte sur `.capsule`, déclarée plus bas. */
-@media (max-width: 899.98px) {
-  .entete .entete__bureau {
-    display: none;
-  }
-}
-
 @media (min-width: 900px) {
-  .entete__liens,
-  .entete__recherche {
+  .entete__liens {
     display: flex;
   }
+}
 
-  .entete .entete__mobile,
-  .entete__panneau,
-  .entete__voile {
-    display: none;
+/* Menu latéral (☰) : <dialog> modal collé au bord gauche, voile natif (::backdrop). */
+html:has(.menu-lateral[open]) {
+  overflow: hidden;
+}
+
+.menu-lateral {
+  inset: 0 auto 0 0;
+  width: min(20rem, 86vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--color-surface);
+  color: var(--color-encre);
+  box-shadow: var(--shadow-overlay);
+}
+
+.menu-lateral[open] {
+  animation: menu-lateral-entree 180ms var(--ease-sortie);
+}
+
+.menu-lateral::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+
+@keyframes menu-lateral-entree {
+  from {
+    transform: translateX(-100%);
   }
+}
+
+/* Le contenu remplit le dialogue : seul un clic sur le voile vise le <dialog>. */
+.menu-lateral__contenu {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 0.5rem 0.75rem 1.5rem;
+}
+
+.menu-lateral ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-lateral hr {
+  width: 100%;
+  margin: 0.5rem 0;
+  border: 0;
+  border-top: 1px solid var(--color-filet);
+}
+
+.menu-lateral__tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 52px;
+  padding-left: 0.5rem;
+}
+
+.menu-lateral__marque {
+  color: var(--color-encre);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.menu-lateral__nav hr {
+  margin-inline: 0;
+}
+
+.menu-lateral__ligne {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 48px;
+  padding: 0 0.75rem;
+  border-radius: 10px;
+  color: var(--color-encre);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: var(--transition-couleurs);
+}
+
+@media (hover: hover) {
+  .menu-lateral__ligne:hover,
+  .menu-lateral__categorie:hover {
+    background: var(--color-survol);
+  }
+}
+
+.menu-lateral__ligne[aria-current] {
+  background: var(--color-accent-doux);
+  color: var(--color-accent-encre);
+}
+
+.menu-lateral__reglage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 48px;
+  padding: 0 0.75rem;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.menu-lateral__intertitre {
+  margin: 0.75rem 0.75rem 0.25rem;
+  color: var(--color-gris);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.menu-lateral__categorie {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 0.75rem;
+  border-radius: 8px;
+  color: var(--color-encre);
+  font-size: 15px;
+  text-decoration: none;
 }
 
 /* Cadre de contenu : marges fluides, mêmes valeurs sur toutes les pages. */
@@ -807,6 +926,22 @@ textarea.champ {
   overflow-x: auto;
 }
 
+/* Catalogue : la barre s'efface (`display: contents`) pour que la rangée de puces
+   colle sous le bandeau tout le long de la liste, comme sur une page de résultats. */
+.page-catalogue > .barre {
+  display: contents;
+}
+
+.page-catalogue .pastilles-filtres {
+  position: sticky;
+  top: var(--hauteur-barre);
+  z-index: 30;
+  margin-inline: calc(-1 * var(--cadre-pad-x));
+  padding: 0.5rem var(--cadre-pad-x);
+  border-bottom: 1px solid var(--color-filet);
+  background: var(--color-fond);
+}
+
 .pastille-filtre {
   display: inline-flex;
   flex: none;
@@ -1042,8 +1177,6 @@ textarea.champ {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--color-filet);
 }
 
 .resultats-catalogue__nombre {
@@ -1738,19 +1871,6 @@ textarea.champ {
   text-wrap: pretty;
 }
 
-.accueil__recherche {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0.5rem;
-  width: min(100%, 34rem);
-  margin-top: 0.5rem;
-}
-
-.accueil__recherche :is(.champ, .capsule) {
-  min-width: 0;
-  min-height: 48px;
-}
-
 .accueil__concours > summary {
   align-content: center;
   min-height: 44px;
@@ -2413,7 +2533,7 @@ textarea.champ {
 }
 
 /* Sélecteur de thème (`components/SelecteurTheme.tsx`) : trois boutons à
-   bascule, en icônes, dans le pied de page ; le libellé reste lu par les
+   bascule, en icônes, dans le menu latéral ; le libellé reste lu par les
    lecteurs d'écran. */
 .selecteur-theme {
   display: inline-flex;
@@ -2736,40 +2856,72 @@ ul.prompt-public__liste {
 
 /* ------------------------------------------------- Cartes d'épreuve (partout) */
 
+/* Façon offre d'emploi : carte à bordure fine, sans vignette ; matière, corrigé,
+   filière · session, détails gris + statut vert, puis logo carré et banque. */
 .cartes-epreuves {
   display: grid;
-  gap: 0.625rem;
+  gap: 0.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* Liste : une colonne de cartes à largeur de lecture, comme une page de résultats. */
+.cartes-epreuves:not(.cartes-epreuves--galerie, .cartes-epreuves--carrousel) {
+  max-width: 48rem;
+}
+
+/* Galerie : deux colonnes au téléphone, autant que la largeur le permet au-delà. */
 .cartes-epreuves--galerie {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(0.625rem, 2vw, 1rem);
+  gap: 0.625rem;
+}
+
+.cartes-epreuves--galerie .carte-epreuve {
+  padding: 0.75rem;
 }
 
 @media (min-width: 640px) {
   .cartes-epreuves--galerie {
-    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 0.75rem;
+  }
+
+  .cartes-epreuves--galerie .carte-epreuve {
+    padding: 1rem 1.125rem;
   }
 }
 
-.carte-epreuve {
-  display: grid;
-  grid-template-columns: 7rem minmax(0, 1fr);
-  height: 100%;
-  border: 1px solid var(--color-filet);
-  border-radius: 10px;
-  background: var(--color-surface);
-  color: var(--color-encre);
-  text-decoration: none;
-  transition: var(--transition-couleurs);
+/* Rangée défilante (accueil, épreuves similaires) : défilement natif aimanté, sans JS. */
+.cartes-epreuves--carrousel {
+  grid-auto-flow: column;
+  grid-auto-columns: min(78%, 18rem);
+  padding: 2px 2px 0.75rem;
+  margin-inline: -2px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
 }
 
-.cartes-epreuves--galerie .carte-epreuve {
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
+.cartes-epreuves--carrousel > li {
+  scroll-snap-align: start;
+}
+
+.carte-epreuve {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  height: 100%;
+  min-width: 0;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--color-filet-fort);
+  border-radius: 14px;
+  background: var(--color-surface);
+  color: var(--color-encre);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  transition: var(--transition-couleurs);
 }
 
 .carte-epreuve:hover {
@@ -2781,61 +2933,63 @@ ul.prompt-public__liste {
   text-underline-offset: 3px;
 }
 
-.carte-epreuve__vignette {
-  display: grid;
-  padding: 0.5rem;
-  place-items: center;
-  border-radius: 9px 0 0 9px;
-  background: color-mix(in srgb, var(--color-accent) 9%, var(--color-surface-douce));
-}
-
-.cartes-epreuves--galerie .carte-epreuve__vignette {
-  min-height: clamp(5rem, 14vw, 7rem);
-  padding: 0.75rem;
-  border-radius: 9px 9px 0 0;
-}
-
-.carte-epreuve__vignette .logo-banque {
-  max-width: 100%;
-}
-
-/* Liste : vignette réduite, le logo garde ses proportions. */
-.cartes-epreuves:not(.cartes-epreuves--galerie) .logo-banque {
-  width: 6rem;
-  height: 2.75rem;
-}
-
-.carte-epreuve__texte {
-  display: grid;
-  align-content: start;
-  gap: 0.3rem;
-  min-width: 0;
-  padding: 0.625rem 0.75rem;
-  overflow-wrap: anywhere;
-}
-
-.carte-epreuve__titre,
-.carte-epreuve__meta,
-.carte-epreuve__pieces {
+.carte-epreuve > * {
   margin: 0;
 }
 
 .carte-epreuve__titre {
-  font-size: 0.9375rem;
-  font-weight: 650;
+  font-size: 1.0625rem;
+  font-weight: 700;
   line-height: 1.3;
 }
 
-.carte-epreuve__meta {
+.carte-epreuve__nature {
+  font-size: 0.9375rem;
+}
+
+.carte-epreuve__meta,
+.carte-epreuve__details {
   color: var(--color-gris);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
 }
 
-.carte-epreuve__pieces {
+.carte-epreuve__meta {
+  margin-top: 0.25rem;
+}
+
+.carte-epreuve__statut {
+  color: var(--color-accent-encre);
+  font-weight: 650;
+}
+
+.carte-epreuve__banque {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.625rem;
+  font-size: 0.9375rem;
+}
+
+/* Petit logo carré bordé (badge-sigle sinon). */
+.carte-epreuve__banque .logo-banque {
+  width: 3rem;
+  height: 3rem;
+  padding: 0.25rem;
+  border-color: var(--color-filet-fort);
+  border-radius: 8px;
+}
+
+.carte-epreuve__banque .logo-banque--sigle {
+  font-size: 0.75rem;
+  letter-spacing: 0;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.carte-epreuve__banque-nom {
+  min-width: 0;
 }
 
 /* ------------------------------------------- Résultats : tri, pagination */
@@ -2979,13 +3133,23 @@ ul.prompt-public__liste {
 
 /* -------------------------------------------------- Accueil : catégories */
 
+/* Rangée de catégories qui défile à l'horizontale, comme celle d'un site d'annonces. */
 .categories {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
   gap: 0.625rem;
   margin: 1rem 0 0;
-  padding: 0;
+  padding: 2px 2px 0.5rem;
+  margin-inline: -2px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
   list-style: none;
+}
+
+.categories > li {
+  scroll-snap-align: start;
 }
 
 .categorie {

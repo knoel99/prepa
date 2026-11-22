@@ -54,9 +54,9 @@ export function IconeLoupe({ taille = 15, className }: { taille?: number; classN
   );
 }
 
-export function IconeMenu({ ouvert }: { ouvert: boolean }) {
+export function IconeMenu({ ouvert = false, taille = 18 }: { ouvert?: boolean; taille?: number }) {
   return (
-    <Icone taille={18}>
+    <Icone taille={taille}>
       {ouvert ? (
         <path d="M6 6 18 18M18 6 6 18" />
       ) : (
@@ -66,10 +66,41 @@ export function IconeMenu({ ouvert }: { ouvert: boolean }) {
   );
 }
 
-export function IconePlus() {
+export function IconePlus({ taille = 13 }: { taille?: number }) {
   return (
-    <Icone taille={13} epaisseur={2.4}>
+    <Icone taille={taille} epaisseur={taille > 13 ? 1.8 : 2.4}>
       <path d="M12 5v14M5 12h14" />
+    </Icone>
+  );
+}
+
+/** Carré plus : « Contribuer » du menu latéral. */
+export function IconeAjout() {
+  return (
+    <Icone taille={20}>
+      <rect x="3.5" y="3.5" width="17" height="17" rx="4" />
+      <path d="M12 8v8M8 12h8" />
+    </Icone>
+  );
+}
+
+/** Livre ouvert : « Méthode ». */
+export function IconeLivre() {
+  return (
+    <Icone taille={20}>
+      <path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5Z" />
+      <path d="M12 6.5v13" />
+    </Icone>
+  );
+}
+
+/** Main ouverte avec une pièce : « Soutenir » (dons). */
+export function IconeDon() {
+  return (
+    <Icone taille={20}>
+      <circle cx="15" cy="6.5" r="3" />
+      <path d="M3 14h3l4.5 1.5h3a1.5 1.5 0 0 1 0 3H10" />
+      <path d="M13.5 18.5 19 16a1.6 1.6 0 0 1 1.6 2.6L15 21.5H6.5L3 20" />
     </Icone>
   );
 }

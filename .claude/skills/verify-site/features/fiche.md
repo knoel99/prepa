@@ -8,7 +8,7 @@ La fiche se lit comme une annonce.
 - Encadré d'actions toujours visible (`role="group"` « Actions sur l'épreuve ») : PDF du document affiché s'il existe, Partager, liens GitHub. Plus de menu Outils.
 - Navigation entre documents : `<nav>` « Documents de l'épreuve » de vrais liens (Sujet, Rapport, Corrigé IA, Prompt si l'épreuve a un sujet) avec `aria-current="page"` ; plus de rôles ARIA `tab`. Adresses inchangées (`?doc=`, `?mode=`).
 - Corrigé IA : bascule `role="group"` « Type de corrigé » Brut | Guidé (`?doc=corrige&mode=brut|guide`). Mode guidé : indications et solutions repliées en `<details>`, bouton « Tout déplier ».
-- « Épreuves similaires » en cartes en bas de fiche : même banque et même filière, la même matière d'abord (autres sessions), calculées sur l'instantané.
+- « Épreuves similaires » en carrousel de cartes en bas de fiche : même banque et même filière, la même matière d'abord (autres sessions), calculées sur l'instantané.
 - Liens GitHub (`apps/web/src/lib/github.ts`, rendus côté serveur, sans JavaScript) :
   - fiche qui a un corrigé ou une copie : « Signaler une erreur » (`issues/new?template=erreur.yml`), `document` = mode du corrigé publié affiché, sinon « Autre » ;
   - corrigé publié affiché, si l'API donne `historique_corrige.dossier` : « Proposer une correction » (`edit/master/<dossier>/<brut|guide>.md`) et « Historique sur GitHub » sous le badge ;
