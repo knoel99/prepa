@@ -153,8 +153,8 @@ Génération : `bash scripts/generer_corriges_2026.sh` (LaTeX + PDF, schémas Ti
 |-------|-------|---------|----------------|-------|
 | 2017  | ❌    | 📄      |                | Rapport inter-ENS dans x-ens_inter-ens/ |
 | 2019  | ❌    | ❌      |                | À collecter |
-| 2020  | ✅    | ✅      |                | Prêt — `x-ens_mp_maths_2020/` |
-| 2021  | ✅    | ✅      |                | Prêt — `x-ens_mp_maths_2021/` |
+| 2020  | ✅    | ✅      |                | Sujet et rapport ENS-PSL — `ens_mp_maths-c_2020/` |
+| 2021  | ✅    | ✅      |                | Sujet et rapport ENS-PSL — `ens_mp_maths-c_2021/` |
 | 2022  | ❌    | ❌      |                | Pas d'écrit ENS cette année |
 | 2023  | ❌    | ❌      |                | À collecter |
 | 2024  | ❌    | ❌      |                | À collecter |
@@ -164,8 +164,8 @@ Génération : `bash scripts/generer_corriges_2026.sh` (LaTeX + PDF, schémas Ti
 | Année | Sujet | Rapport | Copie IA générée | Notes |
 |-------|-------|---------|----------------|-------|
 | 2019  | ❌    | ❌      |                | À collecter |
-| 2020  | ✅    | ✅      |                | Prêt — `x-ens_mp_maths_2020/` |
-| 2021  | ✅    | ✅      |                | Prêt — `x-ens_mp_maths_2021/` |
+| 2020  | ✅    | ✅      |                | Sujet et rapport ENS-PSL — `ens_mp_maths-d_2020/` |
+| 2021  | ✅    | ✅      |                | Sujet et rapport ENS-PSL — `ens_mp_maths-d_2021/` |
 | 2022  | ❌    | ❌      |                | Pas d'écrit ENS |
 | 2023  | ❌    | 📄      |                | Rapport inter-ENS dans x-ens_inter-ens/ |
 | 2024  | ❌    | ❌      |                | À collecter |
