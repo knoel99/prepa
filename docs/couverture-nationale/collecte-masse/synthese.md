@@ -1,6 +1,6 @@
 # Synthèse de la collecte de masse 2015–2026
 
-27044 documents attendus recensés, 23190 sujets ou rapports manquants au site, 908 corrigés existants repérés.
+27044 documents attendus recensés, 23190 sujets ou rapports manquants au site, 909 corrigés existants repérés.
 
 Un statut `absent` signifie « cherché sur la page notée, non trouvé », pas « inexistant ». Ces comptes ne valent pas couverture exhaustive.
 
@@ -23,33 +23,26 @@ Un statut `absent` signifie « cherché sur la page notée, non trouvé », pas 
 | B | sujet | bloque | 5 |
 | B | sujet | douteux | 1 |
 | B | sujet | trouve | 4439 |
-| C | corrige_officiel | absent | 40 |
-| C | corrige_officiel | bloque | 3 |
-| C | corrige_officiel | douteux | 7 |
-| C | corrige_officiel | incomplet | 1 |
+| C | corrige_officiel | absent | 38 |
+| C | corrige_officiel | douteux | 11 |
 | C | corrige_officiel | lien_seulement | 23 |
 | C | corrige_officiel | non_applicable | 1 |
 | C | corrige_officiel | non_publie | 2 |
-| C | corrige_officiel | trouve | 223 |
-| C | corrige_officiel | trouve_non_verifie | 52 |
+| C | corrige_officiel | trouve | 277 |
 | C | corrige_tiers | absent | 4 |
 | C | corrige_tiers | trouve | 8 |
 | C | rapport_jury | absent | 189 |
 | C | rapport_jury | bloque | 12 |
-| C | rapport_jury | douteux | 1 |
 | C | rapport_jury | lien_seulement | 161 |
 | C | rapport_jury | non_applicable | 1 |
-| C | rapport_jury | trouve | 14 |
-| C | rapport_jury | trouve_non_verifie | 50 |
+| C | rapport_jury | trouve | 65 |
 | C | sujet | absent | 79 |
-| C | sujet | bloque | 24 |
-| C | sujet | douteux | 9 |
-| C | sujet | incomplet | 3 |
+| C | sujet | bloque | 21 |
+| C | sujet | douteux | 18 |
 | C | sujet | lien_seulement | 282 |
 | C | sujet | non_applicable | 44 |
 | C | sujet | non_publie | 2 |
-| C | sujet | trouve | 349 |
-| C | sujet | trouve_non_verifie | 358 |
+| C | sujet | trouve | 704 |
 | D | corrige_officiel | absent | 2 |
 | D | corrige_officiel | douteux | 2 |
 | D | corrige_officiel | lien_seulement | 34 |
