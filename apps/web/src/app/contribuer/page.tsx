@@ -17,12 +17,12 @@ const FACONS = [
   {
     titre: "Signaler une erreur",
     detail:
-      "Sur la fiche d'une épreuve, ouvrez le corrigé, puis Outils et « Signaler une erreur ». Le formulaire GitHub arrive prérempli avec l'épreuve, le lien de la fiche et le corrigé affiché (brut ou guidé) : indiquez la question et ce qui ne va pas, idéalement avec la référence au sujet ou au rapport du jury.",
+      "Sur la fiche d'une épreuve, ouvrez le corrigé, puis « Signaler une erreur » dans l'encadré d'actions. Le formulaire GitHub arrive prérempli avec l'épreuve, le lien de la fiche et le corrigé affiché (brut ou guidé) : indiquez la question et ce qui ne va pas, idéalement avec la référence au sujet ou au rapport du jury.",
   },
   {
     titre: "Corriger vous-même",
     detail:
-      "« Proposer une correction », dans le même menu, ouvre le fichier du corrigé dans l'éditeur de GitHub : GitHub crée la copie du dépôt et propose d'ouvrir la pull request. Pour une modification plus large, forkez le dépôt et modifiez brut.md et guide.md de l'épreuve, en gardant les deux cohérents.",
+      "« Proposer une correction », dans le même encadré, ouvre le fichier du corrigé dans l'éditeur de GitHub : GitHub crée la copie du dépôt et propose d'ouvrir la pull request. Pour une modification plus large, forkez le dépôt et modifiez brut.md et guide.md de l'épreuve, en gardant les deux cohérents.",
   },
   {
     titre: "Rédiger un corrigé manquant",
@@ -38,7 +38,7 @@ export default function Contribuer() {
       <p className="mt-4 max-w-xl text-[15px] leading-relaxed">
         Les corrigés sont rédigés par IA et peuvent contenir des erreurs. Les lecteurs les
         améliorent sur GitHub, où ils sont publiés : aucun compte sur ce site, un compte GitHub
-        suffit. Chaque fiche liste ses contributions dans Outils, « Contributions sur GitHub ».
+        suffit. Chaque fiche liste ses contributions par son lien « Contributions sur GitHub ».
       </p>
       <div className="mt-6 flex flex-col gap-4">
         {FACONS.map((f) => (

@@ -37,11 +37,11 @@ export const LIENS_NAV = [
 /** Bouton plein du bandeau (à la façon d'un « Déposer une annonce »). */
 export const LIBELLE_CONTRIBUER = "Contribuer";
 
-/** Lien de don : pied de page et menu téléphone, seulement si un lien est configuré. */
+/** Lien de don : pied de page et menu latéral, seulement si un lien est configuré. */
 export const LIBELLE_SOUTENIR = "Soutenir";
 
-/** Formulaires de recherche du bandeau (bureau, panneau téléphone), auxquels le catalogue rattache ses filtres. */
-export const IDS_RECHERCHE_BANDEAU = ["recherche-bandeau", "recherche-bandeau-mobile"] as const;
+/** Formulaire de recherche du bandeau, auquel le catalogue rattache ses filtres. */
+export const IDS_RECHERCHE_BANDEAU = ["recherche-bandeau"] as const;
 
 /** Champ de recherche du bandeau (GET /epreuves?q=…). */
 export const PLACEHOLDER_RECHERCHE = "Rechercher une épreuve…";

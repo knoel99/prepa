@@ -47,12 +47,12 @@ proxifiées vers `API_ORIGIN` (défaut `http://127.0.0.1:8000`).
 
 | Route | Rôle |
 |-------|------|
-| `/` | Accueil : recherche, catégories avec effectifs, épreuves récentes en cartes, tuiles par concours |
+| `/` | Accueil : catégories en rangée défilante, épreuves récentes en carrousel de cartes, tuiles par concours |
 | `/epreuves` | Annales corrigées : recherche du bandeau (`?q=`, tous les mots, accents ignorés), puces de filtres + panneau Filtres, tri (`sort=`), liste ou galerie de cartes, pagination numérotée |
 | `/epreuves/compte` | Route GET : nombre d'épreuves et effectifs du brouillon de filtres (panneau) |
 | `/epreuves/[slug]` | Fiche-annonce : fil d'Ariane, critères, encadré d'actions (PDF, partage, liens GitHub), navigation Sujet / Rapport / Corrigé IA / Prompt, épreuves similaires |
-| `/mentions-legales` | Éditeur, adresse, contact et hébergeur |
-| `/confidentialite` | Pas de compte, de cookie ni de mesure d'audience ; thème gardé dans le navigateur ; Stripe pour les dons |
+| `/mentions-legales` | Éditeur non professionnel (LCEN 6-III-2), contact par les issues GitHub, hébergeurs Render et Cloudflare |
+| `/confidentialite` | Aucune donnée personnelle collectée : pas de compte, de cookie ni de mesure d'audience ; thème gardé dans le navigateur ; journaux des hébergeurs ; GitHub et Stripe (dons) sous leur propre politique |
 | `/contribuer` | Signaler une erreur, corriger ou réserver un corrigé sur GitHub ; serveur MCP |
 | `/soutenir` | Dons : bouton vers le lien Stripe de `BELLECOPIE_LIEN_DON`, sinon « bientôt » |
 
@@ -60,6 +60,13 @@ Pages retirées, redirigées en 308 (`src/lib/redirections.ts`) : `/tarifs` et
 `/abonnement/*` → `/soutenir`, `/entrainement*` → `/epreuves`, `/cgv` →
 `/mentions-legales`, `/compte` et `/compte/*` → `/contribuer`. Le site ne vend rien et
 n'intègre aucune IA.
+
+Mise en page commune (`src/app/layout.tsx`, qui lit l'instantané) : bandeau en deux lignes dans
+un `<header>` collant à `top` négatif — la ligne marque + Contribuer sort de l'écran au défilement,
+la ligne ☰ + recherche reste collée (CSS seul). ☰ ouvre un menu latéral `<dialog>` (Contribuer,
+Rechercher, Méthode, Soutenir si don, réglage Thème — seul sélecteur de thème —, catégories) ;
+sans JavaScript, c'est un lien vers `/epreuves`. Pied de page en colonnes par famille et leurs
+concours. Les cartes `CarteEpreuve` imitent une offre d'emploi (sans vignette ni cœur).
 
 Le corrigé et la copie se lisent en Markdown (KaTeX) ou en source. Sujet et rapport
 ouvrent l'URL officielle de la banque.

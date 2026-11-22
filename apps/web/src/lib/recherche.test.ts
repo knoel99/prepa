@@ -5,11 +5,13 @@ import fc from "fast-check";
 
 import { toutSupprimer, type EtatFiltres } from "./filtres.ts";
 import {
+  colonnesPied,
   documentsFiche,
   effectifsFamilles,
   facettes,
   filieresFiche,
   filtrer,
+  lignesCarte,
   motsRecherche,
   normaliser,
   numerosPages,
@@ -207,6 +209,12 @@ describe("cartes, similaires et accueil", () => {
     assert.deepEqual(ongletsFiche(CATALOGUE[5]!), { sujet: true, rapport: true, corrige: false, copie: true });
   });
 
+  it("lignes d'une carte : corrigé, détails gris et statut vert", () => {
+    assert.deepEqual(lignesCarte(CATALOGUE[0]!), { nature: "Corrigé guidé et brut", details: ["Sujet et rapport"], statut: "Corrigé disponible" });
+    assert.deepEqual(lignesCarte(CATALOGUE[3]!), { nature: "Sujet", details: ["Rapport à paraître", "Pas encore de corrigé"], statut: null });
+    assert.deepEqual(lignesCarte(CATALOGUE[5]!), { nature: "Corrigé IA", details: ["Sujet et rapport"], statut: null });
+  });
+
   it("épreuves similaires : même banque et filière, même matière d'abord", () => {
     assert.deepEqual(slugs(similaires(CATALOGUE, "x-ens_mp_maths-a_2024")), ["x-ens_mp_maths-a_2023", "x_mp_physique_2022"]);
     assert.deepEqual(similaires(CATALOGUE, "inconnue"), []);
@@ -233,5 +241,18 @@ describe("cartes, similaires et accueil", () => {
     ]);
     // Une banque déjà montrée ne revient qu'après les autres.
     assert.deepEqual(slugs(recentes(CATALOGUE)).slice(-1), ["x_mp_physique_2022"]);
+  });
+});
+
+describe("pied de page", () => {
+  it("une colonne par famille présente, banques sans doublon", () => {
+    const colonnes = colonnesPied(CATALOGUE);
+    assert.deepEqual(colonnes.map((c) => c.id), ["ingenieurs", "commerce"]);
+    assert.deepEqual(colonnes[1]!.concours, ["BCE"]);
+    for (const colonne of colonnes) {
+      assert.equal(new Set(colonne.concours).size, colonne.concours.length);
+      assert.ok(colonne.concours.length > 0);
+    }
+    assert.deepEqual(colonnesPied([]), []);
   });
 });

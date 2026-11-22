@@ -54,12 +54,6 @@ export default async function Accueil() {
       <section className="accueil__hero" aria-labelledby="accroche">
         <h1 id="accroche" className="accueil__titre">{TITRE_ACCUEIL}</h1>
         <p className="accueil__chapo">{CHAPO_ACCUEIL}</p>
-        <form className="accueil__recherche" role="search" aria-label="Chercher dans les annales"
-          action={HREF_CATALOGUE} method="get">
-          <input className="champ" type="search" name="q" aria-label="Rechercher une épreuve"
-            placeholder="Concours, matière, année… (ex. centrale physique)" enterKeyHint="search" />
-          <button className="capsule" type="submit">Rechercher</button>
-        </form>
         <Link href={HREF_CATALOGUE} className="lien accueil__lien">{LIBELLE_LECTURE}</Link>
       </section>
 
@@ -87,7 +81,7 @@ export default async function Accueil() {
         ) : dernieres.length === 0 ? (
           <p className="texte-aide accueil__message">{VIDE_RECENTES}</p>
         ) : (
-          <ListeEpreuves fiches={dernieres} galerie libelle={TITRE_RECENTES} />
+          <ListeEpreuves fiches={dernieres} carrousel libelle={TITRE_RECENTES} />
         )}
       </section>
 

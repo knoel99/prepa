@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { PLACEHOLDER_KIM } from "@/lib/pagesLegales";
+import { DEPOT_CORRIGES_URL } from "@/lib/marque";
+import { HEBERGEURS } from "@/lib/pagesLegales";
 import { metaPage } from "@/lib/seo";
 
 export const metadata: Metadata = metaPage({
@@ -17,10 +18,10 @@ export default function Confidentialite() {
       <h1 className="titre-page">Politique de confidentialité</h1>
       <div className="mt-6 flex flex-col gap-4">
         <section className="surface p-5">
-          <h2 className="titre-section">Responsable du traitement</h2>
-          <p className="mt-3">{PLACEHOLDER_KIM}</p>
+          <h2 className="titre-section">En bref</h2>
           <p className="mt-3">
-            L&apos;éditeur est précisé dans les{" "}
+            Le site ne collecte aucune donnée personnelle : pas de compte, pas d&apos;inscription, pas
+            de cookie, pas de mesure d&apos;audience. L&apos;éditeur est précisé dans les{" "}
             <Link href="/mentions-legales" prefetch={false} className="lien">
               mentions légales
             </Link>
@@ -51,6 +52,24 @@ export default function Confidentialite() {
         </section>
 
         <section className="surface p-5">
+          <h2 className="titre-section">Journaux techniques</h2>
+          <p className="mt-3">
+            Comme tout serveur web, les hébergeurs du site enregistrent des journaux techniques
+            (adresse IP, page demandée, date, navigateur) pour assurer le fonctionnement et la
+            sécurité du service, sous leur propre politique de confidentialité :{" "}
+            {HEBERGEURS.map((h, i) => (
+              <span key={h.nom}>
+                {i > 0 ? " et " : null}
+                <a className="lien" href={h.url}>
+                  {h.nom}
+                </a>
+              </span>
+            ))}
+            . Le site ne les exploite pas à des fins de suivi.
+          </p>
+        </section>
+
+        <section className="surface p-5">
           <h2 className="titre-section">Contributions sur GitHub</h2>
           <p className="mt-3">
             Signaler une erreur ou proposer une correction se fait sur GitHub, hors du site. Ce que
@@ -66,16 +85,21 @@ export default function Confidentialite() {
             modèle.
           </p>
           <p className="mt-3">
-            Les dons passent par une page de paiement Stripe, hors du site. Stripe y recueille les
-            données du paiement sous sa propre politique de confidentialité ; le site n&apos;en
-            reçoit pas le détail.
+            Quand les dons sont ouverts, ils passent par une page de paiement Stripe, hors du site.
+            Stripe y recueille les données du paiement sous sa propre politique de
+            confidentialité ; le site n&apos;en reçoit pas le détail.
           </p>
         </section>
 
         <section className="surface p-5">
           <h2 className="titre-section">Droits</h2>
           <p className="mt-3">
-            Pour toute demande, le contact est {PLACEHOLDER_KIM}. Vous pouvez déposer une
+            Le site ne détenant aucune donnée personnelle, il n&apos;a rien à communiquer ni à
+            effacer. Pour toute question, ouvrez une issue sur le{" "}
+            <a className="lien" href={`${DEPOT_CORRIGES_URL}/issues`}>
+              dépôt public
+            </a>{" "}
+            (elle est publique). Vous pouvez aussi déposer une
             réclamation auprès de la{" "}
             <a className="lien" href="https://www.cnil.fr/fr/plaintes">
               CNIL

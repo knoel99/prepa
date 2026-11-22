@@ -256,6 +256,40 @@ export function documentsFiche(f: FicheInstantane, session = SESSION_COURANTE): 
   return pieces;
 }
 
+/** Lignes d'une carte, façon offre d'emploi : nature (2e ligne), détails gris et statut vert (4e ligne). */
+export type LignesCarte = { nature: string; details: string[]; statut: string | null };
+
+function documentsTexte(f: Pick<FicheInstantane, "sujet" | "rapport">): string | null {
+  if (f.sujet && f.rapport) return "Sujet et rapport";
+  if (f.sujet) return "Sujet";
+  if (f.rapport) return "Rapport du jury";
+  return null;
+}
+
+/**
+ * Textes d'une carte d'épreuve, tirés des seuls drapeaux de l'instantané :
+ * 2e ligne = le corrigé publié (sinon les documents), 4e ligne = le reste en gris,
+ * et « Corrigé disponible » en vert quand un corrigé guidé existe.
+ */
+export function lignesCarte(f: FicheInstantane, session = SESSION_COURANTE): LignesCarte {
+  const corrige =
+    f.corrige_guide && f.corrige_brut
+      ? "Corrigé guidé et brut"
+      : f.corrige_guide
+        ? "Corrigé guidé"
+        : f.corrige_brut
+          ? "Corrigé brut"
+          : f.copie_ia
+            ? "Corrigé IA"
+            : null;
+  const documents = documentsTexte(f);
+  const details: string[] = [];
+  if (corrige && documents) details.push(documents);
+  if (!f.rapport && f.annee === session) details.push("Rapport à paraître");
+  if (!corrige) details.push("Pas encore de corrigé");
+  return { nature: corrige ?? documents ?? "Épreuve", details, statut: f.corrige_guide ? "Corrigé disponible" : null };
+}
+
 /** Onglets de la fiche d'après l'instantané (même règle que `ongletDisponible`). */
 export function ongletsFiche(f: FicheInstantane): { sujet: boolean; rapport: boolean; corrige: boolean; copie: boolean } {
   const publie = f.corrige_brut || f.corrige_guide;
@@ -333,4 +367,20 @@ export function recentes(fiches: readonly FicheInstantane[], nombre = 8): FicheI
     vus.add(cle);
   }
   return [...premiers, ...reste].slice(0, nombre);
+}
+
+// ------------------------------------------------------------- Pied de page
+
+export type ColonnePied = { id: Famille; libelle: string; concours: string[] };
+
+/** Colonnes du pied de page : une par famille présente, ses banques par ordre d'affichage. */
+export function colonnesPied(fiches: readonly FicheInstantane[]): ColonnePied[] {
+  const tuiles = tuilesConcours(fiches);
+  return effectifsFamilles(fiches)
+    .map(({ id, libelle }) => ({
+      id,
+      libelle,
+      concours: tuiles.filter((t) => t.famille === id).map((t) => t.libelle).sort(comparerBanques),
+    }))
+    .filter((colonne) => colonne.concours.length > 0);
 }

@@ -67,7 +67,7 @@ const semer = (py) =>
 const lireApi = (chemin) =>
   fetch(`${env.VERIFY_API}${chemin}`, { headers: { "X-Bellecopie-Front": env.BELLECOPIE_FRONT_SECRET } }).then((r) => r.json());
 
-const { chromium } = createRequire(join(racine, "apps/web/package.json"))("playwright");
+const { chromium, devices } = createRequire(join(racine, "apps/web/package.json"))("playwright");
 const horodatage = new Date().toISOString().replace(/[:.]/g, "-");
 const preuves = join(racine, "data/generated/verification", horodatage);
 mkdirSync(preuves, { recursive: true });
@@ -254,10 +254,10 @@ const parcours = {
 
     // Recherche multi-mots, accents et tirets repliés.
     await page.goto(`${WEB}/epreuves?q=${encodeURIComponent("centrale physique")}`);
-    const metas = await page.locator(".carte-epreuve__meta").allInnerTexts();
+    const metas = await page.locator(".carte-epreuve__banque-nom").allInnerTexts();
     const titres = await page.locator(".carte-epreuve__titre").allInnerTexts();
     verifier("catalogue", "« centrale physique » : des épreuves de physique de Centrale-Supélec, et elles seules",
-      metas.length > 0 && metas.every((m) => m.startsWith("Centrale-Supélec")) && titres.every((t) => /physique/i.test(t)),
+      metas.length > 0 && metas.every((m) => m === "Centrale-Supélec") && titres.every((t) => /physique/i.test(t)),
       `${metas.length} cartes : ${titres.slice(0, 3).join(", ")}`);
     await page.goto(`${WEB}/epreuves?q=${encodeURIComponent("CENTRALE-SUPÉLEC Physique")}`);
     verifier("catalogue", "casse, accents et tirets ignorés : même nombre de résultats",
@@ -304,8 +304,15 @@ const parcours = {
     const cibleDefilement = Math.min(1500, hauteur);
     await retour.evaluate((y) => window.scrollTo(0, y), cibleDefilement);
     await retour.waitForFunction((y) => Math.abs(window.scrollY - y) < 2, cibleDefilement);
-    const bandeau = await retour.locator("header.entete").boundingBox();
-    verifier("catalogue", "le bandeau reste visible en haut pendant le défilement (sticky)", bandeau?.y === 0, `y=${bandeau?.y}`);
+    // La ligne de la marque est sortie de l'écran ; ☰ + recherche restent collés en haut,
+    // et la rangée de puces juste dessous.
+    const { barre, marque, haut: hautPuces } = await retour.evaluate(() => ({
+      barre: document.querySelector(".entete__barre").getBoundingClientRect().toJSON(),
+      marque: document.querySelector(".entete__haut").getBoundingClientRect().bottom,
+      haut: document.querySelector(".pastilles-filtres").getBoundingClientRect().top,
+    }));
+    verifier("catalogue", "au défilement : ☰ + recherche collés en haut, marque hors écran, puces collées dessous",
+      barre.top === 0 && marque <= 0 && Math.abs(hautPuces - barre.bottom) < 1, `barre ${barre.top}–${barre.bottom}, marque ${marque}, puces ${hautPuces}`);
     const fiche = await retour.evaluateHandle(() =>
       [...document.querySelectorAll(".cartes-epreuves a.carte-epreuve")].find((a) => {
         const r = a.getBoundingClientRect();
@@ -602,8 +609,20 @@ const parcours = {
     verifier("accueil", "catégories avec effectifs → /epreuves?famille=…",
       categories.length > 0 && categories.every(([id, href, texte]) => href === `/epreuves?famille=${id}` && /\d épreuve/.test(texte)),
       categories.map((c) => c[0]).join(" "));
-    const recentes = await page.getByRole("list", { name: "Épreuves récentes" }).locator("a.carte-epreuve").count();
+    const listeRecentes = page.getByRole("list", { name: "Épreuves récentes" });
+    const recentes = await listeRecentes.locator("a.carte-epreuve").count();
     verifier("accueil", "épreuves récentes en cartes", recentes > 0, `${recentes} cartes`);
+    const carrousel = await listeRecentes.evaluate((ul) => ({
+      flux: getComputedStyle(ul).gridAutoFlow, aimant: getComputedStyle(ul).scrollSnapType, deborde: ul.scrollWidth > ul.clientWidth,
+    }));
+    verifier("accueil", "épreuves récentes en carrousel horizontal aimanté (CSS)",
+      carrousel.flux.startsWith("column") && carrousel.aimant.startsWith("x") && carrousel.deborde, JSON.stringify(carrousel));
+    const carte = listeRecentes.locator("a.carte-epreuve").first();
+    const lignes = await carte.evaluate((a) => [...a.children].map((e) => e.className));
+    verifier("accueil", "carte façon offre : titre, nature, filière · session, détails, logo + banque, sans vignette ni cœur",
+      lignes[0] === "carte-epreuve__titre" && lignes[1] === "carte-epreuve__nature" && lignes[2] === "carte-epreuve__meta" &&
+      lignes.at(-1) === "carte-epreuve__banque" && (await carte.locator(".carte-epreuve__vignette").count()) === 0 &&
+      (await carte.locator(".logo-banque").count()) === 1, lignes.join(" | "));
     const titreFiches = await page.locator("#recentes").innerText();
     verifier("accueil", "section « Épreuves récentes », plus de « Les plus vus »", titreFiches === "Épreuves récentes", titreFiches);
     // Tuiles classées par nombre d'épreuves dans chaque famille, sans compteur de vues.
@@ -619,6 +638,21 @@ const parcours = {
       (await contribuer.getAttribute("href")) === "/contribuer" && (await contribuer.getAttribute("class"))?.includes("entete__cta") &&
       (await banniere.getByRole("link", { name: /Connexion|Compte|Soutenir/ }).count()) === 0);
     // « Soutenir » suit le lien de don de l'instance (VERIFY_LIEN_DON, absent par défaut).
+    // Pied de page : une colonne par famille, intitulé → famille, puis ses concours.
+    const colonnes = await page.locator("footer").getByRole("navigation", { name: "Concours par catégorie" }).locator("section")
+      .evaluateAll((sections) => sections.map((s) => ({
+        famille: s.querySelector("h2 a")?.getAttribute("href"),
+        majuscules: getComputedStyle(s.querySelector("h2")).textTransform,
+        concours: [...s.querySelectorAll("li a")].map((a) => a.getAttribute("href")),
+      })));
+    verifier("accueil", "pied : colonnes par famille en capitales, chaque concours → ?famille=…&concours=…",
+      colonnes.length > 1 && colonnes.every((c) => /^\/epreuves\?famille=[\w-]+$/.test(c.famille) && c.majuscules === "uppercase" &&
+        c.concours.length > 0 && c.concours.every((h) => h.startsWith(`${c.famille}&concours=`))),
+      colonnes.map((c) => `${c.famille} (${c.concours.length})`).join(" "));
+    const basDePage = await page.locator("footer").getByRole("navigation", { name: "Pied de page" }).getByRole("link").allInnerTexts();
+    verifier("accueil", "pied : Contribuer, Méthode, Mentions légales, Confidentialité (+ Soutenir si don), sans thème",
+      basDePage.join("|") === ["Contribuer", "Méthode", "Mentions légales", "Confidentialité", ...(DON ? ["Soutenir"] : [])].join("|") &&
+      (await page.locator("footer").getByRole("group", { name: "Thème d'affichage" }).count()) === 0, basDePage.join(" | "));
     verifier("accueil", DON ? "lien de don : Soutenir dans le pied de page" : "sans lien de don, pas de Soutenir dans le pied de page",
       (await page.locator("footer").getByRole("link", { name: "Soutenir" }).count()) === (DON ? 1 : 0) &&
       (await page.locator("footer").getByRole("link", { name: "Contribuer" }).count()) === 1);
@@ -645,11 +679,13 @@ const parcours = {
     await Promise.all([sansJs.waitForURL(/concours=/), badge.click()]);
     verifier("accueil", "sans JS, un badge filtre par banque", (await sansJs.locator(`.badge-banque[aria-current="page"]`).getAttribute("data-concours")) === cible, sansJs.url());
     await sansJs.goto(`${WEB}/`);
-    const recherche = sansJs.getByRole("search", { name: "Chercher dans les annales" });
+    verifier("accueil", "sans JS, ☰ est un lien vers le catalogue",
+      (await sansJs.getByRole("button", { name: "Ouvrir le menu" }).getAttribute("href")) === "/epreuves");
+    const recherche = sansJs.getByRole("search", { name: "Rechercher une épreuve" });
     await recherche.getByRole("searchbox").fill("démo");
     await Promise.all([
       sansJs.waitForURL((url) => url.pathname === "/epreuves" && url.searchParams.get("q") === "démo"),
-      recherche.getByRole("button", { name: "Rechercher" }).click(),
+      recherche.getByRole("searchbox").press("Enter"),
     ]);
     verifier("accueil", "la recherche d’annales fonctionne sans JavaScript", true, sansJs.url());
     await sansJs.goto(`${WEB}/methode`);
@@ -689,17 +725,46 @@ const parcours = {
     ]) {
       await page.goto(`${WEB}${chemin}`, { waitUntil: "networkidle" });
       if (chemin === "/") {
-        verifier("telephoneAccueil", "accès direct aux annales dans le bandeau", await page.getByRole("banner").getByRole("link", { name: "Annales", exact: true }).isVisible());
+        verifier("telephoneAccueil", "bandeau : ☰ et recherche visibles", await page.getByRole("button", { name: "Ouvrir le menu" }).isVisible() &&
+          await page.getByRole("banner").getByRole("searchbox").isVisible());
+        verifier("telephoneAccueil", "menu latéral fermé : aucun sélecteur de thème visible",
+          (await page.getByRole("group", { name: "Thème d'affichage" }).count()) === 0);
         await page.getByRole("button", { name: "Ouvrir le menu" }).click();
-        const menu = page.getByRole("navigation", { name: "Menu", exact: true });
+        const dialogue = page.getByRole("dialog", { name: "Menu" });
+        await dialogue.waitFor();
+        const menu = dialogue.getByRole("navigation", { name: "Menu", exact: true });
         const liens = await menu.getByRole("link").allInnerTexts();
         verifier("telephoneAccueil",
-          DON ? "menu téléphone : Méthode, Contribuer et Soutenir (lien de don)" : "menu téléphone : Méthode et Contribuer, sans Connexion ni Soutenir (pas de don)",
-          liens.join("|") === (DON ? "Méthode|Contribuer|Soutenir" : "Méthode|Contribuer"), liens.join(" | "));
-        verifier("telephoneAccueil", "un seul sélecteur de thème (pied de page), pas dans le menu",
-          (await menu.getByRole("group", { name: "Thème d'affichage" }).count()) === 0 &&
+          DON ? "menu latéral : Contribuer, Rechercher, Méthode et Soutenir (lien de don)" : "menu latéral : Contribuer, Rechercher, Méthode, sans Soutenir (pas de don)",
+          liens.join("|") === (DON ? "Contribuer|Rechercher|Méthode|Soutenir" : "Contribuer|Rechercher|Méthode"), liens.join(" | "));
+        await dialogue.evaluate((d) => Promise.all(d.getAnimations().map((a) => a.finished)));
+        const boite = await dialogue.boundingBox();
+        verifier("telephoneAccueil", "menu latéral collé à gauche, toute la hauteur", boite?.x === 0 && boite?.height === 800, JSON.stringify(boite));
+        verifier("telephoneAccueil", "un seul sélecteur de thème, dans le menu latéral",
+          (await dialogue.getByRole("group", { name: "Thème d'affichage" }).count()) === 1 &&
           (await page.getByRole("group", { name: "Thème d'affichage" }).count()) === 1);
-        await page.getByRole("button", { name: "Fermer le menu" }).first().click();
+        const categoriesMenu = await dialogue.getByRole("navigation", { name: "Catégories" }).getByRole("link").evaluateAll((a) => a.map((l) => l.getAttribute("href")));
+        verifier("telephoneAccueil", "menu latéral : catégories → /epreuves?famille=…",
+          categoriesMenu.length > 0 && categoriesMenu.every((h) => /^\/epreuves\?famille=[\w-]+$/.test(h)), categoriesMenu.join(" "));
+        await page.screenshot({ path: join(preuves, "telephone-menu-lateral.png") });
+        // Modal : Tab ne sort pas du menu ; Échap le ferme et rend le focus à ☰.
+        for (let i = 0; i < 30; i += 1) await page.keyboard.press("Tab");
+        const dedans = await page.evaluate(() => Boolean(document.activeElement?.closest("dialog[open]")));
+        await page.keyboard.press("Escape");
+        await dialogue.waitFor({ state: "hidden" });
+        const retourFocus = await page.evaluate(() => document.activeElement?.getAttribute("aria-haspopup"));
+        verifier("telephoneAccueil", "menu latéral : focus piégé, Échap ferme et rend le focus à ☰", dedans && retourFocus === "dialog", `${dedans} / ${retourFocus}`);
+        await page.getByRole("button", { name: "Ouvrir le menu" }).click();
+        await dialogue.getByRole("link", { name: "Méthode" }).click();
+        await page.waitForURL((url) => url.pathname === "/methode");
+        await dialogue.waitFor({ state: "hidden" });
+        verifier("telephoneAccueil", "menu latéral : un lien suivi referme le menu", true, page.url());
+        await page.goto(`${WEB}/`, { waitUntil: "networkidle" });
+        await page.getByRole("button", { name: "Ouvrir le menu" }).click();
+        await dialogue.waitFor();
+        await page.mouse.click(310, 400);
+        await dialogue.waitFor({ state: "hidden" });
+        verifier("telephoneAccueil", "menu latéral : un toucher sur le voile le ferme", true);
       }
       if (chemin === "/epreuves") {
         await page.getByRole("button", { name: /^Filtres/ }).click();
@@ -716,16 +781,26 @@ const parcours = {
       verifier("telephoneAccueil", `${chemin} : aucun défilement horizontal à 320 px`, large <= vue, `${large} px pour ${vue}`);
       await page.screenshot({ path: join(preuves, capture), fullPage: true });
     }
-    // La page défile dans le document ; le bandeau reste collé en haut (plus de masquage).
-    await page.goto(`${WEB}/methode`, { waitUntil: "networkidle" });
-    await page.evaluate(() => window.scrollTo(0, 400));
-    await page.waitForFunction(() => window.scrollY >= 399);
-    const haut = await page.evaluate(() => document.querySelector("header.entete").getBoundingClientRect().top);
-    verifier("telephoneAccueil", "la page défile dans le document, le bandeau reste collé en haut", haut === 0, `top=${haut}`);
     await ctx.close();
+    // La page défile dans le document : après 600 px, la ligne de la marque est sortie de
+    // l'écran et le champ de recherche reste visible en haut (CSS seul).
+    const iphone = await navigateur.newContext({ ...devices["iPhone 13"] });
+    const tel = await iphone.newPage();
+    await tel.goto(`${WEB}/epreuves`, { waitUntil: "networkidle" });
+    await tel.evaluate(() => window.scrollTo(0, 600));
+    await tel.waitForFunction(() => window.scrollY >= 599);
+    const { marque, champ } = await tel.evaluate(() => ({
+      marque: document.querySelector(".entete__marque").getBoundingClientRect().bottom,
+      champ: document.querySelector(".entete__recherche-champ").getBoundingClientRect().toJSON(),
+    }));
+    verifier("telephoneAccueil", "iPhone 13, 600 px défilés : marque hors écran, recherche visible en haut",
+      marque <= 0 && champ.top >= 0 && champ.bottom <= 60 && await tel.getByRole("banner").getByRole("searchbox").isVisible(),
+      `marque ${marque}, champ ${champ.top}–${champ.bottom}`);
+    await tel.screenshot({ path: join(preuves, "telephone-bandeau-defile.png") });
+    await iphone.close();
   },
 
-  // Thème : Sombre forcé (choix du pied de page, gardé dans localStorage) et préférence
+  // Thème : Sombre forcé (choix du menu latéral, gardé dans localStorage) et préférence
   // système sombre donnent les mêmes couleurs, et `theme-color` suit le fond affiché.
   async theme(navigateur) {
     const lire = async (page) => {
@@ -761,14 +836,16 @@ const parcours = {
     const clair = await lire(cl.page);
     await cl.ctx.close();
 
-    // Le visiteur choisit Sombre dans le pied de page, puis recharge : le script d'en-tête
+    // Le visiteur choisit Sombre dans le menu latéral, puis recharge : le script d'en-tête
     // repose le thème avant la peinture, sans cookie.
     const { ctx, page } = await ouvrir("light");
-    const groupe = page.locator("footer").getByRole("group", { name: "Thème d'affichage" });
+    const groupe = page.getByRole("dialog", { name: "Menu" }).getByRole("group", { name: "Thème d'affichage" });
+    await page.getByRole("button", { name: "Ouvrir le menu" }).click();
     await groupe.getByRole("button", { name: "Sombre" }).click();
     await page.waitForFunction(() => document.documentElement.dataset.theme === "dark");
     await page.reload({ waitUntil: "networkidle" });
     const force = await lire(page);
+    await page.getByRole("button", { name: "Ouvrir le menu" }).click();
     const presse = await groupe.getByRole("button", { name: "Sombre" }).getAttribute("aria-pressed");
     const cookies = await ctx.cookies();
     await ctx.close();
