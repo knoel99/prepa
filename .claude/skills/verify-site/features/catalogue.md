@@ -11,7 +11,7 @@ filtré en mémoire par `apps/web/src/lib/recherche.ts`).
 - « N épreuves », menu « Trier par » (`sort=` : récentes par défaut, `anciennes`, `concours`), bascule Liste | Galerie (`affichage=galerie`).
 - Liste plate paginée (40 par page) : chaque épreuve une seule fois, une carte-lien identique partout, façon offre d'emploi (matière, corrigé publié, filière · session, détails + statut vert, logo carré + banque). Galerie : deux colonnes au téléphone. Pagination numérotée.
 - La rangée de puces reste collée sous le bandeau ☰ + recherche pendant tout le défilement de la liste (`.barre` en `display: contents`).
-- Le navigateur n'appelle jamais `/api/catalog/epreuves*`, `accueil/` ni `instantane/` : le proxy ne relaie que `/api/catalog/documents/…`.
+- Le navigateur n'appelle jamais `/api/catalog/epreuves*` ni `instantane/` : le proxy ne relaie que `/api/catalog/documents/…`.
 
 ## How to get to it (user POV)
 Taper « centrale physique » dans « Rechercher une épreuve… » du bandeau, puis Entrée.

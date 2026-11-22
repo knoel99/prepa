@@ -47,12 +47,9 @@ class ApresSuppressionTests(AvecFront, TestCase):
 
     def test_listes_et_ancien_slug(self):
         self._deployer()
-        liste = self.client.get("/api/catalog/epreuves/?q=hec").json()["results"]
-        self.assertFalse({e["slug"] for e in liste} & set(ANCIENS))
-        facettes = self.client.get("/api/catalog/epreuves/facettes/").json()
-        self.assertNotIn("HEC", facettes["concours"])
-        accueil = self.client.get("/api/catalog/accueil/").json()
-        self.assertNotIn("HEC", {ligne["concours"] for ligne in accueil["concours"]})
+        fiches = self.client.get("/api/catalog/instantane/").json()["fiches"]
+        self.assertFalse({fiche["slug"] for fiche in fiches} & set(ANCIENS))
+        self.assertNotIn("HEC", {fiche["concours"] for fiche in fiches})
         # L'ancien slug répond toujours par la fiche BCE (alias), sans ligne HEC.
         r = self.client.get(f"/api/catalog/epreuves/{ANCIEN}/")
         self.assertEqual(r.status_code, 200)

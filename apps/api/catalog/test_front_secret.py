@@ -67,16 +67,16 @@ class FrontSecretTests(TestCase):
         self.assertNotIn(settings.BELLECOPIE_FRONT_SECRET.encode(), corps)
         self.assertFalse(reponse.headers.get("X-Bellecopie-Front"))
 
-    def test_liste_sans_entete_refusee(self):
-        r = self.client.get("/api/catalog/epreuves/")
+    def test_instantane_sans_entete_refuse(self):
+        r = self.client.get("/api/catalog/instantane/")
         self.assertEqual(r.status_code, 403)
         self.assertEqual(r.json()["detail"], "accès refusé")
         self.assertIn("no-store", r.headers["Cache-Control"])
         self._corps_sans_secret(r)
 
-    def test_liste_entete_incorrect_refusee(self):
+    def test_instantane_entete_incorrect_refuse(self):
         r = self.client.get(
-            "/api/catalog/epreuves/",
+            "/api/catalog/instantane/",
             HTTP_X_BELLECOPIE_FRONT=settings.BELLECOPIE_FRONT_SECRET + "x",
         )
         self.assertEqual(r.status_code, 403)
@@ -84,16 +84,16 @@ class FrontSecretTests(TestCase):
     @override_settings(BELLECOPIE_FRONT_SECRET="")
     def test_variable_absente_refuse_meme_avec_entete(self):
         r = self.client.get(
-            "/api/catalog/epreuves/",
+            "/api/catalog/instantane/",
             HTTP_X_BELLECOPIE_FRONT="present",
         )
         self.assertEqual(r.status_code, 403)
         self.assertIn("no-store", r.headers["Cache-Control"])
 
-    def test_liste_et_detail_avec_entete(self):
-        liste = self._ok("/api/catalog/epreuves/")
+    def test_instantane_et_detail_avec_entete(self):
+        liste = self._ok("/api/catalog/instantane/")
         self.assertEqual(liste.status_code, 200)
-        self.assertEqual(liste.json()["count"], 1)
+        self.assertEqual(len(liste.json()["fiches"]), 1)
         self.assertEqual(liste.headers["Cache-Control"], "public, max-age=60")
         self.assertIn("x-bellecopie-front", liste.headers["Vary"].lower())
         self._corps_sans_secret(liste)

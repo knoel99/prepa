@@ -177,11 +177,11 @@ class DrapeauxExportsTests(AvecFront, TestCase):
         cache.clear()
         self.addCleanup(cache.clear)
 
-    def test_liste_sans_requete_par_ligne(self):
-        with self.assertNumQueries(2):
-            r = self.client.get("/api/catalog/epreuves/")
-        lignes = {ligne["slug"]: ligne for ligne in r.json()["results"]}
-        a, b = lignes["x-ens_mp_a_2022"], lignes["x_mp_b_2022"]
+    def test_drapeaux_d_export_par_fiche(self):
+        a, b = (
+            self.client.get(f"/api/catalog/epreuves/{slug}/").json()
+            for slug in ("x-ens_mp_a_2022", "x_mp_b_2022")
+        )
         self.assertTrue(a["has_corrige_brut_pdf"])
         self.assertTrue(a["has_corrige_brut_tex"])
         self.assertTrue(a["has_corrige_guide_pdf"])

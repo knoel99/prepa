@@ -1,7 +1,7 @@
 """Lecture d'une fiche : recherche par slug, annotations, URL officielle, disponibilités.
 
-Module bas (models, cles, filieres, presence, alias) : vues, sérialiseurs, texte,
-fenêtre et instantané l'importent en tête, sans cycle. Une seule définition des
+Module bas (models, cles, filieres, presence, alias) : vues, sérialiseurs, texte
+et instantané l'importent en tête, sans cycle. Une seule définition des
 règles « sujet/rapport disponibles » et « nombre de copies ».
 """
 

@@ -3,27 +3,24 @@
 Les métadonnées et les copies publiées viennent de Postgres ; les fichiers du store
 (disque ou R2) partent sur ``documents/<clé>`` (``document_views``). Les GET JSON
 réussis portent un ``Cache-Control`` public court ; le middleware ajoute
-``Vary: X-Bellecopie-Front``. Les listes sont annotées (``fiches.annoter``, pas de N+1).
+``Vary: X-Bellecopie-Front``. Les listes du front viennent toutes de l'instantané
+(``instantane/``) ; la fiche est annotée (``fiches.annoter``, pas de N+1).
 """
 
 from __future__ import annotations
 
-from dataclasses import asdict
-
 from config.limitation import limiter_lecture
-from django.db.models import Count, Exists, OuterRef, Q
 from django.http import Http404, HttpResponse
 from django.utils.cache import patch_cache_control
 from rest_framework import generics
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .fenetre import facettes_catalogue, lire_selection, queryset_catalogue, voisines_epreuve
 from .fiches import epreuve_par_slug, queryset_fiche
 from .instantane import lire_instantane
 from .markdown_fiche import lire_markdown
-from .models import NATURES_CORRIGE, ExamContext, GeneratedCopy
-from .serializers import ExamContextDetailSerializer, ExamContextListSerializer
+from .models import ExamContext
+from .serializers import ExamContextDetailSerializer
 from .texte import lire_texte, parser_adresse
 
 # Fraîcheur des réponses publiques (le contenu ne bouge qu'à l'ingestion).
@@ -40,70 +37,11 @@ class _CachePublicMixin:
         return response
 
 
-class ExamContextListView(_CachePublicMixin, generics.ListAPIView):
-    """Catalogue publié, filtré en SQL (``fenetre.lire_selection``).
-
-    Une clé répétée est une union ; ``compte=1`` ne renvoie que le nombre de lignes.
-    """
-
-    serializer_class = ExamContextListSerializer
-
-    def get_queryset(self):
-        return queryset_catalogue(lire_selection(self.request.query_params))
-
-    def list(self, request, *args, **kwargs):
-        if request.query_params.get("compte") == "1":
-            return Response({"count": self.get_queryset().count()})
-        return super().list(request, *args, **kwargs)
-
-
-class FacettesCatalogueView(_CachePublicMixin, APIView):
-    def get(self, request):
-        selection = lire_selection(request.query_params)
-        return Response(asdict(facettes_catalogue(selection.concours, selection.filieres)))
-
-
-class AccueilCatalogueView(_CachePublicMixin, APIView):
-    """Tuiles de l'accueil : épreuves et épreuves corrigées par concours, en une requête."""
-
-    def get(self, request):
-        # Même définition que `has_corrige` des listes, sans la jointure de `annoter`.
-        corrigee = Exists(
-            GeneratedCopy.objects.filter(epreuve=OuterRef("pk"), published=True).filter(
-                Q(nature__in=NATURES_CORRIGE) | Q(avec_rapport_jury=True)
-            )
-        )
-        lignes = (
-            ExamContext.objects.annotate(corrigee=corrigee)
-            .order_by()
-            .values("concours")
-            .annotate(
-                nb_epreuves=Count("pk"),
-                nb_corrigees=Count("pk", filter=Q(corrigee=True)),
-            )
-            .order_by("-nb_epreuves", "concours")
-        )
-        # ponytail : clé vide gardée pour le front en ligne, qui exige une liste `plus_vues`
-        # sinon n'affiche aucune tuile — la retirer une fois le lot front déployé.
-        return Response({"concours": list(lignes), "plus_vues": []})
-
-
 class InstantaneCatalogueView(_CachePublicMixin, APIView):
     """Instantané JSON de tout le catalogue (contrat dans ``catalog.instantane``)."""
 
     def get(self, request):
         return Response(lire_instantane())
-
-
-class VoisinesEpreuveView(_CachePublicMixin, APIView):
-    def get(self, request, slug: str):
-        precedente, suivante = voisines_epreuve(slug)
-        return Response(
-            {
-                "precedente": asdict(precedente) if precedente else None,
-                "suivante": asdict(suivante) if suivante else None,
-            }
-        )
 
 
 class ExamContextDetailView(_CachePublicMixin, generics.RetrieveAPIView):

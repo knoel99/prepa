@@ -1,8 +1,8 @@
 """Sérialiseurs du catalogue (lecture seule).
 
-Les lignes viennent de ``fiches.annoter`` (liste) ou ``fiches.queryset_fiche``
-(détail) : aucune requête par ligne. ``types.ts`` du front est le miroir manuel
-de ces champs.
+La fiche vient de ``fiches.queryset_fiche`` (annotée, copies préchargées) : aucune
+requête par copie. ``types.ts`` du front (``EpreuveDetail``) est le miroir manuel de
+ces champs. Les listes ne passent plus par ici : elles lisent l'instantané.
 """
 
 from __future__ import annotations
@@ -58,8 +58,9 @@ def _drapeau(source: str) -> serializers.BooleanField:
     return serializers.BooleanField(source=source, read_only=True)
 
 
-class ExamContextListSerializer(serializers.ModelSerializer):
-    """Ligne du catalogue. Les drapeaux de fichiers lisent la colonne ``presence``."""
+class ExamContextDetailSerializer(serializers.ModelSerializer):
+    """Détail d'une épreuve. Les drapeaux de fichiers lisent la colonne ``presence`` ;
+    les copies sont des métadonnées, sans leur corps."""
 
     has_sujet = serializers.SerializerMethodField()
     has_rapport = serializers.SerializerMethodField()
@@ -81,6 +82,12 @@ class ExamContextListSerializer(serializers.ModelSerializer):
     sujet_url = serializers.CharField(source="lue.sujet_url", read_only=True)
     rapport_url = serializers.CharField(source="lue.rapport_url", read_only=True)
     nb_copies = serializers.SerializerMethodField()
+    copies = CopieDetailSerializer(source="copies_publiees", many=True, read_only=True)
+    cle_sujet_pdf = serializers.SerializerMethodField()
+    cle_rapport_pdf = serializers.SerializerMethodField()
+    historique_corrige = serializers.SerializerMethodField()
+    filiere_libelle = serializers.SerializerMethodField()
+    matiere_libelle = serializers.SerializerMethodField()
 
     class Meta:
         model = ExamContext
@@ -110,6 +117,12 @@ class ExamContextListSerializer(serializers.ModelSerializer):
             "sujet_url",
             "rapport_url",
             "nb_copies",
+            "copies",
+            "cle_sujet_pdf",
+            "cle_rapport_pdf",
+            "historique_corrige",
+            "filiere_libelle",
+            "matiere_libelle",
         )
 
     def to_representation(self, instance):
@@ -129,32 +142,11 @@ class ExamContextListSerializer(serializers.ModelSerializer):
         return bool(obj.has_rapport or obj.lue.rapport_url)
 
     def get_copies_commentees(self, obj: ExamContext) -> list[dict[str, str | None]]:
-        """Variantes enregistrées, sans leur corps : le catalogue ne lit pas les fichiers."""
+        """Variantes enregistrées, sans leur corps : la fiche ne lit pas les fichiers."""
         return assembler(list(obj.cles_copies or []))
 
     def get_nb_copies(self, obj: ExamContext) -> int:
         return nombre_copies(obj.nb_copies_annote, obj, obj.lue.presence)
-
-
-class ExamContextDetailSerializer(ExamContextListSerializer):
-    """Détail d'une épreuve. Les copies sont des métadonnées, sans leur corps."""
-
-    copies = CopieDetailSerializer(source="copies_publiees", many=True, read_only=True)
-    cle_sujet_pdf = serializers.SerializerMethodField()
-    cle_rapport_pdf = serializers.SerializerMethodField()
-    historique_corrige = serializers.SerializerMethodField()
-    filiere_libelle = serializers.SerializerMethodField()
-    matiere_libelle = serializers.SerializerMethodField()
-
-    class Meta(ExamContextListSerializer.Meta):
-        fields = ExamContextListSerializer.Meta.fields + (
-            "copies",
-            "cle_sujet_pdf",
-            "cle_rapport_pdf",
-            "historique_corrige",
-            "filiere_libelle",
-            "matiere_libelle",
-        )
 
     def get_historique_corrige(self, obj: ExamContext) -> dict | None:
         if not (obj.has_corrige_brut_annote or obj.has_corrige_guide_annote):

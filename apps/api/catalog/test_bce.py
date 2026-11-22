@@ -17,7 +17,7 @@ from bellecopie.corpus.banques import BANQUES_EXTERNES
 from bellecopie.corpus.index import slug
 from catalog.alias_identite import ALIAS_IDENTITE
 from catalog.client_front import AvecFront
-from catalog.filieres import libelle_filiere, retient_filiere
+from catalog.filieres import libelle_filiere
 from catalog.libelles_registre import libelles_officiels
 from catalog.models import ExamContext
 from catalog.test_sync_r2 import _commande
@@ -76,7 +76,6 @@ class RegistreBceTests(TestCase):
     def test_filiere_ect_est_un_sigle_du_catalogue(self):
         self.assertEqual(libelle_filiere("ect"), "ECT")
         self.assertEqual(libelle_filiere("ecg-ect"), "ECG-ECT")
-        self.assertTrue(retient_filiere("ecg-ect", ("ECT",)))
 
 
 class SyncR2HecVersBceTests(TestCase):

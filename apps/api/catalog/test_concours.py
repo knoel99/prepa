@@ -1,4 +1,4 @@
-"""Casse canonique du concours : ingestion, contrainte, facettes sans doublon."""
+"""Casse canonique du concours : ingestion, contrainte, concours sans doublon."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ class ConcoursCanoniqueTests(TestCase):
         self.assertIn("x", JETONS_INTERDITS)
         self.assertNotIn("X-ENS", JETONS_INTERDITS)
 
-    def test_creation_normalise_et_les_facettes_ne_doublent_pas(self):
+    def test_creation_normalise_et_les_concours_ne_doublent_pas(self):
         for indice, brut in enumerate(("x", "X", "x-ens", "X-ENS")):
             ExamContext.objects.create(
                 concours=brut,

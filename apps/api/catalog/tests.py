@@ -21,9 +21,9 @@ from catalog.client_front import AvecFront
 from catalog.models import ExamContext, GeneratedCopy
 
 
-class PageSizeTests(TestCase):
-    def test_page_size_aligne_avec_le_front(self):
-        """Le catalogue lit l'instantané ; il ne pagine plus par l'API."""
+class SansPaginationTests(TestCase):
+    def test_le_front_lit_l_instantane_et_l_api_ne_pagine_plus(self):
+        """Le catalogue lit l'instantané ; l'API n'a plus de liste paginée."""
         racine = Path(__file__).resolve().parents[3]
         page_tsx = racine / "apps" / "web" / "src" / "app" / "epreuves" / "page.tsx"
         api_ts = racine / "apps" / "web" / "src" / "lib" / "api.ts"
@@ -36,7 +36,8 @@ class PageSizeTests(TestCase):
         self.assertNotIn("listerCatalogueComplet", api)
         self.assertNotIn("listerEpreuvesToutes", api)
         self.assertNotIn("const PAGE_SIZE", page)
-        self.assertEqual(settings.REST_FRAMEWORK["PAGE_SIZE"], 80)
+        self.assertNotIn("PAGE_SIZE", settings.REST_FRAMEWORK)
+        self.assertNotIn("DEFAULT_PAGINATION_CLASS", settings.REST_FRAMEWORK)
 
 
 class ModelTests(TestCase):
@@ -107,35 +108,22 @@ class ApiTests(AvecFront, TestCase):
             published=False,
         )
 
-    def test_liste(self):
-        r = self.client.get("/api/catalog/epreuves/")
+    def _instantane(self) -> dict[str, dict]:
+        r = self.client.get("/api/catalog/instantane/")
         self.assertEqual(r.status_code, 200)
-        self.assertEqual(r.json()["count"], 2)
-        slugs = [e["slug"] for e in r.json()["results"]]
-        self.assertEqual(slugs[0], "x-ens_mp_maths-a_2022")
-        self.assertIn("ens_mp_maths-c_2020", slugs)
+        return {fiche["slug"]: fiche for fiche in r.json()["fiches"]}
 
-    def test_filtres(self):
-        r = self.client.get("/api/catalog/epreuves/", {"filiere": "MP", "matiere": "Maths A"})
-        results = r.json()["results"]
-        self.assertEqual(len(results), 1)
-        self.assertEqual(results[0]["slug"], "x-ens_mp_maths-a_2022")
-        # iexact sur concours, insensible à la casse.
-        self.assertEqual(
-            self.client.get("/api/catalog/epreuves/", {"concours": "x-ens"}).json()["count"], 1
-        )
+    def test_instantane(self):
+        r = self.client.get("/api/catalog/instantane/")
+        self.assertEqual(r.status_code, 200)
+        slugs = [e["slug"] for e in r.json()["fiches"]]
+        self.assertEqual(slugs, ["x-ens_mp_maths-a_2022", "ens_mp_maths-c_2020"])
 
-    def test_filtres_documents_et_compte_partagent_la_selection(self):
+    def test_drapeaux_documents_et_corriges_de_l_instantane(self):
         GeneratedCopy.objects.create(epreuve=self.ep_a, provider="source", nature="corrige_brut")
         GeneratedCopy.objects.create(epreuve=self.ep_b, provider="source", nature="corrige_guide")
         self.ep_a.presence = {"rapport_pdf": True}
         self.ep_a.save(update_fields=["presence"])
-        chemin = "/api/catalog/epreuves/"
-        filtres = {"sujet": "1", "rapport": "1", "format_corrige": ["brut", "guide"]}
-        self.assertEqual(self.client.get(chemin, filtres).json()["count"], 2)
-        self.assertEqual(self.client.get(chemin, {**filtres, "compte": "1"}).json(), {"count": 2})
-        guide = self.client.get(chemin, {**filtres, "format_corrige": "guide"}).json()
-        self.assertEqual([ep["slug"] for ep in guide["results"]], [self.ep_b.slug])
         sans_rapport = ExamContext.objects.create(
             concours="BCE",
             filiere="ECG",
@@ -145,13 +133,15 @@ class ApiTests(AvecFront, TestCase):
             sujet_url="https://exemple.fr/sujet.pdf",
             presence={},
         )
-        self.assertEqual(
-            self.client.get(chemin, {"sujet": "1", "compte": "1"}).json(), {"count": 3}
-        )
-        self.assertNotIn(
-            sans_rapport.slug,
-            [ep["slug"] for ep in self.client.get(chemin, {"rapport": "1"}).json()["results"]],
-        )
+        fiches = self._instantane()
+        a, b, c = (fiches[ep.slug] for ep in (self.ep_a, self.ep_b, sans_rapport))
+        self.assertTrue(all(fiche["sujet"] for fiche in (a, b, c)))
+        self.assertTrue(a["rapport"])  # PDF hébergé seul
+        self.assertTrue(b["rapport"])  # drapeau stocké
+        self.assertFalse(c["rapport"])
+        self.assertEqual((a["corrige_brut"], a["corrige_guide"]), (True, False))
+        self.assertEqual((b["corrige_brut"], b["corrige_guide"]), (False, True))
+        self.assertFalse(c["copie_ia"])
 
     def test_detail_ne_montre_que_les_copies_publiees(self):
         r = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2022/")
@@ -187,8 +177,8 @@ class ApiTests(AvecFront, TestCase):
             ):
                 detail = self.client.get(f"/api/catalog/epreuves/{slug}/").json()
                 self.assertEqual(detail["historique_corrige"], historique)
-                liste = self.client.get("/api/catalog/epreuves/").json()["results"]
-                self.assertNotIn("historique_corrige", liste[0])
+                fiches = self.client.get("/api/catalog/instantane/").json()["fiches"]
+                self.assertNotIn("historique_corrige", fiches[0])
                 self.assertEqual(
                     self.client.get(
                         f"/api/catalog/documents/corriges/{slug}/meta.json"
@@ -213,47 +203,7 @@ class ApiTests(AvecFront, TestCase):
     def test_404(self):
         self.assertEqual(self.client.get("/api/catalog/epreuves/inexistant/").status_code, 404)
 
-    def test_recherche_q(self):
-        r = self.client.get("/api/catalog/epreuves/", {"q": "maths a"})
-        self.assertEqual(r.json()["count"], 1)
-        self.assertEqual(r.json()["results"][0]["slug"], "x-ens_mp_maths-a_2022")
-        maths_c = self.client.get("/api/catalog/epreuves/", {"q": "maths c"})
-        self.assertEqual(maths_c.json()["count"], 1)
-        self.assertEqual(maths_c.json()["results"][0]["slug"], "ens_mp_maths-c_2020")
-        # Une année en recherche libre matche aussi.
-        r2022 = self.client.get("/api/catalog/epreuves/", {"q": "2022"})
-        self.assertEqual(r2022.json()["count"], 1)
-        self.assertEqual(self.client.get("/api/catalog/epreuves/", {"q": "zzz"}).json()["count"], 0)
-
-    def test_recherche_ignore_accents(self):
-        """francais, française et FRANÇAIS voient les mêmes épreuves."""
-        ExamContext.objects.create(
-            concours="CCINP",
-            filiere="MP",
-            matiere="composition-francaise",
-            annee=2026,
-            slug="ccinp_mp_composition-francaise_2026",
-        )
-        ExamContext.objects.create(
-            concours="Agro-Véto",
-            filiere="TB",
-            matiere="Chimie",
-            annee=2026,
-            slug="agro-veto_tb_chimie_2026",
-        )
-        vus = []
-        for q in ("francais", "française", "FRANÇAIS"):
-            reponse = self.client.get("/api/catalog/epreuves/", {"q": q})
-            self.assertEqual(reponse.status_code, 200)
-            vus.append([ligne["slug"] for ligne in reponse.json()["results"]])
-        self.assertGreater(len(vus[0]), 0)
-        self.assertEqual(vus[0], vus[1])
-        self.assertEqual(vus[1], vus[2])
-        self.assertIn("ccinp_mp_composition-francaise_2026", vus[0])
-        self.assertNotIn("agro-veto_tb_chimie_2026", vus[0])
-        self.assertNotIn("x-ens_mp_maths-a_2022", vus[0])
-
-    def test_banques_visibles_liste_detail_redirection(self):
+    def test_banques_visibles_instantane_et_detail(self):
         ExamContext.objects.create(
             concours="HEC",
             filiere="ECG",
@@ -263,7 +213,7 @@ class ApiTests(AvecFront, TestCase):
             sujet_url="https://exemple.test/hec-sujet.pdf",
             has_sujet=True,
         )
-        slugs = [e["slug"] for e in self.client.get("/api/catalog/epreuves/").json()["results"]]
+        slugs = self._instantane()
         self.assertIn("hec_ecg_esh_2025", slugs)
         self.assertIn("ens_mp_maths-c_2020", slugs)
         hec = self.client.get("/api/catalog/epreuves/hec_ecg_esh_2025/")
@@ -272,15 +222,10 @@ class ApiTests(AvecFront, TestCase):
             self.client.get("/api/catalog/epreuves/ens_mp_maths-c_2020/").status_code, 200
         )
         self.assertEqual(hec.json()["sujet_url"], "https://exemple.test/hec-sujet.pdf")
-        filtre = self.client.get(
-            "/api/catalog/epreuves/", {"concours": "hec", "filiere": "ECG", "annee": "2025"}
-        )
-        self.assertEqual(filtre.json()["count"], 1)
-        self.assertEqual(filtre.json()["results"][0]["slug"], "hec_ecg_esh_2025")
 
-    def test_filtre_corrige(self):
-        vide = self.client.get("/api/catalog/epreuves/", {"corrige": "1"})
-        self.assertEqual(vide.json()["count"], 0)
+    def test_corrige_par_rapport_du_jury(self):
+        detail = f"/api/catalog/epreuves/{self.ep_a.slug}/"
+        self.assertFalse(self.client.get(detail).json()["has_corrige"])
         GeneratedCopy.objects.create(
             epreuve=self.ep_a,
             provider="sonnet",
@@ -288,18 +233,16 @@ class ApiTests(AvecFront, TestCase):
             contenu="# corrigé",
             avec_rapport_jury=True,
         )
-        r = self.client.get("/api/catalog/epreuves/", {"corrige": "1"})
-        self.assertEqual(r.json()["count"], 1)
-        self.assertTrue(r.json()["results"][0]["has_corrige"])
+        self.assertTrue(self.client.get(detail).json()["has_corrige"])
 
-    def test_liste_sans_n_plus_1(self):
+    def test_instantane_sans_n_plus_1(self):
         """Le nombre de requêtes ne dépend pas du nombre d'épreuves (annotations)."""
-        with self.assertNumQueries(2):  # 1 count (pagination) + 1 select annoté
-            self.client.get("/api/catalog/epreuves/")
+        with self.assertNumQueries(1):  # 1 select annoté
+            self.client.get("/api/catalog/instantane/")
 
-    def test_annotations_liste(self):
-        r = self.client.get("/api/catalog/epreuves/", {"matiere": "Maths A"})
-        ligne = r.json()["results"][0]
+    def test_annotations_detail(self):
+        r = self.client.get(f"/api/catalog/epreuves/{self.ep_a.slug}/")
+        ligne = r.json()
         self.assertEqual(ligne["nb_copies"], 1)  # la copie non publiée ne compte pas
         self.assertFalse(ligne["has_corrige"])
         self.assertFalse(ligne["has_sujet_markdown"])
@@ -318,7 +261,7 @@ class ApiTests(AvecFront, TestCase):
         self.assertNotIn("contenu", detail.json()["copies"][0])
 
     def test_cache_control_public(self):
-        r = self.client.get("/api/catalog/epreuves/")
+        r = self.client.get("/api/catalog/instantane/")
         self.assertIn("public", r.headers.get("Cache-Control", ""))
 
 
@@ -341,7 +284,7 @@ def _presence(**actifs: bool) -> dict[str, bool]:
 
 
 class DrapeauxStoreTests(AvecFront, TestCase):
-    """Les drapeaux lisent la colonne `presence`. Liste et détail ne listent pas R2."""
+    """Les drapeaux lisent la colonne `presence`. Instantané et détail ne listent pas R2."""
 
     def setUp(self):
         self.ep = ExamContext.objects.create(
@@ -417,7 +360,7 @@ class DrapeauxStoreTests(AvecFront, TestCase):
         self.assertTrue(detail["has_sujet_markdown"])
         self.assertFalse(detail["has_sujet_pdf"])
 
-    def test_liste_et_detail_ne_listent_pas_le_store(self):
+    def test_instantane_et_detail_ne_listent_pas_le_store(self):
         with (
             patch(
                 "catalog.document_store.LocalDocumentStore.lister",
@@ -428,7 +371,7 @@ class DrapeauxStoreTests(AvecFront, TestCase):
                 side_effect=AssertionError("liste R2"),
             ),
         ):
-            liste = self.client.get("/api/catalog/epreuves/")
+            liste = self.client.get("/api/catalog/instantane/")
             detail = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2024/")
         self.assertEqual(liste.status_code, 200)
         self.assertEqual(detail.status_code, 200)
@@ -449,6 +392,8 @@ class DrapeauxStoreTests(AvecFront, TestCase):
         (racine / "annales" / "x-ens_mp_maths-a_2024" / "rapport.md").write_text(
             "# Rapport\n", encoding="utf-8"
         )
+        (racine / "copies").mkdir()
+        (racine / "copies" / "x-ens_mp_maths-a_2024.md").write_text("# Copie\n", encoding="utf-8")
         self.ep.presence = None
         self.ep.save(update_fields=["presence"])
         ctx = override_settings(DOCUMENT_STORAGE="local", BELLECOPIE_DOCUMENTS_DIR=racine)
@@ -459,20 +404,19 @@ class DrapeauxStoreTests(AvecFront, TestCase):
         self.assertTrue(detail["has_sujet_pdf"])
         self.assertTrue(detail["has_rapport_markdown"])
         self.assertFalse(detail["has_sujet_markdown"])
-        resultats = self.client.get("/api/catalog/epreuves/").json()["results"]
-        liste = {ligne["slug"]: ligne for ligne in resultats}
-        self.assertTrue(liste["x-ens_mp_maths-a_2024"]["has_sujet_pdf"])
-        self.assertTrue(liste["x-ens_mp_maths-a_2025"]["has_sujet_markdown"])
+        fiches = self.client.get("/api/catalog/instantane/").json()["fiches"]
+        par_slug = {fiche["slug"]: fiche for fiche in fiches}
+        # Copie plate trouvée dans le store relu, faute de colonne `presence`.
+        self.assertTrue(par_slug["x-ens_mp_maths-a_2024"]["copie_ia"])
 
-    def test_liste_ne_fait_pas_une_requete_sql_par_fichier(self):
-        with self.assertNumQueries(2):
-            r = self.client.get("/api/catalog/epreuves/")
+    def test_instantane_ne_fait_pas_une_requete_sql_par_fichier(self):
+        with self.assertNumQueries(1):
+            r = self.client.get("/api/catalog/instantane/")
         self.assertEqual(r.status_code, 200)
-        par_slug = {ligne["slug"]: ligne for ligne in r.json()["results"]}
-        self.assertFalse(par_slug["x-ens_mp_maths-a_2024"]["has_sujet_markdown"])
-        self.assertTrue(par_slug["x-ens_mp_maths-a_2024"]["has_sujet_pdf"])
-        self.assertTrue(par_slug["x-ens_mp_maths-a_2025"]["has_sujet_markdown"])
-        self.assertFalse(par_slug["x-ens_mp_maths-a_2025"]["has_sujet_pdf"])
+        par_slug = {fiche["slug"]: fiche for fiche in r.json()["fiches"]}
+        self.assertTrue(par_slug["x-ens_mp_maths-a_2024"]["copie_ia"])  # copie.md hébergé
+        self.assertTrue(par_slug["x-ens_mp_maths-a_2025"]["sujet"])
+        self.assertFalse(par_slug["x-ens_mp_maths-a_2025"]["copie_ia"])
 
 
 class SchemaSansDocumentTests(TestCase):
@@ -507,34 +451,25 @@ class UrlsOfficiellesTests(AvecFront, TestCase):
     def test_sujet_pointe_vers_la_banque(self):
         r = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2022/")
         self.assertIn("polytechnique.edu", r.json()["sujet_url"])
+        self.assertIn("polytechnique.edu", r.json()["rapport_url"])
 
     def test_markdown_sujet_non_heberge(self):
         r = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2022/sujet/markdown")
         self.assertEqual(r.status_code, 404)
 
-    def test_urls_officielles_dans_la_liste(self):
-        r = self.client.get("/api/catalog/epreuves/", {"matiere": "Maths A"})
-        ligne = r.json()["results"][0]
-        self.assertIn("polytechnique.edu", ligne["sujet_url"])
-        self.assertIn("polytechnique.edu", ligne["rapport_url"])
-
     def test_url_stockee_prime_sur_le_manifeste(self):
         self.ep.sujet_url = "https://exemple.test/sujet.pdf"
         self.ep.rapport_url = "https://exemple.test/rapport.pdf"
         self.ep.save(update_fields=["sujet_url", "rapport_url"])
-        liste = self.client.get("/api/catalog/epreuves/", {"matiere": "Maths A"})
-        ligne = liste.json()["results"][0]
-        self.assertEqual(ligne["sujet_url"], "https://exemple.test/sujet.pdf")
         r = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2022/")
         self.assertEqual(r.json()["sujet_url"], "https://exemple.test/sujet.pdf")
 
     def test_drapeaux_suivent_l_url_du_registre(self):
         """Drapeaux faux et URL vides en base : l'API dit vrai dès que le registre a l'URL."""
         ExamContext.objects.filter(pk=self.ep.pk).update(has_sujet=False, has_rapport=False)
-        ligne = self.client.get("/api/catalog/epreuves/", {"matiere": "Maths A"}).json()
-        ligne = ligne["results"][0]
-        self.assertTrue(ligne["has_sujet"])
-        self.assertTrue(ligne["has_rapport"])
+        (ligne,) = self.client.get("/api/catalog/instantane/").json()["fiches"]
+        self.assertTrue(ligne["sujet"])
+        self.assertTrue(ligne["rapport"])
         fiche = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2022/").json()
         self.assertTrue(fiche["has_sujet"])
         self.assertTrue(fiche["has_rapport"])
@@ -593,8 +528,8 @@ class SeedDemoTests(AvecFront, TestCase):
     def test_demo_lisible(self):
         """Le semis de démo est consultable : c'est le catalogue local du front."""
         call_command("seed_demo")
-        liste = self.client.get("/api/catalog/epreuves/")
-        self.assertEqual(liste.json()["count"], 2)
+        liste = self.client.get("/api/catalog/instantane/")
+        self.assertEqual(len(liste.json()["fiches"]), 2)
         detail = self.client.get("/api/catalog/epreuves/demo_mp_maths-a_2024/")
         self.assertEqual(detail.status_code, 200)
         corps = detail.json()
@@ -667,11 +602,10 @@ class IngestCommandTests(TestCase):
 
 
 class CatalogueVideTests(AvecFront, TestCase):
-    def test_liste_vide(self):
-        r = self.client.get("/api/catalog/epreuves/")
+    def test_instantane_vide(self):
+        r = self.client.get("/api/catalog/instantane/")
         self.assertEqual(r.status_code, 200)
-        self.assertEqual(r.json()["count"], 0)
-        self.assertEqual(r.json()["results"], [])
+        self.assertEqual(r.json()["fiches"], [])
 
 
 class IngestAnnalesV1Tests(AvecFront, TestCase):

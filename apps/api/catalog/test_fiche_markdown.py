@@ -143,10 +143,10 @@ class FicheMarkdownTests(AvecFront, TestCase):
             self.assertNotIn(PHRASE_VOISINE, reponse.content.decode())
             self.assertTrue(detail["has_sujet_pdf"])
             self.assertEqual(reponse.status_code, 200)
-            liste = self.client.get("/api/catalog/epreuves/")
-            self.assertEqual(liste.status_code, 200)
-            self.assertTrue(liste.json()["results"])
-            self.assertNotIn("sujet_markdown", liste.json()["results"][0])
+            instantane = self.client.get("/api/catalog/instantane/")
+            self.assertEqual(instantane.status_code, 200)
+            self.assertTrue(instantane.json()["fiches"])
+            self.assertNotIn("sujet_markdown", instantane.json()["fiches"][0])
 
         with self.subTest("fichier absent"):
             slug = "fiche-md-absent"

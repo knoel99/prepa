@@ -208,22 +208,28 @@ class ApiCorrigesTests(AvecFront, TestCase):
         )
         GeneratedCopy.objects.create(epreuve=cls.autre, provider="opus", model="m", contenu="c")
 
-    def test_liste_annotations_et_requetes(self):
-        with self.assertNumQueries(2):  # count + select annoté, quel que soit le nombre de lignes
-            r = self.client.get("/api/catalog/epreuves/")
-        lignes = {ligne["slug"]: ligne for ligne in r.json()["results"]}
+    def test_instantane_annotations_et_requetes(self):
+        with self.assertNumQueries(1):  # un select annoté, quel que soit le nombre de lignes
+            r = self.client.get("/api/catalog/instantane/")
+        lignes = {ligne["slug"]: ligne for ligne in r.json()["fiches"]}
         a, b = lignes["x-ens_mp_a_2022"], lignes["x_mp_b_2022"]
+        self.assertTrue(a["corrige_brut"])
+        self.assertTrue(a["corrige_guide"])
+        self.assertTrue(a["copie_ia"])
+        self.assertFalse(b["corrige_brut"])
+        self.assertFalse(b["corrige_guide"])
+        self.assertTrue(b["copie_ia"])
+
+    def test_detail_annotations(self):
+        a = self.client.get("/api/catalog/epreuves/x-ens_mp_a_2022/").json()
         self.assertTrue(a["has_corrige"])
         self.assertTrue(a["has_corrige_brut"])
         self.assertTrue(a["has_corrige_guide"])
         self.assertEqual(a["nb_copies"], 1)  # les corrigés publiés ne sont pas des copies
+        b = self.client.get("/api/catalog/epreuves/x_mp_b_2022/").json()
         self.assertFalse(b["has_corrige"])
         self.assertFalse(b["has_corrige_brut"])
         self.assertFalse(b["has_corrige_guide"])
-
-    def test_filtre_corrige_inclut_les_natures(self):
-        r = self.client.get("/api/catalog/epreuves/", {"corrige": "1"})
-        self.assertEqual([ligne["slug"] for ligne in r.json()["results"]], ["x-ens_mp_a_2022"])
 
     def test_detail_expose_nature(self):
         r = self.client.get("/api/catalog/epreuves/x-ens_mp_a_2022/")

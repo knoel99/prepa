@@ -32,7 +32,7 @@ class LectureCatalogueTests(TestCase):
         )
 
     def _liste(self, visiteur: str | None = "198.51.100.1"):
-        return self._get("/api/catalog/epreuves/", visiteur)
+        return self._get("/api/catalog/instantane/", visiteur)
 
     def test_plafond_par_visiteur(self):
         with mock.patch.object(LectureVisiteur, "get_rate", return_value="2/min"):

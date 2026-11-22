@@ -402,7 +402,7 @@ const parcours = {
     await avecJs.close();
 
     const api = appels.filter((chemin) => /^\/api\/catalog\/(epreuves|accueil|instantane)/.test(chemin));
-    verifier("catalogue", "aucun appel du navigateur à /api/catalog/epreuves* (ni accueil, ni instantané)", api.length === 0, api.slice(0, 3).join(" "));
+    verifier("catalogue", "aucun appel du navigateur à /api/catalog/epreuves* (ni instantané)", api.length === 0, api.slice(0, 3).join(" "));
     verifier("catalogue", "le compte du panneau passe par la route Next /epreuves/compte", appels.includes("/epreuves/compte"));
   },
 
