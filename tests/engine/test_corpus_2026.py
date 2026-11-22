@@ -6,7 +6,28 @@ import pytest
 
 from bellecopie.corpus import millesime
 from bellecopie.corpus.banques import BANQUES_EXTERNES
-from bellecopie.corpus.index import chemins_epreuve, slug
+from bellecopie.corpus.index import annales_anterieures, chemins_epreuve, slug
+from bellecopie.corpus.urls import urls_epreuve
+
+
+def test_francais_x_ens_commun_aux_quatre_filieres(tmp_path, monkeypatch):
+    from bellecopie import config
+
+    monkeypatch.setattr(config, "ANNALES_DIR", tmp_path)
+    filieres = "MP-MPI-PC-PSI"
+    source = chemins_epreuve("Français", 2026, "X-ENS", filieres)
+    assert source.sujet == tmp_path / "x-ens_mp-mpi-pc-psi_francais_2026" / "sujet.pdf"
+    source.sujet.parent.mkdir()
+    source.sujet.touch()
+    source.rapport.touch()
+    urls = urls_epreuve("X-ENS", filieres, "Français", 2026)
+    assert all(urls)
+    for filiere in filieres.split("-"):
+        assert chemins_epreuve("Français", 2026, "X-ENS", filiere) == source
+        assert urls_epreuve("X-ENS", filiere, "Français", 2026) == urls
+        assert annales_anterieures("Français", 2027, "X-ENS", filiere) == [source]
+    assert urls_epreuve("X", "MP", "Français", 2026) == (None, None)
+    assert urls_epreuve("X-ENS", "BCPST", "Français", 2026) == (None, None)
 
 
 def test_nommage_des_epreuves_hors_mp_historique():
