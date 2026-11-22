@@ -100,3 +100,35 @@ def test_piece_sans_principale_est_refusee():
     piece = _ligne(remarque="manuel : pièce supplémentaire")
     with pytest.raises(ValueError, match="sans ligne principale"):
         rm.reintegrer(lot, [piece])
+
+
+def test_piece_complementaire_suit_la_ligne_douteuse():
+    lot = [_ligne(statut="douteux", page_consultee="https://www.cng.sante.fr/annales")]
+    rendu = _ligne(
+        statut="trouve",
+        url="https://www.cng.sante.fr/a.zip",
+        remarque="manuel : lien « Session 2015 »",
+    )
+    piece = _ligne(
+        statut="trouve",
+        url="https://www.cng.sante.fr/b.zip",
+        remarque="manuel : pièce complémentaire de la ligne précédente",
+    )
+    sortie, remplacees, pieces = rm.reintegrer(
+        lot, [rendu, piece], remplacable=rm.remplacable_reprise
+    )
+    assert (remplacees, pieces) == (1, 1)
+    assert [ligne["url"] for ligne in sortie] == [
+        "https://www.cng.sante.fr/a.zip",
+        "https://www.cng.sante.fr/b.zip",
+    ]
+
+
+def test_ecrire_brut_preserve_les_barres_obliques(tmp_path):
+    colonnes = list(rm.COLONNES_ID) + ["statut", "remarque"]
+    ligne = _ligne(remarque=r"manuel : libellé \"sujet\"")
+    chemin = tmp_path / "lot-H.tsv"
+    rm.ecrire_brut(chemin, colonnes, [ligne])
+    _, relu = rm.lire(chemin)
+    assert relu[0]["remarque"] == ligne["remarque"]
+    assert '\\"' in chemin.read_text(encoding="utf-8")

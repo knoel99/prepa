@@ -1,6 +1,6 @@
 # Synthèse de la collecte de masse 2015–2026
 
-27207 documents attendus recensés, 23351 sujets ou rapports manquants au site, 909 corrigés existants repérés.
+27211 documents attendus recensés, 23355 sujets ou rapports manquants au site, 909 corrigés existants repérés.
 
 Un statut `absent` signifie « cherché sur la page notée, non trouvé », pas « inexistant ». Ces comptes ne valent pas couverture exhaustive.
 
@@ -55,28 +55,27 @@ Un statut `absent` signifie « cherché sur la page notée, non trouvé », pas 
 | D | rapport_jury | douteux | 1 |
 | D | rapport_jury | trouve | 1782 |
 | D | sujet | absent | 90 |
-| D | sujet | bloque | 41 |
-| D | sujet | douteux | 14 |
+| D | sujet | bloque | 42 |
+| D | sujet | douteux | 6 |
 | D | sujet | lien_seulement | 6 |
 | D | sujet | non_applicable | 5 |
 | D | sujet | oral_seulement | 2 |
-| D | sujet | trouve | 2118 |
+| D | sujet | trouve | 2125 |
 | E | corrige_officiel | absent | 18 |
 | E | corrige_officiel | lien_seulement | 89 |
 | E | corrige_officiel | non_applicable | 2 |
 | E | corrige_officiel | trouve | 11 |
 | E | rapport_jury | absent | 180 |
-| E | rapport_jury | bloque | 38 |
 | E | rapport_jury | lien_seulement | 565 |
-| E | rapport_jury | trouve | 1371 |
+| E | rapport_jury | trouve | 1409 |
 | E | sujet | absent | 323 |
-| E | sujet | bloque | 44 |
-| E | sujet | douteux | 11 |
+| E | sujet | bloque | 1 |
+| E | sujet | douteux | 10 |
 | E | sujet | lien_seulement | 431 |
 | E | sujet | non_applicable | 14 |
 | E | sujet | non_publie | 14 |
 | E | sujet | oral_seulement | 11 |
-| E | sujet | trouve | 1388 |
+| E | sujet | trouve | 1432 |
 | F | corrige_officiel | trouve | 55 |
 | F | rapport_jury | absent | 176 |
 | F | rapport_jury | bloque | 162 |
@@ -84,12 +83,12 @@ Un statut `absent` signifie « cherché sur la page notée, non trouvé », pas 
 | F | rapport_jury | non_publie | 10 |
 | F | rapport_jury | trouve | 2057 |
 | F | sujet | absent | 574 |
-| F | sujet | bloque | 1083 |
-| F | sujet | douteux | 15 |
+| F | sujet | bloque | 354 |
+| F | sujet | douteux | 84 |
 | F | sujet | lien_seulement | 3 |
 | F | sujet | non_applicable | 2 |
 | F | sujet | non_publie | 5 |
-| F | sujet | trouve | 4677 |
+| F | sujet | trouve | 5337 |
 | F | sujet | trouve_non_verifie | 7 |
 | G | corrige_officiel | absent | 12 |
 | G | corrige_officiel | trouve | 12 |
@@ -111,8 +110,8 @@ Un statut `absent` signifie « cherché sur la page notée, non trouvé », pas 
 | H | rapport_jury | trouve | 35 |
 | H | sujet | absent | 59 |
 | H | sujet | bloque | 6 |
-| H | sujet | douteux | 8 |
+| H | sujet | douteux | 2 |
 | H | sujet | lien_seulement | 1 |
 | H | sujet | non_applicable | 20 |
 | H | sujet | non_publie | 4 |
-| H | sujet | trouve | 73 |
+| H | sujet | trouve | 83 |
