@@ -256,16 +256,11 @@ export function documentsFiche(f: FicheInstantane, session = SESSION_COURANTE): 
   return pieces;
 }
 
-/** Session la plus récente de l'instantané : ses fiches portent « Nouveau ! ». */
-export function derniereSession(fiches: readonly Pick<FicheInstantane, "annee">[]): number | null {
-  return fiches.length ? Math.max(...fiches.map((f) => f.annee)) : null;
-}
-
 /**
  * Contenu d'une carte, façon offre d'emploi : seulement ce qui distingue une fiche
  * de sa voisine. Badge en tête s'il dit quelque chose, matière en titre, filière et
- * session (en gras), une note grise seulement quand il manque un document,
- * « Nouveau ! » pour la session la plus récente, banque sauf liste déjà filtrée dessus.
+ * session (en gras), une note grise seulement quand il manque un document, banque
+ * sauf liste déjà filtrée dessus.
  */
 export type ContenuCarte = {
   badge: string | null;
@@ -274,7 +269,6 @@ export type ContenuCarte = {
   filiere: string | null;
   session: number;
   note: string | null;
-  nouveau: boolean;
   /** Banque affichée sous la carte ; `null` quand la liste est filtrée sur un seul concours. */
   banque: string | null;
 };
@@ -291,7 +285,7 @@ function noteManque(f: FicheInstantane, session: number): string | null {
 
 export function lignesCarte(
   f: FicheInstantane,
-  { recente = null, sansBanque = false, session = SESSION_COURANTE }: { recente?: number | null; sansBanque?: boolean; session?: number } = {},
+  { sansBanque = false, session = SESSION_COURANTE }: { sansBanque?: boolean; session?: number } = {},
 ): ContenuCarte {
   const banque = libelleBanque(f.concours);
   return {
@@ -300,7 +294,6 @@ export function lignesCarte(
     filiere: f.filiere_libelle && f.filiere_libelle !== banque ? f.filiere_libelle : null,
     session: f.annee,
     note: noteManque(f, session),
-    nouveau: recente !== null && f.annee === recente,
     banque: sansBanque ? null : banque,
   };
 }

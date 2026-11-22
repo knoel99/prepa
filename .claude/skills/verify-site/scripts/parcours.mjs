@@ -311,8 +311,8 @@ const parcours = {
       ordre.every((v, i) => !i || ordre[i - 1] < v) && !(await page.getByRole("heading", { name: "Annales corrigées" }).count()) &&
       /^[\d\s\u202f]+ épreuves?$/.test(await page.locator(".resultats-catalogue__nombre").innerText()), ordre.join(" < "));
     const textesCartes = await cartes(page).allInnerTexts();
-    verifier("catalogue", "aucune carte ne contient « Sujet et rapport » ni « Corrigé disponible »",
-      textesCartes.length > 0 && textesCartes.every((t) => !/Sujet et rapport|Corrigé disponible/.test(t)), `${textesCartes.length} cartes`);
+    verifier("catalogue", "aucune carte ne contient « Sujet et rapport », « Corrigé disponible » ni « Nouveau »",
+      textesCartes.length > 0 && textesCartes.every((t) => !/Sujet et rapport|Corrigé disponible|Nouveau/.test(t)), `${textesCartes.length} cartes`);
     await page.goto(`${WEB}/epreuves?famille=ingenieurs&concours=CCINP`);
     verifier("catalogue", "liste filtrée sur un concours : pas de logo de banque dans les cartes",
       (await cartes(page).count()) > 0 && (await page.locator(".cartes-epreuves .carte-epreuve__banque, .cartes-epreuves .logo-banque").count()) === 0,

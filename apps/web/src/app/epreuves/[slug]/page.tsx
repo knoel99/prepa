@@ -7,7 +7,7 @@ import { familleBanque, libelleBanque, libelleFamille } from "@/lib/banques";
 import { corrigesPublies } from "@/lib/corriges";
 import { CHEMIN_CATALOGUE, hrefFiltres, toutSupprimer, type EtatFiltres } from "@/lib/filtres";
 import { lireInstantane } from "@/lib/instantane";
-import { derniereSession, documentsFiche, similaires } from "@/lib/recherche";
+import { documentsFiche, similaires } from "@/lib/recherche";
 import { BoutonPartager } from "@/components/BoutonPartager";
 import { ListeEpreuves } from "@/components/CarteEpreuve";
 import { Pastille } from "@/components/Pastille";
@@ -174,8 +174,7 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
           {proches.length > 0 && (
             <section className="similaires" aria-labelledby="similaires">
               <h2 id="similaires" className="similaires__titre">Épreuves similaires</h2>
-              <ListeEpreuves fiches={proches} carrousel libelle="Épreuves similaires" sansBanque
-                recente={fiches ? derniereSession(fiches) : null} />
+              <ListeEpreuves fiches={proches} carrousel libelle="Épreuves similaires" sansBanque />
             </section>
           )}
         </div>

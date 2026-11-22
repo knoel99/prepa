@@ -3067,11 +3067,6 @@ ul.prompt-public__liste {
   font-weight: 650;
 }
 
-.carte-epreuve__statut {
-  color: var(--color-accent-encre);
-  font-weight: 650;
-}
-
 .carte-epreuve__banque {
   display: flex;
   align-items: center;

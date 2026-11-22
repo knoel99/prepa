@@ -6,7 +6,6 @@ import fc from "fast-check";
 import { toutSupprimer, type EtatFiltres } from "./filtres.ts";
 import {
   colonnesPied,
-  derniereSession,
   documentsFiche,
   effectifsFamilles,
   facettes,
@@ -211,32 +210,28 @@ describe("cartes, similaires et accueil", () => {
   });
 
   it("carte : badge parlant, filière · session, note grise seulement s'il manque un document", () => {
-    const recente = derniereSession(CATALOGUE);
-    assert.equal(recente, 2026);
-    assert.deepEqual(lignesCarte(CATALOGUE[0]!, { recente }), {
-      badge: "Corrigé guidé", titre: "Maths A", filiere: "MP", session: 2024, note: null, nouveau: false, banque: "X-ENS",
+    assert.deepEqual(lignesCarte(CATALOGUE[0]!), {
+      badge: "Corrigé guidé", titre: "Maths A", filiere: "MP", session: 2024, note: null, banque: "X-ENS",
     });
-    // Sujet seul, session courante : pas de badge, « Nouveau ! ».
-    assert.deepEqual(lignesCarte(CATALOGUE[3]!, { recente }), {
-      badge: null, titre: "Physique-chimie 1", filiere: "MP", session: 2026, note: "Sujet seul", nouveau: true, banque: "Centrale-Supélec",
+    // Sujet seul : pas de badge ; l'année, déjà en gras, suffit à dater la fiche.
+    assert.deepEqual(lignesCarte(CATALOGUE[3]!), {
+      badge: null, titre: "Physique-chimie 1", filiere: "MP", session: 2026, note: "Sujet seul", banque: "Centrale-Supélec",
     });
-    assert.equal(lignesCarte(CATALOGUE[4]!, { recente }).note, null, "sujet et rapport sans corrigé : rien à signaler");
+    assert.equal(lignesCarte(CATALOGUE[4]!).note, null, "sujet et rapport sans corrigé : rien à signaler");
     assert.equal(lignesCarte(CATALOGUE[5]!).badge, "Copie IA");
-    assert.equal(lignesCarte(CATALOGUE[5]!).nouveau, false);
     assert.equal(lignesCarte({ ...CATALOGUE[5]!, rapport: false }).note, "Sans rapport du jury");
     assert.equal(lignesCarte({ ...CATALOGUE[5]!, rapport: false, annee: 2026 }).note, "Rapport à paraître");
     assert.equal(lignesCarte({ ...CATALOGUE[0]!, corrige_guide: false }).badge, null, "un corrigé brut seul ne fait pas de badge");
     assert.equal(lignesCarte(CATALOGUE[0]!, { sansBanque: true }).banque, null);
-    assert.equal(derniereSession([]), null);
   });
 
-  it("aucune carte ne répète « Sujet et rapport » ni « Corrigé disponible »", () => {
+  it("aucune carte ne répète « Sujet et rapport », « Corrigé disponible » ni « Nouveau »", () => {
     fc.assert(
       fc.property(
         fc.record({ sujet: fc.boolean(), rapport: fc.boolean(), corrige_brut: fc.boolean(), corrige_guide: fc.boolean(), copie_ia: fc.boolean(), annee: fc.integer({ min: 2010, max: 2026 }) }),
         (drapeaux) => {
-          const textes = Object.values(lignesCarte(fiche({ slug: "s", ...drapeaux }), { recente: 2026 })).map(String);
-          return textes.every((t) => !/Sujet et rapport|Corrigé disponible|Corrigé guidé et brut/.test(t));
+          const textes = Object.values(lignesCarte(fiche({ slug: "s", ...drapeaux }))).map(String);
+          return textes.every((t) => !/Sujet et rapport|Corrigé disponible|Corrigé guidé et brut|Nouveau/.test(t));
         },
       ),
     );

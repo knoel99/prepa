@@ -17,7 +17,7 @@ import {
 import { lireInstantane } from "@/lib/instantane";
 import { MENTION_LOGOS } from "@/lib/logos";
 import { MARQUE } from "@/lib/marque";
-import { derniereSession, facettes, filtrer, numerosPages, paginer, trier } from "@/lib/recherche";
+import { facettes, filtrer, numerosPages, paginer, trier } from "@/lib/recherche";
 import { DESCRIPTION_CATALOGUE, TITRE_CATALOGUE, metaPage, numeroPage } from "@/lib/seo";
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
@@ -108,8 +108,7 @@ export default async function Catalogue({ searchParams }: Props) {
           </Link>
         </div>
       ) : (
-        <ListeEpreuves fiches={elements} galerie={etat.affichage === "galerie"} libelle="Épreuves"
-          recente={derniereSession(fiches)} sansBanque={banqueSeule(etat) !== null} />
+        <ListeEpreuves fiches={elements} galerie={etat.affichage === "galerie"} libelle="Épreuves" sansBanque={banqueSeule(etat) !== null} />
       )}
       <Pagination etat={etat} page={page} pages={pages} />
       <p className="catalogue__mention-logos">{MENTION_LOGOS}</p>
