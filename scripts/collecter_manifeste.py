@@ -28,8 +28,8 @@ from urllib.robotparser import RobotFileParser
 
 AGENT = "bellecopie-collecte/1.0 (+https://sujet-corriges.ai)"
 COLONNES_RESULTAT = ["statut", "pages", "sha256", "preuve", "remarque"]
-# Statuts posés par un humain ou une session et que le script ne remet pas en cause.
 STATUTS_FIGES = {"non_applicable", "oral_seulement", "non_publie", "lien_seulement"}
+STATUTS_GARDES_SI_TROUVE = {"incomplet", "douteux"}
 MARQUES_DEFI = ("just a moment", "cf-chl", "challenge-platform", "captcha", "cf-browser")
 TAILLE_MAX = 200 * 1024 * 1024
 
@@ -86,29 +86,66 @@ def lire_pdf(corps: bytes) -> tuple[int, str, str]:
         lecteur = PdfReader(io.BytesIO(corps))
         pages = len(lecteur.pages)
         texte = (lecteur.pages[0].extract_text() or "") if pages else ""
-    except Exception as exc:  # PDF corrompu ou chiffré : on le dit, on ne devine pas.
+    except Exception as exc:
         return 0, "", type(exc).__name__
     texte = " ".join(texte.split())[:240].replace("\t", " ")
     return pages, texte or "(page de garde sans texte extractible : scan ?)", ""
 
 
 def fusionner(ligne: dict[str, str], res: Resultat) -> dict[str, str]:
-    """Reporte le résultat dans la ligne sans effacer une remarque existante."""
+    """Reporte le résultat dans la ligne sans effacer une remarque existante.
+
+    Un PDF lisible ne lève pas une réserve déjà posée (``incomplet``, ``douteux``).
+    La même mention ``script :`` n'est pas ajoutée une seconde fois.
+    """
     nouvelle = dict(ligne)
     attendu = ligne.get("sha256", "").strip()
     if res.statut == "trouve" and attendu and attendu != res.sha256:
         res.statut = "douteux"
         res.remarque = f"sha256 différent de celui déclaré ({attendu[:12]}…)"
+    if ligne.get("statut") in STATUTS_GARDES_SI_TROUVE and res.statut == "trouve":
+        res.statut = ligne["statut"]
     nouvelle["statut"] = res.statut
     for col in ("pages", "sha256", "preuve"):
         if getattr(res, col):
             nouvelle[col] = getattr(res, col)
     if res.remarque:
         ancienne = ligne.get("remarque", "").strip()
-        nouvelle["remarque"] = (
-            f"{ancienne} ; script : {res.remarque}" if ancienne else (f"script : {res.remarque}")
-        )
+        ajout = f"script : {res.remarque}"
+        if ancienne == ajout or ancienne.endswith(f" ; {ajout}"):
+            nouvelle["remarque"] = ancienne
+        else:
+            nouvelle["remarque"] = f"{ancienne} ; {ajout}" if ancienne else ajout
     return nouvelle
+
+
+def action(ligne: dict[str, str], locaux: dict[str, Path], forcer: bool) -> str:
+    """Décide quoi faire d'une ligne : ``local``, ``reseau`` ou ``ignorer``.
+
+    Une empreinte présente dans ``locaux`` est vérifiée sans réseau, y compris pour
+    une ligne déjà ``trouve``. Une reprise manuelle (``manuel :``) dont le fichier
+    n'est pas là est retéléchargée. Les autres lignes ``trouve`` déjà empreintes
+    restent en place, sauf ``--forcer``.
+    """
+    url = (ligne.get("url") or "").strip()
+    statut = (ligne.get("statut") or "").strip()
+    attendu = (ligne.get("sha256") or "").strip()
+    remarque = ligne.get("remarque") or ""
+    if attendu and attendu in locaux and statut not in STATUTS_FIGES:
+        return "local"
+    if not url.startswith(("http://", "https://")) or statut in STATUTS_FIGES:
+        return "ignorer"
+    if not forcer and statut == "trouve" and attendu and not remarque.startswith("manuel :"):
+        return "ignorer"
+    if (
+        not forcer
+        and statut in {"incomplet", "douteux", "bloque"}
+        and remarque.startswith("manuel :")
+    ):
+        return "ignorer"
+    if not forcer and statut == "douteux" and "script :" in remarque:
+        return "ignorer"
+    return "reseau"
 
 
 class Collecteur:
@@ -225,8 +262,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--dossier-local",
         type=Path,
-        help="fichiers récupérés à la main : une ligne `bloque` ou "
-        "`trouve_non_verifie` dont le sha256 correspond est vérifiée en local",
+        help="fichiers récupérés à la main : une ligne dont le sha256 correspond, "
+        "y compris `trouve`, est vérifiée en local sans réseau",
     )
     parser.add_argument("--limite", type=int, default=0, help="n'en traite que N (essai)")
     args = parser.parse_args(argv)
@@ -247,27 +284,32 @@ def main(argv: list[str] | None = None) -> int:
             if fichier.is_file():
                 locaux[hashlib.sha256(fichier.read_bytes()).hexdigest()] = fichier
     sortie = args.sortie or args.manifeste
-    collecteur = Collecteur(args.cache, max(args.delai, 1.0), args.timeout, args.relances)
+    collecteur: Collecteur | None = None
     traites = 0
     comptes: dict[str, int] = {}
     for i, ligne in enumerate(lignes):
         url = (ligne.get("url") or "").strip()
-        statut = (ligne.get("statut") or "").strip()
-        attendu = (ligne.get("sha256") or "").strip()
-        local = attendu in locaux and statut not in STATUTS_FIGES
-        if not local and (not url.startswith(("http://", "https://")) or statut in STATUTS_FIGES):
-            continue
-        if not local and not args.forcer and statut == "trouve" and attendu:
+        choix = action(ligne, locaux, args.forcer)
+        if choix == "ignorer":
             continue
         if args.limite and traites >= args.limite:
             break
-        if local:
+        if choix == "local":
+            attendu = (ligne.get("sha256") or "").strip()
             res = classer_reponse(200, "", locaux[attendu].read_bytes())
             if res.statut == "trouve":
                 res.remarque = "vérifié sur fichier récupéré manuellement"
         else:
+            if collecteur is None:
+                collecteur = Collecteur(
+                    args.cache, max(args.delai, 1.0), args.timeout, args.relances
+                )
             res = collecteur.recuperer(url)
         if not args.sans_stockage:
+            if collecteur is None:
+                collecteur = Collecteur(
+                    args.cache, max(args.delai, 1.0), args.timeout, args.relances
+                )
             collecteur.ranger(res)
         res.contenu = b""
         lignes[i] = fusionner(ligne, res)
@@ -275,7 +317,7 @@ def main(argv: list[str] | None = None) -> int:
         traites += 1
         print(f"[{lignes[i]['statut']}] {url}", file=sys.stderr)
         if traites % 100 == 0:
-            ecrire_manifeste(sortie, colonnes, lignes)  # reprise possible après coupure
+            ecrire_manifeste(sortie, colonnes, lignes)
 
     ecrire_manifeste(sortie, colonnes, lignes)
     print(

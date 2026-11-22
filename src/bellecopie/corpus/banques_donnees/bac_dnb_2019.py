@@ -1,0 +1,138 @@
+"""Sujets officiels du bac et du DNB vérifiés, session 2019.
+
+Lien seulement : le fichier reste sur le site du ministère. Produit par
+``scripts/generer_registre_scolaire.py``.
+"""
+
+from ..banques import EpreuveExterne
+
+EPREUVES = [
+    EpreuveExterne(
+        "DNB",
+        "Générale",
+        "Français — 19-GENFRDAME1",
+        2019,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/19genfrdame1pdf-80244.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "DNB",
+        "Générale",
+        "Français — 19-GENFRDME1",
+        2019,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/19genfrdme1pdf-80241.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "DNB",
+        "Générale",
+        "Français — 19-GENFRQGCME1",
+        2019,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/19genfrqgcme1pdf-80253.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "DNB",
+        "Générale",
+        "Français — 19-GENFRRME1",
+        2019,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/19genfrrme1pdf-80259.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "DNB",
+        "Générale",
+        "Histoire-géographie-EMC",
+        2019,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/19genhgemcme1pdf-80265.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "DNB",
+        "Générale",
+        "Mathématiques — Amérique du Nord",
+        2019,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/19genmatan1pdf-97950.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "DNB",
+        "Générale",
+        "Mathématiques — Antilles-Guyane",
+        2019,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/19genmatmeag1pdf-80235.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "DNB",
+        "Générale",
+        "Mathématiques — Centres étrangers",
+        2019,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/19genmatg11pdf-97911.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "DNB",
+        "Générale",
+        "Sciences",
+        2019,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/19genscmeag1pdf-80271.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "DNB",
+        "Professionnelle",
+        "Français — 19-PROFRDAME1",
+        2019,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/19profrdame1pdf-80250.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "DNB",
+        "Professionnelle",
+        "Français — 19-PROFRDME1",
+        2019,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/19profrdme1pdf-80247.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "DNB",
+        "Professionnelle",
+        "Français — 19-PROFRQGCME1",
+        2019,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/19profrqgcme1pdf-80256.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "DNB",
+        "Professionnelle",
+        "Français — 19-PROFRRME1",
+        2019,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/19profrrme1pdf-80262.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "DNB",
+        "Professionnelle",
+        "Histoire-géographie-EMC",
+        2019,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/19prohgemcme1pdf-80268.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "DNB",
+        "Professionnelle",
+        "Mathématiques",
+        2019,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/19promatmeag1pdf-80238.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "DNB",
+        "Professionnelle",
+        "Sciences",
+        2019,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/19proscmeag2pdf-80274.pdf",
+        lien_seulement=True,
+    ),
+]

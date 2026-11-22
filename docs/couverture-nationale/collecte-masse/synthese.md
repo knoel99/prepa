@@ -1,21 +1,23 @@
 # Synthèse de la collecte de masse 2015–2026
 
-27044 documents attendus recensés, 23190 sujets ou rapports manquants au site, 909 corrigés existants repérés.
+27207 documents attendus recensés, 23351 sujets ou rapports manquants au site, 909 corrigés existants repérés.
 
 Un statut `absent` signifie « cherché sur la page notée, non trouvé », pas « inexistant ». Ces comptes ne valent pas couverture exhaustive.
 
 | Lot | Type | Statut | Nombre |
 |---|---|---|---:|
-| A | corrige_officiel | absent | 2 |
-| A | corrige_officiel | bloque | 833 |
+| A | corrige_officiel | absent | 831 |
+| A | corrige_officiel | bloque | 2 |
+| A | corrige_officiel | non_applicable | 2 |
 | A | corrige_officiel | trouve | 13 |
 | A | corrige_tiers | absent | 82 |
 | A | corrige_tiers | trouve | 481 |
-| A | sujet | absent | 16 |
-| A | sujet | bloque | 833 |
-| A | sujet | douteux | 101 |
-| A | sujet | non_applicable | 1 |
-| A | sujet | trouve | 33 |
+| A | sujet | absent | 490 |
+| A | sujet | bloque | 4 |
+| A | sujet | douteux | 102 |
+| A | sujet | incomplet | 4 |
+| A | sujet | non_applicable | 3 |
+| A | sujet | trouve | 544 |
 | B | corrige_officiel | absent | 6 |
 | B | corrige_officiel | bloque | 5 |
 | B | rapport_jury | absent | 6 |

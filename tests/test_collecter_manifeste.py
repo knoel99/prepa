@@ -1,5 +1,6 @@
 """Tests hors ligne du classement des réponses de scripts/collecter_manifeste.py."""
 
+import hashlib
 import importlib.util
 import io
 import sys
@@ -59,3 +60,65 @@ def test_sha256_different_rend_douteux_et_garde_la_remarque():
     nouvelle = cm.fusionner(ligne, res)
     assert nouvelle["statut"] == "douteux"
     assert nouvelle["remarque"].startswith("x ; script : sha256 différent")
+
+
+def test_reserve_humaine_survit_a_un_pdf_lisible_et_ne_double_pas_la_mention():
+    res = cm.classer_reponse(200, "application/pdf", _pdf())
+    res.remarque = "vérifié sur fichier récupéré manuellement"
+    ligne = {"statut": "incomplet", "sha256": res.sha256, "remarque": "manuel : pièce manquante"}
+    nouvelle = cm.fusionner(ligne, res)
+    assert nouvelle["statut"] == "incomplet"
+    assert nouvelle["remarque"] == (
+        "manuel : pièce manquante ; script : vérifié sur fichier récupéré manuellement"
+    )
+    encore = cm.fusionner(nouvelle, res)
+    assert encore["remarque"] == nouvelle["remarque"]
+
+
+def test_trouve_manuel_sans_fichier_repart_au_reseau_pas_les_autres():
+    empreinte = "ab" * 32
+    manuel = {
+        "url": "https://www.education.gouv.fr/a.pdf",
+        "statut": "trouve",
+        "sha256": empreinte,
+        "remarque": "manuel : ok",
+    }
+    ancienne = {**manuel, "remarque": "échantillon déjà ouvert"}
+    assert cm.action(manuel, {}, False) == "reseau"
+    assert cm.action(ancienne, {}, False) == "ignorer"
+    assert cm.action(manuel, {empreinte: Path("a.pdf")}, False) == "local"
+    assert cm.action(ancienne, {}, True) == "reseau"
+
+
+def _reseau_interdit(*_args, **_kwargs):
+    raise AssertionError("réseau")
+
+
+def test_trouve_sha_local_est_accepte_sans_reseau(tmp_path, monkeypatch):
+    pdf = _pdf(2)
+    empreinte = hashlib.sha256(pdf).hexdigest()
+    dossier = tmp_path / "pdfs"
+    dossier.mkdir()
+    (dossier / "sujet.pdf").write_bytes(pdf)
+    manifeste = tmp_path / "lot.tsv"
+    manifeste.write_text(
+        "url\tstatut\tsha256\tremarque\n"
+        f"https://www.education.gouv.fr/sujet.pdf\ttrouve\t{empreinte}\tmanuel : sujet\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(cm, "Collecteur", _reseau_interdit)
+
+    code = cm.main(
+        [
+            str(manifeste),
+            "--dossier-local",
+            str(dossier),
+            "--sans-stockage",
+            "--cache",
+            str(tmp_path / "cache"),
+        ]
+    )
+    assert code == 0
+    texte = manifeste.read_text(encoding="utf-8")
+    assert "\ttrouve\t" in texte
+    assert "vérifié sur fichier récupéré manuellement" in texte

@@ -1,10 +1,27 @@
 # Lot A — scolaire national : rapport de collecte
 
 Session du 2026-11-21, branche `donnees/collecte-masse-lot-A`. Fichier de sortie : `lot-A.tsv`
-(2395 lignes, 20 colonnes vérifiées). **Le lot n'est pas terminé** : l'essentiel des sources
-officielles est resté inaccessible depuis cet environnement.
+(2 558 lignes après la réintégration du 22 novembre 2026, 20 colonnes). Le lot
+n'est pas terminé. Les hôtes autres que les PDF du ministère, et la plupart des
+sessions 2015 à 2017, restent ouverts.
 
-## Hôtes bloqués (aucun contournement tenté)
+## Réintégration du 22 novembre 2026
+
+Les 1 661 lignes `bloque` dont `page_consultee` valait `https://www.education.gouv.fr/`
+ont été remplacées par les rendus `recup-manuelle/lot-01` à `lot-17`. 163 pièces
+(options, jour 2, dictée, rédaction) ont été insérées à la suite de leur ligne principale.
+
+`collecter_manifeste.py --dossier-local` a revérifié 511 lignes `trouve` sur 487 PDF
+téléchargés par curl simple depuis `www.education.gouv.fr` et
+`eduscol.education.gouv.fr`. L'empreinte sha256 et le nombre de pages étaient ceux du
+rendu. Aucune de ces lignes n'est repassée en `bloque`. La liste manuelle ne garde, pour
+cette reprise, que 4 `incomplet`, 1 `douteux` et 1 `bloque`.
+
+485 sujets nouveaux sont au registre, fichiers `banques_donnees/bac_dnb_2018.py` à
+`bac_dnb_2026.py`, en lien seulement. Deux URL de mathématiques du DNB 2026 y étaient
+déjà. Les PDF restent sur le site du ministère.
+
+## Hôtes bloqués le 21 novembre 2026 (aucun contournement tenté)
 
 | Hôte | Constat | Conséquence |
 |---|---|---|
