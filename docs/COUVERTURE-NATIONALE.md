@@ -133,3 +133,33 @@ Ce premier lot couvre seulement cette épreuve du concours commun Réseau ScPo. 
 épreuves IEP historiques et les lots N2–N8 restent à réaliser. Les inventaires sectoriels
 et leurs limites sont le point de départ du lot suivant, en priorité les ingénieurs 2025,
 puis la remontée des archives vérifiées. Aucun travail futur n'est présenté comme déjà publié.
+
+## Collecte de masse 2015–2026 (22 novembre 2026)
+
+Huit lots (A scolaire, B professionnel, C Concours général et olympiades, D ingénieurs et
+post-bac, E commerce, IEP et lettres, F fonction publique et enseignement, G culture et arts,
+H autres secteurs) ont recensé **27 044 documents attendus** dans
+`docs/couverture-nationale/collecte-masse/` (prompt : `docs/prompts/collecte-masse.md`).
+Chaque URL a ensuite été revérifiée par `scripts/collecter_manifeste.py` (robots.txt, délai
+par hôte, PDF lu, sha256, page de garde) ; `scripts/consolider_collecte.py` produit les tables.
+
+| Statut | Lignes |
+|---|---:|
+| `trouve` (PDF téléchargé, sha256 et page de garde relevés) | 19 947 |
+| `bloque` (défi anti-robot, 401/403, robots.txt) | 3 095 |
+| `absent` (cherché sur la page notée, non trouvé) | 2 026 |
+| `lien_seulement` (diffusion restreinte) | 1 608 |
+| `douteux` (page HTML, PDF illisible, empreinte différente) | 182 |
+| `non_applicable`, `non_publie`, `oral_seulement` | 177 |
+| `trouve_non_verifie`, `incomplet` | 9 |
+
+- `manquants-2015-2026.tsv` : **23 190** sujets ou rapports de jury absents du site.
+- `corriges-existants.tsv` : **909** corrigés officiels ou tiers repérés.
+- `a-recuperer-manuellement.tsv` : **3 260** documents bloqués, incomplets ou douteux, triés
+  par page officielle (surtout `www.education.gouv.fr` 1 671, `concours.univ-lyon1.fr` 729,
+  `www.devenirenseignant.gouv.fr` 380). Leur récupération se fait dans un navigateur
+  supervisé, sans contournement (`docs/prompts/recuperation-manuelle.md`).
+
+Ces comptes portent sur le registre connu ; ils ne valent pas couverture exhaustive. Les
+corrigés du pilote DNB (`archive/donnees/pilote-dnb-corriges`) attendent une relecture
+enseignante et ne sont pas publiés.
