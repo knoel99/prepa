@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 
 import { libelleFamille } from "@/lib/banques";
 import {
@@ -13,16 +13,13 @@ import {
   hrefPage,
   nombreFiltres,
   retirerTag,
-  serialiserFiltres,
   tagsActifs,
   TRIS,
-  validerPanneau,
   type EtatFiltres,
-  type TagFiltre,
 } from "@/lib/filtres";
 import type { Facettes } from "@/lib/recherche";
 
-import { IconeFiltres } from "./Icones";
+import { IconeChevron, IconeFiltres } from "./Icones";
 import { PanneauFiltres, type RubriqueFiltre } from "./PanneauFiltres";
 
 type Props = {
@@ -32,9 +29,7 @@ type Props = {
   page: number;
 };
 
-const DOCUMENTS: readonly TagFiltre["cle"][] = ["sujet", "rapport", "corrige", "format_corrige"];
-
-/** Puces de filtres rapides, chacune ouvre sa rubrique ; une puce active se retire d'un clic (×). */
+/** Puces de la première ligne : chacune ouvre sa rubrique du panneau. */
 const PUCES: readonly { rubrique: RubriqueFiltre; libelle: string }[] = [
   { rubrique: "famille", libelle: "Catégorie" },
   { rubrique: "concours", libelle: "Concours" },
@@ -43,76 +38,79 @@ const PUCES: readonly { rubrique: RubriqueFiltre; libelle: string }[] = [
   { rubrique: "documents", libelle: "Documents" },
 ];
 
-function sansRubrique(etat: EtatFiltres, rubrique: RubriqueFiltre): EtatFiltres {
-  if (rubrique === "famille") return etatFamille(etat, undefined);
-  if (rubrique === "documents") return { ...etat, corrige: false, formatsCorrige: undefined, sujet: undefined, rapport: undefined };
-  return validerPanneau(etat, rubrique, []);
-}
-
-function resume(valeurs: readonly string[]): string | null {
-  if (valeurs.length === 0) return null;
-  return valeurs.length > 1 ? `${valeurs[0]} +${valeurs.length - 1}` : valeurs[0]!;
+/** Un choix du tri suivi referme son menu (`<details>`). */
+function fermerMenu(event: MouseEvent<HTMLElement>) {
+  event.currentTarget.closest("details")?.removeAttribute("open");
 }
 
 /**
- * Barre de résultats du catalogue, façon petites annonces : puces de filtres rapides,
- * bouton « Filtres » (pastille du nombre de filtres actifs), nombre d'épreuves, tri
- * et bascule Liste | Galerie. La recherche est celle du bandeau.
+ * Puces du catalogue, façon petites annonces, sur deux rangées qui tiennent dans la
+ * largeur (retour à la ligne, libellés longs coupés) et défilent avec la page :
+ * 1. Catégorie, Concours, Filière, Session, Documents, puis le bouton rond des filtres
+ *    (pastille du nombre de filtres actifs) ;
+ * 2. les filtres actifs, retirables (×), puis le tri (`<details>` de liens `?sort=`, sans JS).
+ * La recherche est celle du bandeau ; Liste | Galerie se règle dans le panneau.
  */
 export function FiltresCatalogue({ etat, facettes, nombre, page }: Props) {
   const router = useRouter();
   const [panneau, setPanneau] = useState<RubriqueFiltre | null | false>(false);
-  const tags = tagsActifs(etat, facettes);
-  const valeursDe = (rubrique: RubriqueFiltre): string[] => {
-    if (rubrique === "famille") return etat.famille ? [libelleFamille(etat.famille)] : [];
-    if (rubrique === "documents") return tags.filter((t) => DOCUMENTS.includes(t.cle)).map((t) => t.libelle);
-    return tags.filter((t) => t.cle === rubrique).map((t) => t.libelle);
-  };
-  // Matière et recherche n'ont pas de puce rapide : elles s'affichent en filtres retirables.
-  const autres = tags.filter((t) => t.cle === "matiere" || t.cle === "q");
   const actifs = nombreFiltres(etat);
   const banque = banqueSeule(etat);
-  const parametresTri = new URLSearchParams(serialiserFiltres({ ...etat, tri: undefined }));
+  const retirables = [
+    ...(etat.famille ? [{ cle: "famille", libelle: libelleFamille(etat.famille), href: hrefFiltres(etatFamille(etat, undefined)) }] : []),
+    ...tagsActifs(etat, facettes).map((tag) => ({
+      cle: `${tag.cle}:${tag.valeur}`,
+      libelle: tag.libelle,
+      href: hrefFiltres(retirerTag(etat, tag)),
+    })),
+  ];
+  const tri = TRIS.find((t) => t.id === (etat.tri ?? "recentes")) ?? TRIS[0];
 
   return (
     <div className="barre">
-      <div className="pastilles-filtres" role="group" aria-label="Filtres rapides">
-        <button type="button" className="pastille-filtre pastille-filtre--principale" aria-haspopup="dialog"
-          onClick={() => setPanneau(null)}>
-          <IconeFiltres /> Filtres
-          {actifs > 0 && (
-            <span className="pastille-filtre__compte" aria-label={`${actifs} actif${actifs > 1 ? "s" : ""}`}>{actifs}</span>
-          )}
-        </button>
-        {PUCES.map(({ rubrique, libelle }) => {
-          const choix = resume(valeursDe(rubrique));
-          return (
-            <span key={rubrique} className={`pastille-filtre pastille-filtre--composee${choix ? " pastille-filtre--active" : ""}`}>
-              <button type="button" aria-haspopup="dialog" onClick={() => setPanneau(rubrique)}>
-                {choix ?? libelle}
-                {!choix && <span aria-hidden="true">⌄</span>}
-              </button>
-              {choix && (
-                <Link href={hrefFiltres(sansRubrique(etat, rubrique))} scroll={false}
-                  aria-label={`Retirer le filtre ${libelle}`}>
-                  <span aria-hidden="true">×</span>
-                </Link>
-              )}
-            </span>
-          );
-        })}
-        {autres.map((tag) => (
-          <Link key={`${tag.cle}:${tag.valeur}`} href={hrefFiltres(retirerTag(etat, tag))}
-            className="pastille-filtre pastille-filtre--active" scroll={false}
-            aria-label={`Retirer le filtre ${tag.libelle}`}>
-            {tag.libelle} <span aria-hidden="true">×</span>
-          </Link>
+      <div className="puces puces--rubriques" role="group" aria-label="Filtres rapides">
+        {PUCES.map(({ rubrique, libelle }) => (
+          <button key={rubrique} type="button" className="puce" aria-haspopup="dialog" onClick={() => setPanneau(rubrique)}>
+            <span className="puce__texte">{libelle}</span>
+            <IconeChevron className="puce__chevron" />
+          </button>
         ))}
+        <button type="button" className="puce puce--ronde" aria-haspopup="dialog"
+          aria-label={actifs ? `Filtres, ${actifs} actif${actifs > 1 ? "s" : ""}` : "Filtres"}
+          onClick={() => setPanneau(null)}>
+          <IconeFiltres />
+          {actifs > 0 && <span className="puce__compte" aria-hidden="true">{actifs}</span>}
+        </button>
       </div>
 
-      {/* Sans JavaScript, le panneau ne s'ouvre pas : catégories et banques restent des liens GET. */}
+      <div className="puces" role="group" aria-label="Filtres actifs et tri">
+        {retirables.map(({ cle, libelle, href }) => (
+          <Link key={cle} href={href} className="puce puce--pleine" scroll={false} aria-label={`Retirer le filtre ${libelle}`}>
+            <span className="puce__texte">{libelle}</span>
+            <span aria-hidden="true">×</span>
+          </Link>
+        ))}
+        <details className="tri-catalogue">
+          <summary className="puce puce--pleine">
+            <span className="puce__texte">Tri : {tri.libelle}</span>
+            <IconeChevron className="puce__chevron" />
+          </summary>
+          <ul className="tri-catalogue__choix" role="list" aria-label="Trier par">
+            {TRIS.map((choix) => (
+              <li key={choix.id}>
+                <Link href={hrefFiltres({ ...etat, tri: choix.id === "recentes" ? undefined : choix.id })} scroll={false}
+                  aria-current={choix.id === tri.id ? "true" : undefined} onClick={fermerMenu}>
+                  {choix.libelle}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </details>
+      </div>
+
+      {/* Sans JavaScript, le panneau ne s'ouvre pas : catégories, banques et affichage restent des liens GET. */}
       <noscript>
-        <style>{".pastilles-filtres button,.pastille-filtre--composee{display:none}"}</style>
+        <style>{".puces--rubriques{display:none}"}</style>
         <nav className="selecteur barre__familles" aria-label="Famille de concours">
           <Link href={hrefFiltres(etatFamille(etat, undefined))} className="selecteur__option"
             aria-current={etat.famille ? undefined : "page"}>Tous les concours</Link>
@@ -140,43 +138,13 @@ export function FiltresCatalogue({ etat, facettes, nombre, page }: Props) {
             </nav>
           </details>
         )}
+        <nav className="selecteur" aria-label="Affichage des résultats">
+          <Link href={hrefPage({ ...etat, affichage: undefined }, page)} className="selecteur__option"
+            aria-current={!etat.affichage ? "page" : undefined}>Liste</Link>
+          <Link href={hrefPage({ ...etat, affichage: "galerie" }, page)} className="selecteur__option"
+            aria-current={etat.affichage ? "page" : undefined}>Galerie</Link>
+        </nav>
       </noscript>
-
-      <div className="resultats-catalogue">
-        <h2 className="resultats-catalogue__nombre">
-          <span role="status">{nombre.toLocaleString("fr-FR")} {nombre === 1 ? "épreuve" : "épreuves"}</span>
-        </h2>
-        <div className="resultats-catalogue__outils">
-          <form action="/epreuves" method="get" className="tri-catalogue">
-            {Array.from(parametresTri.entries(), ([nom, valeur], index) => (
-              <input key={index} type="hidden" name={nom} value={valeur} />
-            ))}
-            <label htmlFor="tri-catalogue">Trier par</label>
-            <select id="tri-catalogue" name="sort" className="tri-catalogue__choix" value={etat.tri ?? "recentes"}
-              onChange={(event) => {
-                const tri = event.target.value;
-                router.push(hrefFiltres({ ...etat, tri: tri === "anciennes" || tri === "concours" ? tri : undefined }), { scroll: false });
-              }}>
-              {TRIS.map((tri) => (
-                <option key={tri.id} value={tri.id}>{tri.libelle}</option>
-              ))}
-            </select>
-            <noscript>
-              <button type="submit" className="bouton">Trier</button>
-            </noscript>
-          </form>
-          <nav className="selecteur" aria-label="Affichage des résultats">
-            <Link href={hrefPage({ ...etat, affichage: undefined }, page)} scroll={false} className="selecteur__option"
-              aria-current={!etat.affichage ? "page" : undefined}>
-              Liste
-            </Link>
-            <Link href={hrefPage({ ...etat, affichage: "galerie" }, page)} scroll={false} className="selecteur__option"
-              aria-current={etat.affichage ? "page" : undefined}>
-              Galerie
-            </Link>
-          </nav>
-        </div>
-      </div>
 
       {panneau !== false && (
         <PanneauFiltres etat={etat} facettes={facettes} entree={panneau} nombre={nombre}

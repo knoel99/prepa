@@ -4,11 +4,20 @@ import Link from "next/link";
 import { ListeEpreuves } from "@/components/CarteEpreuve";
 import { FiltresCatalogue } from "@/components/FiltresCatalogue";
 import { IDS_RECHERCHE_BANDEAU } from "@/lib/accueil";
-import { hrefFiltres, hrefPage, lireFiltres, serialiserFiltres, toutSupprimer, type EtatFiltres } from "@/lib/filtres";
+import {
+  banqueSeule,
+  hrefFiltres,
+  hrefPage,
+  lireFiltres,
+  serialiserFiltres,
+  titreRecherche,
+  toutSupprimer,
+  type EtatFiltres,
+} from "@/lib/filtres";
 import { lireInstantane } from "@/lib/instantane";
 import { MENTION_LOGOS } from "@/lib/logos";
 import { MARQUE } from "@/lib/marque";
-import { facettes, filtrer, numerosPages, paginer, trier } from "@/lib/recherche";
+import { derniereSession, facettes, filtrer, numerosPages, paginer, trier } from "@/lib/recherche";
 import { DESCRIPTION_CATALOGUE, TITRE_CATALOGUE, metaPage, numeroPage } from "@/lib/seo";
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
@@ -76,15 +85,21 @@ export default async function Catalogue({ searchParams }: Props) {
   const gardes = [...new URLSearchParams(serialiserFiltres({ ...etat, q: "" }))];
   const { elements, page, pages, total } = paginer(resultats, numeroPage(sp.page));
 
+  const menus = facettes(fiches, etat);
+
+  // Ordre d'une page d'annonces : puces, titre qui décrit la recherche, nombre, cartes.
   return (
     <div className="cadre page-catalogue">
-      <h1 className="titre-page">{TITRE_CATALOGUE}</h1>
       {IDS_RECHERCHE_BANDEAU.flatMap((formulaire) =>
         gardes.map(([nom, valeur], index) => (
           <input key={`${formulaire}-${index}`} type="hidden" form={formulaire} name={nom} value={valeur} />
         )),
       )}
-      <FiltresCatalogue etat={etat} facettes={facettes(fiches, etat)} nombre={total} page={page} />
+      <FiltresCatalogue etat={etat} facettes={menus} nombre={total} page={page} />
+      <div className="resultats-catalogue">
+        <h1 className="resultats-catalogue__titre">{titreRecherche(etat, menus)}</h1>
+        <p className="resultats-catalogue__nombre">{total.toLocaleString("fr-FR")} {total === 1 ? "épreuve" : "épreuves"}</p>
+      </div>
       {elements.length === 0 ? (
         <div className="catalogue__etat-vide border-t border-filet">
           <p className="m-0">Aucune épreuve ne correspond à ces critères.</p>
@@ -93,7 +108,8 @@ export default async function Catalogue({ searchParams }: Props) {
           </Link>
         </div>
       ) : (
-        <ListeEpreuves fiches={elements} galerie={etat.affichage === "galerie"} libelle="Épreuves" />
+        <ListeEpreuves fiches={elements} galerie={etat.affichage === "galerie"} libelle="Épreuves"
+          recente={derniereSession(fiches)} sansBanque={banqueSeule(etat) !== null} />
       )}
       <Pagination etat={etat} page={page} pages={pages} />
       <p className="catalogue__mention-logos">{MENTION_LOGOS}</p>

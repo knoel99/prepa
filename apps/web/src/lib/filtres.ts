@@ -2,7 +2,7 @@
  * État des filtres du catalogue dans l'adresse (`/epreuves?famille=…&concours=…`) :
  * lecture, écriture, filtres actifs. Le filtrage lui-même est dans `recherche.ts`.
  */
-import { banquesAffichees, lireFamille, libelleBanque, type Famille } from "./banques.ts";
+import { banquesAffichees, libelleBanque, libelleFamille, lireFamille, type Famille } from "./banques.ts";
 import { libelleOption, normaliser, type Facettes } from "./recherche.ts";
 
 /** Le catalogue vit sur `/epreuves` ; l'accueil est la page d'arrivée. */
@@ -152,6 +152,29 @@ export function tagsActifs(etat: EtatFiltres, menus?: Pick<Facettes, "filiere" |
     tags.push({ cle: "format_corrige", valeur: format, libelle: LIBELLES_FORMAT_CORRIGE[format] });
   }
   return tags;
+}
+
+const liste = new Intl.ListFormat("fr", { type: "conjunction" });
+
+/**
+ * Titre de la page de résultats, qui décrit la recherche comme une page d'annonces :
+ * « Annales : tous les concours », « Annales Ingénieurs : toutes les sessions »,
+ * « Annales CCINP MP : session 2025 ». La catégorie s'efface derrière un concours choisi.
+ */
+export function titreRecherche(etat: EtatFiltres, menus?: Pick<Facettes, "filiere" | "matiere">): string {
+  const tags = tagsActifs(etat, menus);
+  const valeurs = (cle: TagFiltre["cle"]) => tags.filter((t) => t.cle === cle).map((t) => t.libelle);
+  const concours = valeurs("concours");
+  const objet = [
+    concours.length ? liste.format(concours) : etat.famille ? libelleFamille(etat.famille) : "",
+    liste.format(valeurs("filiere")),
+    liste.format(valeurs("matiere")),
+    etat.q ? `« ${etat.q} »` : "",
+  ].filter(Boolean);
+  const annees = valeurs("annee");
+  const debut = ["Annales", etat.corrige ? "corrigées" : "", ...objet].filter(Boolean).join(" ");
+  if (annees.length) return `${debut} : ${annees.length > 1 ? "sessions" : "session"} ${liste.format(annees)}`;
+  return `${debut} : ${objet.length ? "toutes les sessions" : "tous les concours"}`;
 }
 
 /** Retrait immédiat d'une puce, sans passer par le panneau. */

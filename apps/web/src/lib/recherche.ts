@@ -256,38 +256,53 @@ export function documentsFiche(f: FicheInstantane, session = SESSION_COURANTE): 
   return pieces;
 }
 
-/** Lignes d'une carte, façon offre d'emploi : nature (2e ligne), détails gris et statut vert (4e ligne). */
-export type LignesCarte = { nature: string; details: string[]; statut: string | null };
-
-function documentsTexte(f: Pick<FicheInstantane, "sujet" | "rapport">): string | null {
-  if (f.sujet && f.rapport) return "Sujet et rapport";
-  if (f.sujet) return "Sujet";
-  if (f.rapport) return "Rapport du jury";
-  return null;
+/** Session la plus récente de l'instantané : ses fiches portent « Nouveau ! ». */
+export function derniereSession(fiches: readonly Pick<FicheInstantane, "annee">[]): number | null {
+  return fiches.length ? Math.max(...fiches.map((f) => f.annee)) : null;
 }
 
 /**
- * Textes d'une carte d'épreuve, tirés des seuls drapeaux de l'instantané :
- * 2e ligne = le corrigé publié (sinon les documents), 4e ligne = le reste en gris,
- * et « Corrigé disponible » en vert quand un corrigé guidé existe.
+ * Contenu d'une carte, façon offre d'emploi : seulement ce qui distingue une fiche
+ * de sa voisine. Badge en tête s'il dit quelque chose, matière en titre, filière et
+ * session (en gras), une note grise seulement quand il manque un document,
+ * « Nouveau ! » pour la session la plus récente, banque sauf liste déjà filtrée dessus.
  */
-export function lignesCarte(f: FicheInstantane, session = SESSION_COURANTE): LignesCarte {
-  const corrige =
-    f.corrige_guide && f.corrige_brut
-      ? "Corrigé guidé et brut"
-      : f.corrige_guide
-        ? "Corrigé guidé"
-        : f.corrige_brut
-          ? "Corrigé brut"
-          : f.copie_ia
-            ? "Corrigé IA"
-            : null;
-  const documents = documentsTexte(f);
-  const details: string[] = [];
-  if (corrige && documents) details.push(documents);
-  if (!f.rapport && f.annee === session) details.push("Rapport à paraître");
-  if (!corrige) details.push("Pas encore de corrigé");
-  return { nature: corrige ?? documents ?? "Épreuve", details, statut: f.corrige_guide ? "Corrigé disponible" : null };
+export type ContenuCarte = {
+  badge: string | null;
+  titre: string;
+  /** Filière, absente quand elle répète la banque. */
+  filiere: string | null;
+  session: number;
+  note: string | null;
+  nouveau: boolean;
+  /** Banque affichée sous la carte ; `null` quand la liste est filtrée sur un seul concours. */
+  banque: string | null;
+};
+
+/**
+ * Note grise, seulement quand le rapport du jury manque : l'absence de corrigé se lit
+ * déjà à l'absence de badge, et la répéter sur chaque carte ne distinguerait rien.
+ */
+function noteManque(f: FicheInstantane, session: number): string | null {
+  if (f.rapport) return null;
+  if (!aUnCorrige(f) && f.sujet) return "Sujet seul";
+  return f.annee === session ? "Rapport à paraître" : "Sans rapport du jury";
+}
+
+export function lignesCarte(
+  f: FicheInstantane,
+  { recente = null, sansBanque = false, session = SESSION_COURANTE }: { recente?: number | null; sansBanque?: boolean; session?: number } = {},
+): ContenuCarte {
+  const banque = libelleBanque(f.concours);
+  return {
+    badge: f.corrige_guide ? "Corrigé guidé" : f.copie_ia ? "Copie IA" : null,
+    titre: f.matiere_libelle,
+    filiere: f.filiere_libelle && f.filiere_libelle !== banque ? f.filiere_libelle : null,
+    session: f.annee,
+    note: noteManque(f, session),
+    nouveau: recente !== null && f.annee === recente,
+    banque: sansBanque ? null : banque,
+  };
 }
 
 /** Onglets de la fiche d'après l'instantané (même règle que `ongletDisponible`). */

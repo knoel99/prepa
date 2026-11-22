@@ -22,7 +22,7 @@ import { hrefFiltres, toutSupprimer } from "@/lib/filtres";
 import { lireInstantane } from "@/lib/instantane";
 import { MENTION_LOGOS } from "@/lib/logos";
 import { MARQUE } from "@/lib/marque";
-import { effectifsFamilles, recentes, tuilesConcours } from "@/lib/recherche";
+import { derniereSession, effectifsFamilles, recentes, tuilesConcours } from "@/lib/recherche";
 import { DESCRIPTION_SITE, donneesOrganisation, IMAGE_ACCUEIL_META, metaPage } from "@/lib/seo";
 
 export const metadata: Metadata = metaPage({
@@ -81,7 +81,7 @@ export default async function Accueil() {
         ) : dernieres.length === 0 ? (
           <p className="texte-aide accueil__message">{VIDE_RECENTES}</p>
         ) : (
-          <ListeEpreuves fiches={dernieres} carrousel libelle={TITRE_RECENTES} />
+          <ListeEpreuves fiches={dernieres} carrousel libelle={TITRE_RECENTES} recente={derniereSession(fiches)} />
         )}
       </section>
 

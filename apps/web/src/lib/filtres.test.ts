@@ -12,6 +12,7 @@ import {
   retirerTag,
   serialiserFiltres,
   tagsActifs,
+  titreRecherche,
   toutSupprimer,
   validerPanneau,
   type EtatFiltres,
@@ -104,5 +105,30 @@ describe("menu de filtre : recherche dans la liste", () => {
       assert.equal(correspondFiltreListe("Composition française", "composition-francaise", requete), true, requete);
     }
     assert.equal(correspondFiltreListe("Maths A", "maths-a", "physique"), false);
+  });
+});
+
+describe("titre descriptif de la recherche", () => {
+  const base = toutSupprimer();
+  it("par défaut : tous les concours", () => {
+    assert.equal(titreRecherche(base), "Annales : tous les concours");
+  });
+  it("catégorie seule : toutes les sessions", () => {
+    assert.equal(titreRecherche({ ...base, famille: "ingenieurs" }), "Annales Ingénieurs : toutes les sessions");
+  });
+  it("un concours remplace la catégorie, puis filière et session", () => {
+    assert.equal(
+      titreRecherche({ ...base, famille: "ingenieurs", concours: ["CCINP"], filiere: ["mp"], annees: ["2025"] }, MENUS),
+      "Annales CCINP MP : session 2025",
+    );
+  });
+  it("plusieurs valeurs, matière, recherche et corrigé", () => {
+    assert.equal(
+      titreRecherche({ ...base, concours: ["X-ENS", "CCINP"], matiere: ["maths-a"], annees: ["2023", "2024"], corrige: true, q: "suites" }, MENUS),
+      "Annales corrigées X-ENS et CCINP Maths A « suites » : sessions 2024 et 2023",
+    );
+  });
+  it("session seule", () => {
+    assert.equal(titreRecherche({ ...base, annees: ["2026"] }), "Annales : session 2026");
   });
 });
