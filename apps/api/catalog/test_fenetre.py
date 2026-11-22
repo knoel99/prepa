@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import re
-from pathlib import Path
 
 from django.test import TestCase
 
@@ -12,6 +11,7 @@ from catalog.fenetre import (
     normaliser_comparaison,
     queryset_catalogue,
 )
+from catalog.matieres import _EXCEPTIONS
 from catalog.models import ExamContext, GeneratedCopy, NatureCopie
 
 
@@ -37,9 +37,7 @@ class NormeTests(TestCase):
                 self.assertEqual(slugs, [f"norme_{indice}"])
 
     def test_le_plus_long_tiret_est_celui_des_libelles(self):
-        racine = Path(__file__).resolve().parents[3]
-        source = (racine / "apps/web/src/lib/libelleMatiere.ts").read_text(encoding="utf-8")
-        cles = re.findall(r'"([^"\\]*)"\s*:', source)
+        cles = list(_EXCEPTIONS)
         plus_long = max(len(tirets) for cle in cles for tirets in re.findall("-+", cle) or [""])
         self.assertEqual(plus_long, _PLUS_LONG_TIRET_LIBELLE)
         self.assertEqual(normaliser_comparaison("physique-b---chimie"), "physique b chimie")
