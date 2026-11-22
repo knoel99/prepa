@@ -1,0 +1,138 @@
+"""Sujets officiels du bac et du DNB vérifiés, session 2018.
+
+Lien seulement : le fichier reste sur le site du ministère. Produit par
+``scripts/generer_registre_scolaire.py``.
+"""
+
+from ..banques import EpreuveExterne
+
+EPREUVES = [
+    EpreuveExterne(
+        "DNB",
+        "Générale",
+        "Français — 18-GENFRDAME1",
+        2018,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/18genfrdame1pdf-80286.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "DNB",
+        "Générale",
+        "Français — 18-GENFRDME1",
+        2018,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/18genfrdme1pdf-80283.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "DNB",
+        "Générale",
+        "Français — 18-GENFRQGCME1",
+        2018,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/18genfrqgcme1pdf-80295.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "DNB",
+        "Générale",
+        "Français — 18-GENFRRME1",
+        2018,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/18genfrrme1pdf-80301.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "DNB",
+        "Générale",
+        "Histoire-géographie-EMC",
+        2018,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/18genhgemcme2pdf-80307.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "DNB",
+        "Générale",
+        "Mathématiques — Amérique du Nord",
+        2018,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/18genmatan1pdf-80373.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "DNB",
+        "Générale",
+        "Mathématiques — Métropole, La Réunion Antilles-Guyane, Maroc",
+        2018,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/18genmatmeag1pdf-80277.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "DNB",
+        "Générale",
+        "Mathématiques — Pondichéry",
+        2018,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/18genmatin1pdf-80349.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "DNB",
+        "Générale",
+        "Sciences",
+        2018,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/18genscmeag1pdf-80313.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "DNB",
+        "Professionnelle",
+        "Français — 18-PROFRDAME1",
+        2018,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/18profrdame1pdf-80292.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "DNB",
+        "Professionnelle",
+        "Français — 18-PROFRDME1",
+        2018,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/18profrdme1pdf-80289.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "DNB",
+        "Professionnelle",
+        "Français — 18-PROFRQGCME1",
+        2018,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/18profrqgcme1pdf-80298.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "DNB",
+        "Professionnelle",
+        "Français — 18-PROFRRME1",
+        2018,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/18profrrme1pdf-80304.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "DNB",
+        "Professionnelle",
+        "Histoire-géographie-EMC",
+        2018,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/18prohgemcme1pdf-80310.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "DNB",
+        "Professionnelle",
+        "Mathématiques",
+        2018,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/18promatmeag1pdf-80280.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "DNB",
+        "Professionnelle",
+        "Sciences",
+        2018,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/18proscmeag1pdf-80316.pdf",
+        lien_seulement=True,
+    ),
+]
