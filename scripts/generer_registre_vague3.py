@@ -31,7 +31,6 @@ from bellecopie.corpus.index import slug
 
 _ANNEE = re.compile(r"^\d{4}$")
 _LIEN = re.compile(r"lien « ([^»]+) »")
-_CORRIGE = re.compile(r"(?i)corrig|elem-cor|(?:^|[-_])corr(?:[._-]|$)")
 _SUJET_DE = re.compile(r"(?i)^sujet de (?:l'|la |le |les )?")
 _SECTION = re.compile(r"(?i)^section\s+")
 
@@ -181,12 +180,12 @@ def _nom_fichier(url: str) -> str:
 
 
 def est_corrige_officiel(ligne: dict[str, str]) -> bool:
-    """Vrai pour un corrigé officiel, y compris un PDF de corrigé saisi comme sujet."""
-    if ligne.get("type") == "corrige_officiel":
-        return True
-    if ligne.get("type") != "sujet":
-        return False
-    return bool(_CORRIGE.search(f"{_nom_fichier(ligne.get('url') or '')} {_libelle_lien(ligne)}"))
+    """Vrai seulement si la colonne ``type`` du rendu dit ``corrige_officiel``.
+
+    Un PDF dont le nom contient « corrige » mais qui reste ``sujet`` (12012 et
+    11330, Nouvelle-Calédonie et Polynésie 2019) n'est pas reclassé.
+    """
+    return ligne.get("type") == "corrige_officiel"
 
 
 def _jeton(url: str) -> str:
@@ -533,7 +532,7 @@ def main(argv: list[str] | None = None) -> int:
     corriges = 0
     for fiche in fiches:
         par_domaine[fiche.domaine] += 1
-        if fiche.matiere.startswith("Corrigé"):
+        if fiche.matiere.startswith("Corrigé — "):
             corriges += 1
     detail = ", ".join(f"{domaine} {nombre}" for domaine, nombre in sorted(par_domaine.items()))
     print(f"{len(fiches)} fiches dont {corriges} corrigés ({detail}), {len(ecrits)} fichiers")

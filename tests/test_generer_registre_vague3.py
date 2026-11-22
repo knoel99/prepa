@@ -103,7 +103,7 @@ def test_rapport_unique_se_rattache_et_un_corrige_est_une_fiche():
     assert not any(fiche.url == rapport["url"] for fiche in fiches)
 
 
-def test_sujet_nomme_corrige_nest_pas_publie_comme_sujet():
+def test_un_pdf_nomme_corrige_reste_sujet_si_la_colonne_le_dit():
     sujet = _ligne(
         concours="Bac technologique",
         voie_filiere="STI2D",
@@ -112,19 +112,23 @@ def test_sujet_nomme_corrige_nest_pas_publie_comme_sujet():
         url="https://sti.eduscol.education.fr/sujet.pdf",
         remarque="manuel : lien « Sujet STI2D Nouvelle-Calédonie 2019 »",
     )
-    deguise = _ligne(
+    homonyme = _ligne(
         concours="Bac technologique",
         voie_filiere="STI2D",
         epreuve="Enseignement de spécialité (écrit)",
         session="2019",
-        url="https://sti.eduscol.education.fr/12012-corrige-sujet.pdf",
+        url=(
+            "https://sti.eduscol.education.fr/"
+            "12012-corrige-sujet-sti2d-nouvelle-caledonie-2019.pdf"
+        ),
         remarque=(
             "manuel : pièce complémentaire de la ligne précédente : "
-            "lien « 12012-corrige-sujet-sti2d.pdf »"
+            "lien « 12012-corrige-sujet-sti2d-nouvelle-caledonie-2019.pdf »"
         ),
     )
-    fiches = gv.fiches_depuis([sujet, deguise], set(), set())
-    assert [fiche.matiere.startswith("Corrigé") for fiche in fiches] == [False, True]
+    fiches = gv.fiches_depuis([sujet, homonyme], set(), set())
+    assert [fiche.matiere.startswith("Corrigé") for fiche in fiches] == [False, False]
+    assert homonyme["url"] in {fiche.url for fiche in fiches}
 
 
 def test_rendu_en_lien_seulement_et_lignes_courtes():
@@ -172,7 +176,17 @@ def test_rendus_reels_tiennent_et_laissent_les_douteux_dehors():
     assert par_domaine["agregation"] > 100
     assert par_domaine["caplp"] > 20
     assert par_domaine["bac_sti"] > 100
-    corriges = [fiche for fiche in fiches if fiche.matiere.startswith("Corrigé")]
-    assert len(corriges) >= 44
+    corriges = [fiche for fiche in fiches if fiche.matiere.startswith("Corrigé — ")]
+    assert len(corriges) == 44
     assert all(fiche.domaine == "bac_sti" for fiche in corriges)
+    sujets_nommes = {
+        fiche.url
+        for fiche in fiches
+        if fiche.url.endswith("12012-corrige-sujet-sti2d-nouvelle-caledonie-2019.pdf")
+        or fiche.url.endswith("11330-corrige-sujet-bac-sti2d-polynesie-2019.pdf")
+    }
+    assert len(sujets_nommes) == 2
+    assert all(
+        not fiche.matiere.startswith("Corrigé") for fiche in fiches if fiche.url in sujets_nommes
+    )
     assert any(fiche.rapport_url for fiche in fiches if fiche.domaine == "agregation")

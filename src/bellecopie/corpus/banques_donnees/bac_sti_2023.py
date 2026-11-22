@@ -204,6 +204,25 @@ EPREUVES = [
     EpreuveExterne(
         "Bac technologique",
         "STI2D",
+        "Corrigé - Bac STI2D - Innovation Technologique et Eco-Conception - Nouvelle "
+        "Calédonie 2023",
+        2023,
+        "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/"
+        "concours-examens/16674/16674-23-2d2iditecnc1_0.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "Bac technologique",
+        "STI2D",
+        "Corrigé Bac STI2D - Systèmes d'Information et Numérique - Nouvelle Calédonie 2023",
+        2023,
+        "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/"
+        "concours-examens/16675/16675-23-2d2idsinnc1_0.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "Bac technologique",
+        "STI2D",
         "Corrigé — Bac STI2D - Architecture et Construction - Nouvelle Calédonie - 2023",
         2023,
         "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/"
@@ -217,25 +236,6 @@ EPREUVES = [
         2023,
         "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/"
         "concours-examens/16673/16673-23-2d2ideenc1c.pdf",
-        lien_seulement=True,
-    ),
-    EpreuveExterne(
-        "Bac technologique",
-        "STI2D",
-        "Corrigé — Bac STI2D - Innovation Technologique et Eco-Conception - Nouvelle "
-        "Calédonie 2023",
-        2023,
-        "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/"
-        "concours-examens/16674/16674-23-2d2iditecnc1_0.pdf",
-        lien_seulement=True,
-    ),
-    EpreuveExterne(
-        "Bac technologique",
-        "STI2D",
-        "Corrigé — Bac STI2D - Systèmes d'Information et Numérique - Nouvelle Calédonie 2023",
-        2023,
-        "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/"
-        "concours-examens/16675/16675-23-2d2idsinnc1_0.pdf",
         lien_seulement=True,
     ),
     EpreuveExterne(

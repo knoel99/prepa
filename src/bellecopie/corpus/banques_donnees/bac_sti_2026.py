@@ -127,17 +127,7 @@ EPREUVES = [
     EpreuveExterne(
         "Bac technologique",
         "STI2D",
-        "Corrigé — Bac STI2D-2I2D - 2026 - AC - Station hydro-éolienne de l’île d’El "
-        "Hierro - Polynésie",
-        2026,
-        "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/"
-        "concours-examens/19486/19486-26-2d2idacpo1c.pdf",
-        lien_seulement=True,
-    ),
-    EpreuveExterne(
-        "Bac technologique",
-        "STI2D",
-        "Corrigé — Bac STI2D-2I2D - 2026 - EE - Station hydro-éolienne de l’île d’El "
+        "Corrigé Bac STI2D-2I2D - 2026 - EE - Station hydro-éolienne de l’île d’El "
         "Hierro - Polynésie",
         2026,
         "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/"
@@ -147,11 +137,21 @@ EPREUVES = [
     EpreuveExterne(
         "Bac technologique",
         "STI2D",
-        "Corrigé — Bac STI2D-2I2D - 2026 - SIN - Station hydro-éolienne de l’île d’El "
+        "Corrigé Bac STI2D-2I2D - 2026 - SIN - Station hydro-éolienne de l’île d’El "
         "Hierro - Polynésie",
         2026,
         "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/"
         "concours-examens/19489/19489-26-2d2idsinpo1c-v1.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "Bac technologique",
+        "STI2D",
+        "Corrigé — Bac STI2D-2I2D - 2026 - AC - Station hydro-éolienne de l’île d’El "
+        "Hierro - Polynésie",
+        2026,
+        "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/"
+        "concours-examens/19486/19486-26-2d2idacpo1c.pdf",
         lien_seulement=True,
     ),
     EpreuveExterne(
