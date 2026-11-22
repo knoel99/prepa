@@ -23,7 +23,7 @@ from catalog.models import ExamContext, GeneratedCopy
 
 class PageSizeTests(TestCase):
     def test_page_size_aligne_avec_le_front(self):
-        """Le catalogue suit les pages de l'API. Il n'embarque plus une taille locale."""
+        """Le catalogue lit l'instantané ; il ne pagine plus par l'API."""
         racine = Path(__file__).resolve().parents[3]
         page_tsx = racine / "apps" / "web" / "src" / "app" / "epreuves" / "page.tsx"
         api_ts = racine / "apps" / "web" / "src" / "lib" / "api.ts"
@@ -31,7 +31,7 @@ class PageSizeTests(TestCase):
             self.skipTest("front absent")
         page = page_tsx.read_text(encoding="utf-8")
         api = api_ts.read_text(encoding="utf-8")
-        self.assertIn("lirePageCatalogue", page)
+        self.assertIn("lireInstantane", page)
         self.assertNotIn("listerCatalogueComplet", page)
         self.assertNotIn("listerCatalogueComplet", api)
         self.assertNotIn("listerEpreuvesToutes", api)
