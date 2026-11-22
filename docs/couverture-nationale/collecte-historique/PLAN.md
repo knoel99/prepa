@@ -82,6 +82,23 @@ en tâches de moins de deux heures.
 - Le statut `non_applicable` couvre « l'épreuve n'existait pas encore » (avec la date de
   création citée), pour ne pas compter de faux manques.
 
+## H5 : Moyen Âge et Ancien Régime (exploratoire)
+
+Avant les concours modernes, des examens existaient, surtout ecclésiastiques et universitaires.
+Pistes à vérifier sur sources, pas encore établies :
+
+- Université de Paris (XIIIe–XVIIIe siècles) : grades ès arts, droit, médecine, théologie,
+  passés à l'oral par la dispute ; ce qui subsiste, ce sont des questions disputées et des
+  quodlibets, en latin, dans des manuscrits et des éditions savantes.
+- Concours pour les cures : après le concile de Trente, des diocèses pourvoient certaines cures
+  par un examen ; à chercher dans les archives diocésaines et les statuts synodaux numérisés.
+- Concours de chaires des facultés de droit et de médecine (XVIIe–XVIIIe siècles).
+
+Ce sont surtout des épreuves orales, sans sujet écrit conservé : beaucoup de lignes seront
+`oral_seulement`, et une question disputée n'est pas un sujet de concours au sens du site. Une
+session Sonnet de recensement (quelques centaines de lignes au plus, coût de l'ordre de 10 à 20
+$) dira ce qui existe et sous quelle forme, avant toute décision de publication.
+
 ## Ordre de lancement
 
 1. H1 (le plus rentable, ~11 000 documents), puis vérification par script.
