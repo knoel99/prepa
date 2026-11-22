@@ -180,9 +180,28 @@ class Collecteur:
                 cible.write_bytes(res.contenu)
 
 
+def ecrire_manifeste(chemin: Path, colonnes: list[str], lignes: list[dict[str, str]]) -> None:
+    """Écrit le manifeste de façon atomique (fichier temporaire puis renommage)."""
+    provisoire = chemin.with_name(chemin.name + ".partiel")
+    with provisoire.open("w", encoding="utf-8", newline="") as f:
+        ecrivain = csv.DictWriter(
+            f,
+            fieldnames=colonnes,
+            delimiter="\t",
+            restval="",
+            quoting=csv.QUOTE_NONE,
+            escapechar="\\",
+            lineterminator="\n",
+            extrasaction="ignore",
+        )
+        ecrivain.writeheader()
+        ecrivain.writerows(lignes)
+    provisoire.replace(chemin)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("manifeste", type=Path)
+    parser.add_argument("manifeste", type=Path, help="relancer sur la sortie pour reprendre")
     parser.add_argument("--sortie", type=Path, help="défaut : réécrit le manifeste")
     parser.add_argument(
         "--cache", type=Path, default=Path.home() / ".cache" / "bellecopie" / "collecte"
@@ -227,6 +246,7 @@ def main(argv: list[str] | None = None) -> int:
         for fichier in sorted(args.dossier_local.rglob("*")):
             if fichier.is_file():
                 locaux[hashlib.sha256(fichier.read_bytes()).hexdigest()] = fichier
+    sortie = args.sortie or args.manifeste
     collecteur = Collecteur(args.cache, max(args.delai, 1.0), args.timeout, args.relances)
     traites = 0
     comptes: dict[str, int] = {}
@@ -254,21 +274,10 @@ def main(argv: list[str] | None = None) -> int:
         comptes[lignes[i]["statut"]] = comptes.get(lignes[i]["statut"], 0) + 1
         traites += 1
         print(f"[{lignes[i]['statut']}] {url}", file=sys.stderr)
+        if traites % 100 == 0:
+            ecrire_manifeste(sortie, colonnes, lignes)  # reprise possible après coupure
 
-    sortie = args.sortie or args.manifeste
-    with sortie.open("w", encoding="utf-8", newline="") as f:
-        ecrivain = csv.DictWriter(
-            f,
-            fieldnames=colonnes,
-            delimiter="\t",
-            restval="",
-            quoting=csv.QUOTE_NONE,
-            escapechar="\\",
-            lineterminator="\n",
-            extrasaction="ignore",
-        )
-        ecrivain.writeheader()
-        ecrivain.writerows(lignes)
+    ecrire_manifeste(sortie, colonnes, lignes)
     print(
         f"{traites} URL traitées : "
         + ", ".join(f"{k}={v}" for k, v in sorted(comptes.items()))
