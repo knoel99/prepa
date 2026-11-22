@@ -2,7 +2,7 @@
  * État des filtres du catalogue dans l'adresse (`/epreuves?famille=…&concours=…`) :
  * lecture, écriture, filtres actifs. Le filtrage lui-même est dans `recherche.ts`.
  */
-import { banquesAffichees, lireFamille, libelleBanque, type Famille } from "./banques.ts";
+import { banquesAffichees, libelleBanque, libelleFamille, lireFamille, type Famille } from "./banques.ts";
 import { libelleOption, normaliser, type Facettes } from "./recherche.ts";
 
 /** Le catalogue vit sur `/epreuves` ; l'accueil est la page d'arrivée. */
@@ -24,8 +24,8 @@ export type Tri = (typeof TRIS)[number]["id"];
 
 /** État d'adresse des filtres. Une liste vide n'ajoute pas de contrainte. */
 export type EtatFiltres = {
-  /** Variante de présentation. Absente : liste. */
-  affichage?: "galerie";
+  /** Présentation : une carte par épreuve (absente) ou une tuile par session (`sessions`). */
+  affichage?: "sessions";
   /** Ordre (`sort=`). Absent : `recentes`. */
   tri?: Exclude<Tri, "recentes">;
   /** Famille de concours (`famille=`). Absente : tous les concours. */
@@ -73,6 +73,11 @@ export function correspondFiltreListe(libelle: string, identifiant: string, requ
   return normaliser(libelle).includes(aiguille) || normaliser(identifiant).includes(aiguille);
 }
 
+/** Vue Sessions : `affichage=sessions`, et l'ancienne valeur `galerie` qui la désigne désormais. */
+export function lireAffichage(valeur: string | undefined): "sessions" | undefined {
+  return valeur === "sessions" || valeur === "galerie" ? "sessions" : undefined;
+}
+
 /** Lit la query string du catalogue. Seul `corrige=1` active le filtre corrigé. */
 export function lireFiltres(sp: Parametres): EtatFiltres {
   const famille = lireFamille(lireValeurs(sp, "famille")[0]);
@@ -81,7 +86,7 @@ export function lireFiltres(sp: Parametres): EtatFiltres {
     (valeur): valeur is FormatCorrige => valeur === "brut" || valeur === "guide",
   );
   return {
-    ...(lireValeurs(sp, "affichage")[0] === "galerie" ? { affichage: "galerie" as const } : {}),
+    ...(lireAffichage(lireValeurs(sp, "affichage")[0]) ? { affichage: "sessions" as const } : {}),
     ...(tri === "anciennes" || tri === "concours" ? { tri } : {}),
     ...(famille ? { famille } : {}),
     concours: lireValeurs(sp, "concours"),
@@ -152,6 +157,29 @@ export function tagsActifs(etat: EtatFiltres, menus?: Pick<Facettes, "filiere" |
     tags.push({ cle: "format_corrige", valeur: format, libelle: LIBELLES_FORMAT_CORRIGE[format] });
   }
   return tags;
+}
+
+const liste = new Intl.ListFormat("fr", { type: "conjunction" });
+
+/**
+ * Titre de la page de résultats, qui décrit la recherche comme une page d'annonces :
+ * « Annales : tous les concours », « Annales Ingénieurs : toutes les sessions »,
+ * « Annales CCINP MP : session 2025 ». La catégorie s'efface derrière un concours choisi.
+ */
+export function titreRecherche(etat: EtatFiltres, menus?: Pick<Facettes, "filiere" | "matiere">): string {
+  const tags = tagsActifs(etat, menus);
+  const valeurs = (cle: TagFiltre["cle"]) => tags.filter((t) => t.cle === cle).map((t) => t.libelle);
+  const concours = valeurs("concours");
+  const objet = [
+    concours.length ? liste.format(concours) : etat.famille ? libelleFamille(etat.famille) : "",
+    liste.format(valeurs("filiere")),
+    liste.format(valeurs("matiere")),
+    etat.q ? `« ${etat.q} »` : "",
+  ].filter(Boolean);
+  const annees = valeurs("annee");
+  const debut = ["Annales", etat.corrige ? "corrigées" : "", ...objet].filter(Boolean).join(" ");
+  if (annees.length) return `${debut} : ${annees.length > 1 ? "sessions" : "session"} ${liste.format(annees)}`;
+  return `${debut} : ${objet.length ? "toutes les sessions" : "tous les concours"}`;
 }
 
 /** Retrait immédiat d'une puce, sans passer par le panneau. */

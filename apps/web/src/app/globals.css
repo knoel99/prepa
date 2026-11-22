@@ -916,101 +916,153 @@ textarea.champ {
   min-height: 32px;
 }
 
-.pastilles-filtres {
+/* Puces du catalogue, façon petites annonces : deux rangées qui passent à la ligne
+   et défilent avec la page (seul le bandeau ☰ + recherche reste collé). Aucune barre
+   de défilement : un libellé trop long est coupé (points de suspension). */
+.puces {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
   align-items: center;
   min-width: 0;
-  padding: 4px;
-  margin-inline: -4px;
-  overflow-x: auto;
 }
 
-/* Catalogue : la barre s'efface (`display: contents`) pour que la rangée de puces
-   colle sous le bandeau tout le long de la liste, comme sur une page de résultats. */
-.page-catalogue > .barre {
-  display: contents;
-}
-
-.page-catalogue .pastilles-filtres {
-  position: sticky;
-  top: var(--hauteur-barre);
-  z-index: 30;
-  margin-inline: calc(-1 * var(--cadre-pad-x));
-  padding: 0.5rem var(--cadre-pad-x);
-  border-bottom: 1px solid var(--color-filet);
-  background: var(--color-fond);
-}
-
-.pastille-filtre {
+.puce {
   display: inline-flex;
   flex: none;
   align-items: center;
   gap: 0.375rem;
-  min-height: 42px;
-  padding: 0 0.75rem;
-  border: 1px solid var(--color-filet-fort);
+  max-width: 100%;
+  min-height: 38px;
+  padding: 0 0.875rem;
+  border: 1px solid var(--color-filet-focus);
   border-radius: 999px;
   background: var(--color-surface);
   color: var(--color-encre);
-  font-size: 0.875rem;
+  font: inherit;
+  font-size: 0.9375rem;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
+  transition: var(--transition-couleurs);
 }
 
-.pastille-filtre--principale {
-  border-radius: 10px;
+.puce:hover {
+  background: var(--color-survol);
+}
+
+.puce__texte {
+  max-width: 13rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Chevron vers la droite (›), comme une entrée de menu. */
+.puce__chevron {
+  flex: none;
+  transform: rotate(-90deg);
+  color: var(--color-gris-pale);
+}
+
+/* Bouton rond, icône seule, qui ouvre le panneau des filtres. */
+.puce--ronde {
+  position: relative;
+  justify-content: center;
+  width: 38px;
+  padding: 0;
+}
+
+.puce__compte {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  display: grid;
+  min-width: 1.125rem;
+  height: 1.125rem;
+  place-items: center;
+  padding-inline: 0.25rem;
+  border-radius: 999px;
+  background: var(--color-accent-encre);
+  color: var(--color-sur-accent);
+  font-size: 0.6875rem;
   font-weight: 650;
-  border-color: var(--color-accent-filet);
+  font-variant-numeric: tabular-nums;
 }
 
-.pastille-filtre--active {
+/* Filtres actifs et tri : puces pleines claires. */
+.puce--pleine {
   border-color: var(--color-accent-filet);
   background: var(--color-accent-doux);
   color: var(--color-accent-encre);
 }
 
-.pastille-filtre:is(button, a):hover,
-.pastille-filtre--composee :is(button, a):hover {
+.puce--pleine:hover {
+  background: var(--color-accent-doux);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-.pastille-filtre__compte {
-  display: grid;
-  min-width: 1.25rem;
-  min-height: 1.25rem;
-  place-items: center;
-  padding-inline: 0.2rem;
-  border-radius: 6px;
-  background: var(--color-accent-doux);
-  color: var(--color-accent-encre);
-  font-size: 0.75rem;
-  font-variant-numeric: tabular-nums;
+.puce--pleine .puce__chevron {
+  color: currentColor;
 }
 
-.pastille-filtre--composee {
-  gap: 0;
-  padding: 0;
+/* Tri : un <details> dont les choix sont des liens `?sort=` (marche sans JS). */
+.tri-catalogue {
+  position: relative;
+  max-width: 100%;
 }
 
-.pastille-filtre--composee :is(button, a) {
-  display: inline-flex;
+.tri-catalogue > summary {
+  list-style: none;
+}
+
+.tri-catalogue > summary::-webkit-details-marker {
+  display: none;
+}
+
+.tri-catalogue[open] .puce__chevron {
+  transform: none;
+}
+
+.tri-catalogue__choix {
+  position: absolute;
+  top: calc(100% + 0.375rem);
+  left: 0;
+  z-index: 20;
+  min-width: 13rem;
+  margin: 0;
+  padding: 0.375rem;
+  border: 1px solid var(--color-filet);
+  border-radius: 12px;
+  background: var(--color-fond);
+  box-shadow: var(--shadow-popover);
+  list-style: none;
+}
+
+.tri-catalogue__choix a {
+  display: flex;
   align-items: center;
-  gap: 0.375rem;
   min-height: 40px;
-  padding-inline: 0.75rem;
-  border: 0;
-  background: transparent;
-  color: inherit;
+  padding: 0 0.75rem;
+  border-radius: 8px;
+  color: var(--color-encre);
+  font-size: 0.9375rem;
   text-decoration: none;
-  cursor: pointer;
 }
 
-.pastille-filtre--composee a {
-  padding-inline: 0.5rem;
-  border-inline-start: 1px solid var(--color-accent-filet);
+.tri-catalogue__choix a:hover {
+  background: var(--color-survol);
+}
+
+.tri-catalogue__choix a[aria-current] {
+  font-weight: 650;
+}
+
+.tri-catalogue__choix a[aria-current]::after {
+  content: "✓";
+  margin-left: auto;
+  padding-left: 1rem;
+  color: var(--color-accent-encre);
 }
 
 .panneau-filtres {
@@ -1132,6 +1184,39 @@ textarea.champ {
   font-size: 0.8125rem;
 }
 
+/* Affichage Liste | Galerie, réglé dans le panneau (paramètre `affichage=`). */
+.panneau-filtres__affichage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
+  margin: 0;
+  padding: 1rem 0 0;
+  border: 0;
+}
+
+.panneau-filtres__affichage legend {
+  float: left;
+  padding: 0;
+  font-weight: 600;
+}
+
+.panneau-filtres__affichage .selecteur__option {
+  min-height: 34px;
+}
+
+.panneau-filtres__affichage .selecteur__option:has(:checked) {
+  background: var(--color-surface);
+  color: var(--color-encre);
+  box-shadow: inset 0 0 0 1px var(--color-filet-fort);
+}
+
+.panneau-filtres__affichage .selecteur__option:has(:focus-visible) {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
 .panneau-filtres__pied {
   padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
   border-top: 1px solid var(--color-filet);
@@ -1172,22 +1257,26 @@ textarea.champ {
 }
 
 .resultats-catalogue {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.resultats-catalogue__titre {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 .resultats-catalogue__nombre {
   margin: 0;
-  font-size: 1rem;
+  color: var(--color-encre);
+  font-size: 1.0625rem;
   font-weight: 650;
   font-variant-numeric: tabular-nums;
-}
-
-.resultats-catalogue .selecteur__option {
-  min-height: 36px;
 }
 
 .catalogue__etat-vide {
@@ -2867,29 +2956,8 @@ ul.prompt-public__liste {
 }
 
 /* Liste : une colonne de cartes à largeur de lecture, comme une page de résultats. */
-.cartes-epreuves:not(.cartes-epreuves--galerie, .cartes-epreuves--carrousel) {
+.cartes-epreuves:not(.cartes-epreuves--carrousel) {
   max-width: 48rem;
-}
-
-/* Galerie : deux colonnes au téléphone, autant que la largeur le permet au-delà. */
-.cartes-epreuves--galerie {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.625rem;
-}
-
-.cartes-epreuves--galerie .carte-epreuve {
-  padding: 0.75rem;
-}
-
-@media (min-width: 640px) {
-  .cartes-epreuves--galerie {
-    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-    gap: 0.75rem;
-  }
-
-  .cartes-epreuves--galerie .carte-epreuve {
-    padding: 1rem 1.125rem;
-  }
 }
 
 /* Rangée défilante (accueil, épreuves similaires) : défilement natif aimanté, sans JS. */
@@ -2937,14 +3005,29 @@ ul.prompt-public__liste {
   margin: 0;
 }
 
+/* Badge en tête (« Corrigé guidé », « Copie IA »), seulement s'il dit quelque chose. */
+.carte-epreuve__badge {
+  align-self: flex-start;
+  margin-bottom: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 6px;
+  background: var(--color-accent-encre);
+  color: var(--color-sur-accent);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.carte-epreuve__badge--neutre {
+  background: var(--color-surface-douce);
+  box-shadow: inset 0 0 0 1px var(--color-filet-fort);
+  color: var(--color-encre);
+}
+
 .carte-epreuve__titre {
   font-size: 1.0625rem;
   font-weight: 700;
   line-height: 1.3;
-}
-
-.carte-epreuve__nature {
-  font-size: 0.9375rem;
 }
 
 .carte-epreuve__meta,
@@ -2955,11 +3038,11 @@ ul.prompt-public__liste {
 }
 
 .carte-epreuve__meta {
-  margin-top: 0.25rem;
+  color: var(--color-encre);
+  font-size: 0.9375rem;
 }
 
-.carte-epreuve__statut {
-  color: var(--color-accent-encre);
+.carte-epreuve__meta strong {
   font-weight: 650;
 }
 
@@ -2992,32 +3075,120 @@ ul.prompt-public__liste {
   min-width: 0;
 }
 
-/* ------------------------------------------- Résultats : tri, pagination */
+/* ------------------------------------------------- Vue Sessions du catalogue */
 
-.resultats-catalogue__outils {
+/* Une tuile par concours · filière · session : logo, en-tête, synthèse, puis les
+   épreuves en puces-liens. Une colonne au téléphone, deux ou trois au bureau. */
+.tuiles-sessions {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tuile-session {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 0.75rem;
-}
-
-.tri-catalogue {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--color-gris);
-  font-size: 13px;
-}
-
-.tri-catalogue__choix {
-  min-height: 36px;
-  padding: 0 0.5rem;
+  flex-direction: column;
+  gap: 0.625rem;
+  height: 100%;
+  min-width: 0;
+  padding: 1rem 1.125rem;
   border: 1px solid var(--color-filet-fort);
-  border-radius: 8px;
+  border-radius: 14px;
   background: var(--color-surface);
   color: var(--color-encre);
-  font-size: 14px;
 }
+
+.tuile-session__entete {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.tuile-session__entete .logo-banque {
+  width: 5.5rem;
+  height: 3.5rem;
+  border-color: var(--color-filet-fort);
+  border-radius: 10px;
+}
+
+.tuile-session__titre {
+  margin: 0;
+  min-width: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.tuile-session__titre strong {
+  font-weight: 750;
+}
+
+.tuile-session__synthese {
+  margin: 0;
+  color: var(--color-gris);
+  font-size: 0.875rem;
+}
+
+.tuile-session__epreuves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.puce-epreuve {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  max-width: 100%;
+  min-height: 34px;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--color-filet-fort);
+  border-radius: 999px;
+  color: var(--color-encre);
+  font-size: 0.875rem;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: var(--transition-couleurs);
+}
+
+.puce-epreuve:hover {
+  background: var(--color-survol);
+}
+
+.puce-epreuve__nom {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Corrigé guidé : coche et puce accentuée. */
+.puce-epreuve--guide {
+  border-color: var(--color-accent-filet);
+  background: var(--color-accent-doux);
+  color: var(--color-accent-encre);
+  font-weight: 600;
+}
+
+.puce-epreuve--guide:hover {
+  background: var(--color-accent-doux);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Copie IA seule : mention discrète. */
+.puce-epreuve__copie {
+  color: var(--color-gris);
+  font-size: 0.75rem;
+}
+
+/* ------------------------------------------- Résultats : tri, pagination */
 
 .pagination {
   display: flex;

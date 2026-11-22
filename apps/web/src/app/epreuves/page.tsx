@@ -1,15 +1,26 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { permanentRedirect } from "next/navigation";
 
 import { ListeEpreuves } from "@/components/CarteEpreuve";
+import { ListeSessions } from "@/components/SessionsEpreuves";
 import { FiltresCatalogue } from "@/components/FiltresCatalogue";
 import { IDS_RECHERCHE_BANDEAU } from "@/lib/accueil";
-import { hrefFiltres, hrefPage, lireFiltres, serialiserFiltres, toutSupprimer, type EtatFiltres } from "@/lib/filtres";
+import {
+  banqueSeule,
+  hrefFiltres,
+  hrefPage,
+  lireFiltres,
+  serialiserFiltres,
+  titreRecherche,
+  toutSupprimer,
+  type EtatFiltres,
+} from "@/lib/filtres";
 import { lireInstantane } from "@/lib/instantane";
 import { MENTION_LOGOS } from "@/lib/logos";
 import { MARQUE } from "@/lib/marque";
-import { facettes, filtrer, numerosPages, paginer, trier } from "@/lib/recherche";
-import { DESCRIPTION_CATALOGUE, TITRE_CATALOGUE, metaPage, numeroPage } from "@/lib/seo";
+import { facettes, filtrer, numerosPages, paginer, regrouperSessions, TAILLE_PAGE_SESSIONS, trier } from "@/lib/recherche";
+import { DESCRIPTION_CATALOGUE, TITRE_CATALOGUE, metaPage, numeroPage, premierParam } from "@/lib/seo";
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
@@ -60,6 +71,8 @@ function Pagination({ etat, page, pages }: { etat: EtatFiltres; page: number; pa
 export default async function Catalogue({ searchParams }: Props) {
   const sp = await searchParams;
   const etat = lireFiltres(sp);
+  // Ancienne galerie : même adresse, vue Sessions.
+  if (premierParam(sp.affichage) === "galerie") permanentRedirect(hrefPage(etat, numeroPage(sp.page)));
   const fiches = await lireInstantane();
 
   if (!fiches || fiches.length === 0) {
@@ -74,18 +87,33 @@ export default async function Catalogue({ searchParams }: Props) {
   const resultats = trier(filtrer(fiches, etat), etat.tri);
   // La recherche du bandeau garde les filtres posés (sauf la page) : champs cachés rattachés à ses formulaires.
   const gardes = [...new URLSearchParams(serialiserFiltres({ ...etat, q: "" }))];
-  const { elements, page, pages, total } = paginer(resultats, numeroPage(sp.page));
+  const total = resultats.length;
+  // Vue Sessions : on pagine les tuiles ; le compteur reste le nombre d'épreuves.
+  const groupes = etat.affichage === "sessions" ? regrouperSessions(resultats) : null;
+  const pageListe = paginer(resultats, numeroPage(sp.page));
+  const pageSessions = groupes ? paginer(groupes, numeroPage(sp.page), TAILLE_PAGE_SESSIONS) : null;
+  const { page, pages } = pageSessions ?? pageListe;
+  const sansBanque = banqueSeule(etat) !== null;
 
+  const menus = facettes(fiches, etat);
+
+  // Ordre d'une page d'annonces : puces, titre qui décrit la recherche, nombre, cartes.
   return (
     <div className="cadre page-catalogue">
-      <h1 className="titre-page">{TITRE_CATALOGUE}</h1>
       {IDS_RECHERCHE_BANDEAU.flatMap((formulaire) =>
         gardes.map(([nom, valeur], index) => (
           <input key={`${formulaire}-${index}`} type="hidden" form={formulaire} name={nom} value={valeur} />
         )),
       )}
-      <FiltresCatalogue etat={etat} facettes={facettes(fiches, etat)} nombre={total} page={page} />
-      {elements.length === 0 ? (
+      <FiltresCatalogue etat={etat} facettes={menus} nombre={total} />
+      <div className="resultats-catalogue">
+        <h1 className="resultats-catalogue__titre">{titreRecherche(etat, menus)}</h1>
+        <p className="resultats-catalogue__nombre">
+          {total.toLocaleString("fr-FR")} {total === 1 ? "épreuve" : "épreuves"}
+          {groupes ? ` en ${groupes.length.toLocaleString("fr-FR")} ${groupes.length === 1 ? "session" : "sessions"}` : null}
+        </p>
+      </div>
+      {total === 0 ? (
         <div className="catalogue__etat-vide border-t border-filet">
           <p className="m-0">Aucune épreuve ne correspond à ces critères.</p>
           <Link href={hrefFiltres({ ...toutSupprimer(), affichage: etat.affichage })} className="bouton">
@@ -93,7 +121,11 @@ export default async function Catalogue({ searchParams }: Props) {
           </Link>
         </div>
       ) : (
-        <ListeEpreuves fiches={elements} galerie={etat.affichage === "galerie"} libelle="Épreuves" />
+        pageSessions ? (
+          <ListeSessions groupes={pageSessions.elements} sansBanque={sansBanque} />
+        ) : (
+          <ListeEpreuves fiches={pageListe.elements} libelle="Épreuves" sansBanque={sansBanque} />
+        )
       )}
       <Pagination etat={etat} page={page} pages={pages} />
       <p className="catalogue__mention-logos">{MENTION_LOGOS}</p>

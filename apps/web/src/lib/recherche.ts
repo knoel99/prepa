@@ -34,6 +34,9 @@ export const SESSION_COURANTE = 2026;
 /** Épreuves par page du catalogue. */
 export const TAILLE_PAGE = 40;
 
+/** Tuiles par page de la vue Sessions. */
+export const TAILLE_PAGE_SESSIONS = 12;
+
 // ------------------------------------------------------------ Normalisation
 
 /**
@@ -256,38 +259,102 @@ export function documentsFiche(f: FicheInstantane, session = SESSION_COURANTE): 
   return pieces;
 }
 
-/** Lignes d'une carte, façon offre d'emploi : nature (2e ligne), détails gris et statut vert (4e ligne). */
-export type LignesCarte = { nature: string; details: string[]; statut: string | null };
+/**
+ * Contenu d'une carte, façon offre d'emploi : seulement ce qui distingue une fiche
+ * de sa voisine. Badge en tête s'il dit quelque chose, matière en titre, filière et
+ * session (en gras), une note grise seulement quand il manque un document, banque
+ * sauf liste déjà filtrée dessus.
+ */
+export type ContenuCarte = {
+  badge: string | null;
+  titre: string;
+  /** Filière, absente quand elle répète la banque. */
+  filiere: string | null;
+  session: number;
+  note: string | null;
+  /** Banque affichée sous la carte ; `null` quand la liste est filtrée sur un seul concours. */
+  banque: string | null;
+};
 
-function documentsTexte(f: Pick<FicheInstantane, "sujet" | "rapport">): string | null {
-  if (f.sujet && f.rapport) return "Sujet et rapport";
-  if (f.sujet) return "Sujet";
-  if (f.rapport) return "Rapport du jury";
-  return null;
+/**
+ * Note grise, seulement quand le rapport du jury manque : l'absence de corrigé se lit
+ * déjà à l'absence de badge, et la répéter sur chaque carte ne distinguerait rien.
+ */
+function noteManque(f: FicheInstantane, session: number): string | null {
+  if (f.rapport) return null;
+  if (!aUnCorrige(f) && f.sujet) return "Sujet seul";
+  return f.annee === session ? "Rapport à paraître" : "Sans rapport du jury";
+}
+
+export function lignesCarte(
+  f: FicheInstantane,
+  { sansBanque = false, session = SESSION_COURANTE }: { sansBanque?: boolean; session?: number } = {},
+): ContenuCarte {
+  const banque = libelleBanque(f.concours);
+  return {
+    badge: f.corrige_guide ? "Corrigé guidé" : f.copie_ia ? "Copie IA" : null,
+    titre: f.matiere_libelle,
+    filiere: f.filiere_libelle && f.filiere_libelle !== banque ? f.filiere_libelle : null,
+    session: f.annee,
+    note: noteManque(f, session),
+    banque: sansBanque ? null : banque,
+  };
+}
+
+/** Une session d'un concours et d'une filière : la tuile de la vue Sessions. */
+export type GroupeSession = {
+  cle: string;
+  /** Libellé de la banque (« CCINP »). */
+  concours: string;
+  /** Code de l'instantané, pour le logo. */
+  code: string;
+  /** Filière, absente quand elle répète la banque. */
+  filiere: string | null;
+  session: number;
+  /** Ligne grise, seulement si elle apprend quelque chose : corrigés guidés, rapport absent. */
+  synthese: string | null;
+  fiches: FicheInstantane[];
+};
+
+function syntheseSession(fiches: readonly FicheInstantane[], session: number): string | null {
+  const parties: string[] = [];
+  const guides = fiches.filter((f) => f.corrige_guide).length;
+  // Une seule épreuve : sa coche le dit déjà.
+  if (guides > 0 && fiches.length > 1) {
+    parties.push(`${guides} corrigé${guides > 1 ? "s" : ""} guidé${guides > 1 ? "s" : ""} sur ${fiches.length}`);
+  }
+  if (fiches.every((f) => !f.rapport)) {
+    parties.push(fiches[0]?.annee === session ? "Rapport du jury à paraître" : "Sans rapport du jury");
+  }
+  return parties.length ? parties.join(" · ") : null;
 }
 
 /**
- * Textes d'une carte d'épreuve, tirés des seuls drapeaux de l'instantané :
- * 2e ligne = le corrigé publié (sinon les documents), 4e ligne = le reste en gris,
- * et « Corrigé disponible » en vert quand un corrigé guidé existe.
+ * Vue Sessions : les fiches (déjà filtrées et triées) regroupées par concours ·
+ * filière · session, dans l'ordre de leur première apparition (donc du tri choisi).
+ * Chaque épreuve n'apparaît qu'une fois, sans répéter concours, filière ni session.
  */
-export function lignesCarte(f: FicheInstantane, session = SESSION_COURANTE): LignesCarte {
-  const corrige =
-    f.corrige_guide && f.corrige_brut
-      ? "Corrigé guidé et brut"
-      : f.corrige_guide
-        ? "Corrigé guidé"
-        : f.corrige_brut
-          ? "Corrigé brut"
-          : f.copie_ia
-            ? "Corrigé IA"
-            : null;
-  const documents = documentsTexte(f);
-  const details: string[] = [];
-  if (corrige && documents) details.push(documents);
-  if (!f.rapport && f.annee === session) details.push("Rapport à paraître");
-  if (!corrige) details.push("Pas encore de corrigé");
-  return { nature: corrige ?? documents ?? "Épreuve", details, statut: f.corrige_guide ? "Corrigé disponible" : null };
+export function regrouperSessions(fiches: readonly FicheInstantane[], session = SESSION_COURANTE): GroupeSession[] {
+  const groupes = new Map<string, GroupeSession>();
+  for (const f of fiches) {
+    const concours = libelleBanque(f.concours);
+    const cle = `${normaliser(concours)}|${normaliser(f.filiere_libelle)}|${f.annee}`;
+    let groupe = groupes.get(cle);
+    if (!groupe) {
+      groupe = {
+        cle,
+        concours,
+        code: f.concours,
+        filiere: f.filiere_libelle && f.filiere_libelle !== concours ? f.filiere_libelle : null,
+        session: f.annee,
+        synthese: null,
+        fiches: [],
+      };
+      groupes.set(cle, groupe);
+    }
+    groupe.fiches.push(f);
+  }
+  return [...groupes.values()].map((g) => ({ ...g, synthese: syntheseSession(g.fiches, session) }));
 }
 
 /** Onglets de la fiche d'après l'instantané (même règle que `ongletDisponible`). */

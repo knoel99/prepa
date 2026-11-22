@@ -1,61 +1,59 @@
 import Link from "next/link";
 
-import { libelleBanque } from "@/lib/banques";
 import { lignesCarte, type FicheInstantane } from "@/lib/recherche";
 
 import { LogoBanque } from "./LogoBanque";
 
+type OptionsCarte = {
+  /** Liste déjà filtrée sur un seul concours (ou épreuves similaires) : pas de logo, tous identiques. */
+  sansBanque?: boolean;
+};
+
 /**
- * Carte d'une épreuve, la même partout (catalogue en liste ou en galerie, accueil,
- * épreuves similaires), à la façon d'une offre d'emploi : matière en gras, corrigé
- * publié, filière et session en gris, statut vert, puis le logo et le nom de la banque.
- * Toute la carte est un lien vers la fiche.
+ * Carte d'une épreuve, la même partout (catalogue en liste, accueil,
+ * épreuves similaires), à la façon d'une offre d'emploi : rien que ce qui la distingue
+ * de sa voisine (`lignesCarte`). Toute la carte est un lien vers la fiche.
  */
-export function CarteEpreuve({ fiche }: { fiche: FicheInstantane }) {
-  const banque = libelleBanque(fiche.concours);
-  const filiere = fiche.filiere_libelle && fiche.filiere_libelle !== banque ? `${fiche.filiere_libelle} · ` : "";
-  const { nature, details, statut } = lignesCarte(fiche);
+export function CarteEpreuve({ fiche, sansBanque }: { fiche: FicheInstantane } & OptionsCarte) {
+  const carte = lignesCarte(fiche, { sansBanque });
   return (
     <Link className="carte-epreuve" href={`/epreuves/${fiche.slug}`} prefetch={false} data-slug={fiche.slug}>
-      <h3 className="carte-epreuve__titre">{fiche.matiere_libelle}</h3>
-      <p className="carte-epreuve__nature">{nature}</p>
+      {carte.badge ? (
+        <span className={`carte-epreuve__badge${fiche.corrige_guide ? "" : " carte-epreuve__badge--neutre"}`}>{carte.badge}</span>
+      ) : null}
+      <h3 className="carte-epreuve__titre">{carte.titre}</h3>
       <p className="carte-epreuve__meta">
-        {filiere}
-        {fiche.annee}
+        {carte.filiere ? `${carte.filiere} · ` : null}
+        <strong>{carte.session}</strong>
       </p>
-      {details.length > 0 || statut ? (
-        <p className="carte-epreuve__details">
-          {details.join(" · ")}
-          {details.length > 0 && statut ? " · " : null}
-          {statut ? <span className="carte-epreuve__statut">{statut}</span> : null}
+      {carte.note ? <p className="carte-epreuve__details">{carte.note}</p> : null}
+      {carte.banque ? (
+        <p className="carte-epreuve__banque">
+          <LogoBanque concours={fiche.concours} />
+          <span className="carte-epreuve__banque-nom">{carte.banque}</span>
         </p>
       ) : null}
-      <p className="carte-epreuve__banque">
-        <LogoBanque concours={fiche.concours} />
-        <span className="carte-epreuve__banque-nom">{banque}</span>
-      </p>
     </Link>
   );
 }
 
-/** Liste de cartes : une colonne (`liste`), une grille (`galerie`) ou une rangée défilante (`carrousel`). */
+/** Liste de cartes : une colonne, ou une rangée défilante (`carrousel`). */
 export function ListeEpreuves({
   fiches,
-  galerie = false,
   carrousel = false,
   libelle,
+  sansBanque,
 }: {
   fiches: readonly FicheInstantane[];
-  galerie?: boolean;
   carrousel?: boolean;
   libelle: string;
-}) {
-  const classe = carrousel ? " cartes-epreuves--carrousel" : galerie ? " cartes-epreuves--galerie" : "";
+} & OptionsCarte) {
+  const classe = carrousel ? " cartes-epreuves--carrousel" : "";
   return (
     <ul className={`cartes-epreuves${classe}`} aria-label={libelle} role="list">
       {fiches.map((fiche) => (
         <li key={fiche.slug}>
-          <CarteEpreuve fiche={fiche} />
+          <CarteEpreuve fiche={fiche} sansBanque={sansBanque} />
         </li>
       ))}
     </ul>

@@ -174,7 +174,7 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
           {proches.length > 0 && (
             <section className="similaires" aria-labelledby="similaires">
               <h2 id="similaires" className="similaires__titre">Épreuves similaires</h2>
-              <ListeEpreuves fiches={proches} carrousel libelle="Épreuves similaires" />
+              <ListeEpreuves fiches={proches} carrousel libelle="Épreuves similaires" sansBanque />
             </section>
           )}
         </div>

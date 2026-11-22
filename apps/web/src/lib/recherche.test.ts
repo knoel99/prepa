@@ -18,6 +18,7 @@ import {
   ongletsFiche,
   paginer,
   recentes,
+  regrouperSessions,
   similaires,
   trier,
   tuilesConcours,
@@ -209,10 +210,64 @@ describe("cartes, similaires et accueil", () => {
     assert.deepEqual(ongletsFiche(CATALOGUE[5]!), { sujet: true, rapport: true, corrige: false, copie: true });
   });
 
-  it("lignes d'une carte : corrigé, détails gris et statut vert", () => {
-    assert.deepEqual(lignesCarte(CATALOGUE[0]!), { nature: "Corrigé guidé et brut", details: ["Sujet et rapport"], statut: "Corrigé disponible" });
-    assert.deepEqual(lignesCarte(CATALOGUE[3]!), { nature: "Sujet", details: ["Rapport à paraître", "Pas encore de corrigé"], statut: null });
-    assert.deepEqual(lignesCarte(CATALOGUE[5]!), { nature: "Corrigé IA", details: ["Sujet et rapport"], statut: null });
+  it("carte : badge parlant, filière · session, note grise seulement s'il manque un document", () => {
+    assert.deepEqual(lignesCarte(CATALOGUE[0]!), {
+      badge: "Corrigé guidé", titre: "Maths A", filiere: "MP", session: 2024, note: null, banque: "X-ENS",
+    });
+    // Sujet seul : pas de badge ; l'année, déjà en gras, suffit à dater la fiche.
+    assert.deepEqual(lignesCarte(CATALOGUE[3]!), {
+      badge: null, titre: "Physique-chimie 1", filiere: "MP", session: 2026, note: "Sujet seul", banque: "Centrale-Supélec",
+    });
+    assert.equal(lignesCarte(CATALOGUE[4]!).note, null, "sujet et rapport sans corrigé : rien à signaler");
+    assert.equal(lignesCarte(CATALOGUE[5]!).badge, "Copie IA");
+    assert.equal(lignesCarte({ ...CATALOGUE[5]!, rapport: false }).note, "Sans rapport du jury");
+    assert.equal(lignesCarte({ ...CATALOGUE[5]!, rapport: false, annee: 2026 }).note, "Rapport à paraître");
+    assert.equal(lignesCarte({ ...CATALOGUE[0]!, corrige_guide: false }).badge, null, "un corrigé brut seul ne fait pas de badge");
+    assert.equal(lignesCarte(CATALOGUE[0]!, { sansBanque: true }).banque, null);
+  });
+
+  it("aucune carte ne répète « Sujet et rapport », « Corrigé disponible » ni « Nouveau »", () => {
+    fc.assert(
+      fc.property(
+        fc.record({ sujet: fc.boolean(), rapport: fc.boolean(), corrige_brut: fc.boolean(), corrige_guide: fc.boolean(), copie_ia: fc.boolean(), annee: fc.integer({ min: 2010, max: 2026 }) }),
+        (drapeaux) => {
+          const textes = Object.values(lignesCarte(fiche({ slug: "s", ...drapeaux }))).map(String);
+          return textes.every((t) => !/Sujet et rapport|Corrigé disponible|Corrigé guidé et brut|Nouveau/.test(t));
+        },
+      ),
+    );
+  });
+
+  it("vue Sessions : une tuile par concours · filière · session, dans l'ordre du tri", () => {
+    const fiches = [
+      fiche({ slug: "ccinp_mp_maths-1_2025", concours: "CCINP", matiere_libelle: "Maths 1", annee: 2025, corrige_guide: true }),
+      fiche({ slug: "x-ens_mp_maths-a_2024", annee: 2024 }),
+      fiche({ slug: "ccinp_mp_physique_2025", concours: "CCINP", matiere_libelle: "Physique", annee: 2025 }),
+      fiche({ slug: "ccinp_pc_chimie_2025", concours: "CCINP", filiere: "PC", filiere_libelle: "PC", matiere_libelle: "Chimie", annee: 2025 }),
+      fiche({ slug: "ccinp_mp_info_2026", concours: "CCINP", matiere_libelle: "Info", annee: 2026, rapport: false }),
+    ];
+    const groupes = regrouperSessions(fiches);
+    assert.deepEqual(groupes.map((g) => [g.concours, g.filiere, g.session, g.fiches.map((f) => f.slug)]), [
+      ["CCINP", "MP", 2025, ["ccinp_mp_maths-1_2025", "ccinp_mp_physique_2025"]],
+      ["X-ENS", "MP", 2024, ["x-ens_mp_maths-a_2024"]],
+      ["CCINP", "PC", 2025, ["ccinp_pc_chimie_2025"]],
+      ["CCINP", "MP", 2026, ["ccinp_mp_info_2026"]],
+    ]);
+    assert.equal(groupes[0]!.synthese, "1 corrigé guidé sur 2");
+    assert.equal(groupes[1]!.synthese, null, "rien d'utile à dire : pas de ligne grise");
+    assert.equal(groupes[3]!.synthese, "Rapport du jury à paraître");
+    assert.equal(new Set(groupes.map((g) => g.cle)).size, groupes.length);
+  });
+
+  it("propriété : chaque fiche dans exactement une tuile, une tuile par en-tête", () => {
+    fc.assert(
+      fc.property(fc.subarray(CATALOGUE), (fiches) => {
+        const groupes = regrouperSessions(fiches);
+        const vus = groupes.flatMap((g) => g.fiches.map((f) => f.slug));
+        const entetes = groupes.map((g) => `${g.concours}·${g.filiere}·${g.session}`);
+        return vus.length === fiches.length && new Set(vus).size === vus.length && new Set(entetes).size === entetes.length;
+      }),
+    );
   });
 
   it("épreuves similaires : même banque et filière, même matière d'abord", () => {
