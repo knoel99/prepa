@@ -1,6 +1,6 @@
 # Synthèse de la collecte de masse 2015–2026
 
-9651 documents attendus recensés, 7497 sujets ou rapports manquants au site, 864 corrigés existants repérés.
+13516 documents attendus recensés, 11342 sujets ou rapports manquants au site, 874 corrigés existants repérés.
 
 Un statut `absent` signifie « cherché sur la page notée, non trouvé », pas « inexistant ». Ces comptes ne valent pas couverture exhaustive.
 
@@ -67,6 +67,42 @@ Un statut `absent` signifie « cherché sur la page notée, non trouvé », pas 
 | H1-H | sujet | douteux | 10 |
 | H1-H | sujet | non_applicable | 1 |
 | H1-H | sujet | trouve_non_verifie | 13 |
+| H1-R | corrige_officiel | trouve | 2 |
+| H1-R | sujet | absent | 5 |
+| H1-R | sujet | bloque | 8 |
+| H1-R | sujet | douteux | 1 |
+| H1-R | sujet | non_applicable | 1 |
+| H1-R | sujet | trouve | 16 |
+| H2-A | corrige_officiel | non_publie | 1 |
+| H2-A | sujet | absent | 6 |
+| H2-A | sujet | bloque | 3 |
+| H2-A | sujet | non_applicable | 3 |
+| H2-A | sujet | oral_seulement | 1 |
+| H2-E | rapport_jury | absent | 1 |
+| H2-E | rapport_jury | trouve | 3 |
+| H2-E | sujet | bloque | 4 |
+| H2-E | sujet | trouve | 2 |
+| H2-P | sujet | absent | 142 |
+| H2-P | sujet | bloque | 1 |
+| H2-P | sujet | douteux | 3 |
+| H2-P | sujet | lien_seulement | 10 |
+| H2-S | corrige_tiers | douteux | 2 |
+| H2-S | corrige_tiers | trouve | 8 |
+| H2-S | sujet | absent | 2 |
+| H2-S | sujet | bloque | 3 |
+| H2-S | sujet | douteux | 794 |
+| H2-S | sujet | non_applicable | 1 |
+| H3-E | corrige_officiel | non_publie | 1 |
+| H3-E | rapport_jury | bloque | 14 |
+| H3-E | sujet | absent | 6 |
+| H3-E | sujet | bloque | 38 |
+| H3-P | sujet | absent | 12 |
+| H3-P | sujet | bloque | 1 |
+| H3-P | sujet | trouve | 21 |
+| H3-S | sujet | absent | 1 |
+| H3-S | sujet | douteux | 230 |
+| H3-S | sujet | trouve | 997 |
+| H3-S | sujet | trouve_non_verifie | 1521 |
 | H5 | sujet | absent | 3 |
 | H5 | sujet | douteux | 1 |
 | H5 | sujet | oral_seulement | 2 |
