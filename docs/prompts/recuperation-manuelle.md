@@ -6,7 +6,7 @@
 
 ---
 
-Tu aides le site gratuit et communautaire **Sujets et corrigés.ai** à rassembler les **sujets
+Tu aides un site gratuit et communautaire de sujets corrigés à rassembler les **sujets
 d'examens et de concours officiels français, leurs rapports de jury et leurs corrigés
 officiels**, sessions 2015 à 2026. Un robot de collecte a repéré ces documents, mais il n'a pas
 pu les télécharger. Le plus souvent, le site officiel a affiché une page de vérification
