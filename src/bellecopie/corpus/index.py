@@ -136,8 +136,23 @@ def chemins_epreuve(
     `annales/<slug>/{sujet,rapport}.pdf`, ou `sujet.txt` si le registre déclare une
     source HTML. L'import du registre reste différé : il importe `slug` d'ici.
     """
-    # X-ENS PSI : sujets publiés par les ENS, décrits dans `corpus.banques` comme une banque
-    # externe (pas de nomenclature X pour cette filière).
+    # Les compositions communes aux quatre filières ont un seul dossier, même si on
+    # prépare la copie d'une seule filière. Le registre porte le périmètre de la session.
+    if concours.upper() == "X-ENS" and matiere.strip().lower() not in _EPREUVES:
+        from .banques import BANQUES_EXTERNES
+
+        for ep in BANQUES_EXTERNES:
+            if (
+                ep.annee == annee
+                and ep.concours == "X-ENS"
+                and _slugify(ep.matiere) == _slugify(matiere)
+                and filiere.upper() in (ep.filiere, *ep.filiere.split("-"))
+            ):
+                base = config.ANNALES_DIR / slug(ep.concours, ep.filiere, ep.matiere, annee)
+                extension = "txt" if ep.sujet_format == "html" else "pdf"
+                return ExamPaths(annee, base / f"sujet.{extension}", base / "rapport.pdf")
+
+    # Les écrits propres à la PSI utilisent aussi les chemins des banques externes.
     if concours not in ("X", "X-ENS") or filiere.upper() == "PSI":
         # Import strictement différé : banques importe slug et construit son registre.
         # Seule une déclaration explicite autorise le texte, jamais un fichier voisin.
@@ -147,6 +162,11 @@ def chemins_epreuve(
         extension = "txt" if format_sujet(concours, filiere, matiere, annee) == "html" else "pdf"
         return ExamPaths(annee, base / f"sujet.{extension}", base / "rapport.pdf")
 
+    return chemins_historiques_x(matiere, annee)
+
+
+def chemins_historiques_x(matiere: str, annee: int) -> ExamPaths:
+    """Chemins des annales suivant la nomenclature historique de l'X."""
     spec = _spec(matiere)
     sousdossier = spec["sousdossier"].format(annee=annee)
     pfx = spec.get("prefixe") or _prefixe(annee, spec["mpmpi"])
@@ -163,7 +183,12 @@ def annales_anterieures(
     """Annales (sujet + rapport présents) de la même épreuve, pour les années < `annee`."""
     out = []
     for y in range(ANNEE_MIN, annee):
-        ce = chemins_epreuve(matiere, y, concours, filiere)
+        try:
+            ce = chemins_epreuve(matiere, y, concours, filiere)
+        except ValueError:
+            # Certaines compositions de l'X sont connues seulement pour des sessions
+            # isolées du registre. Une année sans entrée ne termine pas la recherche.
+            continue
         if ce.complet():
             out.append(ce)
     return out

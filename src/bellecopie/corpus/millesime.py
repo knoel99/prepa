@@ -82,6 +82,7 @@ _MATIERE_CODE = {
     "lv2": "",
     "anglais": "",
     "allemand": "",
+    "arabe": "",
     "espagnol": "",
     # ECG / ECT : épreuves de culture et d'expression sans BO. La culture générale a un
     # thème annuel (« Juger » en 2025-2026), non déposé dans le corpus ; la synthèse et le

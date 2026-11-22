@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from .. import config
 from .banques import BANQUES_EXTERNES
-from .index import chemins_epreuve
+from .index import chemins_historiques_x
 from .index import slug as canonical_slug
 from .manifest import CORPUS
 
@@ -65,7 +65,7 @@ def urls_epreuve(
     # (`x-ens`, `informatique-b`) au lieu des libellés (`X-ENS`, `Informatique B`).
     for candidat in dict.fromkeys((matiere, matiere.replace("-", " "))):
         try:
-            chemins = chemins_epreuve(candidat, annee)
+            chemins = chemins_historiques_x(candidat, annee)
             break
         except ValueError:
             continue
