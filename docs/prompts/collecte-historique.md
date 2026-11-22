@@ -1,7 +1,7 @@
 # Prompt — session cloud « collecte historique, vague H1 lot X » ou « vague H5 »
 
 > Lancement : une session par lot, partie de la branche qui porte ce fichier. Paramètres : la
-> vague (`H1` ou `H5`) et, pour H1, le lot (`A` à `H`). Une session relancée reprend son
+> vague (`H1`, `H2`, `H3` ou `H5`) et le lot. Une session relancée reprend son
 > fichier de sortie. Plan et volumétrie : `docs/couverture-nationale/collecte-historique/PLAN.md`.
 
 Tu travailles sur `knoel99/prepa` (projet en français). Ta mission est celle de
@@ -35,6 +35,35 @@ surveillance : tranche toi-même et consigne tes choix.
 - **Modèles** : tu peux confier le relevé d'une page d'index à des sous-agents
   `model: "haiku"` (trois au plus en parallèle) ; tu gardes l'arbitrage, la complétude des
   sujets en plusieurs pièces et l'identité de chaque document.
+
+## Différences pour les vagues H2 (1980–1999) et H3 (1950–1979)
+
+- **Période** : H2 = sessions 1999 à 1980, H3 = 1979 à 1950, des plus récentes aux plus
+  anciennes. Même règle `non_applicable` que H1 pour une épreuve qui n'existait pas encore.
+- **Lots** (paramètre `X`) : `S` scolaire (bac, BEPC/brevet, CAP/BEP), `P` post-bac (X, ENS,
+  écoles d'ingénieurs et de commerce, IEP, Concours général et olympiades), `E` enseignement et
+  fonction publique (agrégations, CAPES, CAPET, CAPLP, instituteurs/CRPE, ENA, concours
+  administratifs), `A` autres (santé, arts, secteurs restants ; H2 seulement, H3 le rattache à
+  `P`).
+- **Sources joignables d'abord.** Depuis le cloud, `web.archive.org`, `education.gouv.fr`,
+  `eduscol.education.gouv.fr` et `gallica.bnf.fr` refusent la connexion
+  (`docs/couverture-nationale/collecte-historique/sources-non-joignables.md`). Cherche les sites
+  de jury, d'écoles, d'associations (APMEP, UdPPC, sociétés savantes), d'universités et
+  d'archives numérisées joignables (archive.org hors Wayback, bibliothèques universitaires,
+  HAL). Une source connue mais non joignable : une ligne `bloque` par source et par groupe
+  d'épreuves, avec la page ou la capture (API `archive.org/wayback/available`), remarque
+  « à récupérer à la main ».
+- **Reproductions** : une ressaisie (APMEP ou autre) n'est pas un sujet officiel : `douteux`,
+  remarque « ressaisie de <source> », comme en H1. Un scan intégral du sujet officiel est un
+  `sujet`.
+- **Droits** : un recueil commercial d'annales (éditeur) n'est jamais une source : au plus une
+  mention en remarque.
+- **Sortie** : `docs/couverture-nationale/collecte-historique/lot-<vague>-X.tsv` (colonne `lot`
+  = `H2-S`…) et `.md`, même schéma ; vérification par `collecter_manifeste.py`.
+- **Modèles** : sous-agents `model: "haiku"` pour relever un index, trois au plus ; tu gardes
+  l'arbitrage.
+- **Ne t'arrête pas après une première source** : continue tant qu'il reste des sources
+  joignables pour ton lot, puis rends le rapport.
 
 ## Différences pour la vague H5 (Moyen Âge et Ancien Régime, exploratoire)
 
