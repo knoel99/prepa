@@ -6,12 +6,18 @@ import { cache } from "react";
 import { lireJson } from "./api";
 import type { FicheInstantane, Instantane } from "./recherche";
 
-/** Fiches de l'instantané ; `null` si l'API ne répond pas ou change de contrat. */
+// Dernière copie valide, par processus : une panne de l'API sert le catalogue d'avant
+// au lieu de « momentanément indisponible ».
+let dernierBon: FicheInstantane[] | null = null;
+
+/** Fiches de l'instantané ; la dernière copie valide si l'API échoue ; `null` sans aucune. */
 export const lireInstantane = cache(async (): Promise<FicheInstantane[] | null> => {
   try {
     const brut = await lireJson<Instantane>("instantane/");
-    return brut.version === 1 && Array.isArray(brut.fiches) ? brut.fiches : null;
+    if (brut.version === 1 && Array.isArray(brut.fiches)) dernierBon = brut.fiches;
+    else return dernierBon;
   } catch {
-    return null;
+    // La dernière copie, ci-dessous.
   }
+  return dernierBon;
 });

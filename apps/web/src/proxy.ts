@@ -1,8 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
 
-import { cleClient } from "@/lib/client";
-import { entetesInternes, origineApi } from "@/lib/origine";
-
 /**
  * `skipTrailingSlashRedirect` est global : Next ne retire plus le slash tout seul.
  * Hors `/api`, on refait le 308 historique (trailingSlash false).
@@ -11,15 +8,13 @@ import { entetesInternes, origineApi } from "@/lib/origine";
  * Le navigateur ne lit rien d'autre : liste, facettes et compte viennent de
  * l'instantané, filtré côté serveur Next. Une voie d'écriture de Django ne doit
  * jamais recevoir le secret front.
- * On réécrit vers Django en gardant le chemin reçu, slash compris.
- * Un rewrite `next.config` (`/api/:path*`) perd ce slash : `:path*` ne le capture
- * pas, Django répond 301, et le 308 de Next referme la boucle.
- * Le secret front part avec la requête réécrite, pas dans la réponse.
- * L'adresse du visiteur l'accompagne (`X-Bellecopie-Client`) : Django limite la
- * lecture par visiteur, pas pour tout le site derrière l'unique IP du serveur Next.
+ * La route `app/api/catalog/documents/[...cle]` relaie ensuite vers Django en gardant
+ * le chemin reçu, slash compris (un rewrite `next.config` le perdrait, et un rewrite
+ * du proxy montrerait l'hôte privé dans `x-middleware-rewrite`). Le secret front part
+ * avec la requête relayée, pas dans la réponse, avec l'adresse du visiteur
+ * (`X-Bellecopie-Client`) : Django limite la lecture par visiteur.
  * Le test porte sur le chemin brut : `%2F` ou `%61` ne sortent pas du préfixe.
  */
-const ENTETE_CLIENT = "x-bellecopie-client";
 const PREFIXE_DOCUMENTS = "/api/catalog/documents";
 
 function sous(pathname: string, prefixe: string): boolean {
@@ -27,7 +22,7 @@ function sous(pathname: string, prefixe: string): boolean {
 }
 
 export function proxy(request: NextRequest) {
-  const { pathname, search } = request.nextUrl;
+  const { pathname } = request.nextUrl;
 
   if (sous(pathname, "/api")) {
     if (!pathname.startsWith(`${PREFIXE_DOCUMENTS}/`)) {
@@ -39,9 +34,8 @@ export function proxy(request: NextRequest) {
         { status: 405, headers: { Allow: "GET, HEAD" } },
       );
     }
-    const entetes = entetesInternes(request.headers);
-    entetes.set(ENTETE_CLIENT, cleClient(request.headers));
-    return NextResponse.rewrite(new URL(`${pathname}${search}`, origineApi()), { request: { headers: entetes } });
+    // Relais par la route `app/api/catalog/documents/[...cle]` (secret posé côté serveur).
+    return NextResponse.next();
   }
 
   if (pathname.length > 1 && pathname.endsWith("/")) {

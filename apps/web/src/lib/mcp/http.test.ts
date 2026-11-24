@@ -276,6 +276,24 @@ describe("serveur MCP sans état", () => {
   it("refuse JSON illisible, corps trop gros, et limite le débit", async () => {
     assert.equal((await traiterPost(requete("{pas json"), source, new Limiteur())).status, 400);
     assert.equal((await traiterPost(requete("x".repeat(MAX_CORPS + 1)), source, new Limiteur())).status, 413);
+    // Envoi en morceaux, sans Content-Length : refusé dès la limite, sans tout lire.
+    let envoyes = 0;
+    const flux = new ReadableStream<Uint8Array>({
+      pull(controleur) {
+        envoyes += 1;
+        if (envoyes > 1000) controleur.close();
+        else controleur.enqueue(new Uint8Array(16 * 1024));
+      },
+    });
+    const enMorceaux = new Request("https://sujet-corriges.ai/mcp", {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-forwarded-for": "9.9.8.1" },
+      body: flux,
+      duplex: "half",
+    } as RequestInit);
+    assert.equal(enMorceaux.headers.get("content-length"), null);
+    assert.equal((await traiterPost(enMorceaux, source, new Limiteur())).status, 413);
+    assert.ok(envoyes < 10, `${envoyes} morceaux lus`);
     const l = new Limiteur(1, 60_000);
     const mm = { "x-forwarded-for": "7.7.7.7" };
     const ok = await traiterPost(requete({ jsonrpc: "2.0", id: 1, method: "tools/list" }, mm), source, l);

@@ -171,13 +171,17 @@ function documentBorne(
   markdown: string,
   question: string | undefined,
 ): Resultat {
+  // Le sommaire s'ajoute au texte borné : il a sa propre borne.
   const liste = () =>
-    sommaire(markdown)
-      .map((e) => {
-        const qualifiee = e.question.includes(" > ") ? ` (question : « ${e.question} »)` : "";
-        return `${"  ".repeat(Math.max(0, e.niveau - 2))}- ${e.titre}${qualifiee}`;
-      })
-      .join("\n");
+    borner(
+      sommaire(markdown)
+        .map((e) => {
+          const qualifiee = e.question.includes(" > ") ? ` (question : « ${e.question} »)` : "";
+          return `${"  ".repeat(Math.max(0, e.niveau - 2))}- ${e.titre}${qualifiee}`;
+        })
+        .join("\n"),
+      4_000,
+    ).texte;
   let corps = markdown;
   let note = "";
   if (question) {

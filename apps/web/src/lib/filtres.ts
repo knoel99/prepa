@@ -2,7 +2,7 @@
  * État des filtres du catalogue dans l'adresse (`/epreuves?famille=…&concours=…`) :
  * lecture, écriture, filtres actifs. Le filtrage lui-même est dans `recherche.ts`.
  */
-import { banquesAffichees, libelleBanque, libelleFamille, lireFamille, type Famille } from "./banques.ts";
+import { libelleBanque, libelleFamille, lireFamille, type Famille } from "./banques.ts";
 import { libelleOption, normaliser, type Facettes } from "./recherche.ts";
 
 /** Le catalogue vit sur `/epreuves` ; l'accueil est la page d'arrivée. */
@@ -51,7 +51,8 @@ export type TagFiltre = {
 type Parametres = Record<string, string | string[] | undefined>;
 
 function uniques(valeurs: readonly string[]): string[] {
-  return [...new Set(valeurs.map((v) => v.trim()).filter(Boolean))];
+  // « --- » ne contient ni lettre ni chiffre : il ne filtrerait rien mais s'afficherait.
+  return [...new Set(valeurs.map((v) => v.trim()).filter((v) => normaliser(v) !== ""))];
 }
 
 function lireValeurs(sp: Parametres, cle: string): string[] {
@@ -219,16 +220,15 @@ export function nombreFiltres(etat: EtatFiltres): number {
   return tagsActifs(etat).filter((tag) => tag.cle !== "q").length + Number(Boolean(etat.famille));
 }
 
-/** Les choix en aval sont réinitialisés quand leur liste change. */
+/**
+ * Pose les choix d'une rubrique sans toucher aux autres. Les menus comptent chaque choix
+ * avec les autres filtres posés (`facettes`) : une matière choisie d'abord reste donc posée
+ * quand on ajoute un concours ou une filière, et le résultat égale l'effectif annoncé.
+ * Seule la catégorie repart de zéro (`etatFamille`), comme ses effectifs.
+ */
 export function validerPanneau(etat: EtatFiltres, cle: CleFiltre, cochees: readonly string[]): EtatFiltres {
   const valeurs = uniques(cochees);
-  if (cle === "concours") {
-    const change = banquesAffichees(etat.concours).join("|") !== banquesAffichees(valeurs).join("|");
-    return change ? { ...etat, concours: valeurs, filiere: [], matiere: [] } : { ...etat, concours: valeurs };
-  }
-  if (cle === "filiere") return { ...etat, filiere: valeurs, matiere: [] };
-  if (cle === "matiere") return { ...etat, matiere: valeurs };
-  return { ...etat, annees: valeurs };
+  return cle === "annee" ? { ...etat, annees: valeurs } : { ...etat, [cle]: valeurs };
 }
 
 /** Paramètres de la page. Une valeur répétée répète la clé. */

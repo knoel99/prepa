@@ -147,15 +147,14 @@ describe("filtre catégorie et session", () => {
 });
 
 describe("badges de banque (deuxième niveau)", () => {
-  it("passer de BEL à INSP retire AL et sa matière par badge ou par panneau", () => {
+  it("passer de BEL à INSP par badge retire AL et sa matière", () => {
     const avant = { ...etatVide(), concours: ["BEL"], filiere: ["AL"], matiere: ["Philosophie"], annees: ["2025"] };
-    for (const apres of [etatBanque(avant, "INSP"), validerPanneau(avant, "concours", ["INSP"])]) {
-      assert.deepEqual(apres.concours, ["INSP"]);
-      assert.deepEqual(apres.filiere, []);
-      assert.deepEqual(apres.matiere, []);
-      assert.deepEqual(apres.annees, ["2025"]);
-    }
-    // Valider les mêmes banques conserve le filtre de filière choisi.
+    const apres = etatBanque(avant, "INSP");
+    assert.deepEqual(apres.concours, ["INSP"]);
+    assert.deepEqual(apres.filiere, []);
+    assert.deepEqual(apres.matiere, []);
+    assert.deepEqual(apres.annees, ["2025"]);
+    // Par le panneau, le menu ne propose que les banques compatibles avec AL : on garde AL.
     assert.deepEqual(validerPanneau(avant, "concours", ["bel"]).filiere, ["AL"]);
   });
 

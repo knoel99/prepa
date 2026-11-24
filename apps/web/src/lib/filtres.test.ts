@@ -77,10 +77,10 @@ describe("filtres actifs", () => {
     );
   });
 
-  it("une croix retire un filtre et ses dépendants", () => {
+  it("une croix retire son seul filtre", () => {
     const etat: EtatFiltres = { ...toutSupprimer(), concours: ["X-ENS"], filiere: ["MP"], matiere: ["maths-a"], annees: ["2024"] };
-    assert.deepEqual(retirerTag(etat, { cle: "concours", valeur: "x" }), { ...toutSupprimer(), annees: ["2024"] });
-    assert.deepEqual(retirerTag(etat, { cle: "filiere", valeur: "mp" }).matiere, []);
+    assert.deepEqual(retirerTag(etat, { cle: "concours", valeur: "x" }), { ...etat, concours: [] });
+    assert.deepEqual(retirerTag(etat, { cle: "filiere", valeur: "mp" }).matiere, ["maths-a"]);
     assert.deepEqual(retirerTag(etat, { cle: "annee", valeur: "2024" }).annees, []);
   });
 
@@ -94,9 +94,15 @@ describe("filtres actifs", () => {
     assert.deepEqual(effacerFiltres(etat), { ...toutSupprimer(), q: "suites", tri: "concours", affichage: "sessions" });
   });
 
-  it("changer de concours retire filière et matière, en gardant les sessions", () => {
-    const etat: EtatFiltres = { ...toutSupprimer(), concours: ["X-ENS"], filiere: ["MP"], matiere: ["maths-a"], annees: ["2024"] };
-    assert.deepEqual(validerPanneau(etat, "concours", ["CCINP"]), { ...toutSupprimer(), concours: ["CCINP"], annees: ["2024"] });
+  it("changer de concours ou de filière garde la matière choisie", () => {
+    const etat: EtatFiltres = { ...toutSupprimer(), filiere: ["MP"], matiere: ["physique"], annees: ["2024"] };
+    assert.deepEqual(validerPanneau(etat, "concours", ["CCINP"]), { ...etat, concours: ["CCINP"] });
+    assert.deepEqual(validerPanneau(etat, "filiere", ["PC"]).matiere, ["physique"]);
+  });
+
+  it("une valeur sans lettre ni chiffre n'est pas un filtre", () => {
+    assert.deepEqual(lireFiltres({ matiere: "---", concours: ["CCINP", " "] }).matiere, []);
+    assert.deepEqual(lireFiltres({ concours: ["CCINP", " "] }).concours, ["CCINP"]);
   });
 });
 
