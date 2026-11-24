@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from itertools import groupby
 from pathlib import Path
 
 CHAMPS = ("provider", "model", "effort", "service_tier")
@@ -82,6 +83,25 @@ def contribution(
     }
 
 
+def contributions_redaction(
+    param: dict, continuations: list[dict], date: str, modele_demande: str | None = None
+) -> list[dict]:
+    """Associer le modèle et la vitesse de chaque partie de la copie au même appel."""
+    if not continuations:
+        return [contribution("redaction", param, date, "Copie générée")]
+    interventions = []
+    debut = 1
+    for reglage, groupe in groupby(continuations):
+        fin = debut + sum(1 for _ in groupe) - 1
+        perimetre = f"partie {debut}" if debut == fin else f"parties {debut} à {fin}"
+        parametres_partie = {**param, **reglage, "model": reglage.get("model") or modele_demande}
+        interventions.append(
+            contribution("redaction", parametres_partie, None, f"Copie générée, {perimetre}")
+        )
+        debut = fin + 1
+    return interventions
+
+
 def contributions_corrige(
     meta: dict, copie_source: dict | None = None, publiees: list[dict] | None = None
 ) -> list[dict]:
@@ -116,14 +136,22 @@ def contributions_corrige(
 
 def _libelle_modele(identifiant: str) -> str:
     """Afficher la version et la déclinaison archivées sans compléter un identifiant inconnu."""
-    modele = re.fullmatch(r"gpt-(\d+(?:\.\d+)*)(?:-(astra|sol|terra|luna))?", identifiant, re.I)
+    modele = re.fullmatch(
+        r"gpt-(\d+(?:\.\d+)*)(?:-(astra|sol|terra|luna))?(?:-(\d{4}-\d{2}-\d{2}))?",
+        identifiant,
+        re.I,
+    )
     if modele:
-        version, variante = modele.groups()
-        return f"GPT-{version}" + (f" {variante.capitalize()}" if variante else "")
-    claude = re.fullmatch(r"claude-([a-z]+)-(\d+)(?:-(\d+))?(?:-\d{8})?", identifiant, re.I)
+        version, variante, date = modele.groups()
+        nom = f"GPT-{version}" + (f" {variante.capitalize()}" if variante else "")
+        return nom + (f" ({date})" if date else "")
+    claude = re.fullmatch(
+        r"claude-([a-z]+)-(\d{1,2})(?:-(\d{1,2}))?(?:-(\d{8}))?", identifiant, re.I
+    )
     if claude:
-        variante, majeure, mineure = claude.groups()
-        return f"Claude {variante.capitalize()} {majeure}" + (f".{mineure}" if mineure else "")
+        variante, majeure, mineure, date = claude.groups()
+        nom = f"Claude {variante.capitalize()} {majeure}" + (f".{mineure}" if mineure else "")
+        return nom + (f" ({date})" if date else "")
     return identifiant
 
 

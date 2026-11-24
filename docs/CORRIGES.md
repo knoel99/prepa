@@ -478,6 +478,11 @@ famille, consigner `"modele": null, "famille_modele": "GPT-6"`. Un identifiant e
 consigner `null` ; la durée d’exécution ou une configuration par défaut ne permettent pas de
 le retrouver.
 
+Si le modèle ou le niveau de service change entre deux continuations de la même copie,
+le moteur conserve chaque couple par appel abouti et inscrit les parties correspondantes
+dans le périmètre du journal. La date individuelle d’un appel reste nulle quand elle n’a
+pas été relevée. Le suffixe daté d’un modèle est conservé à l’affichage.
+
 Le versement place la signature de rédaction et celle des révisions attestées sous la mention
 non officielle dans les deux Markdown, puis dans les exports LaTeX et PDF. Les valeurs connues
 forment un seul groupe, par exemple `**Rédaction** · GPT-6.2 Astra Ultra standard`.

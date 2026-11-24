@@ -24,7 +24,7 @@ from .. import config, prompts
 from ..corpus.index import slug as _slug
 from ..llm import Document, get_provider
 from ..provenance import (
-    contribution,
+    contributions_redaction,
     identite_historique,
     parametres,
     signer_latex,
@@ -165,14 +165,12 @@ def generate_copy(
         if effectifs is not None
         else identite_historique(res.meta.get("modele"))
     )
-    contributions = [
-        contribution(
-            "redaction",
-            redaction,
-            datetime.now().astimezone().isoformat(timespec="seconds"),
-            "Copie générée",
-        )
-    ]
+    contributions = contributions_redaction(
+        redaction,
+        (effectifs or {}).get("continuations", []),
+        datetime.now().astimezone().isoformat(timespec="seconds"),
+        modele_demande=provider.model,
+    )
     est_corrige = _est_corrige(docs)
     copie = copie_publiable(texte)
     if est_corrige:

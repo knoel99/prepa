@@ -14,6 +14,7 @@ from bellecopie.provenance import (
     AVERTISSEMENT,
     contribution,
     contributions_corrige,
+    contributions_redaction,
     provenance_corrige,
     signer_latex,
     signer_markdown,
@@ -207,6 +208,8 @@ def test_reversement_garde_les_tours_publics_et_une_nouvelle_contribution(tmp_pa
     ("modele", "famille", "attendu"),
     [
         ("claude-opus-5-5", None, "Claude Opus 5.5 Ultra priority"),
+        ("claude-opus-4-5-20251101", None, "Claude Opus 4.5 (20251101) Ultra priority"),
+        ("gpt-6.2-astra-2026-11-24", None, "GPT-6.2 Astra (2026-11-24) Ultra priority"),
         ("gpt-6", None, "GPT-6 Ultra priority"),
         (None, "GPT-6", "modèle exact non renseigné (famille GPT-6) Ultra priority"),
         (None, None, "modèle non renseigné Ultra priority"),
@@ -224,3 +227,40 @@ def test_modele_exact_et_famille_seule_sur_les_deux_exports(modele, famille, att
     ]
     assert attendu in signer_markdown("# Corrigé", journal)
     assert attendu in signer_latex("Texte.", journal)
+
+
+def test_les_couples_des_continuations_gardent_leur_perimetre():
+    une = {"model": "gpt-6.2-astra", "service_tier": "priority"}
+    deux = {"model": "gpt-6.2-sol", "service_tier": None}
+    trois = {"model": "gpt-6.2-sol", "service_tier": "default"}
+    interventions = contributions_redaction(
+        {"effort": "ultra"},
+        [une, une, deux, trois],
+        "2026-11-24",
+    )
+    assert [e["perimetre"] for e in interventions] == [
+        "Copie générée, parties 1 à 2",
+        "Copie générée, partie 3",
+        "Copie générée, partie 4",
+    ]
+    texte = signer_markdown("# Corrigé", interventions)
+    assert "**Rédaction** · GPT-6.2 Astra Ultra priority" in texte
+    assert "**Rédaction** · GPT-6.2 Sol Ultra · vitesse non renseignée" in texte
+    assert "**Rédaction** · GPT-6.2 Sol Ultra default" in texte
+    assert all(e["date"] is None for e in interventions)
+
+
+def test_continuation_qui_omet_le_modele_garde_la_demande_attestee():
+    interventions = contributions_redaction(
+        {"model": "id-primaire → variante"},
+        [
+            {"model": None, "service_tier": "priority"},
+            {"model": "variante", "service_tier": "default"},
+        ],
+        "2026-11-24",
+        modele_demande="id-primaire",
+    )
+    assert [(e["modele"], e["vitesse"]) for e in interventions] == [
+        ("id-primaire", "priority"),
+        ("variante", "default"),
+    ]
