@@ -352,6 +352,15 @@ describe("disciplines (filtre Matière)", () => {
     assert.deepEqual(de("G4B49 — admissibilité — Chef-fe de cuisine / cuisinier-ère", ""), ["autres"]);
   });
 
+  it("la table de l'API l'emporte sur les mots-clés ; un identifiant inconnu est écarté", () => {
+    const tableau = fiche({ slug: "t", matiere_libelle: "Langue vivante", disciplines: ["langues", "inconnue"] });
+    assert.deepEqual(disciplinesFiche(tableau), ["langues"]);
+    const capes = fiche({ slug: "c", concours: "CAPES", filiere_libelle: "Physique", matiere_libelle: "Épreuve disciplinaire (bac+5)", disciplines: ["physique", "chimie"] });
+    assert.deepEqual(disciplinesFiche(capes), ["physique", "chimie"]);
+    // Table vide (épreuve inconnue de l'API) : on devine.
+    assert.deepEqual(disciplinesFiche(fiche({ slug: "v", matiere_libelle: "Maths 2", disciplines: [] })), ["maths"]);
+  });
+
   it("un mot-clé ne déborde pas sur un autre sens", () => {
     assert.deepEqual(de("Langue vivante"), ["langues"]);
     assert.deepEqual(de("Maths technologiques", "ECT"), ["maths"]);
