@@ -15,15 +15,19 @@ const campagne = `${DEPOT_CORRIGES_URL}/tree/master/campagnes/x-ens`;
 const source = "https://raw.githubusercontent.com/knoel99/corriges-concours/master/campagnes/x-ens/bilans/dernier.json";
 const colonnes = [
   ["recenses", "Recensés"], ["paires", "Deux éditions sur GitHub"],
-  ["complets", "Complets signés"], ["production", "Dont vérifiés sur le site"],
-  ["partiels", "Partiels signés"], ["schemas", "Schémas des complets"],
+  ["complets", "Complets signés"], ["production", "Complets vérifiés sur le site"],
+  ["partiels", "Partiels signés"], ["partiels_production", "Partiels vérifiés sur le site"],
+  ["schemas", "Schémas des complets"],
 ] as const;
-type Ligne = { nom: string } & Record<typeof colonnes[number][0], number>;
+type Colonne = typeof colonnes[number][0];
+type Ligne = { nom: string; partiels_production?: number } & Record<Exclude<Colonne, "partiels_production">, number>;
 type Bilan = { date: string; fichier: string; perimetres: Ligne[]; matieres: Ligne[]; banques: Ligne[] };
 
 function lignesValides(lignes: unknown): lignes is Ligne[] {
   return Array.isArray(lignes) && lignes.length > 0 && lignes.every((l) =>
-    l && typeof l.nom === "string" && colonnes.every(([cle]) => Number.isSafeInteger(l[cle]) && l[cle] >= 0),
+    l && typeof l.nom === "string" && colonnes.every(([cle]) =>
+      (cle === "partiels_production" && l[cle] === undefined) || (Number.isSafeInteger(l[cle]) && l[cle] >= 0),
+    ),
   );
 }
 
@@ -46,14 +50,14 @@ function Tableau({ titre, premiereColonne, lignes }: { titre: string; premiereCo
     <section className="mt-8">
       <h2 className="titre-section">{titre}</h2>
       <div className="mt-3 overflow-x-auto" role="region" aria-label={titre} tabIndex={0}>
-        <table className="w-full min-w-[46rem] border-collapse text-sm tabular-nums">
+        <table className="w-full min-w-[52rem] border-collapse text-sm tabular-nums">
           <thead><tr className="border-b text-gris">
             <th scope="col" className="px-2 py-3 text-left">{premiereColonne}</th>
             {colonnes.map(([cle, nom]) => <th scope="col" className="max-w-24 px-2 py-3 text-right align-bottom font-medium" key={cle}>{nom}</th>)}
           </tr></thead>
           <tbody>{lignes.map((l) => <tr key={l.nom} className="border-b">
             <th scope="row" className="px-2 py-2 text-left font-medium">{l.nom}</th>
-            {colonnes.map(([cle]) => <td className="px-2 py-2 text-right" key={cle}>{l[cle]}</td>)}
+            {colonnes.map(([cle]) => <td className="px-2 py-2 text-right" key={cle}>{l[cle] ?? "—"}</td>)}
           </tr>)}</tbody>
         </table>
       </div>
