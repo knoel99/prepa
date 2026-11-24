@@ -335,6 +335,23 @@ describe("disciplines (filtre Matière)", () => {
     assert.deepEqual(de("Épreuve disciplinaire (bac+5)", "Maths"), ["maths"]);
   });
 
+  it("bac technologique, brevet, concours : la série, le concours ou la famille ITRF décident", () => {
+    const hors = "Épreuves écrites de spécialité hors mathématiques";
+    assert.deepEqual(de(hors, "STMG"), ["economie"]);
+    assert.deepEqual(de(`${hors} — st2s sciences et techniques sanitaires et soc`, "ST2S"), ["sante"]);
+    assert.deepEqual(de(`${hors} — s2tmd culture et sciences musicales`, "S2TMD"), ["arts"]);
+    // La série nommée dans l'intitulé ne fait pas d'une épreuve de maths une épreuve de STL.
+    assert.deepEqual(de("Mathématiques — Métropole (candidats libres) STI2D & STL", "STL"), ["maths"]);
+    const sciences = (concours: string) =>
+      disciplinesFiche(fiche({ slug: `sciences-${concours}`, concours, matiere_libelle: "Sciences", filiere_libelle: "Générale" }));
+    assert.deepEqual(sciences("DNB"), ["physique", "chimie", "biologie", "ingenieur"]);
+    assert.deepEqual(sciences("ENS Louis-Lumière"), ["physique"]);
+    const evc = fiche({ slug: "evc", concours: "EVC praticiens diplômés hors UE", filiere_libelle: "Multispécialités", matiere_libelle: "Pratiques" });
+    assert.deepEqual(disciplinesFiche(evc), ["sante"]);
+    assert.deepEqual(de("G4A46 — admissibilité — annexe 1 univ Savoie Mont Blanc", ""), ["ingenieur"]);
+    assert.deepEqual(de("G4B49 — admissibilité — Chef-fe de cuisine / cuisinier-ère", ""), ["autres"]);
+  });
+
   it("le filtre et ses effectifs vont ensemble", () => {
     const lot = [
       fiche({ slug: "a", matiere_libelle: "Maths 1" }),

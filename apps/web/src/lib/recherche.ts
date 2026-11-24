@@ -95,19 +95,26 @@ export function aUnCorrige(f: FicheInstantane): boolean {
  */
 export const DISCIPLINES = [
   { id: "maths", libelle: "Mathématiques", motif: /\bmath|\balgebre|probabilit|statisti|geometri|methodes de calcul/ },
-  { id: "physique", libelle: "Physique", motif: /physique/ },
-  { id: "chimie", libelle: "Chimie", motif: /chimi/ },
-  { id: "informatique", libelle: "Informatique", motif: /informati|\bnsi\b|algorithm|programmation|numerique|\breseaux?\b/ },
+  { id: "physique", libelle: "Physique", motif: /physique|tlspcl|\bstl\b/ },
+  { id: "chimie", libelle: "Chimie", motif: /chimi|tlspcl|scbph|\bstl\b/ },
+  {
+    id: "informatique",
+    libelle: "Informatique",
+    motif: /informati|\bnsi\b|algorithm|programmation|numerique|\breseaux?\b|traitement de donnees/,
+  },
   {
     id: "ingenieur",
     libelle: "Sciences de l'ingénieur",
-    motif: /industriel|sciences de l ingenieur|\bsi\b|mecaniq|electr|automati|technolog|modelisation|materiaux|instrument|controle commande|\bgenie\b/,
+    motif:
+      /industriel|sciences de l ingenieur|\bsi\b|\bsti2d\b|mecaniq|electr|automati|technolog|modelisation|materiaux|instrument|controle commande|\bgenie\b|\bbati(ment)?s?\b|travaux|chauffage|climatisation|maintenance|energie/,
   },
   {
     id: "biologie",
     libelle: "Biologie et géologie",
-    motif: /biolog|\bsvt\b|sciences de la vie|sciences de la terre|\bvivant|geolog|ecolog|agronom|zootechn|vegetal|animal|geo naturel/,
+    motif:
+      /biolog|\bsvt\b|sciences de la vie|sciences de la terre|geoscience|\bvivant|geolog|ecolog|agronom|zootechn|vegetal|animal|geo naturel|paysag|\bstav\b|\bstl\b|tl3b|scbph/,
   },
+  { id: "sante", libelle: "Santé et social", motif: /medec|pharmac|\bsante\b|sanitaire|physiopatholog|praticien|odontolog|maieut|infirm|paramedic|\bst2s\b|scbph/ },
   { id: "lettres", libelle: "Français et philosophie", motif: /francais|philosoph|\blettres\b|litterat|\bhlp\b|\blatin\b|\bgrec\b|humanites|commentaire de texte/ },
   {
     id: "langues",
@@ -119,9 +126,19 @@ export const DISCIPLINES = [
     libelle: "Culture générale et synthèse",
     motif: /culture generale|redaction|synthese|questions? contemporaines?|question de societe|production ecrite|resume|contraction|dissertation|expression ecrite/,
   },
-  { id: "arts", libelle: "Arts", motif: /\barts?\b|musique|cinema|\bdanse\b|theatre|arts plastiques/ },
-  { id: "histoire", libelle: "Histoire et géographie", motif: /histoire|geograph|\bhggsp\b|\bhggmc\b|geopolit/ },
-  { id: "economie", libelle: "Économie, gestion et droit", motif: /econom|\bses\b|\besh\b|\bgestion\b|\bdroit\b|management|comptab|financ|juridiq|marketing/ },
+  {
+    id: "arts",
+    libelle: "Arts",
+    motif:
+      /\barts?\b|musique|cinema|\bdanse\b|theatre|arts plastiques|\bs2tmd\b|tmdcs|\bstd2a\b|image et du son|graphis|infographi|maquettiste|photograph|audiovisuel|femis|louis lumiere/,
+  },
+  { id: "histoire", libelle: "Histoire et géographie", motif: /histoire|geograph|\bhggsp\b|\bhggmc\b|geopolit|archeo|archiv/ },
+  {
+    id: "economie",
+    libelle: "Économie, droit et sciences sociales",
+    motif:
+      /econom|\bses\b|\besh\b|\bgestion\b|\bdroit\b|management|comptab|financ|juridiq|marketing|\bstmg\b|\bsthr\b|\bmgde|\bmgmsgn|sciences sociales|sociolog|psycholog|enquetes|magistrat|\bdsgj\b|\bdgfip\b/,
+  },
   { id: "autres", libelle: "Autres épreuves", motif: /(?!)/ },
 ] as const;
 
@@ -129,26 +146,53 @@ export type Discipline = (typeof DISCIPLINES)[number]["id"];
 const LIBELLES_DISCIPLINE = new Map<string, string>(DISCIPLINES.map((d) => [d.id, d.libelle]));
 export const libelleDiscipline = (id: string): string | undefined => LIBELLES_DISCIPLINE.get(id);
 
-/** Concours ITRF : la lettre de la BAP (branche d'activité professionnelle) du code « C4B41 ». */
-const BAP: Readonly<Record<string, Discipline>> = { a: "biologie", b: "chimie", c: "ingenieur", e: "informatique", j: "economie" };
+/**
+ * Concours ITRF : la BAP (branche d'activité professionnelle) du code « G4A46 », lettre
+ * puis famille : en BAP G, seule la famille A (patrimoine immobilier, bâtiment) est une
+ * matière ; logistique, restauration et prévention restent « autres ».
+ */
+const BAP: Readonly<Record<string, Discipline>> = {
+  a: "biologie",
+  b: "chimie",
+  c: "ingenieur",
+  d: "economie",
+  e: "informatique",
+  fc: "arts",
+  fd: "arts",
+  ga: "ingenieur",
+  j: "economie",
+};
+
+/** « Sciences » seul : au brevet, physique-chimie, SVT et technologie ; ailleurs (photographie), la physique. */
+const SCIENCES_DNB: Discipline[] = ["physique", "chimie", "biologie", "ingenieur"];
 
 const disciplinesCache = new WeakMap<FicheInstantane, Discipline[]>();
 
 /**
  * Disciplines d'une épreuve : d'après son intitulé, sinon sa filière (enseignement :
- * « Épreuve disciplinaire » en filière Maths), sinon la BAP d'un code ITRF, sinon « autres ».
+ * « Épreuve disciplinaire » en filière Maths ; bac technologique : la série STMG, ST2S…),
+ * sinon le nom du concours (EVC des praticiens, Fémis, olympiades), sinon la BAP d'un
+ * code ITRF, sinon « autres ».
  */
 export function disciplinesFiche(f: FicheInstantane): Discipline[] {
   const deja = disciplinesCache.get(f);
   if (deja) return deja;
-  // « ingénieur-e » est un grade ITRF, pas une matière ; « hors mathématiques » exclut.
-  const intitule = normaliser(f.matiere_libelle).replace(/\bingenieur e\b/g, "").replace(/\bhors \S+/g, "");
+  // « ingénieur-e » est un grade ITRF, pas une matière ; « hors mathématiques » exclut ;
+  // une série nommée dans l'intitulé (« Mathématiques — STI2D & STL ») ne compte que par la filière.
+  const intitule = normaliser(f.matiere_libelle)
+    .replace(/\bingenieur e\b/g, "")
+    .replace(/\bhors \S+/g, "")
+    .replace(/\b(sti2d|stl|stmg|st2s|sthr|s2tmd|std2a|stav)\b/g, "")
+    .trim();
   const parMotif = (texte: string) => DISCIPLINES.filter((d) => d.motif.test(texte)).map((d) => d.id);
-  let ids: Discipline[] = parMotif(intitule);
+  let ids: Discipline[] =
+    intitule === "sciences" ? (normaliser(f.concours) === "dnb" ? SCIENCES_DNB : ["physique"]) : parMotif(intitule);
   if (ids.length === 0) ids = parMotif(normaliser(f.filiere_libelle));
+  // « Bac technologique » nommerait la technologie pour toutes ses séries.
+  if (ids.length === 0) ids = parMotif(normaliser(f.concours).replace("bac technologique", ""));
   if (ids.length === 0) {
-    const bap = /^([a-j])\d[a-z]\d{2}\b/.exec(intitule)?.[1];
-    const discipline = bap ? BAP[bap] : undefined;
+    const code = /^([a-j])\d([a-z])\d{2}\b/.exec(intitule);
+    const discipline = code ? (BAP[`${code[1]}${code[2]}`] ?? BAP[code[1]!]) : undefined;
     ids = discipline ? [discipline] : [];
   }
   const resultat: Discipline[] = ids.length ? ids : ["autres"];
