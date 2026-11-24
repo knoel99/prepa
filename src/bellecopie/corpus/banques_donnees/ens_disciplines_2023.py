@@ -1,0 +1,51 @@
+"""Écrits de concours propres aux ENS, session 2023."""
+
+from ..banques import EpreuveExterne
+
+EPREUVES = [
+    EpreuveExterne(
+        "ENS Paris-Saclay",
+        "Design",
+        "Histoire de l’art",
+        2023,
+        "https://ens-paris-saclay.fr/sites/default/files/CONCOURS/ANNALES_1C/1C_Design/2023_Sujet_ecrit_HistDeLart_Design.pdf",
+        "https://ens-paris-saclay.fr/sites/default/files/CONCOURS/ANNALES_1C/1C_Design/2023_Design_rapport_ecrit_Dissertation_Histoire.pdf",
+    ),
+    EpreuveExterne(
+        "ENS Paris-Saclay",
+        "Économie-gestion option 1",
+        "Analyse macroéconomique",
+        2023,
+        "https://ens-paris-saclay.fr/sites/default/files/CONCOURS/ANNALES_1C/1C_D2_1/2023_sujet_ecrit_ecoG_macro_jeudi_2023.pdf",
+    ),
+    EpreuveExterne(
+        "ENS Paris-Saclay",
+        "Économie-gestion option 1",
+        "Analyse microéconomique",
+        2023,
+        "https://ens-paris-saclay.fr/sites/default/files/CONCOURS/ANNALES_1C/1C_D2_1/2023_sujet_ecrit_ecoG_micro_lundi_2023.pdf",
+    ),
+    EpreuveExterne(
+        "ENS Paris-Saclay",
+        "Économie-gestion option 1",
+        "Épreuve à option — dominante économique",
+        2023,
+        "https://ens-paris-saclay.fr/sites/default/files/CONCOURS/ANNALES_1C/1C_D2_1/2023_sujet_ecrit_ecoG_option_mercredi_2023_V2.pdf#page=2",
+        "https://ens-paris-saclay.fr/sites/default/files/CONCOURS/ANNALES_1C/1C_D2_1/2023_EcoG1_Rapport_%C3%A9crit_option_Eco.pdf",
+    ),
+    EpreuveExterne(
+        "ENS Paris-Saclay",
+        "Économie-gestion option 1",
+        "Épreuve à option — dominante gestion",
+        2023,
+        "https://ens-paris-saclay.fr/sites/default/files/CONCOURS/ANNALES_1C/1C_D2_1/2023_sujet_ecrit_ecoG_option_mercredi_2023_V2.pdf#page=3",
+    ),
+    EpreuveExterne(
+        "ENS Paris-Saclay",
+        "Économie-gestion option 1",
+        "Mathématiques et statistiques",
+        2023,
+        "https://ens-paris-saclay.fr/sites/default/files/CONCOURS/ANNALES_1C/1C_D2_1/2023_sujet_ecrit_ecoG_maths_mardi_2023.pdf",
+        "https://ens-paris-saclay.fr/sites/default/files/CONCOURS/ANNALES_1C/1C_D2_1/2023_EcoG1_rapport_ecrit_Maths.pdf",
+    ),
+]

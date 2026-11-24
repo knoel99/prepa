@@ -25,7 +25,9 @@ from .index import slug
 
 def est_pdf_rennes(url: str) -> bool:
     """Le serveur de documents de l’ENS Rennes termine les liens PDF par `-pdf`."""
-    return url.startswith("https://www.ens-rennes.fr/medias/fichier/") and url.endswith("-pdf")
+    return url.startswith("https://www.ens-rennes.fr/medias/fichier/") and _sans_page_pdf(
+        url
+    ).endswith("-pdf")
 
 
 def _sans_page_pdf(url: str) -> str:
@@ -33,7 +35,7 @@ def _sans_page_pdf(url: str) -> str:
 
     Les fragments désignant un membre d’archive ZIP restent significatifs.
     """
-    return re.sub(r"(\.pdf)#page=[1-9]\d*$", r"\1", url)
+    return re.sub(r"(\.pdf|-pdf)#page=[1-9]\d*$", r"\1", url)
 
 
 def _est_pdf(url: str) -> bool:

@@ -125,3 +125,19 @@ def test_page_du_fascicule_conservee_dans_la_fiche_seule():
         f"{ep.dossier}/sujet.pdf": sujet,
         f"{ep.dossier}/rapport.pdf": rapport,
     }
+
+
+def test_options_de_rennes_conservent_la_page_et_telechargent_le_fascicule():
+    options = [
+        e
+        for e in BANQUES_EXTERNES
+        if e.concours == "ENS Rennes" and e.filiere == "D-E" and e.annee == 2026
+    ]
+    maths = next(e for e in options if e.matiere == "Mathématiques appliquées")
+    droit = next(e for e in options if e.matiere == "Droit public")
+    assert maths.sujet_url.endswith("#page=8")
+    assert droit.sujet_url.endswith("#page=5")
+    document = maths.sujet_url.partition("#")[0]
+    assert banques.est_pdf_rennes(maths.sujet_url)
+    assert droit.telechargements()[f"{droit.dossier}/sujet.pdf"] == document
+    assert maths.telechargements()[f"{maths.dossier}/sujet.pdf"] == document
