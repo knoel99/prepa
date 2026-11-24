@@ -32,9 +32,6 @@ export DOCUMENT_STORAGE=local
 export DATABASE_URL=sqlite:///$ETAT/base.sqlite3
 export BELLECOPIE_FRONT_SECRET=$SECRET
 export API_ORIGIN=http://127.0.0.1:$API_PORT
-# Cache des données du front ramené à 60 s (5 min en production) : les parcours
-# attendent une fiche ou une révision semée pendant le passage.
-export BELLECOPIE_CACHE_DONNEES_S=60
 export VERIFY_API=http://127.0.0.1:$API_PORT
 export VERIFY_WEB=http://localhost:$WEB_PORT
 ENV

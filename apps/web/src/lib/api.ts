@@ -6,13 +6,10 @@ import type { AdresseTexte } from "./onglets";
 import type { ApiError, EpreuveDetail } from "./types";
 import { origineApi } from "./origine";
 import type { PromptPublic } from "./promptPublic";
-import { dureeCacheDonnees } from "./cacheDonnees";
 import { fetchAvecReprise } from "./reprise";
 import { poserSecretFront } from "./secretFront";
 
 const DELAI_API_MS = 20_000;
-
-const CACHE_DONNEES_S = dureeCacheDonnees(process.env.BELLECOPIE_CACHE_DONNEES_S);
 
 export class ApiException extends Error {
   status: number;
@@ -25,14 +22,14 @@ export class ApiException extends Error {
   }
 }
 
-/** Appel GET de `/api/catalog/<chemin>`, secret front posé, données en cache `CACHE_DONNEES_S`. */
+/** Appel GET de `/api/catalog/<chemin>`, secret front posé, données en cache 60 s. */
 function appeler(chemin: string, accept?: string): Promise<Response> {
   const entetes = new Headers();
   poserSecretFront(entetes);
   if (accept) entetes.set("Accept", accept);
   return fetchAvecReprise(
     `${origineApi()}/api/catalog/${chemin}`,
-    { headers: entetes, next: { revalidate: CACHE_DONNEES_S } },
+    { headers: entetes, next: { revalidate: 60 } },
     { delaiMs: DELAI_API_MS },
   );
 }
@@ -47,7 +44,7 @@ async function echec(r: Response): Promise<never> {
   throw new ApiException(r.status, body);
 }
 
-/** JSON de `/api/catalog/<chemin>` (secret front posé, cache 5 min). */
+/** JSON de `/api/catalog/<chemin>` (secret front posé, cache 60 s). */
 export async function lireJson<T>(chemin: string): Promise<T> {
   const r = await appeler(chemin);
   if (!r.ok) await echec(r);
