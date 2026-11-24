@@ -16,6 +16,8 @@ from rest_framework import generics
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from bellecopie.corpus.index import RAPPORTS_MP_REATTRIBUES
+
 from .fiches import epreuve_par_slug, queryset_fiche
 from .instantane import lire_instantane
 from .markdown_fiche import lire_markdown
@@ -63,6 +65,8 @@ def _texte(corps: str) -> HttpResponse:
 def _markdown_stocke(slug: str, champ: str) -> HttpResponse:
     ep = epreuve_par_slug(ExamContext.objects.all(), slug)
     if ep is None:
+        raise Http404
+    if champ == "chemin_rapport_md" and ep.slug in RAPPORTS_MP_REATTRIBUES:
         raise Http404
     texte = lire_markdown(getattr(ep, champ) or "")
     if not texte:

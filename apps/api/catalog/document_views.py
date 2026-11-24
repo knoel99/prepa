@@ -21,6 +21,9 @@ from django.urls import reverse
 from django.utils.cache import patch_cache_control
 from django.views.decorators.http import require_safe
 
+from bellecopie.corpus.index import RAPPORTS_MP_REATTRIBUES
+from bellecopie.corpus.urls import urls_epreuve
+
 from .cles import cle_plate_pdf, reecrire_cle_plate
 from .corriges import cle_figure, nom_valide, slug_valide
 from .document_store import (
@@ -153,6 +156,17 @@ def document_contenu(request, cle: str):
     """
     try:
         cle_ok = exiger_cle_publiee(cle)
+        # Même un ancien favori (clé plate ou hiérarchique) doit ouvrir le bon jury.
+        hierarchique = reecrire_cle_plate(cle_ok) or cle_ok
+        morceaux = hierarchique.split("/")
+        if len(morceaux) == 6 and morceaux[0] == "annales":
+            _, concours, filiere, matiere, annee, fichier = morceaux
+            identifiant = "_".join(morceaux[1:5])
+            if identifiant in RAPPORTS_MP_REATTRIBUES and fichier.startswith("rapport."):
+                _, rapport = urls_epreuve(concours, filiere, matiere, int(annee))
+                if fichier == "rapport.pdf" and rapport:
+                    return _sans_cache(HttpResponseRedirect(rapport))
+                return _introuvable()
         store = get_document_store()
         try:
             return _servir(store, cle_ok)

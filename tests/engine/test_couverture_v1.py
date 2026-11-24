@@ -14,7 +14,7 @@ def _par_annee():
     return {ligne.annee: ligne for ligne in lignes_maths_a()}
 
 
-def test_manifeste_complet():
+def test_sources_du_manifeste_par_session():
     lignes = _par_annee()
     assert set(lignes) == set(range(2010, 2027))
     for annee, ligne in lignes.items():
@@ -23,17 +23,31 @@ def test_manifeste_complet():
         assert ligne.matiere == MATIERE
         assert ligne.slug == f"x-ens_mp_maths-a_{annee}"
         assert ligne.sujet_url
-        assert ligne.rapport_url
+        assert bool(ligne.rapport_url) is (annee not in {2010, 2013, 2015})
         chemins = chemins_epreuve(MATIERE, annee)
         assert ligne.sujet_local is chemins.sujet.is_file()
         assert ligne.rapport_local is chemins.rapport.is_file()
 
 
+def test_un_ancien_rapport_local_de_math_c_ne_sert_plus_pour_math_a(tmp_path, monkeypatch):
+    from bellecopie import config
+    from bellecopie.corpus.manifest import CORPUS
+
+    monkeypatch.setattr(config, "ANNALES_DIR", tmp_path / "annales")
+    epreuve = chemins_epreuve("Maths A", 2014)
+    epreuve.rapport.parent.mkdir(parents=True)
+    (epreuve.rapport.parent / "2014_MP_RAPPORT_MATHS_A_X.pdf").write_bytes(b"ancien rapport C")
+    assert not epreuve.rapport.is_file()
+    assert CORPUS[epreuve.rapport.relative_to(tmp_path).as_posix()].endswith(
+        "14_mp_rap_ecrit_maths_a.pdf"
+    )
+
+
 def test_markdown_couverture_complete():
     texte = markdown_couverture(lignes_maths_a())
     assert "x-ens_mp_maths-a_2026" in texte
-    assert "Rapport de jury connu au manifeste : **17/17**" in texte
-    assert "sans URL de rapport" not in texte
+    assert "Rapport de jury connu au manifeste : **14/17**" in texte
+    assert "sans URL de rapport" in texte
     assert texte.count("polytechnique.edu") >= 2
 
 

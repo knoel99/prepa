@@ -83,6 +83,15 @@ _EPREUVES: dict[str, dict] = {
     },
 }
 
+# Les fichiers locaux et les copies publiées sous l'ancien nom contiennent en réalité
+# les rapports ENS MPI1/MPI2 puis C/D. Les nouvelles sources utilisent un nom distinct.
+ANNEES_RAPPORTS_MP_REATTRIBUES = range(2010, 2019)
+RAPPORTS_MP_REATTRIBUES = frozenset(
+    f"{identite}_{annee}"
+    for identite in ("x-ens_mp_maths-a", "x_mp_maths-b", "x-ens_mp_maths-b")
+    for annee in ANNEES_RAPPORTS_MP_REATTRIBUES
+)
+
 # Première année couverte par le corpus (pour énumérer les annales antérieures).
 ANNEE_MIN = 2010
 
@@ -173,7 +182,10 @@ def chemins_historiques_x(matiere: str, annee: int) -> ExamPaths:
     sfx = spec.get("suffixe", "_X")
     base = config.ANNALES_DIR / sousdossier
     sujet = base / f"{annee}_{pfx}_SUJET_{spec['code']}{sfx}.pdf"
-    rapport = base / f"{annee}_{pfx}_RAPPORT_{spec['code']}{sfx}.pdf"
+    suffixe_rapport = sfx
+    if annee in ANNEES_RAPPORTS_MP_REATTRIBUES and spec["code"] in {"MATHS_A", "MATHS_B"}:
+        suffixe_rapport = "_BANQUE"
+    rapport = base / f"{annee}_{pfx}_RAPPORT_{spec['code']}{suffixe_rapport}.pdf"
     return ExamPaths(annee, sujet, rapport)
 
 

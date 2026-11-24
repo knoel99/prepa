@@ -84,6 +84,42 @@ class FicheMarkdownTests(AvecFront, TestCase):
         self.assertEqual(route.content.decode(), texte)
         self.assertNotIn(SECRET.encode(), route.content)
 
+    def test_un_ancien_rapport_ens_ne_reparait_pas_sur_les_maths_de_l_x(self):
+        from bellecopie.corpus.urls import urls_epreuve
+
+        for annee in (2013, 2014):
+            slug = f"x-ens_mp_maths-a_{annee}"
+            cle = f"annales/x-ens/mp/maths-a/{annee}/rapport"
+            self._ecrire(f"{cle}.md", "Rapport de mathématiques C")
+            self._ecrire(f"{cle}.pdf", "%PDF-1.4")
+            ExamContext.objects.create(
+                concours="X-ENS",
+                filiere="MP",
+                matiere="Maths A",
+                annee=annee,
+                slug=slug,
+                rapport_url="https://www.ens.psl.eu/ancien-rapport-c.pdf",
+                has_rapport=True,
+                presence={"rapport_md": True, "rapport_pdf": True},
+                chemin_rapport_md=f"{cle}.md",
+            )
+            attendue = urls_epreuve("X-ENS", "MP", "Maths A", annee)[1]
+            _, detail = self._detail(slug)
+            self.assertEqual(detail["has_rapport"], bool(attendue))
+            self.assertEqual(detail["rapport_url"], attendue)
+            self.assertFalse(detail["has_rapport_markdown"])
+            self.assertFalse(detail["has_rapport_pdf"])
+            self.assertEqual(self._markdown(slug, "rapport").status_code, 404)
+            for prefixe in (cle, f"annales/{slug}/rapport"):
+                self.assertEqual(
+                    self.client.get(f"/api/catalog/documents/{prefixe}.md").status_code, 404
+                )
+                pdf = self.client.get(f"/api/catalog/documents/{prefixe}.pdf")
+                if attendue:
+                    self.assertEqual(pdf["Location"], attendue)
+                else:
+                    self.assertEqual(pdf.status_code, 404)
+
     def test_corps_markdown_selon_le_chemin_stocke(self):
         """Le texte affiché par la fiche est celui du chemin, ou rien."""
 

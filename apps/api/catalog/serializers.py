@@ -11,6 +11,8 @@ from dataclasses import dataclass
 
 from rest_framework import serializers
 
+from bellecopie.corpus.index import RAPPORTS_MP_REATTRIBUES
+
 from .cles import assembler
 from .fiches import cle_pdf, nombre_copies, url_officielle
 from .filieres import libelle_filiere
@@ -139,6 +141,8 @@ class ExamContextDetailSerializer(serializers.ModelSerializer):
         return bool(obj.has_sujet or obj.lue.sujet_url)
 
     def get_has_rapport(self, obj: ExamContext) -> bool:
+        if obj.slug in RAPPORTS_MP_REATTRIBUES:
+            return bool(obj.lue.rapport_url)
         return bool(obj.has_rapport or obj.lue.rapport_url)
 
     def get_copies_commentees(self, obj: ExamContext) -> list[dict[str, str | None]]:
