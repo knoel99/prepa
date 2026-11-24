@@ -415,6 +415,7 @@ PAR_MATIERE: dict[str, tuple[str, ...]] = {
     "francais-epreuve-anticipee-ecrite-jour-2": ("lettres",),
     "francais-philosophie": ("lettres",),
     "genie-civil": ("ingenieur",),
+    "geographie": ("histoire",),
     "geographie-oral": ("histoire",),
     "geologie": ("biologie",),
     "geosciences": ("biologie",),
