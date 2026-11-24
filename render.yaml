@@ -90,6 +90,15 @@ services:
     # --include=dev : garantit typescript/tailwind/eslint-config-next (devDependencies requises
     # par `next build`) même si Render pose NODE_ENV=production au build.
     buildCommand: "cd apps/web && npm ci --include=dev && npm run build"
+    # Ne redéploie le front que si le front change. Sans ce filtre, chaque commit de
+    # données (corrigés, registre, docs : plus de 40 le 24 novembre 2026) reconstruisait
+    # et redémarrait l'instance starter : cache ISR perdu, démarrage à froid, sonde
+    # /healthz hors délai pendant la bascule. Le front lit l'API à l'exécution : un
+    # commit de données n'a pas besoin de le reconstruire.
+    buildFilter:
+      paths:
+        - apps/web/**
+        - render.yaml
     # keepAliveTimeout 65 s : Node ferme sinon au bout de 5 s (en-tête
     # Keep-Alive: timeout=5). Le proxy Render réutilise la socket et répond 502.
     # Node 22 mesure headersTimeout à partir du premier octet, pas de l'idle.
