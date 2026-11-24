@@ -100,22 +100,28 @@ export const DISCIPLINES = [
   {
     id: "informatique",
     libelle: "Informatique",
-    motif: /informati|\bnsi\b|algorithm|programmation|numerique|\breseaux?\b|traitement de donnees/,
+    motif:
+      /informatique|informaticien|\bnsi\b|algorithm|programmation|numerique|\breseaux?\b|traitement de donnees|technologies de l information|information geographique/,
   },
   {
     id: "ingenieur",
     libelle: "Sciences de l'ingénieur",
     motif:
-      /industriel|sciences de l ingenieur|\bsi\b|\bsti2d\b|mecaniq|electr|automati|technolog|modelisation|materiaux|instrument|controle commande|\bgenie\b|\bbati(ment)?s?\b|travaux|chauffage|climatisation|maintenance|energie/,
+      /industriel|sciences de l ingenieur|\bsi\b|\bsti2d\b|mecaniq|electr|automati|\btechnologie\b|modelisation|materiaux|instrument|controle commande|\bgenie\b|\bbati(ment)?s?\b|travaux|chauffage|climatisation|maintenance|energie/,
   },
   {
     id: "biologie",
     libelle: "Biologie et géologie",
     motif:
-      /biolog|\bsvt\b|sciences de la vie|sciences de la terre|geoscience|\bvivant|geolog|ecolog|agronom|zootechn|vegetal|animal|geo naturel|paysag|\bstav\b|\bstl\b|tl3b|scbph/,
+      /biolog|\bsvt\b|sciences de la vie|sciences de la terre|geoscience|\b(du|le) vivant\b|biotechnolog|geolog|ecolog|agronom|zootechn|vegetal|animal|geo naturel|paysag|\bstav\b|\bstl\b|tl3b|scbph/,
   },
   { id: "sante", libelle: "Santé et social", motif: /medec|pharmac|\bsante\b|sanitaire|physiopatholog|praticien|odontolog|maieut|infirm|paramedic|\bst2s\b|scbph/ },
-  { id: "lettres", libelle: "Français et philosophie", motif: /francais|philosoph|\blettres\b|litterat|\bhlp\b|\blatin\b|\bgrec\b|humanites|commentaire de texte/ },
+  {
+    id: "lettres",
+    libelle: "Français et philosophie",
+    motif:
+      /\bfrancais\b|(composition|expression|langue) francaise|philosoph|\blettres\b|litterat|\bhlp\b|\blatine?\b|\bgrec(que)?\b|humanites|commentaire de texte/,
+  },
   {
     id: "langues",
     libelle: "Langues",
@@ -124,20 +130,20 @@ export const DISCIPLINES = [
   {
     id: "culture",
     libelle: "Culture générale et synthèse",
-    motif: /culture generale|redaction|synthese|questions? contemporaines?|question de societe|production ecrite|resume|contraction|dissertation|expression ecrite/,
+    motif: /culture generale|redaction|synthese de|note de synthese|questions? contemporaines?|question de societe|production ecrite|resume|contraction|dissertation|expression ecrite/,
   },
   {
     id: "arts",
     libelle: "Arts",
     motif:
-      /\barts?\b|musique|cinema|\bdanse\b|theatre|arts plastiques|\bs2tmd\b|tmdcs|\bstd2a\b|image et du son|graphis|infographi|maquettiste|photograph|audiovisuel|femis|louis lumiere/,
+      /\barts?\b|artistiq|spectacle|musique|cinema|\bdanse\b|theatre|arts plastiques|\bs2tmd\b|tmdcs|\bstd2a\b|image et du son|graphis|infographi|maquettiste|photograph|audiovisuel|femis|louis lumiere/,
   },
-  { id: "histoire", libelle: "Histoire et géographie", motif: /histoire|geograph|\bhggsp\b|\bhggmc\b|geopolit|archeo|archiv/ },
+  { id: "histoire", libelle: "Histoire et géographie", motif: /histoire(?! naturelle)|geograph|\bhggsp\b|\bhggmc\b|geopolit|archeo|archiv/ },
   {
     id: "economie",
     libelle: "Économie, droit et sciences sociales",
     motif:
-      /econom|\bses\b|\besh\b|\bgestion\b|\bdroit\b|management|comptab|financ|juridiq|marketing|\bstmg\b|\bsthr\b|\bmgde|\bmgmsgn|sciences sociales|sociolog|psycholog|enquetes|magistrat|\bdsgj\b|\bdgfip\b/,
+      /econom|^ses\b|serie ses\b|\besh\b|\bgestion\b|\bdroit\b|management|comptab|financ|juridiq|marketing|\bstmg\b|\bsthr\b|\bmgde|\bmgmsgn|sciences sociales|sociolog|psycholog|enquetes|magistrat|\bdsgj\b|\bdgfip\b/,
   },
   { id: "autres", libelle: "Autres épreuves", motif: /(?!)/ },
 ] as const;
@@ -166,6 +172,8 @@ const BAP: Readonly<Record<string, Discipline>> = {
 /** « Sciences » seul : au brevet, physique-chimie, SVT et technologie ; ailleurs (photographie), la physique. */
 const SCIENCES_DNB: Discipline[] = ["physique", "chimie", "biologie", "ingenieur"];
 
+const SERIES_BAC = /\b(STI2D|STL|STMG|ST2S|STHR|S2TMD|STD2A|STAV|Biotechnologies)\b/gi;
+
 const disciplinesCache = new WeakMap<FicheInstantane, Discipline[]>();
 
 /**
@@ -177,13 +185,15 @@ const disciplinesCache = new WeakMap<FicheInstantane, Discipline[]>();
 export function disciplinesFiche(f: FicheInstantane): Discipline[] {
   const deja = disciplinesCache.get(f);
   if (deja) return deja;
-  // « ingénieur-e » est un grade ITRF, pas une matière ; « hors mathématiques » exclut ;
-  // une série nommée dans l'intitulé (« Mathématiques — STI2D & STL ») ne compte que par la filière.
-  const intitule = normaliser(f.matiere_libelle)
-    .replace(/\bingenieur e\b/g, "")
-    .replace(/\bhors \S+/g, "")
-    .replace(/\b(sti2d|stl|stmg|st2s|sthr|s2tmd|std2a|stav)\b/g, "")
-    .trim();
+  // ITRF (« G4A46 — admissibilité — univ X — métier ») : le code et le métier seulement, les
+  // morceaux du milieu nomment l'établissement (« Muséum d'Histoire naturelle »). Ailleurs, une
+  // série nommée dans un suffixe (« Mathématiques — STI2D & STL ») ne compte que par la filière.
+  const [tete = "", ...suite] = f.matiere_libelle.split(" — ");
+  const morceaux = /^[A-J]\d[A-Z]\d{2}$/.test(tete)
+    ? [tete, suite.length > 1 ? (suite.at(-1) ?? "") : ""]
+    : [tete, ...suite.map((s) => s.replace(SERIES_BAC, ""))];
+  // « ingénieur-e » est un grade ITRF, pas une matière ; « hors mathématiques » exclut.
+  const intitule = normaliser(morceaux.join(" ")).replace(/\bingenieur e\b/g, "").replace(/\bhors \S+/g, "").trim();
   const parMotif = (texte: string) => DISCIPLINES.filter((d) => d.motif.test(texte)).map((d) => d.id);
   let ids: Discipline[] =
     intitule === "sciences" ? (normaliser(f.concours) === "dnb" ? SCIENCES_DNB : ["physique"]) : parMotif(intitule);

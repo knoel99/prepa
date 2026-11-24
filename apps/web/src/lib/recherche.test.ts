@@ -352,6 +352,20 @@ describe("disciplines (filtre Matière)", () => {
     assert.deepEqual(de("G4B49 — admissibilité — Chef-fe de cuisine / cuisinier-ère", ""), ["autres"]);
   });
 
+  it("un mot-clé ne déborde pas sur un autre sens", () => {
+    assert.deepEqual(de("Langue vivante"), ["langues"]);
+    assert.deepEqual(de("Maths technologiques", "ECT"), ["maths"]);
+    assert.deepEqual(de("Mathématiques — Polynésie Biotechnologies", "STL"), ["maths"]);
+    assert.deepEqual(de("B3B42 — admissibilité — Assistant-e ingénieur-e en synthèse chimique", ""), ["chimie"]);
+    assert.deepEqual(de("F4A41 — admissibilité — Technicien-ne d'information documentaire et de collections patrimoniales", ""), ["autres"]);
+    // ITRF : le nom de l'établissement, au milieu, ne compte pas.
+    assert.deepEqual(de("J4C42 — admissibilité — univ Polynésie française — Technicien-ne en gestion administrative", ""), ["economie"]);
+    assert.deepEqual(de("A4B44 — admission — Muséum National d'Histoire naturelle — Technicien-ne en expérimentation animale", ""), ["biologie"]);
+    const castor = fiche({ slug: "castor", concours: "Castor informatique", filiere_libelle: "Défi individuel", matiere_libelle: "Ranger ses photos" });
+    assert.deepEqual(disciplinesFiche(castor), ["informatique"]);
+    assert.deepEqual(de("SES (spécialité) — jour 1", "Générale"), ["economie"]);
+  });
+
   it("le filtre et ses effectifs vont ensemble", () => {
     const lot = [
       fiche({ slug: "a", matiere_libelle: "Maths 1" }),
