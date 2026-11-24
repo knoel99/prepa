@@ -161,6 +161,26 @@ def chemins_epreuve(
                 extension = "txt" if ep.sujet_format == "html" else "pdf"
                 return ExamPaths(annee, base / f"sujet.{extension}", base / "rapport.pdf")
 
+    # Les archives PC ajoutées au registre coexistent avec les chemins historiques
+    # des corpus déjà téléchargés. Chaque fichier disponible reste utilisable.
+    if concours in ("X", "X-ENS") and filiere.upper() == "PC" and matiere.lower() in _EPREUVES:
+        from .banques import BANQUES_EXTERNES
+
+        if any(
+            (ep.concours, ep.filiere, ep.matiere.lower(), ep.annee)
+            == (concours, "PC", matiere.lower(), annee)
+            for ep in BANQUES_EXTERNES
+        ):
+            base = config.ANNALES_DIR / slug(concours, filiere, matiere, annee)
+            ancien = chemins_historiques_x(matiere, annee)
+            sujet = base / "sujet.pdf"
+            rapport = base / "rapport.pdf"
+            return ExamPaths(
+                annee,
+                ancien.sujet if ancien.sujet.is_file() and not sujet.is_file() else sujet,
+                ancien.rapport if ancien.rapport.is_file() and not rapport.is_file() else rapport,
+            )
+
     # Les écrits PSI et FUI sont déposés par le registre sous la clé de leur session.
     if concours not in ("X", "X-ENS") or _slugify(filiere) in {"psi", "fui-ff-1", "fui-ff-2"}:
         # Import strictement différé : banques importe slug et construit son registre.
