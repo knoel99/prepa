@@ -159,8 +159,8 @@ class Collecteur:
         self.dernier: dict[str, float] = {}
         cache.mkdir(parents=True, exist_ok=True)
 
-    def _attendre(self, hote: str) -> None:
-        reste = self.dernier.get(hote, 0) + self.delai - time.monotonic()
+    def _attendre(self, hote: str, delai_robots: int = 0) -> None:
+        reste = self.dernier.get(hote, 0) + max(self.delai, delai_robots) - time.monotonic()
         if reste > 0:
             time.sleep(reste)
         self.dernier[hote] = time.monotonic()
@@ -190,9 +190,12 @@ class Collecteur:
     def recuperer(self, url: str) -> Resultat:
         if not self.autorise(url):
             return Resultat("bloque", remarque="refusé par robots.txt ou robots injoignable")
-        hote = urlsplit(url).netloc
+        parties = urlsplit(url)
+        hote = parties.netloc
+        analyseur = self.robots.get(f"{parties.scheme}://{hote}")
+        delai_robots = (analyseur.crawl_delay(AGENT) or 0) if analyseur else 0
         for essai in range(self.relances + 1):
-            self._attendre(hote)
+            self._attendre(hote, delai_robots)
             try:
                 rep = self.session.get(url, timeout=self.timeout, stream=True)
                 corps = rep.raw.read(TAILLE_MAX + 1, decode_content=True)

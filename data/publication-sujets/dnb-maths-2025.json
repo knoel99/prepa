@@ -1,0 +1,222 @@
+[
+  {
+    "slugs": [
+      "dnb_generale_mathematiques-amerique-du-nord_2025"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/25genmatan1pdf-116751.pdf",
+    "sha256": "5a318ee700c16ee8f4137d761c62c325d616f9f670e9203d26d693956ff315c4",
+    "pages": 8,
+    "recupere_le": "2026-11-24T20:29:18+01:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.035,
+      0.04,
+      0.96,
+      0.245
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_mathematiques-asie_2025"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/25genmataa1v1pdf-116781.pdf",
+    "sha256": "214c80348450e7996181090a78938a4bcb80646b111af9b0f78ac064ced01faa",
+    "pages": 7,
+    "recupere_le": "2026-11-24T20:29:28+01:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.05,
+      0.045,
+      0.95,
+      0.325
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_mathematiques-centres-etrangers-groupe-1_2025"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/25genmatg11v1pdf-116826.pdf",
+    "sha256": "143b28217835123697d5d52f9acfd7e59620b7bf96cf7f78bc402f0517f5af83",
+    "pages": 7,
+    "recupere_le": "2026-11-24T20:29:38+01:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.045,
+      0.15,
+      0.95,
+      0.42
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_mathematiques-decembre_2025"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/25genmatnc1pdf-123500.pdf",
+    "sha256": "0977601a8e75441f1a1966b26580e8d5afdb3f7e49fe3057a9c9c8db2620b7a6",
+    "pages": 8,
+    "recupere_le": "2026-11-24T20:28:58+01:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.035,
+      0.045,
+      0.97,
+      0.308
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_mathematiques-metropole-antilles-guyane_2025"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/25genmatmeag1pdf-125624.pdf",
+    "sha256": "60e2fe09a8e7b3a16fbece07fc7eb66c8e3d37f258e33b86e4dd9a4d9a81d1ec",
+    "pages": 8,
+    "recupere_le": "2026-11-24T20:29:48+01:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.035,
+      0.213,
+      0.96,
+      0.409
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_mathematiques-polynesie_2025"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/25genmatpo1v1pdf-116982.pdf",
+    "sha256": "98dd51e9f7223e47276b8c5ca7aabc4674f940291450fe910c5c9955d5742f64",
+    "pages": 6,
+    "recupere_le": "2026-11-24T20:29:58+01:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 4,
+    "cadre": [
+      0.045,
+      0.065,
+      0.95,
+      0.432
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_mathematiques-septembre_2025"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/25genmatmeag3pdf-117069.pdf",
+    "sha256": "bd8f6a70808a257c95c9005bc58c67043b5da75263d68f628ad1e4978e0a5d7b",
+    "pages": 8,
+    "recupere_le": "2026-11-24T20:29:08+01:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.038,
+      0.19,
+      0.95,
+      0.445
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_professionnelle_mathematiques-decembre_2025"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/25promatnc1pdf-123521.pdf",
+    "sha256": "28bab375eb92f028456565ff06cc816287475413dd36ac3ffb6acbb72c0ce547",
+    "pages": 12,
+    "recupere_le": "2026-11-24T20:30:08+01:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.034,
+      0.235,
+      0.97,
+      0.606
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_professionnelle_mathematiques-metropole-antilles-guyane_2025"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/25promatmeag1pdf-125627.pdf",
+    "sha256": "f5cb1e679fd8f81842f6b1ad9faca4cda2cb157d4023623a75ecfd8238c920bf",
+    "pages": 8,
+    "recupere_le": "2026-11-24T20:30:28+01:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.035,
+      0.35,
+      0.96,
+      0.574
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_professionnelle_mathematiques-polynesie_2025"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/25promatpo1pdf-116976.pdf",
+    "sha256": "8338fca6edd60cad14b3e4537c4a32efcef7e08a08835bd7359761820bf7fb1d",
+    "pages": 8,
+    "recupere_le": "2026-11-24T20:30:38+01:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.05,
+      0.13,
+      0.95,
+      0.605
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_professionnelle_mathematiques-septembre_2025"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/25promatmeag3pdf-117060.pdf",
+    "sha256": "80fc9e9892c8e96c00eea97f0058d135ea8698751c381df1a7e213c9b761dba1",
+    "pages": 10,
+    "recupere_le": "2026-11-24T20:30:18+01:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.035,
+      0.35,
+      0.96,
+      0.581
+    ]
+  }
+]
