@@ -60,6 +60,14 @@ def test_filiere_ou_matiere_hors_table_sans_lien_invente():
         assert len(liens) == 1 and liens[0].url is None and liens[0].note
 
 
+def _verifier_signature_publique(prompt):
+    assert "**Rédaction** · GPT-6.2 Astra Ultra standard" in prompt
+    assert "**Révision** · GPT-6.2 Sol High ultrafast" in prompt
+    assert " · effort non renseigné" in prompt and " · vitesse non renseignée" in prompt
+    assert "modèle non renseigné" in prompt
+    assert "modèle exact non renseigné (famille GPT-6)" in prompt
+
+
 @pytest.mark.parametrize("mode", ["brut", "guide"])
 def test_prompts_derives_du_moteur_et_de_la_doctrine(mode):
     prompt = _mines()["prompts"][mode]
@@ -74,7 +82,7 @@ def test_prompts_derives_du_moteur_et_de_la_doctrine(mode):
     assert "programmes MPSI, MP joints" in prompt
     # Doctrine : numérotation, outils au programme du bon millésime, avertissement.
     assert AVERTISSEMENT in prompt
-    assert "Effort de raisonnement" in prompt and "non renseigné" in prompt
+    _verifier_signature_publique(prompt)
     assert "numérotation exacte du sujet" in prompt
     # Sans rapport : interdiction d'attribuer quoi que ce soit au jury.
     assert "Aucun rapport du jury n'est joint" in prompt
@@ -287,7 +295,7 @@ def test_redactionnel_sans_numerotation(matiere):
         assert "**Formules aérées**" not in prompt
         assert "**Références exactes**" in prompt
         assert AVERTISSEMENT in prompt
-        assert "Effort de raisonnement" in prompt and "non renseigné" in prompt
+        _verifier_signature_publique(prompt)
         assert not INTERDITS.search(prompt), INTERDITS.search(prompt)
     assert "<copie_redigee>" in r["prompts"]["brut"]
     assert "**Problématique** : …" in r["prompts"]["brut"]

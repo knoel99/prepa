@@ -10,7 +10,14 @@ import pytest
 from bellecopie.benchmark.grader import compter_mots
 from bellecopie.generation import copy as moteur
 from bellecopie.llm import GenerationResult
-from bellecopie.provenance import AVERTISSEMENT, provenance_corrige, signer_markdown
+from bellecopie.provenance import (
+    AVERTISSEMENT,
+    contribution,
+    contributions_corrige,
+    provenance_corrige,
+    signer_latex,
+    signer_markdown,
+)
 
 OUTILS = Path(__file__).resolve().parents[2] / "outils/depot-public"
 SLUG = "ens_mp_physique_2025"
@@ -78,16 +85,13 @@ def test_versement_et_publication_de_la_paire(tmp_path):
     assert export["historique"]["modele"] == "modele-B"
     for mode in ["brut", "guide"]:
         md = (dossier / f"{mode}.md").read_text()
-        assert (
-            f"**Rédaction** · Modèle : {AUTEUR['model']}"
-            " · Effort de raisonnement : high · Mode de vitesse : flex" in md
-        )
-        assert (
-            f"**Révision** · Modèle : {RELECTEUR['model']}"
-            " · Effort de raisonnement : medium · Mode de vitesse : non renseigné" in md
-        )
+        assert f"**Rédaction** · {AUTEUR['model']} High flex" in md
+        assert f"**Révision** · {RELECTEUR['model']} Medium · vitesse non renseignée" in md
         assert md == (plat / f"corrige-{mode}_{SLUG}.md").read_text()
-        assert signer_markdown(md, signatures) == md
+        assert signer_markdown(md, export["contributions"]) == md
+    assert (
+        export["contributions"] == json.loads((dossier / "meta.json").read_text())["contributions"]
+    )
 
 
 def test_signature_hors_decompte_apres_la_mention_non_officielle():
@@ -95,16 +99,26 @@ def test_signature_hors_decompte_apres_la_mention_non_officielle():
         f"# Titre\n\n**Rédaction** · Modèle : ancien\n\n{AVERTISSEMENT}\n\n"
         "**Révision** · Modèle : ancien\n\n**Titre du résumé**\n\nUn résumé."
     )
-    signe = signer_markdown(texte, {"redaction": AUTEUR, "revision": RELECTEUR})
+    signe = signer_markdown(
+        texte, contributions_corrige({"provenance": {"redaction": AUTEUR, "revision": RELECTEUR}})
+    )
     assert signe.startswith(f"# Titre\n\n{AVERTISSEMENT}\n\n**Rédaction**")
     assert "ancien" not in signe
-    assert signer_markdown(signe, {"redaction": AUTEUR, "revision": RELECTEUR}) == signe
+    assert (
+        signer_markdown(
+            signe,
+            contributions_corrige({"provenance": {"redaction": AUTEUR, "revision": RELECTEUR}}),
+        )
+        == signe
+    )
     assert compter_mots(signe, resume=True) == 2
 
 
 def test_signature_laissee_dans_un_exemple_de_code():
     source = "# Titre\n\nExemple\n\n```md\n**Rédaction** · Modèle : démonstration\n```\n"
-    assert signer_markdown(source, {"redaction": AUTEUR}).endswith(source.split("\n\n", 1)[1])
+    assert signer_markdown(source, [contribution("redaction", AUTEUR)]).endswith(
+        source.split("\n\n", 1)[1]
+    )
 
 
 @pytest.mark.parametrize("format", ["md", "latex"])
@@ -135,5 +149,78 @@ def test_corrige_cli_signe_sans_modifier_la_reponse_du_modele(monkeypatch, tmp_p
     assert "Révision" not in document.read_text()
     jumeau = json.loads(document.with_suffix(".meta.json").read_text())
     assert jumeau["provenance"] == {"redaction": AUTEUR}
+    trace = jumeau["contributions"][0]
+    assert trace == contribution("redaction", AUTEUR, trace["date"], "Copie générée")
+    assert trace["date"]
     if format == "latex":
         assert compilations == [document.read_text()]
+
+
+def test_reversement_garde_les_tours_publics_et_une_nouvelle_contribution(tmp_path):
+    priv = tmp_path / "corriges"
+    pub = tmp_path / "public"
+    plat = tmp_path / "plat"
+    priv.mkdir()
+    dossier = pub / "2025/ens" / SLUG
+    dossier.mkdir(parents=True)
+    auteur = {
+        "phase": "redaction",
+        "modele": "gpt-6.2-astra",
+        "vitesse": "Standard",
+        "effort": "ultra",
+        "date": "2026-11-18",
+        "modifications": True,
+        "perimetre": "Brut et guidé, Q1 à Q9",
+    }
+    relecteur = {
+        "phase": "relecture_corrige",
+        "tour": 1,
+        "modele": "GPT-6.2 Sol",
+        "vitesse": None,
+        "effort": "high",
+        "date": "2026-11-19",
+        "modifications": False,
+        "perimetre": "Q6",
+    }
+    retouche = dict(auteur, phase="retouches", vitesse="ultrafast", date="2026-11-20")
+    (dossier / "meta.json").write_text(json.dumps({"contributions": [auteur, relecteur]}))
+    (priv / f"corrige_{SLUG}.meta.json").write_text(
+        json.dumps({"contributions": [auteur, retouche]})
+    )
+    for mode in ["brut", "guide"]:
+        (priv / f"corrige-{mode}_{SLUG}.md").write_text(f"# Test\n\n{AVERTISSEMENT}\n\nRéponse.\n")
+    for _ in range(2):
+        subprocess.run(
+            [sys.executable, "-I", OUTILS / "construire_depot.py", priv, pub], check=True
+        )
+    subprocess.run([sys.executable, "-I", OUTILS / "vers_publication.py", pub, plat], check=True)
+    attendu = [auteur, relecteur, retouche]
+    assert json.loads((dossier / "meta.json").read_text())["contributions"] == attendu
+    assert json.loads((plat / f"corrige_{SLUG}.meta.json").read_text())["contributions"] == attendu
+    md = (dossier / "brut.md").read_text()
+    assert "**Rédaction** · GPT-6.2 Astra Ultra standard" in md
+    assert "**Révision (tour 1)** · GPT-6.2 Sol High · vitesse non renseignée" in md
+    assert "**Retouches** · GPT-6.2 Astra Ultra ultrafast" in md
+
+
+@pytest.mark.parametrize(
+    ("modele", "famille", "attendu"),
+    [
+        ("claude-opus-5-5", None, "Claude Opus 5.5 Ultra priority"),
+        ("gpt-6", None, "GPT-6 Ultra priority"),
+        (None, "GPT-6", "modèle exact non renseigné (famille GPT-6) Ultra priority"),
+        (None, None, "modèle non renseigné Ultra priority"),
+    ],
+)
+def test_modele_exact_et_famille_seule_sur_les_deux_exports(modele, famille, attendu):
+    journal = [
+        {
+            "phase": "redaction",
+            "modele": modele,
+            "famille_modele": famille,
+            "effort": "ultra",
+            "vitesse": "priority",
+        }
+    ]
+    assert attendu in signer_markdown("# Corrigé", journal)
+    assert attendu in signer_latex("Texte.", journal)

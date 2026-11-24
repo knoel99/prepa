@@ -395,11 +395,12 @@ séparément. Les intitulés et le nombre d'options doivent être confrontés à
 - Une première ligne de titre `# …`, puis une ligne d'avertissement en italique :
   `*Corrigé rédigé par IA, non officiel. Signalez toute erreur.*` (aucune marque ni nom de
   site dans le contenu publié : `tests/engine/test_sans_marque.py`)
-- **Signature** : sous la mention non officielle, écrire `**Rédaction** · Modèle : … · Effort de
-  raisonnement : … · Mode de vitesse : …`. Renseigner uniquement les valeurs connues de la session
-  de rédaction. Pour le mode de vitesse, utiliser le niveau de service demandé ou renvoyé. Écrire
-  « non renseigné » pour chaque valeur inconnue. Ajouter la même ligne avec `**Révision**` si
-  une session distincte a relu ce corrigé, avec les paramètres propres à cette révision.
+- **Signature** : sous la mention non officielle, écrire sur une ligne le rôle puis le modèle,
+  l’effort et la vitesse de la session. Exemple fictif de forme : `**Rédaction** · GPT-6.2 Astra Ultra standard`.
+  Pour une révision attestée, écrire une seconde ligne, par exemple `**Révision** · GPT-6.2 Sol High ultrafast`.
+  Employer les paramètres attestés pour chaque rôle. Une donnée inconnue s’affiche dans sa position :
+  `modèle non renseigné`, ` · effort non renseigné`, ` · vitesse non renseignée`.
+  Si seule la famille est attestée, écrire `modèle exact non renseigné (famille GPT-6)`.
 - Encodage UTF-8, français soigné, sans emoji.
 
 ## Contrat de fichiers
@@ -433,12 +434,12 @@ Slug canonique = `bellecopie.corpus.index.slug` (ex. `ccinp_mp_maths-1_2026`).
   "slug": "ccinp_mp_maths-1_2026",
   "epreuve": {"concours": "CCINP", "filiere": "MP", "matiere": "Maths 1", "annee": 2026},
   "modele": {"provider": "claude-code", "model": "<id du modèle de la session>"},
-  "provenance": {
-    "redaction": {"provider": "<fournisseur de la copie>", "model": "<modèle de la copie>",
-                  "effort": null, "service_tier": null},
-    "revision": {"provider": "<fournisseur de la révision>", "model": "<modèle de la révision>",
-                 "effort": null, "service_tier": null}
-  },
+  "contributions": [
+    {"phase": "redaction", "modele": null, "famille_modele": "GPT-6", "effort": null,
+     "vitesse": null, "perimetre": "Copie source, ensemble de l'épreuve."},
+    {"phase": "relecture_corrige", "tour": 1, "modele": "GPT-6.2 Sol", "effort": "high",
+     "vitesse": "ultrafast", "perimetre": "Relecture des deux versions."}
+  ],
   "source": {"copie": "copie_ccinp_mp_maths-1_2026_claude-code_latex.tex",
              "sujet": ["data/sources/annales/ccinp_mp_maths-1_2026/sujet.pdf"],
              "rapport_reference": null},
@@ -456,17 +457,33 @@ aussi le nombre de questions traitées dans chacun des deux corrigés.
 
 ### Signature de la rédaction et de la révision
 
-Dans une réécriture de copie, recopier la provenance de rédaction du jumeau de la **copie source**.
-Pour un corrigé entièrement original, la rédaction est celle de son auteur effectif. Renseigner
-la révision à partir de sa propre session, si elle a eu lieu. Pour chaque rôle, consigner le
-fournisseur, le modèle, l’effort de raisonnement effectivement transmis et le mode de vitesse
-(`service_tier`) observé ou explicitement demandé. Une valeur inconnue reste `null`.
-Les durées et les valeurs de configuration par défaut ne permettent pas de reconstituer ces réglages.
+Le journal `contributions[]` décrit les interventions dans l’ordre. Dans une réécriture,
+la rédaction se rattache à la session de la copie source ; pour un corrigé original, elle se
+rattache à la session qui l’a rédigé. Une relecture d’une figure ou d’une question garde cette
+portée dans `perimetre`. Consigner la `phase`, le `tour` lorsqu’il est connu, le `modele`,
+l’`effort` et la `vitesse` de la session concernée. Conserver les dates, les indications
+de modification, les valeurs brutes et les champs supplémentaires des contributions archivées.
+Une capitalisation d’affichage ne modifie pas la forme historique d’une valeur en JSON.
 
-Le versement écrit les signatures sous la mention non officielle des deux Markdown. Chaque ligne affiche
-`**Rédaction** · Modèle : … · Effort de raisonnement : … · Mode de vitesse : …` ou
-`**Révision**` pour la seconde intervention. Chaque valeur inconnue se lit « non renseigné ».
-Les exports LaTeX et PDF reprennent ces lignes.
+Le journal public du 18 novembre 2026 enregistre par exemple `lecture_rapport_jury`,
+`redaction`, `retouches`, `relecture_corrige` et `verification_gel`, parfois sur plusieurs
+tours. Une retouche de Q17 et le contrôle de gel suivant y sont deux contributions distinctes.
+[Exemple historique, Mines-Ponts PC physique 1, 2024](https://github.com/knoel99/corriges-concours/blob/ab1551a1f9ad38880e9a989e2a9bc8448d0a29ad/2024/mines-ponts/mines-ponts_pc_physique-1_2024/meta.json#L18).
+
+Employer le modèle déclaré par la session ou par l’API et l’effort effectivement transmis.
+Le niveau de service observé renseigne la vitesse ; une vitesse explicitement archivée dans
+le journal de session conserve son sens et sa valeur. Si la seule information attestée est une
+famille, consigner `"modele": null, "famille_modele": "GPT-6"`. Un identifiant exact
+`gpt-6` réellement fourni par l’API peut figurer dans `modele`. Pour un réglage inconnu,
+consigner `null` ; la durée d’exécution ou une configuration par défaut ne permettent pas de
+le retrouver.
+
+Le versement place la signature de rédaction et celle des révisions attestées sous la mention
+non officielle dans les deux Markdown, puis dans les exports LaTeX et PDF. Les valeurs connues
+forment un seul groupe, par exemple `**Rédaction** · GPT-6.2 Astra Ultra standard`.
+Exemples d’informations partielles : `**Révision** · GPT-6.2 Sol High · vitesse non renseignée`
+et `**Rédaction** · modèle exact non renseigné (famille GPT-6) · effort non renseigné · vitesse non renseignée`.
+Les exemples illustrent le format ; les valeurs du journal de l’épreuve déterminent son affichage.
 
 ## Figures
 
