@@ -18,7 +18,7 @@ type OptionsCarte = {
  */
 export function CarteEpreuve({ fiche, sansBanque }: { fiche: FicheInstantane } & OptionsCarte) {
   const carte = lignesCarte(fiche, { sansBanque });
-  const attribution = attributionApercuSujet(fiche.concours, fiche.annee);
+  const attribution = attributionApercuSujet(fiche.concours);
   return (
     <Link className="carte-epreuve" href={`/epreuves/${fiche.slug}`} prefetch={false} data-slug={fiche.slug}>
       {carte.badge ? (
@@ -40,7 +40,7 @@ export function CarteEpreuve({ fiche, sansBanque }: { fiche: FicheInstantane } &
             unoptimized
           />
           <figcaption>
-            Aperçu du sujet officiel{attribution ? ` · ${attribution}` : ""}
+            Aperçu du sujet officiel{attribution ? ` · ${attribution.organisme}` : ""}
           </figcaption>
         </figure>
       ) : null}

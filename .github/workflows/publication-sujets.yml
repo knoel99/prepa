@@ -1,12 +1,6 @@
 name: Publication des sujets et de leurs aperçus
 
 on:
-  push:
-    branches: [apercus-sujets-catalogue]
-    paths:
-      - .github/workflows/publication-sujets.yml
-      - scripts/publier_sujets.py
-      - data/publication-sujets/*.json
   workflow_dispatch:
     inputs:
       lot:
@@ -16,11 +10,11 @@ on:
 
 permissions:
   contents: read
-concurrency: publication-sujets
+concurrency: publication-sujets-${{ inputs.lot }}
 jobs:
   publier:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,7 +24,7 @@ jobs:
         run: pip install -e '.[web]' 'PyMuPDF>=1.24,<2' Pillow pypdf requests
       - name: Archiver et vérifier le lot
         env:
-          LOT: ${{ inputs.lot || 'mines-ponts-2026' }}
+          LOT: ${{ inputs.lot }}
           R2_ARCHIVES_BUCKET: annales-sources-privees
           R2_ARCHIVES_ENDPOINT: https://757f2951f874b0b987121d9cd78cc32e.r2.cloudflarestorage.com
           R2_ARCHIVES_ACCESS_KEY_ID: ${{ secrets.R2_ARCHIVES_ACCESS_KEY_ID }}
@@ -44,3 +38,14 @@ jobs:
           [[ "$LOT" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]
           python scripts/publier_sujets.py "data/publication-sujets/$LOT.json" \
             --cache "$RUNNER_TEMP/sujets" --publier
+      - name: Synchroniser les nouvelles vignettes en production
+        if: github.event_name == 'workflow_dispatch' && github.ref_name == 'master'
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_API }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::notice::Les aperçus seront détectés au prochain déploiement de l’API."
+          else
+            curl -fs -X POST "$HOOK" > /dev/null
+            echo "Déploiement de l’API demandé."
+          fi
