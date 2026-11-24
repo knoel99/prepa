@@ -255,3 +255,132 @@ for matiere, rubrique, intitule, jury in (
             sujet_provenance=provenance,
         )
     )
+
+# Les dossiers de sociologie du tronc commun et de l’option ont des numéros de sujet
+# distincts pour chaque journée. Leur page de garde identifie la modalité.
+EPREUVES += [
+    EpreuveExterne("BEL", "BL", matiere, 2026, f"{_PSL}/{sujet}", f"{_PSL}/{rapport}")
+    for matiere, sujet, rapport in (
+        (
+            "Anglais (oral, tronc commun)",
+            "2026_bl_sujets_oral_anglais_tronc_commun.pdf",
+            "2026_bl_rapport_oral_tronc_commun_anglais.pdf",
+        ),
+        (
+            "Sociologie (oral commun) — 22 juin, sujet 1",
+            "dossier_democratie_entreprise.pdf",
+            "2026_bl_rapport_oral_tronc_commun_sociologie.pdf",
+        ),
+        (
+            "Sociologie (oral commun) — 22 juin, sujet 2",
+            "dossier_discriminations.pdf",
+            "2026_bl_rapport_oral_tronc_commun_sociologie.pdf",
+        ),
+        (
+            "Sociologie (oral commun) — 22 juin, sujet 3",
+            "dossier_tourisme.pdf",
+            "2026_bl_rapport_oral_tronc_commun_sociologie.pdf",
+        ),
+        (
+            "Sociologie (oral commun) — 22 juin, sujet 4",
+            "sujet_socio_voisiner.pdf",
+            "2026_bl_rapport_oral_tronc_commun_sociologie.pdf",
+        ),
+        (
+            "Sociologie (oral commun) — 23 et 24 juin, sujet 1",
+            "dossier_abstention.pdf",
+            "2026_bl_rapport_oral_tronc_commun_sociologie.pdf",
+        ),
+        (
+            "Sociologie (oral commun) — 23 et 24 juin, sujet 2",
+            "dossier_contraception.pdf",
+            "2026_bl_rapport_oral_tronc_commun_sociologie.pdf",
+        ),
+        (
+            "Sociologie (oral commun) — 23 et 24 juin, sujet 3",
+            "dossier_ne.pdf",
+            "2026_bl_rapport_oral_tronc_commun_sociologie.pdf",
+        ),
+        (
+            "Sociologie (oral commun) — 23 et 24 juin, sujet 4",
+            "dossier_sobriete.pdf",
+            "2026_bl_rapport_oral_tronc_commun_sociologie.pdf",
+        ),
+        (
+            "Sociologie (oral commun) — 23 et 24 juin, sujet 5",
+            "dossier_surdouance.pdf",
+            "2026_bl_rapport_oral_tronc_commun_sociologie.pdf",
+        ),
+        (
+            "Sociologie (oral commun) — 23 et 24 juin, sujet 6",
+            "dossier_transition_adulte.pdf",
+            "2026_bl_rapport_oral_tronc_commun_sociologie.pdf",
+        ),
+        (
+            "Sociologie (oral commun) — 23 et 24 juin, sujet 7",
+            "dossier_travail_plateforme.pdf",
+            "2026_bl_rapport_oral_tronc_commun_sociologie.pdf",
+        ),
+        (
+            "Sociologie (oral à option) — 25 juin, sujet 1",
+            "elites_amitie.pdf",
+            "2026_bl_rapport_oral_option_sociologie.pdf",
+        ),
+        (
+            "Sociologie (oral à option) — 25 juin, sujet 2",
+            "violence_meriter.pdf",
+            "2026_bl_rapport_oral_option_sociologie.pdf",
+        ),
+        (
+            "Sociologie (oral à option) — 25 juin, sujet 3",
+            "obligations_durkheim.pdf",
+            "2026_bl_rapport_oral_option_sociologie.pdf",
+        ),
+        (
+            "Sociologie (oral à option) — 25 juin, sujet 4",
+            "marx_face.pdf",
+            "2026_bl_rapport_oral_option_sociologie.pdf",
+        ),
+        (
+            "Sociologie (oral à option) — 26 juin, sujet 1",
+            "election_desint.pdf",
+            "2026_bl_rapport_oral_option_sociologie.pdf",
+        ),
+        (
+            "Sociologie (oral à option) — 26 juin, sujet 2",
+            "dette_distinction.pdf",
+            "2026_bl_rapport_oral_option_sociologie.pdf",
+        ),
+        (
+            "Sociologie (oral à option) — 26 juin, sujet 3",
+            "famille_loyalty.pdf",
+            "2026_bl_rapport_oral_option_sociologie.pdf",
+        ),
+    )
+] + [
+    EpreuveExterne(
+        "BEL",
+        "BL",
+        "Version grecque",
+        2026,
+        "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0085.tlg003.perseus-grc2:306-326/",
+        f"{_PSL}/2026_bl_rapport_ecrit_et_oral_grec_ancien.pdf",
+        sujet_provenance=(
+            "Passage identifié par le rapport du jury B/L. Les v. 304–324 du sujet correspondent "
+            "aux v. 306–326 de l’édition Smyth du Prométhée enchaîné. "
+            "Le fac-similé officiel est indisponible."
+        ),
+    ),
+    EpreuveExterne(
+        "BEL",
+        "BL",
+        "Français (oral, tronc commun)",
+        2026,
+        f"{_PSL}/textes_oral_francais_session_2026_bl.pdf",
+        f"{_PSL}/2026_bl_rapport_oral_tronc_commun_francais.pdf",
+        sujet_provenance=(
+            "Liste des auteurs et des œuvres publiée par le jury. "
+            "Les extraits ne sont pas délimités dans ce document."
+        ),
+    ),
+]
