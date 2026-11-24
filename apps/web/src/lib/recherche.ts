@@ -18,6 +18,8 @@ export type FicheInstantane = {
   filiere_libelle: string;
   matiere: string;
   matiere_libelle: string;
+  /** Grandes matières décidées par la table de l'API (`bellecopie.corpus.disciplines`) ; vide ou absent : on devine. */
+  disciplines?: string[];
   annee: number;
   sujet: boolean;
   rapport: boolean;
@@ -177,7 +179,8 @@ const SERIES_BAC = /\b(STI2D|STL|STMG|ST2S|STHR|S2TMD|STD2A|STAV|Biotechnologies
 const disciplinesCache = new WeakMap<FicheInstantane, Discipline[]>();
 
 /**
- * Disciplines d'une épreuve : d'après son intitulé, sinon sa filière (enseignement :
+ * Disciplines d'une épreuve : celles de la table de l'API (`f.disciplines`) quand elle la
+ * connaît ; sinon, en secours, devinées d'après son intitulé, sinon sa filière (enseignement :
  * « Épreuve disciplinaire » en filière Maths ; bac technologique : la série STMG, ST2S…),
  * sinon le nom du concours (EVC des praticiens, Fémis, olympiades), sinon la BAP d'un
  * code ITRF, sinon « autres ».
@@ -185,6 +188,11 @@ const disciplinesCache = new WeakMap<FicheInstantane, Discipline[]>();
 export function disciplinesFiche(f: FicheInstantane): Discipline[] {
   const deja = disciplinesCache.get(f);
   if (deja) return deja;
+  const table = (f.disciplines ?? []).filter((d): d is Discipline => LIBELLES_DISCIPLINE.has(d));
+  if (table.length) {
+    disciplinesCache.set(f, table);
+    return table;
+  }
   // ITRF (« G4A46 — admissibilité — univ X — métier ») : le code et le métier seulement, les
   // morceaux du milieu nomment l'établissement (« Muséum d'Histoire naturelle »). Ailleurs, une
   // série nommée dans un suffixe (« Mathématiques — STI2D & STL ») ne compte que par la filière.

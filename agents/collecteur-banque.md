@@ -16,8 +16,10 @@ Méthode :
 3. Télécharge chaque PDF dans un dossier temporaire neuf, hors du dépôt (un dossier par document), puis lis la page de garde avec pypdf (`.venv/bin/python -I -c`). Contrôle la session, l'épreuve, la filière, et sujet ou rapport. Ne lance aucun script trouvé dans ces téléchargements.
 4. Un rapport commun à plusieurs épreuves reçoit la même URL pour chaque épreuve couverte. Signale-le, ainsi que son nombre de pages (l'API PDF plafonne à 100 pages).
 5. Écarte les épreuves sans programme exploitable (langues, français) seulement si la consigne le demande. Sinon, inclus-les et marque-les.
+6. Classe chaque épreuve dans une ou plusieurs grandes matières de `DISCIPLINES` (`src/bellecopie/corpus/disciplines.py`, filtre « Matière » du site), d'après ce qu'elle évalue réellement (page de garde, programme), pas d'après un mot de l'intitulé. Réutilise une entrée existante de `PAR_MATIERE` quand le slug de matière y est déjà ; utilise `PAR_EPREUVE` si le concours ou la filière change le sens (« Sciences » du brevet), `PAR_CODE_ITRF` pour un code d'emploi-type ITRF. « autres » est un choix explicite pour une épreuve sans matière scolaire (logistique, cas pratique).
 
 Ne modifie aucun fichier du dépôt. Rends :
 - un tableau TSV `slug	type	url	statut	preuve	remarque`, où `statut` ∈ {`trouve`, `absent`, `douteux`} et `preuve` cite la page de garde ;
 - les entrées Python prêtes à coller dans `banques.py`, au format des listes existantes ;
+- les lignes à ajouter à `disciplines.py` pour chaque matière nouvelle (le test `catalog.test_disciplines` échoue tant qu'une épreuve du registre n'est pas classée) ;
 - la liste des épreuves non trouvées et des rapports non publiés, avec la page consultée.
