@@ -3,6 +3,7 @@
 from ..banques import EpreuveExterne
 
 _PSL = "https://www.ens.psl.eu/sites/default/files"
+_LYON = "https://www.ens-lyon.fr/sites/default/files/2025-11"
 
 EPREUVES = [
     EpreuveExterne("BEL", "BL", matiere, 2025, f"{_PSL}/{sujet}.pdf", f"{_PSL}/{rapport}.pdf")
@@ -36,5 +37,21 @@ EPREUVES = [
         2025,
         f"{_PSL}/2025_al_tronc_commun_francais.pdf",
         f"{_PSL}/2025_bel_rapport_ecrit_composition_francaise.pdf",
+    ),
+    EpreuveExterne(
+        "BEL",
+        "AL",
+        "Philosophie",
+        2025,
+        f"{_PSL}/2025_al_tronc_commun_philosophie.pdf",
+        f"{_LYON}/Philosophie%202025%20OK%20Lyon%20RELU.pdf",
+    ),
+    EpreuveExterne(
+        "BEL",
+        "AL",
+        "Histoire contemporaine",
+        2025,
+        f"{_PSL}/2025_al_tronc_commun_histoire.pdf",
+        f"{_LYON}/Histoire%202025%20OK%20Lyon%20RELU.pdf",
     ),
 ]
