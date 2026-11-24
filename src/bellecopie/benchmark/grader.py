@@ -170,9 +170,17 @@ def _latex_vers_sympy(s: str) -> str:
     return s.strip()
 
 
+# parse_expr fait un eval : seuls ces caractères passent (ni `_`, ni guillemet, ni `[`, ni `:`),
+# ce qui interdit __import__, l'accès aux attributs privés et les littéraux de chaîne.
+_SUR = re.compile(r"[A-Za-z0-9 +\-*/^().,=]*")
+
+
 def _sympifier(s: str):
     """Parse une chaîne (éventuellement LaTeX) en expression sympy, ou lève."""
-    return parse_expr(_latex_vers_sympy(s), transformations=_TRANSFOS, evaluate=True)
+    expr = _latex_vers_sympy(s)
+    if not _SUR.fullmatch(expr):
+        raise ValueError(f"caractère interdit dans l'expression : {expr!r}")
+    return parse_expr(expr, transformations=_TRANSFOS, evaluate=True)
 
 
 # --- Graders par type ----------------------------------------------------------------------
