@@ -17,6 +17,5 @@ Un robot lit `/sitemap.xml`, `/llms.txt`, puis les fiches et leur `.md`, sans Ja
 `parcours.mjs referencement` ouvre les vues de la fiche de démo sans JavaScript et relit `canonical`, `robots`, `<title>`, le JSON-LD et le lien Markdown, puis la route `.md` (200 et 404), `/llms.txt`, `/sitemap.xml` et deux pages de catalogue filtré (`concours=Démo&filiere=MP`, avec et sans `q`).
 
 ## Gotchas
-- Fiches et catalogue filtré sont en ISR (`lib/cleVue.ts`) : en `next start`, `x-nextjs-cache` passe de MISS à HIT, y compris quand l'ordre des paramètres change ou qu'un paramètre inconnu (`utm_…`) s'ajoute ; `?q=` reste dynamique. `next dev` ne met pas les pages en cache.
 - Le plan du site et `llms.txt` sont prérendus au build sans API (liste réduite aux pages fixes) jusqu'à la première régénération (60 s).
 - La démo n'a pas de famille : sa page de catalogue n'a pas de `famille=` dans sa canonique.
