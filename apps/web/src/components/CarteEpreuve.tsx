@@ -1,5 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 
+import { attributionApercuSujet } from "@/lib/apercusSujets";
 import { lignesCarte, type FicheInstantane } from "@/lib/recherche";
 
 import { LogoBanque } from "./LogoBanque";
@@ -16,6 +18,7 @@ type OptionsCarte = {
  */
 export function CarteEpreuve({ fiche, sansBanque }: { fiche: FicheInstantane } & OptionsCarte) {
   const carte = lignesCarte(fiche, { sansBanque });
+  const attribution = attributionApercuSujet(fiche.concours, fiche.annee);
   return (
     <Link className="carte-epreuve" href={`/epreuves/${fiche.slug}`} prefetch={false} data-slug={fiche.slug}>
       {carte.badge ? (
@@ -27,6 +30,20 @@ export function CarteEpreuve({ fiche, sansBanque }: { fiche: FicheInstantane } &
         <strong>{carte.session}</strong>
       </p>
       {carte.note ? <p className="carte-epreuve__details">{carte.note}</p> : null}
+      {fiche.apercu_sujet ? (
+        <figure className="carte-epreuve__apercu">
+          <Image
+            src={`/api/catalog/documents/apercus/sujets/${encodeURIComponent(fiche.slug)}.webp`}
+            width={640}
+            height={360}
+            alt=""
+            unoptimized
+          />
+          <figcaption>
+            Aperçu du sujet officiel{attribution ? ` · ${attribution}` : ""}
+          </figcaption>
+        </figure>
+      ) : null}
       {carte.banque ? (
         <p className="carte-epreuve__banque">
           <LogoBanque concours={fiche.concours} />

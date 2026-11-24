@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import logging
 import re
+from contextlib import closing
 from pathlib import Path
 
 from config.limitation import limiter_lecture
@@ -42,6 +43,7 @@ logger = logging.getLogger(__name__)
 MAX_AGE_TEXTE = 60
 # PDF et LaTeX servis depuis le disque : une heure.
 MAX_AGE_FICHIER = 3600
+APERCU_MAX_OCTETS = 512 * 1024
 
 
 def _erreur(status: int, detail: str) -> JsonResponse:
@@ -122,12 +124,27 @@ def _servir_markdown(store, cle: str):
     return reponse
 
 
+def _servir_apercu(store, cle: str):
+    with closing(store.ouvrir_binaire(cle)) as flux:
+        contenu = flux.read(APERCU_MAX_OCTETS + 1)
+    if len(contenu) > APERCU_MAX_OCTETS:
+        return _erreur(413, "aperçu trop lourd")
+    if contenu[:4] != b"RIFF" or contenu[8:12] != b"WEBP":
+        return _erreur(415, "aperçu illisible")
+    reponse = HttpResponse(contenu, content_type="image/webp")
+    reponse["X-Content-Type-Options"] = "nosniff"
+    patch_cache_control(reponse, public=True, max_age=MAX_AGE_FICHIER)
+    return _hors_index(reponse)
+
+
 def _servir(store, cle: str):
     type_contenu = content_type_pour(cle)
     if type_contenu == "application/pdf":
         return _servir_pdf(store, cle)
     if type_contenu.startswith("text/x-tex"):
         return _servir_latex(store, cle)
+    if type_contenu == "image/webp":
+        return _servir_apercu(store, cle)
     return _servir_markdown(store, cle)
 
 

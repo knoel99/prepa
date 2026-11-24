@@ -70,6 +70,7 @@ class NormalisationTests(SimpleTestCase):
             "copies/x-ens_mp_maths-a_2022.md",
             "copies/x-ens/mp/maths-a/2022/opus-high.pdf",
             "programmes/programme_mp_maths_2021.markdown",
+            "apercus/sujets/x-ens_mp_maths-a_2022.webp",
         ):
             with self.subTest(cle=cle):
                 self.assertEqual(exiger_cle_publiee(cle), cle)
@@ -82,6 +83,9 @@ class NormalisationTests(SimpleTestCase):
             "copies/a/b.md",
             "programmes/sous/nom.pdf",
             "backup/note.md",
+            "archives/2026/sujet.pdf",
+            "apercus/corriges/sujet.webp",
+            "apercus/sujets/sujet.pdf",
         ):
             with self.subTest(cle=cle), self.assertRaises(CleInvalide):
                 exiger_cle_publiee(cle)
@@ -467,6 +471,23 @@ class VueDocumentsTests(AvecFront, SimpleTestCase):
         self.assertIn("sujet.pdf", flux["Content-Disposition"])
         self.assertNotIn(str(self.racine), flux["Content-Disposition"])
         self.assertEqual(_flux(flux), b"%PDF-1.4 local")
+
+    def test_apercu_webp_limite_a_son_prefixe_et_verifie(self):
+        cle = "apercus/sujets/demo.webp"
+        chemin = self.racine / cle
+        chemin.parent.mkdir(parents=True)
+        corps = b"RIFF\x00\x00\x00\x00WEBP"
+        chemin.write_bytes(corps)
+        url = f"/api/catalog/documents/{cle}"
+        reponse = self.client.get(url)
+        self.assertEqual((reponse.status_code, reponse.content), (200, corps))
+        self.assertEqual(reponse["Content-Type"], "image/webp")
+        self.assertEqual(reponse["X-Content-Type-Options"], "nosniff")
+        self.assertEqual(reponse["Cache-Control"], "public, max-age=3600")
+        chemin.write_bytes(b"%PDF-1.4")
+        self.assertEqual(self.client.get(url).status_code, 415)
+        chemin.unlink()
+        self.assertEqual(self.client.get(url).status_code, 404)
 
     def test_chemin_plat_absent_renvoie_vers_la_cle_hierarchique(self):
         dossier = self.racine / "annales" / "ccinp" / "mp" / "physique" / "2026"

@@ -1,0 +1,388 @@
+[
+  {
+    "slugs": [
+      "mines-ponts_mp_maths-1_2026"
+    ],
+    "source": "https://concoursminesponts.fr/wp-content/uploads/2026/04/Maths-MP-1.pdf",
+    "sha256": "91bb246872bc447b2a2dbe1014b87bd7ef37cb3308146b2512dbb8c1e68dddbf",
+    "pages": 6,
+    "recupere_le": "2026-11-24T14:59:51+00:00",
+    "attribution": "GIP Concours commun Mines-Ponts",
+    "licence": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "conditions": "https://concoursminesponts.fr/annales/",
+    "archiver": true,
+    "page_apercu": 1
+  },
+  {
+    "slugs": [
+      "mines-ponts_mp_maths-2_2026"
+    ],
+    "source": "https://concoursminesponts.fr/wp-content/uploads/2026/04/Maths-MP-2.pdf",
+    "sha256": "7252430d95368348a08bd07a6cdfdd0ccecc34d8542753f4ea89846409c8d75e",
+    "pages": 5,
+    "recupere_le": "2026-11-24T14:59:51+00:00",
+    "attribution": "GIP Concours commun Mines-Ponts",
+    "licence": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "conditions": "https://concoursminesponts.fr/annales/",
+    "archiver": true,
+    "page_apercu": 1
+  },
+  {
+    "slugs": [
+      "mines-ponts_mp_physique-1_2026"
+    ],
+    "source": "https://concoursminesponts.fr/wp-content/uploads/2026/05/Physique_MP_1_2026.pdf",
+    "sha256": "26eaf4f57f7b24f4aecad780694cd7586495d3fa5cb462c50fa4e17134cb0868",
+    "pages": 8,
+    "recupere_le": "2026-11-24T14:59:52+00:00",
+    "attribution": "GIP Concours commun Mines-Ponts",
+    "licence": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "conditions": "https://concoursminesponts.fr/annales/",
+    "archiver": true,
+    "page_apercu": 1
+  },
+  {
+    "slugs": [
+      "mines-ponts_mp_physique-2_2026"
+    ],
+    "source": "https://concoursminesponts.fr/wp-content/uploads/2026/05/Physique_MP_2_2026.pdf",
+    "sha256": "8fd3e865675537f96e4563c333ea01cff5234c8c7ce610687130beef7b643d74",
+    "pages": 10,
+    "recupere_le": "2026-11-24T14:59:53+00:00",
+    "attribution": "GIP Concours commun Mines-Ponts",
+    "licence": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "conditions": "https://concoursminesponts.fr/annales/",
+    "archiver": true,
+    "page_apercu": 1
+  },
+  {
+    "slugs": [
+      "mines-ponts_mp_chimie_2026"
+    ],
+    "source": "https://concoursminesponts.fr/wp-content/uploads/2026/04/Chimie-MP.pdf",
+    "sha256": "36dd0464625f5740a52a13429402629d3d620ec853c1405b42baa466edb17807",
+    "pages": 7,
+    "recupere_le": "2026-11-24T14:59:54+00:00",
+    "attribution": "GIP Concours commun Mines-Ponts",
+    "licence": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "conditions": "https://concoursminesponts.fr/annales/",
+    "archiver": true,
+    "page_apercu": 1
+  },
+  {
+    "slugs": [
+      "mines-ponts_mp_informatique_2026"
+    ],
+    "source": "https://concoursminesponts.fr/wp-content/uploads/2026/04/Info-option-MP.pdf",
+    "sha256": "1aaffa3005eda0e04ab57ba4e9743d573a8f64524d83b2e99227999620be0019",
+    "pages": 10,
+    "recupere_le": "2026-11-24T14:59:55+00:00",
+    "attribution": "GIP Concours commun Mines-Ponts",
+    "licence": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "conditions": "https://concoursminesponts.fr/annales/",
+    "archiver": true,
+    "page_apercu": 1
+  },
+  {
+    "slugs": [
+      "mines-ponts_mpi_maths-1_2026"
+    ],
+    "source": "https://concoursminesponts.fr/wp-content/uploads/2026/04/Maths-MPI-1.pdf",
+    "sha256": "3b122d5ab24d36f73f6b38c65f23721b74ce81aecc72d43f91c2bd5778fe8c7b",
+    "pages": 6,
+    "recupere_le": "2026-11-24T14:59:56+00:00",
+    "attribution": "GIP Concours commun Mines-Ponts",
+    "licence": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "conditions": "https://concoursminesponts.fr/annales/",
+    "archiver": true,
+    "page_apercu": 1
+  },
+  {
+    "slugs": [
+      "mines-ponts_mpi_maths-2_2026"
+    ],
+    "source": "https://concoursminesponts.fr/wp-content/uploads/2026/04/Maths-MPI-2.pdf",
+    "sha256": "0813364f1ab1cfec1bbf7d54c694804a542b58e64c278d7398b3212741073825",
+    "pages": 5,
+    "recupere_le": "2026-11-24T14:59:57+00:00",
+    "attribution": "GIP Concours commun Mines-Ponts",
+    "licence": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "conditions": "https://concoursminesponts.fr/annales/",
+    "archiver": true,
+    "page_apercu": 1
+  },
+  {
+    "slugs": [
+      "mines-ponts_mpi_physique-1_2026"
+    ],
+    "source": "https://concoursminesponts.fr/wp-content/uploads/2026/05/Physique_MPI_1_2026.pdf",
+    "sha256": "d7d64a4e3e5e13cfa0374bd4f6b69bbaa38b10034e94cfcc39cc1d8497b65d05",
+    "pages": 8,
+    "recupere_le": "2026-11-24T14:59:58+00:00",
+    "attribution": "GIP Concours commun Mines-Ponts",
+    "licence": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "conditions": "https://concoursminesponts.fr/annales/",
+    "archiver": true,
+    "page_apercu": 1
+  },
+  {
+    "slugs": [
+      "mines-ponts_mpi_physique-2_2026"
+    ],
+    "source": "https://concoursminesponts.fr/wp-content/uploads/2026/05/Physique_MPI_2_2026.pdf",
+    "sha256": "e03b9020cc70c1030ce3ae195e33857ff47587cfa1d65b7cc4fd8e8c714c205d",
+    "pages": 7,
+    "recupere_le": "2026-11-24T14:59:59+00:00",
+    "attribution": "GIP Concours commun Mines-Ponts",
+    "licence": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "conditions": "https://concoursminesponts.fr/annales/",
+    "archiver": true,
+    "page_apercu": 1
+  },
+  {
+    "slugs": [
+      "mines-ponts_mpi_informatique-1_2026"
+    ],
+    "source": "https://concoursminesponts.fr/wp-content/uploads/2026/04/MPI_Info_1.pdf",
+    "sha256": "fca66d946a081e63b002de68551630c7094144c56ddefca1f84cc775602551b5",
+    "pages": 10,
+    "recupere_le": "2026-11-24T15:00:00+00:00",
+    "attribution": "GIP Concours commun Mines-Ponts",
+    "licence": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "conditions": "https://concoursminesponts.fr/annales/",
+    "archiver": true,
+    "page_apercu": 1
+  },
+  {
+    "slugs": [
+      "mines-ponts_mpi_informatique-2_2026"
+    ],
+    "source": "https://concoursminesponts.fr/wp-content/uploads/2026/04/MPI-Info-2.pdf",
+    "sha256": "4db1195debc541776af42c59d6780c5d9870d10dde3fef4db55f45dda5b6ee8e",
+    "pages": 18,
+    "recupere_le": "2026-11-24T15:00:01+00:00",
+    "attribution": "GIP Concours commun Mines-Ponts",
+    "licence": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "conditions": "https://concoursminesponts.fr/annales/",
+    "archiver": true,
+    "page_apercu": 1
+  },
+  {
+    "slugs": [
+      "mines-ponts_pc_maths-1_2026"
+    ],
+    "source": "https://concoursminesponts.fr/wp-content/uploads/2026/04/Maths-PC-1.pdf",
+    "sha256": "0c4a096112604acddbd0d27e7eb1b1561a91bbda0a17fd73d34317c005e4a242",
+    "pages": 7,
+    "recupere_le": "2026-11-24T15:00:02+00:00",
+    "attribution": "GIP Concours commun Mines-Ponts",
+    "licence": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "conditions": "https://concoursminesponts.fr/annales/",
+    "archiver": true,
+    "page_apercu": 1
+  },
+  {
+    "slugs": [
+      "mines-ponts_pc_maths-2_2026"
+    ],
+    "source": "https://concoursminesponts.fr/wp-content/uploads/2026/04/Maths-PC-2.pdf",
+    "sha256": "9c975ea065aa8518c8fe50d214d8c0b8c30f047a11ee8835dddbd2f541accbb9",
+    "pages": 7,
+    "recupere_le": "2026-11-24T15:00:03+00:00",
+    "attribution": "GIP Concours commun Mines-Ponts",
+    "licence": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "conditions": "https://concoursminesponts.fr/annales/",
+    "archiver": true,
+    "page_apercu": 1
+  },
+  {
+    "slugs": [
+      "mines-ponts_pc_physique-1_2026"
+    ],
+    "source": "https://concoursminesponts.fr/wp-content/uploads/2026/05/Physique_PC_1_2026.pdf",
+    "sha256": "38399b511d0e29c2460c51e6d0d74591b5a77d85d95b0e0a817622c022b7183c",
+    "pages": 8,
+    "recupere_le": "2026-11-24T15:00:04+00:00",
+    "attribution": "GIP Concours commun Mines-Ponts",
+    "licence": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "conditions": "https://concoursminesponts.fr/annales/",
+    "archiver": true,
+    "page_apercu": 1
+  },
+  {
+    "slugs": [
+      "mines-ponts_pc_physique-2_2026"
+    ],
+    "source": "https://concoursminesponts.fr/wp-content/uploads/2026/05/Physique_PC_2_2026.pdf",
+    "sha256": "ca4fcfc6417b36daf5793352e253c1a2e3e0c149a6ad88e38492850b816a1a5a",
+    "pages": 8,
+    "recupere_le": "2026-11-24T15:00:05+00:00",
+    "attribution": "GIP Concours commun Mines-Ponts",
+    "licence": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "conditions": "https://concoursminesponts.fr/annales/",
+    "archiver": true,
+    "page_apercu": 1
+  },
+  {
+    "slugs": [
+      "mines-ponts_pc_chimie_2026"
+    ],
+    "source": "https://concoursminesponts.fr/wp-content/uploads/2026/04/Chimie-PC.pdf",
+    "sha256": "7bfcd7e84c983401658a49863c85984b67e47bb800a7c2836a9dc9c4225be2bb",
+    "pages": 17,
+    "recupere_le": "2026-11-24T15:00:06+00:00",
+    "attribution": "GIP Concours commun Mines-Ponts",
+    "licence": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "conditions": "https://concoursminesponts.fr/annales/",
+    "archiver": true,
+    "page_apercu": 1
+  },
+  {
+    "slugs": [
+      "mines-ponts_psi_maths-1_2026"
+    ],
+    "source": "https://concoursminesponts.fr/wp-content/uploads/2026/04/Maths-PSI-1.pdf",
+    "sha256": "c01f7eb521a83db1b5cc67755a16d69dfa15297621c52535628752b0ef53a975",
+    "pages": 7,
+    "recupere_le": "2026-11-24T15:00:07+00:00",
+    "attribution": "GIP Concours commun Mines-Ponts",
+    "licence": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "conditions": "https://concoursminesponts.fr/annales/",
+    "archiver": true,
+    "page_apercu": 1
+  },
+  {
+    "slugs": [
+      "mines-ponts_psi_maths-2_2026"
+    ],
+    "source": "https://concoursminesponts.fr/wp-content/uploads/2026/04/Maths-PSI-2.pdf",
+    "sha256": "688cc56dbac0721ba651962d102b83fa6b26915bd061a5ddcac0e304c7e5d343",
+    "pages": 8,
+    "recupere_le": "2026-11-24T15:00:08+00:00",
+    "attribution": "GIP Concours commun Mines-Ponts",
+    "licence": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "conditions": "https://concoursminesponts.fr/annales/",
+    "archiver": true,
+    "page_apercu": 1
+  },
+  {
+    "slugs": [
+      "mines-ponts_psi_physique-1_2026"
+    ],
+    "source": "https://concoursminesponts.fr/wp-content/uploads/2026/05/Physique_PSI_1_2026.pdf",
+    "sha256": "567557be25d21f38f14b4180d0eea423d157de1967f46cdec9233bbd3ee11450",
+    "pages": 7,
+    "recupere_le": "2026-11-24T15:00:09+00:00",
+    "attribution": "GIP Concours commun Mines-Ponts",
+    "licence": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "conditions": "https://concoursminesponts.fr/annales/",
+    "archiver": true,
+    "page_apercu": 1
+  },
+  {
+    "slugs": [
+      "mines-ponts_psi_physique-2_2026"
+    ],
+    "source": "https://concoursminesponts.fr/wp-content/uploads/2026/05/Physique_PSI_2_2026.pdf",
+    "sha256": "c62a6fd83a20338f3123a68af18a88f756cfc35241d0cea7cd32d391f047b474",
+    "pages": 11,
+    "recupere_le": "2026-11-24T15:00:10+00:00",
+    "attribution": "GIP Concours commun Mines-Ponts",
+    "licence": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "conditions": "https://concoursminesponts.fr/annales/",
+    "archiver": true,
+    "page_apercu": 1
+  },
+  {
+    "slugs": [
+      "mines-ponts_psi_chimie_2026"
+    ],
+    "source": "https://concoursminesponts.fr/wp-content/uploads/2026/04/Chimie-PSI.pdf",
+    "sha256": "1e38d3cdc4438a653f8276758c46071eb75bda75a3e9bf4ee92c167560810577",
+    "pages": 7,
+    "recupere_le": "2026-11-24T15:00:11+00:00",
+    "attribution": "GIP Concours commun Mines-Ponts",
+    "licence": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "conditions": "https://concoursminesponts.fr/annales/",
+    "archiver": true,
+    "page_apercu": 1
+  },
+  {
+    "slugs": [
+      "mines-ponts_mp_informatique-commune_2026",
+      "mines-ponts_pc_informatique-commune_2026",
+      "mines-ponts_psi_informatique-commune_2026"
+    ],
+    "source": "https://concoursminesponts.fr/wp-content/uploads/2026/04/Info-Commune.pdf",
+    "sha256": "53529507fdaf0adfb3e80f9d16ce8343ee90acf7a6f50c728e46c177b4ff4e84",
+    "pages": 9,
+    "recupere_le": "2026-11-24T15:00:12+00:00",
+    "attribution": "GIP Concours commun Mines-Ponts",
+    "licence": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "conditions": "https://concoursminesponts.fr/annales/",
+    "archiver": true,
+    "page_apercu": 1
+  },
+  {
+    "slugs": [
+      "mines-ponts_mp_francais_2026",
+      "mines-ponts_mpi_francais_2026",
+      "mines-ponts_pc_francais_2026",
+      "mines-ponts_psi_francais_2026"
+    ],
+    "source": "https://concoursminesponts.fr/wp-content/uploads/2026/04/Francais.pdf",
+    "sha256": "3d9b34c20ef1e38e6128661e78385ddd0ada0552b56ff9e41330386f26f49749",
+    "pages": 2,
+    "recupere_le": "2026-11-24T15:00:13+00:00",
+    "attribution": "GIP Concours commun Mines-Ponts",
+    "licence": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "conditions": "https://concoursminesponts.fr/annales/",
+    "archiver": true,
+    "page_apercu": 1
+  },
+  {
+    "slugs": [
+      "mines-ponts_mp_langue-vivante_2026",
+      "mines-ponts_mpi_langue-vivante_2026",
+      "mines-ponts_pc_langue-vivante_2026",
+      "mines-ponts_psi_langue-vivante_2026"
+    ],
+    "source": "https://concoursminesponts.fr/wp-content/uploads/2026/04/Langues.pdf",
+    "sha256": "874502f72d4c2b880f397fe8f186f55364b50addbaabe4f25631c1a31aa67c0c",
+    "pages": 13,
+    "recupere_le": "2026-11-24T15:00:14+00:00",
+    "attribution": "GIP Concours commun Mines-Ponts",
+    "licence": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "conditions": "https://concoursminesponts.fr/annales/",
+    "archiver": true,
+    "page_apercu": 1
+  },
+  {
+    "slugs": [
+      "mines-ponts_mp_sciences-industrielles_2026"
+    ],
+    "source": "https://concoursminesponts.fr/wp-content/uploads/2026/05/MP.zip#MP/SI_MP.pdf",
+    "sha256": "7cc98e53215fe42d8dfb07467edee36ced118c9b7b435a5ff68bb2b02f476852",
+    "pages": 15,
+    "recupere_le": "2026-11-24T15:02:10+00:00",
+    "attribution": "GIP Concours commun Mines-Ponts",
+    "licence": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "conditions": "https://concoursminesponts.fr/annales/",
+    "archiver": true,
+    "page_apercu": 1
+  },
+  {
+    "slugs": [
+      "mines-ponts_psi_sciences-industrielles_2026"
+    ],
+    "source": "https://concoursminesponts.fr/wp-content/uploads/2026/05/PSI.zip#PSI/SI_PSI.pdf",
+    "sha256": "63a54dbe13dc6eee38e9f67a100e7e6ad59dea883f5a95a1fa04f5a8a07f0416",
+    "pages": 17,
+    "recupere_le": "2026-11-24T15:02:10+00:00",
+    "attribution": "GIP Concours commun Mines-Ponts",
+    "licence": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "conditions": "https://concoursminesponts.fr/annales/",
+    "archiver": true,
+    "page_apercu": 1
+  }
+]

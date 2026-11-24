@@ -57,6 +57,7 @@ def fiche_instantane(epreuve, cles: frozenset[str] = frozenset()) -> dict:
         "disciplines": list(disciplines(epreuve.concours, epreuve.filiere, epreuve.matiere) or ()),
         "annee": int(epreuve.annee),
         "sujet": document_disponible(epreuve, presence, "sujet"),
+        "apercu_sujet": presence.apercu_sujet,
         "rapport": document_disponible(epreuve, presence, "rapport"),
         "corrige_brut": bool(epreuve.has_corrige_brut_annote),
         "corrige_guide": bool(epreuve.has_corrige_guide_annote),

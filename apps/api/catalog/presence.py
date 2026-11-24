@@ -23,7 +23,7 @@ logger = logging.getLogger(__name__)
 
 _CACHE_SUCCES = 60
 _CACHE_ECHEC = 15
-_PREFIXES = ("annales", "copies", "corriges")
+PREFIXES_PUBLIES = ("annales", "copies", "corriges", "apercus/sujets")
 
 
 @dataclass(frozen=True)
@@ -43,6 +43,11 @@ class PresenceDocuments:
     corrige_guide_tex: bool = False
     # Sujet transcrit en LaTeX : `annales/<slug>/sujet.tex` (le PDF officiel reste affiché).
     sujet_tex: bool = False
+    apercu_sujet: bool = False
+
+
+def cle_apercu_sujet(slug: str) -> str:
+    return f"apercus/sujets/{slug}.webp"
 
 
 def dicter_presence(doc: PresenceDocuments) -> dict[str, bool]:
@@ -65,7 +70,7 @@ def _cle_cache() -> str:
 
 
 def cles_publiees() -> frozenset[str]:
-    """Clés ``annales/``, ``copies/`` et ``corriges/`` du store.
+    """Clés des documents et aperçus publiés dans le store.
 
     Utilisé seulement tant qu'une ligne n'a pas de ``presence``. Ensemble vide
     si le stockage est en panne.
@@ -77,7 +82,7 @@ def cles_publiees() -> frozenset[str]:
     try:
         store = get_document_store()
         cles: set[str] = set()
-        for prefixe in _PREFIXES:
+        for prefixe in PREFIXES_PUBLIES:
             cles |= store.lister(prefixe)
     except (ImproperlyConfigured, StockageIndisponible) as exc:
         logger.warning("inventaire des documents indisponible (%s)", type(exc).__name__)
@@ -201,6 +206,7 @@ def presence_pour(
         corrige_guide_pdf=f"corriges/{slug}/guide.pdf" in cles,
         corrige_guide_tex=f"corriges/{slug}/guide.tex" in cles,
         sujet_tex=f"annales/{slug}/sujet.tex" in cles,
+        apercu_sujet=cle_apercu_sujet(slug) in cles,
     )
 
 

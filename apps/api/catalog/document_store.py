@@ -27,6 +27,7 @@ _EXTENSIONS = {
     ".svg": "image/svg+xml",
     # Source LaTeX des corrigés (corriges/<slug>/{brut,guide}.tex), servie en texte.
     ".tex": "text/x-tex; charset=utf-8",
+    ".webp": "image/webp",
     # Métadonnées des corrigés, lues côté serveur et exclues des clés publiques HTTP.
     ".json": "application/json",
 }
@@ -41,6 +42,7 @@ _EXT_PUBLIEE = r"(?:pdf|md|markdown)"
 _ROLE_ANNALE = r"(?:sujet|rapport)"
 _ANNEE = r"\d{4}"
 _META_CORRIGE = re.compile(rf"corriges/{_SEGMENT}/meta\.json\Z")
+_APERCU_SUJET = re.compile(rf"apercus/sujets/{_SEGMENT}\.webp\Z")
 _CLE_PUBLIEE = re.compile(
     rf"(?:annales/{_SEGMENT}/{_ROLE_ANNALE}\.{_EXT_PUBLIEE}"
     rf"|annales/{_SEGMENT}/{_SEGMENT}/{_SEGMENT}/{_ANNEE}/{_ROLE_ANNALE}\.{_EXT_PUBLIEE}"
@@ -89,7 +91,11 @@ def normaliser_cle(cle: str) -> str:
     if any(morceau in ("", ".", "..") for morceau in morceaux):
         raise CleInvalide("segment interdit")
     extension = Path(morceaux[-1]).suffix.lower()
-    if extension not in _EXTENSIONS or (extension == ".json" and not _META_CORRIGE.fullmatch(cle)):
+    if (
+        extension not in _EXTENSIONS
+        or (extension == ".json" and not _META_CORRIGE.fullmatch(cle))
+        or (extension == ".webp" and not _APERCU_SUJET.fullmatch(cle))
+    ):
         raise CleInvalide("extension refusée")
     return "/".join(morceaux)
 
@@ -118,7 +124,7 @@ def exiger_cle_publiee(cle: str) -> str:
     vue HTTP répond alors 404, sans ouvrir le stockage.
     """
     cle_ok = normaliser_cle(cle)
-    if _CLE_PUBLIEE.fullmatch(cle_ok) is None:
+    if _CLE_PUBLIEE.fullmatch(cle_ok) is None and _APERCU_SUJET.fullmatch(cle_ok) is None:
         raise CleInvalide("clé hors arbre publié")
     return cle_ok
 

@@ -23,7 +23,7 @@ from django.db import transaction
 from catalog.cache_markdown import vider_cache_markdown
 from catalog.document_store import client_r2, variables_r2_manquantes
 from catalog.models import ExamContext
-from catalog.presence import aligner_presence
+from catalog.presence import PREFIXES_PUBLIES, aligner_presence
 from catalog.sync_corriges import (
     absents,
     creer_corriges_absents,
@@ -46,9 +46,9 @@ from catalog.sync_r2 import (
 
 
 def charger_metadonnees(client, bucket: str) -> dict[str, tuple[str, str]]:
-    """Inventaire ``annales/``, ``copies/`` et ``corriges/`` avec ETag et LastModified."""
+    """Inventaire des documents et aperçus publiés, avec ETag et LastModified."""
     objets: dict[str, tuple[str, str]] = {}
-    for prefixe in ("annales", "copies", "corriges"):
+    for prefixe in PREFIXES_PUBLIES:
         objets.update(lire_objets(client, bucket, prefixe))
     return objets
 
