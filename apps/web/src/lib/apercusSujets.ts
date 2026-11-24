@@ -14,6 +14,21 @@ const attributions = {
     libelleLicence: "Licence ouverte Etalab 2.0",
     urlLicence: "https://www.enm.justice.fr/mentions-legales",
   },
+  DNB: {
+    organisme: "Ministère de l’Éducation nationale · éduscol",
+    libelleLicence: "Licence ouverte Etalab 2.0",
+    urlLicence: "https://eduscol.education.gouv.fr/4656/mentions-legales",
+  },
+  Douanes: {
+    organisme: "Ministère de l’Économie et des Finances · Douanes",
+    libelleLicence: "Licence ouverte Etalab 2.0",
+    urlLicence: "https://www.economie.gouv.fr/mentions-legales",
+  },
+  DGFiP: {
+    organisme: "Direction générale des finances publiques",
+    libelleLicence: "Licence ouverte Etalab 2.0",
+    urlLicence: "https://rejoindrelesfinancespubliques.economie.gouv.fr/mentions-legales",
+  },
 };
 
 const datesSources: Readonly<Record<string, string>> = {
@@ -36,6 +51,23 @@ const datesSources: Readonly<Record<string, string>> = {
   "enm_auditeurs_question-de-societe-1er-2e-concours_2025": "12 juin 2025",
   "enm_auditeurs_qrc-de-droit-civil-3e-concours_2025": "12 juin 2025",
   "enm_auditeurs_qrc-de-droit-penal-3e-concours_2025": "11 juin 2025",
+  "dnb_generale_mathematiques-amerique-du-nord_2025": "5 février 2025",
+  "dnb_generale_mathematiques-asie_2025": "19 mars 2025",
+  "dnb_generale_mathematiques-centres-etrangers-groupe-1_2025": "17 juin 2025",
+  "dnb_generale_mathematiques-decembre_2025": "26 septembre 2025",
+  "dnb_generale_mathematiques-metropole-antilles-guyane_2025": "19 juin 2025",
+  "dnb_generale_mathematiques-polynesie_2025": "16 octobre 2025",
+  "dnb_generale_mathematiques-septembre_2025": "5 septembre 2025",
+  "dnb_professionnelle_mathematiques-decembre_2025": "26 septembre 2025",
+  "dnb_professionnelle_mathematiques-metropole-antilles-guyane_2025": "19 juin 2025",
+  "dnb_professionnelle_mathematiques-polynesie_2025": "11 mars 2025",
+  "dnb_professionnelle_mathematiques-septembre_2025": "5 septembre 2025",
+  "dgfip_controleur-externe_analyse-de-dossier_2026": "19 décembre 2025",
+  "dgfip_inspecteur-externe_qrc---mathematiques-statistiques-et-probabilites_2026": "28 octobre 2025",
+  "douanes_agent-de-constatation-externe-surveillance_cas-pratique---concours-commun-de-categorie-c_2025": "19 août 2025",
+  "douanes_controleur-externe-operations-commerciales_epreuve-2---economie-option-c_2026": "21 janvier 2026",
+  "douanes_controleur-externe-surveillance_epreuve-2---economie-option-c_2026": "21 janvier 2026",
+  "douanes_inspecteur-externe_epreuve-2---institutions-droit-et-politiques-communautaires-option-b_2026": "2 décembre 2025",
 };
 
 export function attributionApercuSujet(concours: string) {

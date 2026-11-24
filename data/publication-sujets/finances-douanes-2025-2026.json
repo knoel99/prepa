@@ -1,0 +1,122 @@
+[
+  {
+    "slugs": [
+      "dgfip_controleur-externe_analyse-de-dossier_2026"
+    ],
+    "source": "https://rejoindrelesfinancespubliques.economie.gouv.fr/files/files/concours/Annales/2026_B_ADM_Epreuve01_AD.pdf",
+    "sha256": "7ce2712a49bec32f1c047c84ce1d3b39fa136ca451d77c0de5233e94acc30774",
+    "pages": 28,
+    "recupere_le": "2026-11-24T20:33:01+01:00",
+    "attribution": "Direction générale des finances publiques",
+    "licence": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "conditions": "https://rejoindrelesfinancespubliques.economie.gouv.fr/mentions-legales",
+    "archiver": false,
+    "page_apercu": 4,
+    "cadre": [
+      0.075,
+      0.126,
+      0.94,
+      0.5
+    ]
+  },
+  {
+    "slugs": [
+      "dgfip_inspecteur-externe_qrc---mathematiques-statistiques-et-probabilites_2026"
+    ],
+    "source": "https://rejoindrelesfinancespubliques.economie.gouv.fr/files/files/concours/Annales/2026_A_ADM_Epreuve02_Maths_stats_probabilites.pdf",
+    "sha256": "15101c9ff1660eb343d7b821c6b67f5594004c3e8b7230fd6f7a0af0e781610e",
+    "pages": 20,
+    "recupere_le": "2026-11-24T20:32:59+01:00",
+    "attribution": "Direction générale des finances publiques",
+    "licence": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "conditions": "https://rejoindrelesfinancespubliques.economie.gouv.fr/mentions-legales",
+    "archiver": true,
+    "page_apercu": 14,
+    "cadre": [
+      0.077,
+      0.249,
+      0.94,
+      0.47
+    ]
+  },
+  {
+    "slugs": [
+      "douanes_agent-de-constatation-externe-surveillance_cas-pratique---concours-commun-de-categorie-c_2025"
+    ],
+    "source": "https://www.economie.gouv.fr/files/files/directions_services/rejoignez-nous/DGFiP/recrutement-par-concours/categorie-C_brevet/Concours_Commun_C/2026_05_ccc_admissibilite_metropole2025.pdf",
+    "sha256": "39ae46e8c1611a5a570fe3ec2fcd25aff190795ac43905f5cce48d715ef244b2",
+    "pages": 24,
+    "recupere_le": "2026-11-24T20:32:29+01:00",
+    "attribution": "Direction générale des douanes et droits indirects",
+    "licence": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "conditions": "https://www.economie.gouv.fr/mentions-legales",
+    "archiver": false,
+    "page_apercu": 4,
+    "cadre": [
+      0.08,
+      0.394,
+      0.918,
+      0.573
+    ]
+  },
+  {
+    "slugs": [
+      "douanes_controleur-externe-operations-commerciales_epreuve-2---economie-option-c_2026"
+    ],
+    "source": "https://www.economie.gouv.fr/files/files/directions_services/rejoignez-nous/DGDDI/recrutement-par-concours/categorie-B_Bac/controleur-DGDDI-OCAG/CTL%202026%20-%20OPCO%20Epreuve%202%20Metro.pdf",
+    "sha256": "71e4307aa4f992e1f8ae3e0a83b5504cf50994eed1575697c46e0b3ffd1e72d2",
+    "pages": 10,
+    "recupere_le": "2026-11-24T20:32:34+01:00",
+    "attribution": "Direction générale des douanes et droits indirects",
+    "licence": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "conditions": "https://www.economie.gouv.fr/mentions-legales",
+    "archiver": false,
+    "page_apercu": 10,
+    "cadre": [
+      0.14,
+      0.066,
+      0.87,
+      0.226
+    ]
+  },
+  {
+    "slugs": [
+      "douanes_controleur-externe-surveillance_epreuve-2---economie-option-c_2026"
+    ],
+    "source": "https://www.economie.gouv.fr/files/files/directions_services/rejoignez-nous/DGDDI/recrutement-par-concours/categorie-B_Bac/controleur-DGDDI-surveillance/SURV%20Epreuve%202%20Metro.pdf",
+    "sha256": "cab855a6a9b7ad5958e2bd6a656dd9d01eb6122b553fd60e79637c3d2113843b",
+    "pages": 13,
+    "recupere_le": "2026-11-24T20:32:32+01:00",
+    "attribution": "Direction générale des douanes et droits indirects",
+    "licence": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "conditions": "https://www.economie.gouv.fr/mentions-legales",
+    "archiver": false,
+    "page_apercu": 9,
+    "cadre": [
+      0.14,
+      0.066,
+      0.87,
+      0.23
+    ]
+  },
+  {
+    "slugs": [
+      "douanes_inspecteur-externe_epreuve-2---institutions-droit-et-politiques-communautaires-option-b_2026"
+    ],
+    "source": "https://www.economie.gouv.fr/files/files/directions_services/rejoignez-nous/DGDDI/recrutement-par-concours/categorie-A_licence/inspecteur-DGDDI/Insp%202026%20-%20EP2%20EXT%20M%C3%A9tropole.pdf",
+    "sha256": "6d9b5f70591d1c98ecc988098f0ecc80082378d833f49b26fbd27ffbf1e2a9b7",
+    "pages": 2,
+    "recupere_le": "2026-11-24T20:32:31+01:00",
+    "attribution": "Direction générale des douanes et droits indirects",
+    "licence": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "conditions": "https://www.economie.gouv.fr/mentions-legales",
+    "archiver": true,
+    "page_apercu": 2,
+    "cadre": [
+      0.152,
+      0.275,
+      0.842,
+      0.414
+    ]
+  }
+]
