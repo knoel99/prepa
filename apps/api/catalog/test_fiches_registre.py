@@ -111,6 +111,24 @@ class CreationFichesRegistreTests(AvecFront, TestCase):
         ep.save(update_fields=["sujet_url"])
         self.assertIsNone(self.client.get(adresse).json()["sujet_provenance"])
 
+    def test_consigne_propre_a_chaque_sujet_du_recueil_arts(self):
+        voie = "Sélection internationale Lettres"
+        sujets = [
+            ("Cinéma — le documentaire et ses faux-semblants", "François Niney"),
+            ("Histoire de l’art — le cabinet de porcelaine de Charlottenburg (oral)", "trois vues"),
+        ]
+        liens = []
+        for titre, extrait in sujets:
+            identifiant = slug_epreuve("ENS-PSL", voie, titre, 2022)
+            ExamContext.objects.create(
+                slug=identifiant, concours="ENS-PSL", filiere=voie, matiere=titre, annee=2022
+            )
+            fiche = self.client.get(f"/api/catalog/epreuves/{identifiant}/").json()
+            self.assertIn(extrait, fiche["sujet_provenance"])
+            liens.append(fiche["sujet_url"])
+        self.assertTrue(liens[0])
+        self.assertEqual(liens[0], liens[1])
+
     def test_idempotent_sans_ecriture_au_second_passage(self):
         creer_fiches_registre()
         avant = ExamContext.objects.count()

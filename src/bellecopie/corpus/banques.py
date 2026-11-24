@@ -765,13 +765,29 @@ BANQUES_EXTERNES: list[EpreuveExterne] = [
 ]
 
 
-# La provenance concerne le document effectivement lié, y compris sur une fiche réingérée.
-# Une URL institutionnelle venant remplacer un miroir ne doit pas hériter de son attribution.
-PROVENANCES_SUJETS = {
-    ep.sujet_url: ep.sujet_provenance
+# Une même pièce peut contenir plusieurs sujets, chacun avec sa propre consigne.
+# Le couple fiche et URL protège également les attributions après réingestion.
+_PROVENANCES_PAR_EPREUVE = {
+    (ep.dossier.removeprefix("annales/"), ep.sujet_url): ep.sujet_provenance
     for ep in BANQUES_EXTERNES
-    if ep.sujet_url and ep.sujet_provenance
+    if ep.sujet_url
 }
+_notes_par_url: dict[str, set[str]] = {}
+for _ep in BANQUES_EXTERNES:
+    if _ep.sujet_url and _ep.sujet_provenance:
+        _notes_par_url.setdefault(_ep.sujet_url, set()).add(_ep.sujet_provenance)
+
+# Les fiches issues d’une filière commune peuvent aussi utiliser sa source partagée.
+PROVENANCES_SUJETS = {
+    url: next(iter(notes)) for url, notes in _notes_par_url.items() if len(notes) == 1
+}
+
+
+def provenance_sujet(sujet_url: str | None, identifiant: str | None = None) -> str | None:
+    """Donner l’attribution du document effectivement ouvert pour cette épreuve."""
+    if not sujet_url:
+        return None
+    return _PROVENANCES_PAR_EPREUVE.get((identifiant, sujet_url), PROVENANCES_SUJETS.get(sujet_url))
 
 
 def lien_seulement(concours: str, filiere: str, matiere: str, annee: int) -> bool:
