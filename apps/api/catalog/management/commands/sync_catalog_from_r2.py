@@ -142,6 +142,9 @@ class Command(BaseCommand):
         if dry_run:
             self.stdout.write("Dry-run terminé. Rien n'a été écrit.")
             return False
+        # Copies d'abord : si R2 échoue, la base garde les anciennes clés, encore présentes.
+        if moves:
+            appliquer_deplacements(client, bucket, moves, supprimer_sources=False)
         if plan.a_un_diff:
             with transaction.atomic():
                 ecrire(plan)

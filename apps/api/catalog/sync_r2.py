@@ -257,12 +257,16 @@ def liens_effectifs(cles: set[str], epreuves) -> dict[tuple, tuple[str, ...]]:
     return liens
 
 
-def appliquer_deplacements(client, bucket: str, moves: tuple[Deplacement, ...]) -> None:
+def appliquer_deplacements(
+    client, bucket: str, moves: tuple[Deplacement, ...], *, supprimer_sources: bool = True
+) -> None:
     """Déplace chaque objet. Ne copie pas si la destination est déjà le même objet.
 
     Destination absente : copie puis suppression de la source.
     Destination identique (taille et ETag) : suppression de la source seule.
     Destination différente : on n'écrase pas et on ne supprime pas.
+    ``supprimer_sources=False`` ne fait que les copies : la base peut alors pointer
+    sur les destinations avant que les sources ne disparaissent.
     """
     from catalog.document_store import _erreurs_boto, _est_absent
 
@@ -286,7 +290,7 @@ def appliquer_deplacements(client, bucket: str, moves: tuple[Deplacement, ...]) 
             continue
         destination = tete(move.destination)
         if destination is not None:
-            if _meme_objet(source, destination):
+            if supprimer_sources and _meme_objet(source, destination):
                 client.delete_object(Bucket=bucket, Key=move.source)
             continue
         client.copy_object(
@@ -294,7 +298,8 @@ def appliquer_deplacements(client, bucket: str, moves: tuple[Deplacement, ...]) 
             Key=move.destination,
             CopySource={"Bucket": bucket, "Key": move.source},
         )
-        client.delete_object(Bucket=bucket, Key=move.source)
+        if supprimer_sources:
+            client.delete_object(Bucket=bucket, Key=move.source)
 
 
 def _lire_cle(cle: str) -> CleHierarchique | None:

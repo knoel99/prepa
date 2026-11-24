@@ -714,3 +714,26 @@ class AliasSlugEpreuveTests(AvecFront, TestCase):
             epreuve_par_slug(qs, "x-ens_pc_physique-a_2025").slug, "x_pc_physique-a_2025"
         )
         self.assertEqual(epreuve_par_slug(qs, "x_mp_maths-b_2025").slug, "x_mp_maths-b_2025")
+
+
+class HistoriqueCacheTests(TestCase):
+    """L'absence de meta.json se met aussi en cache : pas un aller-retour R2 par visite."""
+
+    def test_absence_lue_une_seule_fois(self):
+        from django.core.cache import cache
+
+        from catalog.document_store import DocumentIntrouvable
+        from catalog.historique import lire_historique
+
+        cache.clear()
+        with patch("catalog.historique.get_document_store") as store:
+            store.return_value.lire_texte.side_effect = DocumentIntrouvable("absent")
+            self.assertIsNone(lire_historique("x-ens_mp_maths-a_2024"))
+            self.assertIsNone(lire_historique("x-ens_mp_maths-a_2024"))
+        self.assertEqual(store.return_value.lire_texte.call_count, 1)
+
+
+class AdminTests(TestCase):
+    def test_admin_absent_hors_debug(self):
+        # Sans DEBUG ni DJANGO_ADMIN_ACTIF, l'hôte public de l'API ne sert pas l'admin.
+        self.assertEqual(self.client.get("/admin/login/").status_code, 404)
