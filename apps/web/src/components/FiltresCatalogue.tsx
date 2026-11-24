@@ -32,6 +32,7 @@ const PUCES: readonly { rubrique: RubriqueFiltre; libelle: string }[] = [
   { rubrique: "famille", libelle: "Catégorie" },
   { rubrique: "concours", libelle: "Concours" },
   { rubrique: "filiere", libelle: "Filière" },
+  { rubrique: "matiere", libelle: "Matière" },
   { rubrique: "annee", libelle: "Session" },
   { rubrique: "documents", libelle: "Documents" },
 ];
@@ -44,7 +45,7 @@ function fermerMenu(event: MouseEvent<HTMLElement>) {
 /**
  * Puces du catalogue, façon petites annonces, sur deux rangées qui tiennent dans la
  * largeur (retour à la ligne, libellés longs coupés) et défilent avec la page :
- * 1. Catégorie, Concours, Filière, Session, Documents, puis le bouton rond des filtres
+ * 1. Catégorie, Concours, Filière, Matière, Session, Documents, puis le bouton rond des filtres
  *    (pastille du nombre de filtres actifs) ;
  * 2. les filtres actifs, retirables (×), puis le tri (`<details>` de liens `?sort=`, sans JS).
  * La recherche est celle du bandeau ; Liste | Sessions se règle dans le panneau.

@@ -374,6 +374,15 @@ const parcours = {
     const retour = await navigateur.newPage({ viewport: { width: 1280, height: 700 } });
     retour.on("request", (r) => appels.push(new URL(r.url()).pathname));
     await retour.goto(`${WEB}/epreuves`, { waitUntil: "networkidle" });
+    // Au bureau, les cartes remplissent la largeur en grille : plusieurs par rangée, sans vide à droite.
+    const grille = await retour.evaluate(() => {
+      const liste = document.querySelector(".cartes-epreuves").getBoundingClientRect();
+      const tops = [...document.querySelectorAll(".cartes-epreuves > li")].slice(0, 8).map((li) => Math.round(li.getBoundingClientRect().top));
+      const resultats = document.querySelector(".resultats-catalogue").getBoundingClientRect();
+      return { parRangee: tops.filter((t) => t === tops[0]).length, liste: Math.round(liste.width), resultats: Math.round(resultats.width) };
+    });
+    verifier("catalogue", "bureau (1280 px) : grille d'au moins trois cartes par rangée, sur toute la largeur des résultats",
+      grille.parRangee >= 3 && grille.liste === grille.resultats, `${grille.parRangee} par rangée, liste ${grille.liste} px / ${grille.resultats} px`);
     const hauteur = await retour.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
     const cibleDefilement = Math.min(1500, hauteur);
     await retour.evaluate((y) => window.scrollTo(0, y), cibleDefilement);
@@ -438,8 +447,8 @@ const parcours = {
     const boutons = await rapides.getByRole("button").evaluateAll((b) => b.map((e) => e.getAttribute("aria-label") ?? e.textContent));
     const pastille = await rapides.locator(".puce--ronde .puce__compte").innerText();
     const actives = mobile.getByRole("group", { name: "Filtres actifs et tri" });
-    verifier("catalogue", "rangée 1 : Catégorie, Concours, Filière, Session, Documents, bouton rond Filtres (pastille 1) ; rangée 2 : Ingénieurs ×, Recherche ×, Tri",
-      boutons.join("|") === "Catégorie|Concours|Filière|Session|Documents|Filtres, 1 actif" && pastille === "1" &&
+    verifier("catalogue", "rangée 1 : Catégorie, Concours, Filière, Matière, Session, Documents, bouton rond Filtres (pastille 1) ; rangée 2 : Ingénieurs ×, Recherche ×, Tri",
+      boutons.join("|") === "Catégorie|Concours|Filière|Matière|Session|Documents|Filtres, 1 actif" && pastille === "1" &&
       (await actives.getByRole("link", { name: "Retirer le filtre Ingénieurs" }).count()) === 1 &&
       (await actives.getByRole("link", { name: "Retirer le filtre Recherche : demo" }).count()) === 1 &&
       (await actives.locator(".tri-catalogue > summary").innerText()).includes("Tri : Plus récentes"), `${boutons.join(" | ")} / ${pastille}`);
@@ -461,6 +470,13 @@ const parcours = {
     await retirerSession.click();
     await mobile.waitForURL((url) => !url.searchParams.has("annee"));
     verifier("catalogue", "poser et retirer un filtre conserve la vue Sessions", new URL(mobile.url()).searchParams.get("affichage") === "sessions" && await vueSessions.getByRole("link", { name: /Maths A/ }).count() > 0);
+
+    await rapides.getByRole("button", { name: "Matière", exact: true }).click();
+    const matieres = await choix.allTextContents();
+    verifier("catalogue", "la puce Matière ouvre la rubrique des matières (Maths A parmi les choix)",
+      (await panneau.getByText("Matière ou épreuve").count()) > 0 && matieres.includes("Maths A"), matieres.join(" | "));
+    await mobile.keyboard.press("Escape");
+    await panneau.waitFor({ state: "hidden" });
 
     await rapides.getByRole("button", { name: "Documents", exact: true }).click();
     verifier("catalogue", "documents en ordre alphabétique",

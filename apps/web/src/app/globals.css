@@ -964,6 +964,17 @@ textarea.champ {
   color: var(--color-gris-pale);
 }
 
+/* Téléphone : six rubriques et le bouton rond tiennent sur deux lignes sans chevron. */
+@media (max-width: 30rem) {
+  .puces--rubriques .puce:not(.puce--ronde) {
+    padding-inline: 0.75rem;
+  }
+
+  .puces--rubriques .puce__chevron {
+    display: none;
+  }
+}
+
 /* Bouton rond, icône seule, qui ouvre le panneau des filtres. */
 .puce--ronde {
   position: relative;
@@ -2955,9 +2966,9 @@ ul.prompt-public__liste {
   list-style: none;
 }
 
-/* Liste : une colonne de cartes à largeur de lecture, comme une page de résultats. */
+/* Liste : grille de cartes qui remplit la largeur (une colonne au téléphone, jusqu'à quatre au bureau). */
 .cartes-epreuves:not(.cartes-epreuves--carrousel) {
-  max-width: 48rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
 }
 
 /* Rangée défilante (accueil, épreuves similaires) : défilement natif aimanté, sans JS. */
