@@ -51,7 +51,7 @@ class EpreuveExterne:
     filiere: str
     matiere: str
     annee: int
-    #: URL officielle du sujet (téléchargement local + lien-out du site). None → repli banque.
+    #: URL du sujet, officielle sauf si sujet_provenance indique une reproduction ou un relevé.
     sujet_url: str | None = None
     #: URL officielle du rapport de jury (PDF ou page). None si non publié.
     rapport_url: str | None = None
@@ -61,6 +61,8 @@ class EpreuveExterne:
     #: Source textuelle explicite ; None conserve la détection PDF et les pages en lien.
     #: Seules les pages avec un extracteur dédié peuvent être téléchargées en texte.
     sujet_format: Literal["html"] | None = None
+    #: Attribution publique d’un fac-similé ou d’un intitulé relevé hors de la banque.
+    sujet_provenance: str | None = None
 
     @property
     def dossier(self) -> str:
@@ -759,6 +761,15 @@ BANQUES_EXTERNES: list[EpreuveExterne] = [
     # Sessions décrites par fichier (annales 2015–2025…), cf. `banques_donnees/`.
     *_epreuves_des_fichiers(),
 ]
+
+
+# La provenance concerne le document effectivement lié, y compris sur une fiche réingérée.
+# Une URL institutionnelle venant remplacer un miroir ne doit pas hériter de son attribution.
+PROVENANCES_SUJETS = {
+    ep.sujet_url: ep.sujet_provenance
+    for ep in BANQUES_EXTERNES
+    if ep.sujet_url and ep.sujet_provenance
+}
 
 
 def lien_seulement(concours: str, filiere: str, matiere: str, annee: int) -> bool:

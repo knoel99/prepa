@@ -419,3 +419,18 @@ def test_rapport_ordinaire_inchange():
     assert rapport["libelle"] == "Rapport du jury de l'épreuve (PDF)" and rapport["note"] == ""
     assert "Aucun corrigé officiel" not in r["prompts"]["brut"]
     assert "le rapport du jury de cette épreuve" in r["prompts"]["brut"]
+
+
+def test_prompt_attribue_le_releve_de_l_intitule_bl():
+    from bellecopie.generation.prompt_public import documents
+
+    pieces = documents(
+        filiere="BL",
+        matiere="Économie",
+        annee=2026,
+        sujet_url="https://pe-dm.pages-perso.free.fr/sujets/economie.html",
+        rapport_url=None,
+    )
+    assert "Que peut-on attendre d’une banque centrale ?" in pieces[0].libelle
+    assert "Metzger-Debrune" in pieces[0].libelle
+    assert "copies" in pieces[0].note

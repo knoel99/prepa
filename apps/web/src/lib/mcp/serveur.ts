@@ -115,12 +115,12 @@ function fiche(ep: EpreuveDetail) {
     documents: {
       sujet: {
         disponible: dispo.sujet,
-        lien_officiel: ep.sujet_url,
+        ...liensDocument(ep, "sujet"),
         markdown_sur_le_site: ep.has_sujet_markdown,
       },
       rapport_jury: {
         disponible: dispo.rapport,
-        lien_officiel: ep.rapport_url,
+        ...liensDocument(ep, "rapport"),
         markdown_sur_le_site: ep.has_rapport_markdown,
       },
       corrige: {
@@ -203,13 +203,20 @@ function documentBorne(
   return texte(`${entete}\n\n${note.trim() ? `> ${note.trim().replace(/\n/g, "\n> ")}\n\n` : ""}${b.texte}`);
 }
 
+function liensDocument(ep: EpreuveDetail, role: "sujet" | "rapport") {
+  if (role === "sujet" && ep.sujet_provenance) {
+    return { lien_officiel: null, lien_source: ep.sujet_url, provenance: ep.sujet_provenance };
+  }
+  return { lien_officiel: role === "sujet" ? ep.sujet_url : ep.rapport_url };
+}
+
 async function lireDocument(
   source: SourceCatalogue,
   slug: string,
   role: "sujet" | "rapport",
 ): Promise<Resultat> {
   const ep = await source.detail(slug);
-  const officiel = role === "sujet" ? ep.sujet_url : ep.rapport_url;
+  const liens = liensDocument(ep, role);
   const aMarkdown = role === "sujet" ? ep.has_sujet_markdown : ep.has_rapport_markdown;
   const nom = role === "sujet" ? "Sujet" : "Rapport du jury";
   const md = aMarkdown ? await source.texte(slug, { sorte: "fichier", role }) : null;
@@ -217,16 +224,19 @@ async function lireDocument(
     return json({
       id: slug,
       document: nom,
-      lien_officiel: officiel,
+      ...liens,
       fiche: urlFiche(slug),
-      message: officiel
+      message: liens.provenance ?? (liens.lien_officiel
         ? "Le site ne sert pas le texte de ce document : ouvrez le lien officiel de la banque."
-        : "Ce document n'est pas disponible pour cette épreuve.",
+        : "Ce document n'est pas disponible pour cette épreuve."),
     });
   }
   const b = borner(md);
   const suite = b.tronque ? `\n\n[Tronqué à ${b.texte.length} caractères sur ${b.totalCaracteres}.]` : "";
-  return texte(`# ${nom} — ${titreEpreuve(ep)}\n\nLien officiel : ${officiel ?? "indisponible"}\n\n${b.texte}${suite}`);
+  const reference = liens.provenance
+    ? `${liens.provenance} : ${liens.lien_source}`
+    : `Lien officiel : ${liens.lien_officiel ?? "indisponible"}`;
+  return texte(`# ${nom} — ${titreEpreuve(ep)}\n\n${reference}\n\n${b.texte}${suite}`);
 }
 
 /** Enveloppe commune : toute erreur amont devient un message sobre, sans détail interne. */

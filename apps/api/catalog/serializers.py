@@ -11,6 +11,7 @@ from dataclasses import dataclass
 
 from rest_framework import serializers
 
+from bellecopie.corpus.banques import PROVENANCES_SUJETS
 from bellecopie.corpus.index import RAPPORTS_MP_REATTRIBUES
 
 from .cles import assembler
@@ -82,6 +83,7 @@ class ExamContextDetailSerializer(serializers.ModelSerializer):
     has_sujet_tex = _drapeau("lue.presence.sujet_tex")
     copies_commentees = serializers.SerializerMethodField()
     sujet_url = serializers.CharField(source="lue.sujet_url", read_only=True)
+    sujet_provenance = serializers.SerializerMethodField()
     rapport_url = serializers.CharField(source="lue.rapport_url", read_only=True)
     nb_copies = serializers.SerializerMethodField()
     copies = CopieDetailSerializer(source="copies_publiees", many=True, read_only=True)
@@ -117,6 +119,7 @@ class ExamContextDetailSerializer(serializers.ModelSerializer):
             "has_sujet_tex",
             "copies_commentees",
             "sujet_url",
+            "sujet_provenance",
             "rapport_url",
             "nb_copies",
             "copies",
@@ -137,6 +140,9 @@ class ExamContextDetailSerializer(serializers.ModelSerializer):
 
     # Drapeau stocké, sinon une URL résolue (stockée ou registre) : une fiche créée par la
     # sync R2 sans URL en base sert quand même l'URL du registre (docs/PIPELINE.md).
+    def get_sujet_provenance(self, obj: ExamContext) -> str | None:
+        return PROVENANCES_SUJETS.get(obj.lue.sujet_url)
+
     def get_has_sujet(self, obj: ExamContext) -> bool:
         return bool(obj.has_sujet or obj.lue.sujet_url)
 

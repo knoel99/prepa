@@ -32,6 +32,7 @@ export interface EpreuveList {
   /** Sujet transcrit en LaTeX (`annales/<slug>/sujet.tex` dans le store). */
   has_sujet_tex: boolean;
   sujet_url: string | null;
+  sujet_provenance?: string | null;
   rapport_url: string | null;
 }
 

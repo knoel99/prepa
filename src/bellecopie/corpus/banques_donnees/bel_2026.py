@@ -207,3 +207,51 @@ EPREUVES.append(
         _lyon("G%C3%A9ographie%202026.pdf#page=10"),
     )
 )
+
+# Les sujets directs de l’index B/L de Paris-PSL sont indisponibles. Le professeur
+# Pierre-Emmanuel Metzger-Debrune a conservé les deux fac-similés complets et relevé
+# les intitulés ci-dessous. La notice inter-ENS 2026 distingue les options écrites
+# d’économie/sociologie de Paris-Saclay des épreuves orales de Paris-PSL.
+_enseignant = "Pierre-Emmanuel Metzger-Debrune"
+_annales_bl = "https://pe-dm.pages-perso.free.fr/sujets"
+for matiere, fichier, jury in (
+    ("Mathématiques", "maths", "2026_bl_rapport_ecrit_mathematiques.pdf"),
+    ("Sciences sociales", "ses", "2026_bl_rapport_ecrit_tronc_commun_sciences_sociales.pdf"),
+):
+    EPREUVES.append(
+        EpreuveExterne(
+            "BEL",
+            "BL",
+            matiere,
+            2026,
+            f"{_annales_bl}/sujets/{fichier}/2026.pdf",
+            _psl(jury),
+            sujet_provenance=f"Fac-similé du sujet publié par {_enseignant}",
+        )
+    )
+
+for matiere, rubrique, intitule, jury in (
+    ("Histoire contemporaine", "histoire", "Les Français et les guerres (1870-1995)", None),
+    ("Économie", "economie", "Que peut-on attendre d’une banque centrale ?", None),
+    ("Sociologie", "sociologie", "Le travail comme (re)production des rapports sociaux", None),
+    (
+        "Géographie",
+        "geographie",
+        "Les paysages de la décroissance",
+        "2026_bl_rapport_ecrit_geographie.pdf",
+    ),
+):
+    provenance = f"Intitulé « {intitule} » relevé par {_enseignant}"
+    if rubrique == "geographie":
+        provenance += " (fond de carte indisponible)"
+    EPREUVES.append(
+        EpreuveExterne(
+            "BEL",
+            "BL",
+            matiere,
+            2026,
+            f"{_annales_bl}/{rubrique}.html",
+            _psl(jury) if jury else None,
+            sujet_provenance=provenance,
+        )
+    )

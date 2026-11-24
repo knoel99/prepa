@@ -36,6 +36,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from .. import config
+from ..corpus.banques import PROVENANCES_SUJETS
 from ..corpus.manifest import CORPUS
 from ..prompts import copy as prompts_copy
 from ..redaction import (
@@ -366,7 +367,13 @@ def documents(
     """
     notes = [] if sujet_url else ["Énoncé officiel à récupérer sur le site de la banque."]
     html = sujet_format == "html"
-    if html:
+    provenance = PROVENANCES_SUJETS.get(sujet_url)
+    if provenance and sujet_url and ".pdf" not in sujet_url.rsplit("/", 1)[-1]:
+        notes.append(
+            "Utiliser l’intitulé de la session indiqué ici. "
+            "Les copies proposées sur la page ne font pas partie du sujet."
+        )
+    elif html:
         notes.append(
             "Copier le texte de cette épreuve en entier, ses consignes et tous les sujets "
             "au choix séparés par OU, ou joindre cette extraction en fichier texte. "
@@ -377,7 +384,7 @@ def documents(
     pieces = [
         Lien(
             "sujet",
-            "Sujet officiel (page HTML)" if html else "Sujet officiel (PDF)",
+            provenance or ("Sujet officiel (page HTML)" if html else "Sujet officiel (PDF)"),
             sujet_url,
             " ".join(notes),
             format_source=sujet_format,

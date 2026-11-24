@@ -187,7 +187,10 @@ export function EpreuveTabs({
                 vue={vue}
               />
               {ep.sujet_url && (
-                <LienDocument href={ep.sujet_url} label={`Ouvrir le sujet (${hoteDocument(ep.sujet_url)})`} />
+                <LienDocument
+                  href={ep.sujet_url}
+                  label={ep.sujet_provenance ?? `Ouvrir le sujet (${hoteDocument(ep.sujet_url)})`}
+                />
               )}
             </>
           )}
