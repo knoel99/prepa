@@ -615,8 +615,8 @@ function collerPonctuationMaths() {
 
 /**
  * Dessine une copie à partir du Markdown, formules comprises, et relève ses
- * titres ancrés pour le sommaire. CopieViewer ne l'appelle que dans un effet,
- * après le chargement : ce n'est pas le HTML servi.
+ * titres ancrés pour le sommaire. Appelé côté serveur (`DocumentPanneau`) :
+ * c'est le HTML servi. Aucun composant client ne doit importer ce module.
  *
  * `guide` : corrigé guidé, indications et solutions repliées (`alertesCorrige`).
  * Sans lui, les alertes `> [!…]` restent des encadrés visibles.
@@ -640,6 +640,27 @@ export function rendreCopie(
     .use(rehypeStringify)
     .processSync(decouperCalculsLongs(normaliserMaths(contenu)));
   return { html: String(fichier), sommaire };
+}
+
+type Rendu = { html: string; sommaire: EntreeSommaire[] };
+
+/** Derniers rendus, du plus ancien au plus récent : une fiche relue ne repasse pas par KaTeX. */
+const RENDUS = new Map<string, Rendu>();
+const RENDUS_MAX = 32;
+
+/** `rendreCopie` mémoïsé (LRU de 32 documents, clé = mode + Markdown). */
+export function rendreCopieMemo(contenu: string, options?: { guide?: boolean }): Rendu {
+  const cle = `${options?.guide ? "g" : "b"}:${contenu}`;
+  const connu = RENDUS.get(cle);
+  if (connu) {
+    RENDUS.delete(cle);
+    RENDUS.set(cle, connu);
+    return connu;
+  }
+  const rendu = rendreCopie(contenu, options);
+  RENDUS.set(cle, rendu);
+  if (RENDUS.size > RENDUS_MAX) RENDUS.delete(RENDUS.keys().next().value!);
+  return rendu;
 }
 
 export function htmlCopie(contenu: string, options?: { guide?: boolean }): string {

@@ -134,6 +134,17 @@ describe("serveur MCP sans état", () => {
     assert.ok(liste.result.tools.every((t: { annotations: { readOnlyHint?: boolean } }) => t.annotations.readOnlyHint === true));
   });
 
+  it("refuse un argument inconnu au lieu de l'ignorer, et le publie dans le schéma", async () => {
+    const r = await rpc("tools/call", { name: "rechercher_epreuves", arguments: { q: "maths" } });
+    const message = JSON.stringify(r.error ?? r.result);
+    assert.match(message, /q/);
+    assert.ok(r.error || r.result?.isError, "un argument inconnu doit échouer");
+    const liste = await rpc("tools/list");
+    for (const t of liste.result.tools as { inputSchema: { additionalProperties?: boolean } }[]) {
+      assert.equal(t.inputSchema.additionalProperties, false);
+    }
+  });
+
   it("rechercher_epreuves filtre l'instantané (banque, filière, année, texte)", async () => {
     const r = await outil("rechercher_epreuves", { texte: "maths", banque: "X-ENS", filiere: "MP", annee: 2024 });
     const corps = JSON.parse(r.content[0]!.text);

@@ -3,8 +3,8 @@ import type { MetadataRoute } from "next";
 import { lireInstantane } from "@/lib/instantane";
 import { SITE_URL } from "@/lib/marque";
 import { LIENS_LEGAUX } from "@/lib/pagesLegales";
-import { ongletsFiche } from "@/lib/recherche";
-import { urlFiche } from "@/lib/seo";
+import { cheminsCatalogue } from "@/lib/filtres";
+import { cheminsSitemap } from "@/lib/seo";
 
 // Régénéré au plus chaque minute, comme les données du catalogue. ponytail : prérendu au
 // build sans l'API (réseau privé absent au build Render), le plan ne liste d'abord que les
@@ -24,14 +24,27 @@ const PAGES_FIXES: MetadataRoute.Sitemap = [
   })),
 ];
 
-/** Pages fixes, puis l'adresse indexable de chaque fiche de l'instantané ; l'API muette n'en retire que les fiches. */
+/** Adresse absolue, `&` échappé : Next écrit `<loc>` tel quel, et un `&` nu rend le XML invalide. */
+function loc(chemin: string): string {
+  return new URL(chemin, SITE_URL).href.replace(/&/g, "&amp;");
+}
+
+/** Pages fixes, puis les adresses indexables de chaque fiche de l'instantané ; l'API muette n'en retire que les fiches. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const fiches = (await lireInstantane()) ?? [];
   return [
     ...PAGES_FIXES,
-    ...fiches.flatMap((f) => {
-      const chemin = urlFiche(f.slug, ongletsFiche(f));
-      return chemin ? [{ url: new URL(chemin, SITE_URL).href, changeFrequency: "monthly" as const, priority: 0.7 }] : [];
-    }),
+    ...cheminsCatalogue(fiches).map((chemin) => ({
+      url: loc(chemin),
+      changeFrequency: "weekly" as const,
+      priority: 0.6,
+    })),
+    ...fiches.flatMap((f) =>
+      cheminsSitemap(f).map((chemin) => ({
+        url: loc(chemin),
+        changeFrequency: "monthly" as const,
+        priority: 0.7,
+      })),
+    ),
   ];
 }

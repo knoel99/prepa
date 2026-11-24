@@ -124,7 +124,7 @@ async function parcoursFiche(navigateur) {
   await bascule.getByRole("link", { name: /Guidé/ }).click();
   await page.waitForURL(/mode=guide/);
   verifier("fiche", "bascule Guidé → ?doc=corrige&mode=guide", /doc=corrige/.test(page.url()) && /mode=guide/.test(page.url()), page.url());
-  await page.locator(".katex").first().waitFor({ timeout: 15000 }); // rendu côté client
+  await page.locator(".katex").first().waitFor({ timeout: 15000 }); // déjà dans le HTML serveur
   const replis = await page.locator(".copie-prose details").count();
   verifier("fiche", "en mode guidé, indications et solutions repliées", replis > 0, `${replis} <details>`);
   verifier("fiche", "plus de sélection de blocs ni de lien Commenter",
@@ -140,15 +140,18 @@ async function parcoursFiche(navigateur) {
   }
   await page.close();
 
-  // Sans JavaScript : le HTML serveur porte les liens GitHub, pas le rendu KaTeX.
+  // Sans JavaScript : le HTML serveur porte les liens GitHub et le corrigé rendu (KaTeX compris),
+  // lisible par les robots d'indexation et les agents IA qui n'exécutent pas JavaScript.
   const cache = { includeHidden: true };
   const ctx = await navigateur.newContext({ javaScriptEnabled: false });
   const sansJs = await ctx.newPage();
   const reponse = await sansJs.goto(`${WEB}/epreuves/${SLUG}?doc=corrige&mode=guide`);
   const html = await reponse.text();
   verifier("fiche", "sans JS, Signaler une erreur est dans le HTML", await sansJs.locator(`a[href="${hrefErreur(SLUG, "Corrigé guidé")}"]`).count() === 1);
-  verifier("fiche", "le HTML serveur n'embarque pas le rendu KaTeX", !html.includes('class="katex"'));
-  // KaTeX, unified et htmlCopie ne partent qu'avec l'import différé de CopieViewer :
+  verifier("fiche", "le HTML serveur embarque le corrigé rendu (KaTeX)", html.includes('class="katex"'));
+  verifier("fiche", "sans JS, l'article du corrigé a du texte et des <details> repliés",
+    (await sansJs.locator(".copie-prose").innerText()).trim().length > 200 && (await sansJs.locator(".copie-prose details").count()) > 0);
+  // KaTeX, unified et htmlCopie tournent sur le serveur seulement :
   // aucun script listé par le HTML de la fiche ne les contient (même sur l'onglet Sujet).
   const scripts = async (chemin) => {
     const page = await (await ctx.request.get(`${WEB}${chemin}`)).text();
@@ -1045,6 +1048,61 @@ const parcours = {
     verifier("theme", "le site ne pose aucun cookie", cookies.length === 0, cookies.map((c) => c.name).join(" "));
   },
 
+  // Référencement : canonique et index de chaque vue, Markdown des fiches, llms.txt, plan du site.
+  async referencement(navigateur) {
+    const ctx = await navigateur.newContext({ javaScriptEnabled: false });
+    const page = await ctx.newPage();
+    const tete = async (chemin) => {
+      await page.goto(`${WEB}${chemin}`);
+      return {
+        canonical: await page.locator('link[rel="canonical"]').getAttribute("href"),
+        robots: await page.locator('meta[name="robots"]').getAttribute("content").catch(() => null),
+        titre: await page.title(),
+        markdown: await page.locator('link[rel="alternate"][type="text/markdown"]').getAttribute("href").catch(() => null),
+        ld: (await page.locator('script[type="application/ld+json"]').allTextContents()).map((t) => JSON.parse(t)["@type"]),
+      };
+    };
+    const nue = await tete(`/epreuves/${SLUG}`);
+    verifier("referencement", "fiche nue (corrigé) : indexable, canonique = adresse nue, titre « Corrigé … »",
+      !/noindex/.test(nue.robots ?? "") && nue.canonical?.endsWith(`/epreuves/${SLUG}`) && /^Corrigé /.test(nue.titre), JSON.stringify(nue));
+    verifier("referencement", "fiche : LearningResource et lien Markdown alternatif",
+      nue.ld.includes("LearningResource") && nue.markdown?.endsWith(`/epreuves/${SLUG}.md`), JSON.stringify(nue));
+    const guide = await tete(`/epreuves/${SLUG}?doc=corrige&mode=guide`);
+    verifier("referencement", "corrigé guidé : indexable, canonique propre",
+      !/noindex/.test(guide.robots ?? "") && guide.canonical?.endsWith(`/epreuves/${SLUG}?doc=corrige&mode=guide`) && /^Corrigé guidé /.test(guide.titre),
+      JSON.stringify(guide));
+    const source = await tete(`/epreuves/${SLUG}?doc=corrige&mode=guide&vue=source`);
+    verifier("referencement", "vue Markdown : canonique vers la vue Lecture", source.canonical === guide.canonical, source.canonical);
+    const prompt = await tete(`/epreuves/${SLUG}?doc=prompt`);
+    verifier("referencement", "onglet Prompt toujours hors index", /noindex/.test(prompt.robots ?? ""), prompt.robots);
+
+    const md = await ctx.request.get(`${WEB}/epreuves/${SLUG}.md`);
+    const texteMd = await md.text();
+    verifier("referencement", "/epreuves/<slug>.md : Markdown du corrigé, en-tête Link canonique",
+      md.status() === 200 && /text\/markdown/.test(md.headers()["content-type"] ?? "") && /^# /.test(texteMd) &&
+      /## Corrigé/.test(texteMd) && /rel="canonical"/.test(md.headers()["link"] ?? ""), `${md.status()} ${texteMd.slice(0, 80)}`);
+    const inconnu = await ctx.request.get(`${WEB}/epreuves/nexiste-pas.md`);
+    verifier("referencement", "Markdown d'une épreuve inconnue → 404", inconnu.status() === 404, String(inconnu.status()));
+
+    const llms = await ctx.request.get(`${WEB}/llms.txt`);
+    const texteLlms = await llms.text();
+    verifier("referencement", "/llms.txt : Markdown des fiches, serveur MCP, concours",
+      llms.status() === 200 && /\{slug\}\.md/.test(texteLlms) && /\/mcp/.test(texteLlms), texteLlms.slice(0, 120));
+
+    const plan = await (await ctx.request.get(`${WEB}/sitemap.xml`)).text();
+    verifier("referencement", "plan du site : fiche nue, corrigé guidé et pages de catalogue par concours",
+      plan.includes(`/epreuves/${SLUG}</loc>`) && plan.includes(`/epreuves/${SLUG}?doc=corrige&amp;mode=guide</loc>`) && /epreuves\?[^<]*concours=/.test(plan),
+      `${(plan.match(/<loc>/g) ?? []).length} adresses`);
+
+    const filtre = await tete("/epreuves?concours=D%C3%A9mo&filiere=MP&sort=anciennes&q=maths");
+    verifier("referencement", "catalogue filtré : recherche par mot-clé hors index, canonique sans q ni tri",
+      /noindex/.test(filtre.robots ?? "") && /concours=/.test(filtre.canonical ?? "") && !/[?&](q|sort)=/.test(filtre.canonical ?? ""), JSON.stringify(filtre));
+    const banque = await tete("/epreuves?concours=D%C3%A9mo&filiere=MP");
+    verifier("referencement", "catalogue banque × filière : indexable, titre propre",
+      !/noindex/.test(banque.robots ?? "") && /Démo/.test(banque.titre) && /MP/.test(banque.titre), JSON.stringify(banque));
+    await ctx.close();
+  },
+
   // Serveur MCP public (/mcp) : sans état, POST JSON-RPC seulement, outils de lecture.
   async mcp(navigateur) {
     const ctx = await navigateur.newContext();
@@ -1070,6 +1128,9 @@ const parcours = {
     const fiche = await (await appel({ method: "tools/call", params: { name: "lire_epreuve", arguments: { slug: SLUG } } })).json();
     verifier("mcp", "lire_epreuve sur la démo répond sans erreur",
       !fiche.error && !fiche.result?.isError && (fiche.result?.content?.[0]?.text ?? "").includes(SLUG), (fiche.result?.content?.[0]?.text ?? JSON.stringify(fiche)).slice(0, 120));
+    const faux = await (await appel({ method: "tools/call", params: { name: "rechercher_epreuves", arguments: { q: "maths" } } })).json();
+    verifier("mcp", "argument inconnu (q au lieu de texte) → erreur qui le nomme",
+      Boolean(faux.error || faux.result?.isError) && /"q"|\bq\b/.test(JSON.stringify(faux)), JSON.stringify(faux).slice(0, 160));
     await ctx.close();
   },
 };

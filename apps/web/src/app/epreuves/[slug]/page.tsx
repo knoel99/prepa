@@ -5,9 +5,10 @@ import { ApiException, detailEpreuve, lirePrompt, lireTexte } from "@/lib/api";
 import { hrefAliasEpreuve } from "@/lib/adresseEpreuve";
 import { attributionApercuSujet, dateSourceApercu } from "@/lib/apercusSujets";
 import { familleBanque, libelleBanque, libelleFamille } from "@/lib/banques";
-import { corrigesPublies } from "@/lib/corriges";
+import { corrigesPublies, modeCorrige } from "@/lib/corriges";
 import { CHEMIN_CATALOGUE, hrefFiltres, toutSupprimer, type EtatFiltres } from "@/lib/filtres";
 import { lireInstantane } from "@/lib/instantane";
+import { hrefMarkdown } from "@/lib/markdownFiche";
 import { documentsFiche, similaires } from "@/lib/recherche";
 import { BoutonPartager } from "@/components/BoutonPartager";
 import { ListeEpreuves } from "@/components/CarteEpreuve";
@@ -21,11 +22,14 @@ import { adresseDuDocument, ongletDisponible } from "@/lib/onglets";
 import {
   descriptionEpreuve,
   donneesFilAriane,
+  donneesRessource,
   metaPage,
   premierParam,
   referencementEpreuve,
   TITRE_CATALOGUE,
   titreEpreuve,
+  titreVueEpreuve,
+  vueFiche,
 } from "@/lib/seo";
 
 type Props = {
@@ -47,11 +51,18 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
         noindex: true,
       });
     }
-    const ref = referencementEpreuve(ep.slug, premierParam(sp.doc), ongletDisponible(ep));
+    const publies = corrigesPublies(ep.copies);
+    const ref = referencementEpreuve(ep.slug, premierParam(sp.doc), ongletDisponible(ep), {
+      demande: premierParam(sp.mode),
+      publies,
+    });
+    const vueAffichee = vueFiche(ref.actif, modeCorrige(premierParam(sp.mode), publies));
     return metaPage({
-      titre: titreEpreuve(ep),
-      description: descriptionEpreuve(ep),
+      titre: titreVueEpreuve(ep, vueAffichee),
+      titrePartage: titreEpreuve(ep),
+      description: descriptionEpreuve(ep, vueAffichee),
       canonical: ref.canonical,
+      markdown: hrefMarkdown(ep.slug),
       noindex: ref.noindex,
     });
   } catch (error) {
@@ -77,7 +88,9 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
   if (alias) permanentRedirect(alias);
 
   const dispo = ongletDisponible(ep);
-  const ref = referencementEpreuve(ep.slug, doc, dispo);
+  const publies = corrigesPublies(ep.copies);
+  const ref = referencementEpreuve(ep.slug, doc, dispo, { demande: premierParam(sp.mode), publies });
+  const vueAffichee = vueFiche(ref.actif, modeCorrige(premierParam(sp.mode), publies));
   // L'onglet Prompt n'existe que pour une fiche qui a un sujet.
   const ongletPrompt = doc === DOC_PROMPT && dispo.sujet;
   const demandeCorrige = premierParam(sp.corrige);
@@ -106,7 +119,6 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
     { nom: banque, chemin: hrefFiltres({ ...base, concours: [banque] }) },
     { nom: ep.filiere_libelle, chemin: hrefFiltres({ ...base, concours: [banque], filiere: [ep.filiere_libelle] }) },
   ];
-  const publies = corrigesPublies(ep.copies);
   const pieces = documentsFiche({
     ...ep,
     sujet: dispo.sujet,
@@ -122,7 +134,10 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
         {avecMarge ? <div id="fiche-marge" className="fiche__marge" /> : null}
         <div className="min-w-0">
           {!ref.noindex && !ongletPrompt && (
-            <JsonLd data={donneesFilAriane([...niveaux, { nom: `${ep.matiere_libelle} ${ep.annee}`, chemin: ref.canonical }])} />
+            <>
+              <JsonLd data={donneesFilAriane([...niveaux, { nom: `${ep.matiere_libelle} ${ep.annee}`, chemin: ref.canonical }])} />
+              <JsonLd data={donneesRessource(ep, vueAffichee, ref.canonical)} />
+            </>
           )}
           <nav aria-label="Fil d'Ariane">
             <ol className="fil-ariane">
@@ -134,7 +149,11 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
             </ol>
           </nav>
           <header className="fiche__entete">
-            <h1 className="titre-page">{ep.matiere_libelle}</h1>
+            <h1 className="titre-page">
+              {ep.matiere_libelle}
+              {/* Le titre lu par les robots et les lecteurs d'écran nomme toute l'épreuve ; les critères la détaillent à l'écran. */}
+              <span className="sr-only">{` — ${banque} ${ep.filiere_libelle} ${ep.annee}`}</span>
+            </h1>
             <dl className="fiche__criteres">
               <div>
                 <dt>Concours</dt>
