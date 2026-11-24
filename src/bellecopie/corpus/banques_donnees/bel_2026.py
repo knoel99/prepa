@@ -47,4 +47,12 @@ EPREUVES = [
         f"{_PSL}/al_commun_hist.pdf",
         f"{_LYON}/2026-10/Histoire%202026.pdf",
     ),
+    EpreuveExterne(
+        "BEL",
+        "AL",
+        "Géographie",
+        2026,
+        f"{_LYON}/2026-04/Composition%20de%20g%C3%A9ographie%202026.pdf",
+        f"{_LYON}/2026-10/G%C3%A9ographie%202026.pdf",
+    ),
 ]
