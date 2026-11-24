@@ -23,6 +23,7 @@ EPREUVES = [
             "Composition%20fran%C3%A7aise%20et%20explication%20texte%202024%20OK",
         ),
         ("Philosophie", "Composition%20de%20philosophie", "Philosophie%202024%20OK"),
+        ("Géographie", "Composition%20de%20g%C3%A9ographie", "G%C3%A9ographie%202024_0"),
         ("Histoire contemporaine", "Composition%20d%27histoire", "Histoire%202024%20OK"),
     )
 ]
