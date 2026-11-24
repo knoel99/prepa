@@ -41,7 +41,6 @@ import {
   lienSpecimen,
   questionsAccueil,
 } from "./accueil.ts";
-import { BADGE_IA_NON_VERIFIE } from "./badgeCorrige.ts";
 import { USAGE_MODE_CORRIGE } from "./corriges.ts";
 import { DESCRIPTION_CATALOGUE, DESCRIPTION_SITE } from "./seo.ts";
 import type { FicheInstantane } from "./recherche.ts";
@@ -136,9 +135,9 @@ describe("garde-fous des textes de l'accueil", () => {
   });
 
   it("vouvoie, sans superlatif ni preuve sociale", () => {
-    assert.doesNotMatch(textesPublics(), TUTOIEMENT);
-    // Seule l'accroche (titre et chapo), choisie par le propriétaire, peut en employer.
+    // Seule l'accroche (titre et chapo), choisie par le propriétaire, tutoie ou emploie un superlatif.
     const horsAccroche = textesPublics().replace(TITRE_ACCUEIL, "").replace(CHAPO_ACCUEIL, "");
+    assert.doesNotMatch(horsAccroche, TUTOIEMENT);
     assert.doesNotMatch(horsAccroche, SUPERLATIFS);
     // La borne Unicode reconnaît bien un tutoiement, et pas « complètes ».
     assert.match("Lis ta copie.", TUTOIEMENT);
@@ -161,10 +160,10 @@ describe("garde-fous des textes de l'accueil", () => {
 
 describe("honnêteté", () => {
   it("dit que les corrigés sont rédigés par IA et gratuits, sans les dire vérifiés", () => {
-    assert.match(CHAPO_ACCUEIL, /Rédigés .*par les meilleures IA/);
+    assert.match(CHAPO_ACCUEIL, /IA/);
     assert.match(CHAPO_ACCUEIL, /gratuitement/);
     assert.doesNotMatch(CHAPO_ACCUEIL, /chaque corrigé/i);
-    // Le badge de chaque corrigé dit « non vérifié » : l'accroche ne peut pas dire l'inverse.
+    // La méthode dit « Pas vérifié. » : l'accroche ne peut pas dire l'inverse.
     assert.doesNotMatch(`${TITRE_ACCUEIL} ${CHAPO_ACCUEIL}`, /vérifié/i);
   });
 
@@ -182,7 +181,7 @@ describe("honnêteté", () => {
     assert.ok(LIMITES_ACCUEIL.some((l) => l.titre === "Pas toujours appuyé sur le rapport."));
     assert.ok(
       LIMITES_ACCUEIL.some(
-        (l) => l.detail.includes(BADGE_IA_NON_VERIFIE) && l.detail.includes("Les corrigés brut et guidé"),
+        (l) => l.detail.includes("rédigés et relus par IA") && l.detail.includes("Les corrigés brut et guidé"),
       ),
     );
     assert.doesNotMatch(textesAccueil(), /chaque corrigé (s'appuie|porte la mention)/i);

@@ -4,21 +4,24 @@ import { useEffect, useId, useRef, useState } from "react";
 
 import { libelleBanque, libelleFamille, type Famille } from "@/lib/banques";
 import {
+  AFFICHAGES,
   comparerLibellesFiltres,
   correspondFiltreListe,
   effacerFiltres,
   etatFamille,
   FORMATS_CORRIGE,
   LIBELLES_FORMAT_CORRIGE,
+  resumeSelection,
+  selectionRubrique,
   serialiserFiltres,
-  tagsActifs,
   validerPanneau,
   type CleFiltre,
   type EtatFiltres,
+  type RubriqueFiltre,
 } from "@/lib/filtres";
 import { normaliser, type Facettes, type OptionFacette } from "@/lib/recherche";
 
-export type RubriqueFiltre = CleFiltre | "famille" | "documents";
+export type { RubriqueFiltre };
 
 const RUBRIQUES: readonly RubriqueFiltre[] = ["famille", "concours", "filiere", "discipline", "matiere", "annee", "documents"];
 const TITRES: Record<RubriqueFiltre, string> = {
@@ -166,7 +169,6 @@ export function PanneauFiltres({
     };
   }, [adresse, initiale]);
 
-  const tags = tagsActifs(brouillon, menus).filter((tag) => tag.cle !== "q");
   const titreRubrique = rubrique ? libelleRubrique(rubrique, brouillon.famille) : "Filtres";
   const libelleBouton = total === null ? "Afficher les épreuves"
     : total === 1 ? "Afficher 1 épreuve" : `Afficher ${total.toLocaleString("fr-FR")} épreuves`;
@@ -178,7 +180,15 @@ export function PanneauFiltres({
 
   return (
     <dialog ref={dialogue} aria-labelledby={idTitre} className="panneau-filtres"
-      onClose={() => { if (!dialogue.current?.open) fermer(); }}>
+      onClose={() => { if (!dialogue.current?.open) fermer(); }}
+      onClick={(event) => {
+        // Un clic sur le voile (hors du cadre du panneau) le ferme, comme Échap ou ×.
+        if (event.target !== event.currentTarget) return;
+        const cadre = event.currentTarget.getBoundingClientRect();
+        const dedans = event.clientX >= cadre.left && event.clientX <= cadre.right
+          && event.clientY >= cadre.top && event.clientY <= cadre.bottom;
+        if (!dedans) event.currentTarget.close();
+      }}>
       <header className="panneau-filtres__entete">
         {rubrique && (
           <button type="button" className="panneau-filtres__icone" aria-label="Retour aux filtres"
@@ -193,18 +203,13 @@ export function PanneauFiltres({
         {rubrique === null && (
           <ul className="panneau-filtres__rubriques" role="list">
             {RUBRIQUES.map((cleRubrique) => {
-              const selection = cleRubrique === "famille"
-                ? brouillon.famille ? [libelleFamille(brouillon.famille)] : []
-                : tags.filter((tag) => cleRubrique === "documents"
-                  ? tag.cle === "sujet" || tag.cle === "rapport" || tag.cle === "corrige" || tag.cle === "format_corrige"
-                  : tag.cle === cleRubrique).map((tag) => tag.libelle);
+              const selection = resumeSelection(selectionRubrique(brouillon, cleRubrique, menus));
               return (
                 <li key={cleRubrique}>
                   <button type="button" onClick={() => setRubrique(cleRubrique)}>
                     <span>{libelleRubrique(cleRubrique, brouillon.famille)}</span>
                     <span className="panneau-filtres__valeur">
-                      {selection.length > 1 ? `${selection[0]} +${selection.length - 1}`
-                        : selection[0] ?? (cleRubrique === "annee" ? "Toutes" : "")}
+                      {selection ?? (cleRubrique === "annee" ? "Toutes" : "")}
                     </span>
                     <span aria-hidden="true">›</span>
                   </button>
@@ -214,11 +219,11 @@ export function PanneauFiltres({
           </ul>
         )}
         {rubrique === null && (
-          // Présentation des résultats (`affichage=sessions`), réglée avec les filtres comme la « Vue » d'une appli d'annonces.
+          // Présentation des résultats (`affichage=liste|sessions`), réglée avec les filtres comme la « Vue » d'une appli d'annonces.
           <fieldset className="panneau-filtres__affichage">
             <legend>Affichage</legend>
             <div className="selecteur">
-              {([[undefined, "Liste"], ["sessions", "Sessions"]] as const).map(([valeur, libelle]) => (
+              {AFFICHAGES.map(({ valeur, libelle }) => (
                 <label key={libelle} className="selecteur__option">
                   <input type="radio" name="affichage" className="sr-only" checked={brouillon.affichage === valeur}
                     onChange={() => setBrouillon({ ...brouillon, affichage: valeur })} />

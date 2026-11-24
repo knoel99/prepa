@@ -10,7 +10,6 @@ import {
   PRECISION_JURY,
   TITRE_SPECIMEN,
 } from "@/lib/accueil";
-import { BADGE_IA_NON_VERIFIE } from "@/lib/badgeCorrige";
 import type { SpecimenHtml } from "@/lib/specimenCorrige";
 
 /**
@@ -41,7 +40,6 @@ export function SpecimenCorrige({
           <h3 id="specimen-question" className="specimen__question">
             {specimen.question}
           </h3>
-          <p className="badge-ia">{BADGE_IA_NON_VERIFIE}</p>
         </div>
         <div className="specimen__corps">
           <div className="specimen__piece">

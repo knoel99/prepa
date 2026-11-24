@@ -10,9 +10,8 @@ import { MenuOutils } from "./MenuOutils";
 
 export type VueDocument = "lecture" | "source";
 
-/** En-tête d'un corrigé : badge IA et révision publiée. */
+/** En-tête d'un corrigé : révision publiée. */
 export type EnteteCorrige = {
-  badge: string | null;
   historique?: HistoriqueCorrige | null;
 };
 
@@ -22,11 +21,6 @@ function Entete({ entete }: { entete: EnteteCorrige }) {
   const historique = entete.historique;
   return (
     <div className="entete-corrige">
-      {entete.badge ? (
-        <p className="badge-ia" data-badge="redige-ia">
-          {entete.badge}
-        </p>
-      ) : null}
       {historique ? (
         <p className="m-0 basis-full text-xs leading-relaxed wrap-anywhere text-gris">
           {historique.modele ? <>Révisé par <strong>{historique.modele}</strong>{" "}</> : null}
@@ -83,7 +77,7 @@ function DocumentPanneau({
   latex?: LienPdf | null;
   /** Corrigé : sommaire des titres. */
   sommaire?: boolean;
-  /** Badge IA et révision publiée. */
+  /** Révision publiée. */
   entete?: EnteteCorrige | null;
   /** Corrigé guidé : indications et solutions repliées en vue Lecture. */
   guide?: boolean;

@@ -124,7 +124,8 @@ export default async function Catalogue({ searchParams }: Props) {
         pageSessions ? (
           <ListeSessions groupes={pageSessions.elements} sansBanque={sansBanque} />
         ) : (
-          <ListeEpreuves fiches={pageListe.elements} libelle="Épreuves" sansBanque={sansBanque} />
+          <ListeEpreuves fiches={pageListe.elements} libelle="Épreuves" sansBanque={sansBanque}
+            compacte={etat.affichage === "liste"} />
         )
       )}
       <Pagination etat={etat} page={page} pages={pages} />

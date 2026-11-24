@@ -7,7 +7,7 @@ La fiche se lit comme une annonce.
 - Titre (matière), ligne de critères (concours, filière, session, documents disponibles en pastilles).
 - Encadré d'actions toujours visible (`role="group"` « Actions sur l'épreuve ») : PDF du sujet, du rapport ou du corrigé publié affiché s'il existe, Partager, liens GitHub. Plus de menu Outils. Le PDF d'une ancienne copie (sans corrigé publié) n'est que dans le menu Formats.
 - Menu « Formats » du document affiché (`MenuOutils`, `DocumentPanneau.tsx`) : bascule Lecture | Markdown (`?vue=source`), PDF, Source LaTeX s'il y en a une, bouton copier.
-- Au-dessus d'un corrigé publié : « Rédigé par IA, non vérifié », puis « Révisé par <modèle> le <date> · Historique sur GitHub » quand l'API donne l'historique.
+- Au-dessus d'un corrigé publié : « Révisé par <modèle> le <date> · Historique sur GitHub » quand l'API donne l'historique. Plus de badge « Rédigé par IA, non vérifié ».
 - Sommaire des titres du corrigé : colonne de marge à partir de 1280 px, tiroir ouvert par le bouton « Sommaire » en dessous (`SommaireCopie.tsx`).
 - Navigation entre documents : `<nav>` « Documents de l'épreuve » de vrais liens (Sujet, Rapport, Corrigé IA, Prompt si l'épreuve a un sujet) avec `aria-current="page"` ; plus de rôles ARIA `tab`. Adresses inchangées (`?doc=`, `?mode=`).
 - Corrigé IA : bascule `role="group"` « Type de corrigé » Brut | Guidé (`?doc=corrige&mode=brut|guide`). Mode guidé : indications et solutions repliées en `<details>`, bouton « Tout déplier ».

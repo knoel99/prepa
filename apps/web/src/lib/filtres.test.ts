@@ -9,12 +9,15 @@ import {
   lireFiltres,
   nombreFiltres,
   parametresEnObjet,
+  resumeSelection,
   retirerTag,
+  selectionRubrique,
   serialiserFiltres,
   tagsActifs,
   titreRecherche,
   toutSupprimer,
   validerPanneau,
+  viderRubrique,
   type EtatFiltres,
 } from "./filtres.ts";
 import type { OptionFacette } from "./recherche.ts";
@@ -145,5 +148,47 @@ describe("titre descriptif de la recherche", () => {
   });
   it("session seule", () => {
     assert.equal(titreRecherche({ ...base, annees: ["2026"] }), "Annales : session 2026");
+  });
+});
+
+describe("boutons de rubrique", () => {
+  const etat: EtatFiltres = {
+    ...toutSupprimer(),
+    famille: "ingenieurs",
+    concours: ["X-ENS", "CCINP"],
+    filiere: ["MP"],
+    annees: ["2024"],
+    q: "suites",
+    corrige: true,
+    sujet: true,
+  };
+
+  it("affiche dans chaque bouton la valeur choisie, la première et le reste en nombre", () => {
+    assert.deepEqual(selectionRubrique(etat, "famille"), ["Ingénieurs"]);
+    assert.deepEqual(selectionRubrique(etat, "concours"), ["X-ENS", "CCINP"]);
+    assert.deepEqual(selectionRubrique(etat, "documents"), ["Avec sujet", "Avec corrigé"]);
+    assert.deepEqual(selectionRubrique(etat, "discipline"), []);
+    assert.equal(resumeSelection(["X-ENS", "CCINP", "Mines-Ponts"]), "X-ENS +2");
+    assert.equal(resumeSelection(["MP"]), "MP");
+    assert.equal(resumeSelection([]), null);
+  });
+
+  it("le × d'un bouton ne retire que sa rubrique", () => {
+    const sansConcours = viderRubrique(etat, "concours");
+    assert.deepEqual(sansConcours.concours, []);
+    assert.deepEqual(sansConcours.annees, ["2024"]);
+    assert.equal(sansConcours.famille, "ingenieurs");
+    const sansDocuments = viderRubrique(etat, "documents");
+    assert.equal(sansDocuments.corrige, false);
+    assert.equal(sansDocuments.sujet, undefined);
+    assert.equal(sansDocuments.q, "suites");
+    assert.deepEqual(viderRubrique(etat, "annee").annees, []);
+    assert.equal(viderRubrique(etat, "famille").famille, undefined);
+  });
+
+  it("lit l'affichage en liste", () => {
+    assert.equal(lireFiltres({ affichage: "liste" }).affichage, "liste");
+    assert.equal(lireFiltres({ affichage: "inconnu" }).affichage, undefined);
+    assert.equal(hrefFiltres({ ...toutSupprimer(), affichage: "liste" }), "/epreuves?affichage=liste");
   });
 });

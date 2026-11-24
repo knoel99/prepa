@@ -24,8 +24,8 @@ export type Tri = (typeof TRIS)[number]["id"];
 
 /** État d'adresse des filtres. Une liste vide n'ajoute pas de contrainte. */
 export type EtatFiltres = {
-  /** Présentation : une carte par épreuve (absente) ou une tuile par session (`sessions`). */
-  affichage?: "sessions";
+  /** Présentation : grille de cartes (absente), liste compacte (`liste`) ou une tuile par session (`sessions`). */
+  affichage?: Affichage;
   /** Ordre (`sort=`). Absent : `recentes`. */
   tri?: Exclude<Tri, "recentes">;
   /** Famille de concours (`famille=`). Absente : tous les concours. */
@@ -43,6 +43,19 @@ export type EtatFiltres = {
   rapport?: true;
   formatsCorrige?: FormatCorrige[];
 };
+
+/** Présentations des résultats autres que la grille par défaut. */
+export type Affichage = "liste" | "sessions";
+
+/** Choix « Affichage », dans l'ordre : grille (adresse nue), liste compacte, sessions. */
+export const AFFICHAGES = [
+  { valeur: undefined, libelle: "Grille" },
+  { valeur: "liste", libelle: "Liste" },
+  { valeur: "sessions", libelle: "Sessions" },
+] as const satisfies readonly { valeur: Affichage | undefined; libelle: string }[];
+
+/** Rubriques du panneau des filtres ; chacune a son bouton (sauf « Épreuve », dans le panneau seulement). */
+export type RubriqueFiltre = CleFiltre | "famille" | "documents";
 
 export type TagFiltre = {
   cle: CleFiltre | "q" | "corrige" | "sujet" | "rapport" | "format_corrige";
@@ -76,8 +89,9 @@ export function correspondFiltreListe(libelle: string, identifiant: string, requ
   return normaliser(libelle).includes(aiguille) || normaliser(identifiant).includes(aiguille);
 }
 
-/** Vue Sessions : `affichage=sessions`, et l'ancienne valeur `galerie` qui la désigne désormais. */
-export function lireAffichage(valeur: string | undefined): "sessions" | undefined {
+/** `affichage=liste`, `affichage=sessions`, et l'ancienne valeur `galerie` qui désigne la vue Sessions. */
+export function lireAffichage(valeur: string | undefined): Affichage | undefined {
+  if (valeur === "liste") return "liste";
   return valeur === "sessions" || valeur === "galerie" ? "sessions" : undefined;
 }
 
@@ -90,11 +104,12 @@ function disciplinesConnues(valeurs: readonly string[]): string[] {
 export function lireFiltres(sp: Parametres): EtatFiltres {
   const famille = lireFamille(lireValeurs(sp, "famille")[0]);
   const tri = lireValeurs(sp, "sort")[0];
+  const affichage = lireAffichage(lireValeurs(sp, "affichage")[0]);
   const formatsCorrige = lireValeurs(sp, "format_corrige").filter(
     (valeur): valeur is FormatCorrige => valeur === "brut" || valeur === "guide",
   );
   return {
-    ...(lireAffichage(lireValeurs(sp, "affichage")[0]) ? { affichage: "sessions" as const } : {}),
+    ...(affichage ? { affichage } : {}),
     ...(tri === "anciennes" || tri === "concours" ? { tri } : {}),
     ...(famille ? { famille } : {}),
     concours: lireValeurs(sp, "concours"),
@@ -210,6 +225,41 @@ export function retirerTag(etat: EtatFiltres, tag: Pick<TagFiltre, "cle" | "vale
   }
   const cle = normaliser(tag.valeur);
   return validerPanneau(etat, tag.cle, (etat[tag.cle] ?? []).filter((v) => normaliser(v) !== cle));
+}
+
+const CLES_DOCUMENTS: readonly TagFiltre["cle"][] = ["sujet", "rapport", "corrige", "format_corrige"];
+
+/** Libellés des valeurs choisies dans une rubrique, affichés dans son bouton et dans le panneau. */
+export function selectionRubrique(
+  etat: EtatFiltres,
+  rubrique: RubriqueFiltre,
+  menus?: Pick<Facettes, "filiere" | "matiere">,
+): string[] {
+  if (rubrique === "famille") return etat.famille ? [libelleFamille(etat.famille)] : [];
+  return tagsActifs(etat, menus)
+    .filter((tag) => (rubrique === "documents" ? CLES_DOCUMENTS.includes(tag.cle) : tag.cle === rubrique))
+    .map((tag) => tag.libelle);
+}
+
+/** Valeur courte d'un bouton : « CCINP », « CCINP +2 », ou null si rien n'est choisi. */
+export function resumeSelection(libelles: readonly string[]): string | null {
+  if (libelles.length === 0) return null;
+  return libelles.length > 1 ? `${libelles[0]} +${libelles.length - 1}` : libelles[0]!;
+}
+
+/** Retire tous les choix d'une rubrique (× du bouton), sans toucher aux autres. */
+export function viderRubrique(etat: EtatFiltres, rubrique: RubriqueFiltre): EtatFiltres {
+  if (rubrique === "famille") return etatFamille(etat, undefined);
+  if (rubrique === "documents") {
+    const suivant = { ...etat, corrige: false };
+    delete suivant.sujet;
+    delete suivant.rapport;
+    delete suivant.formatsCorrige;
+    return suivant;
+  }
+  return tagsActifs(etat)
+    .filter((tag) => tag.cle === rubrique)
+    .reduce((courant, tag) => retirerTag(courant, tag), etat);
 }
 
 /** Aucun filtre ni recherche. L'adresse nue affiche toutes les sessions. */
