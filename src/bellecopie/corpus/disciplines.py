@@ -304,6 +304,163 @@ PAR_EPREUVE: dict[tuple[str, str, str], tuple[str, ...]] = {
         "selection-internationale-lettres",
         "sociologie-le-conseil-et-les-dispositifs-de-jugement-oral",
     ): ("economie",),
+    ("ens-psl", "cnel-lettres", "histoire-flaubert-et-lecriture-du-passe"): ("histoire",),
+    ("ens-psl", "cnel-lettres", "histoire-loperation-historique"): ("histoire",),
+    ("ens-psl", "cnel-lettres", "litterature-diderot-et-richardson"): ("lettres",),
+    ("ens-psl", "cnel-lettres", "litterature-eric-chevillard-et-le-style"): ("lettres",),
+    ("ens-psl", "cnel-lettres", "litterature-germaine-de-stael-et-les-fictions"): ("lettres",),
+    ("ens-psl", "cnel-lettres", "sciences-sociales-crise-sanitaire-ou-interdependances"): (
+        "economie",
+    ),
+    ("ens-psl", "selection-internationale-lettres", "anthropologie-etre-anthropologue-chez-soi"): (
+        "economie",
+    ),
+    ("ens-psl", "selection-internationale-lettres", "anthropologie-max-gluckman-et-la-ville"): (
+        "economie",
+    ),
+    ("ens-psl", "selection-internationale-lettres", "cinema-la-camera-stylo-dalexandre-astruc"): (
+        "arts",
+    ),
+    ("ens-psl", "selection-internationale-lettres", "cinema-les-arts-selon-alain-badiou"): (
+        "arts",
+    ),
+    ("ens-psl", "selection-internationale-lettres", "droit-la-justice-administrative"): (
+        "economie",
+    ),
+    ("ens-psl", "selection-internationale-lettres", "economie-a-quoi-sert-lepargne"): ("economie",),
+    ("ens-psl", "selection-internationale-lettres", "economie-les-discriminations"): ("economie",),
+    ("ens-psl", "selection-internationale-lettres", "economie-redistribuer"): ("economie",),
+    ("ens-psl", "selection-internationale-lettres", "etude-de-documents-la-democratie-en-debat"): (
+        "culture",
+    ),
+    ("ens-psl", "selection-internationale-lettres", "etude-de-documents-la-violence"): ("culture",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "etudes-classiques-la-poesie-chez-platon-oral",
+    ): ("lettres",),
+    ("ens-psl", "selection-internationale-lettres", "etudes-classiques-les-philosophes-rois"): (
+        "lettres",
+    ),
+    ("ens-psl", "selection-internationale-lettres", "etudes-classiques-lheritage-grec-et-latin"): (
+        "lettres",
+    ),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "etudes-classiques-solitude-et-dialogue-interieur-chez-seneque-oral",
+    ): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "etudes-cognitives-conscience-et-action-conjointe",
+    ): ("lettres",),
+    ("ens-psl", "selection-internationale-lettres", "etudes-cognitives-controle-et-geometrie"): (
+        "lettres",
+    ),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "etudes-cognitives-coordination-et-presuppositions",
+    ): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "etudes-cognitives-culture-et-detection-des-erreurs",
+    ): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "etudes-politiques-citoyennete-et-nationalite",
+    ): ("economie",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "etudes-politiques-la-perspective-transnationale",
+    ): ("economie",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "etudes-politiques-la-professionnalisation-de-la-vie-politique",
+    ): ("economie",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "etudes-politiques-tocqueville-et-lexperience-politique",
+    ): ("economie",),
+    ("ens-psl", "selection-internationale-lettres", "histoire-de-lart-collectionner"): ("arts",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "histoire-de-lart-loptique-dans-lart-occidental",
+    ): ("arts",),
+    ("ens-psl", "selection-internationale-lettres", "histoire-le-point-de-vue-de-lhistorien"): (
+        "histoire",
+    ),
+    ("ens-psl", "selection-internationale-lettres", "histoire-les-figures-de-lhistorien"): (
+        "histoire",
+    ),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "histoire-rationalite-et-demarche-historique",
+    ): ("histoire",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "langue-francaise-intelligence-artificielle-et-transhumanisme",
+    ): ("langues",),
+    ("ens-psl", "selection-internationale-lettres", "langue-francaise-la-surveillance"): (
+        "langues",
+    ),
+    ("ens-psl", "selection-internationale-lettres", "langue-francaise-le-conspirationnisme"): (
+        "langues",
+    ),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "litterature-beauvoir-et-la-liberte-du-lecteur",
+    ): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "litterature-helene-merlin-kajman-et-la-lecture",
+    ): ("lettres",),
+    ("ens-psl", "selection-internationale-lettres", "litterature-modiano-et-le-lecteur"): (
+        "lettres",
+    ),
+    ("ens-psl", "selection-internationale-lettres", "philosophie-histoire-necessite-et-hasard"): (
+        "lettres",
+    ),
+    ("ens-psl", "selection-internationale-lettres", "philosophie-la-traduction"): ("lettres",),
+    ("ens-psl", "selection-internationale-lettres", "philosophie-le-mepris"): ("lettres",),
+    ("ens-psl", "selection-internationale-lettres", "philosophie-liberte-et-fers"): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "sociologie-la-division-du-travail-contrainte",
+    ): ("economie",),
+    ("ens-psl", "selection-internationale-lettres", "sociologie-la-mondialisation-des-societes"): (
+        "economie",
+    ),
+    ("ens-psl", "selection-internationale-lettres", "sociologie-les-inegalites-scolaires"): (
+        "economie",
+    ),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "sociologie-marcel-mauss-et-les-relations-economiques",
+    ): ("economie",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "litterature-todorov-et-le-pouvoir-de-la-litterature",
+    ): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "geographie-la-production-de-la-ville-latino-americaine",
+    ): ("histoire",),
     ("ens-psl", "selection-internationale-lettres", "etudes-classiques"): ("lettres",),
     ("ens-psl", "selection-internationale-lettres", "etudes-classiques-oral"): ("lettres",),
     ("ens-psl", "selection-internationale-lettres", "etudes-cognitives-oral"): ("lettres",),
