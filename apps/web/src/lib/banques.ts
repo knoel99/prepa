@@ -86,7 +86,7 @@ export const FAMILLES = [
   { id: "fonction-publique", libelle: "Fonction publique" },
   { id: "lettres", libelle: "Lettres et sciences sociales" },
   { id: "post-bac", libelle: "Post-bac et lycée" },
-  { id: "examens-scolaires", libelle: "Examens scolaires" },
+  { id: "examens-scolaires", libelle: "Bac et examens scolaires" },
   { id: "certifications", libelle: "Certifications" },
   { id: "diplomes-professionnels", libelle: "Diplômes professionnels" },
   { id: "arts-culture", libelle: "Arts et culture" },

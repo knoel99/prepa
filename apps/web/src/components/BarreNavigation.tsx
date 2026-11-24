@@ -100,7 +100,7 @@ export type FamilleMenu = { id: Famille; libelle: string };
 const COURTS: Partial<Record<Famille, string>> = {
   lettres: "Lettres",
   "post-bac": "Post-bac",
-  "examens-scolaires": "Examens",
+  "examens-scolaires": "Bac, brevet",
   "diplomes-professionnels": "Diplômes pro",
   "arts-culture": "Arts",
   "competitions-scolaires": "Compétitions",

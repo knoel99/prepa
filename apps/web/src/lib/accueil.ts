@@ -4,7 +4,6 @@
 // lecture de fichier ni rendu Markdown ici. Le spécimen vit dans `specimenCorrige.ts`.
 
 import type { SectionRail } from "./sectionRail.ts";
-import { BADGE_IA_NON_VERIFIE } from "./badgeCorrige.ts";
 import { libelleBanque } from "./banques.ts";
 import { hrefModeCorrige, USAGE_MODE_CORRIGE } from "./corriges.ts";
 import { CHEMIN_CATALOGUE } from "./filtres.ts";
@@ -55,10 +54,11 @@ export function estDemo(ep: Pick<FicheInstantane, "concours">): boolean {
 
 // ------------------------------------------------------ Accroche (§2.1)
 
-export const TITRE_ACCUEIL = "Sujets et corrigés de concours";
+// Accroche choisie par le propriétaire du site : seuls textes autorisés à employer un
+// superlatif ou à tutoyer (garde-fous de `accueil.test.ts`).
+export const TITRE_ACCUEIL = "La plus grande base de données de corrigés de France";
 
-export const CHAPO_ACCUEIL =
-  "Sujets officiels, rapports du jury une fois parus et corrigés non officiels rédigés par IA. Accès gratuit, sans compte.";
+export const CHAPO_ACCUEIL = "Apprends et comprends gratuitement avec les IA frontières.";
 
 export const LIBELLE_LECTURE = "Voir les annales corrigées";
 
@@ -197,7 +197,7 @@ export const LIMITES_ACCUEIL = [
   },
   {
     titre: "Pas vérifié.",
-    detail: fr(`Les corrigés brut et guidé portent la mention « ${BADGE_IA_NON_VERIFIE} ».`),
+    detail: "Les corrigés brut et guidé sont rédigés et relus par IA, sans relecture humaine systématique.",
   },
   {
     titre: "Pas à l'abri d'une erreur.",

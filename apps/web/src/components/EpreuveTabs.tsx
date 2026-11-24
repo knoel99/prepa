@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 
 import { hrefDocument } from "@/lib/api";
 import { hoteDocument } from "@/lib/affichageFiche";
-import { badgeVariante, texteBadgeIa } from "@/lib/badgeCorrige";
 import { corrigeOuvert, hrefCorrige, libelleCorrige } from "@/lib/copiesAffichage";
 import {
   USAGE_MODE_CORRIGE,
@@ -256,7 +255,7 @@ function CorrigesPublies({
         vue={vue}
         sommaire
         guide={mode === "guide"}
-        entete={{ badge: texteBadgeIa(dispo[mode]!), historique: ep.historique_corrige }}
+        entete={{ historique: ep.historique_corrige }}
       />
     </>
   );
@@ -294,7 +293,7 @@ function ListeVariantes({
         baseHref={hrefCorrige(ep.slug, choisie.variante)}
         vue={vue}
         sommaire
-        entete={{ badge: badgeVariante(choisie.variante, copies) }}
+        entete={{}}
       />
     </>
   );

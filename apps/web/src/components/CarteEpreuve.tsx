@@ -9,6 +9,8 @@ import { LogoBanque } from "./LogoBanque";
 type OptionsCarte = {
   /** Liste déjà filtrée sur un seul concours (ou épreuves similaires) : pas de logo, tous identiques. */
   sansBanque?: boolean;
+  /** Vue Liste du catalogue : une ligne par épreuve, sans aperçu du sujet. */
+  compacte?: boolean;
 };
 
 /**
@@ -16,9 +18,9 @@ type OptionsCarte = {
  * épreuves similaires), à la façon d'une offre d'emploi : rien que ce qui la distingue
  * de sa voisine (`lignesCarte`). Toute la carte est un lien vers la fiche.
  */
-export function CarteEpreuve({ fiche, sansBanque }: { fiche: FicheInstantane } & OptionsCarte) {
+export function CarteEpreuve({ fiche, sansBanque, compacte }: { fiche: FicheInstantane } & OptionsCarte) {
   const carte = lignesCarte(fiche, { sansBanque });
-  const ficheSujet = fiche.sujet && !fiche.apercu_sujet;
+  const ficheSujet = !compacte && fiche.sujet && !fiche.apercu_sujet;
   const attribution = fiche.apercu_sujet ? attributionApercuSujet(fiche.concours) : null;
   const href = `/epreuves/${fiche.slug}${ficheSujet ? "?doc=sujet" : ""}`;
 
@@ -36,7 +38,7 @@ export function CarteEpreuve({ fiche, sansBanque }: { fiche: FicheInstantane } &
         {ficheSujet ? <span className="carte-epreuve__ouvrir-sujet">Consulter le sujet</span> : null}
       </div>
       {carte.note ? <p className="carte-epreuve__details">{carte.note}</p> : null}
-      {fiche.apercu_sujet ? (
+      {fiche.apercu_sujet && !compacte ? (
         <figure className="carte-epreuve__apercu">
           <Image
             src={`/api/catalog/documents/apercus/sujets/${encodeURIComponent(fiche.slug)}.webp`}
@@ -60,23 +62,24 @@ export function CarteEpreuve({ fiche, sansBanque }: { fiche: FicheInstantane } &
   );
 }
 
-/** Liste de cartes : une colonne, ou une rangée défilante (`carrousel`). */
+/** Liste de cartes : une grille, une liste compacte (`compacte`) ou une rangée défilante (`carrousel`). */
 export function ListeEpreuves({
   fiches,
   carrousel = false,
   libelle,
   sansBanque,
+  compacte,
 }: {
   fiches: readonly FicheInstantane[];
   carrousel?: boolean;
   libelle: string;
 } & OptionsCarte) {
-  const classe = carrousel ? " cartes-epreuves--carrousel" : "";
+  const classe = carrousel ? " cartes-epreuves--carrousel" : compacte ? " cartes-epreuves--liste" : "";
   return (
     <ul className={`cartes-epreuves${classe}`} aria-label={libelle} role="list">
       {fiches.map((fiche) => (
         <li key={fiche.slug}>
-          <CarteEpreuve fiche={fiche} sansBanque={sansBanque} />
+          <CarteEpreuve fiche={fiche} sansBanque={sansBanque} compacte={compacte} />
         </li>
       ))}
     </ul>

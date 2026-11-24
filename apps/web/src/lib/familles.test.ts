@@ -64,7 +64,7 @@ describe("familles de concours", () => {
         "Fonction publique",
         "Lettres et sciences sociales",
         "Post-bac et lycée",
-        "Examens scolaires",
+        "Bac et examens scolaires",
         "Certifications",
         "Diplômes professionnels",
         "Arts et culture",

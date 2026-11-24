@@ -57,42 +57,15 @@ export default async function Accueil() {
         <Link href={HREF_CATALOGUE} className="lien accueil__lien">{LIBELLE_LECTURE}</Link>
       </section>
 
-      {categories.length > 0 && (
-        <section className="accueil__bloc" aria-labelledby="categories">
-          <h2 id="categories" className="accueil__h2">{TITRE_CATEGORIES}</h2>
-          <ul className="categories" role="list">
-            {categories.map((categorie) => (
-              <li key={categorie.id}>
-                <Link href={hrefFiltres({ ...toutSupprimer(), famille: categorie.id })} className="categorie"
-                  data-famille={categorie.id}>
-                  <span className="categorie__nom">{categorie.libelle}</span>
-                  <span className="categorie__detail">{detailTuile(categorie.nombre, categorie.corrigees)}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      <section className="accueil__bloc" aria-labelledby="recentes">
-        <h2 id="recentes" className="accueil__h2">{TITRE_RECENTES}</h2>
-        {!fiches ? (
-          <p className="texte-aide accueil__message">{HORS_LIGNE_RECENTES}</p>
-        ) : dernieres.length === 0 ? (
-          <p className="texte-aide accueil__message">{VIDE_RECENTES}</p>
-        ) : (
-          <ListeEpreuves fiches={dernieres} carrousel libelle={TITRE_RECENTES} />
-        )}
-      </section>
-
       {groupes.length > 0 && (
-        <details className="accueil__bloc accueil__concours" id="concours">
-          <summary className="accueil__h2" id="concours-titre">{TITRE_CONCOURS}</summary>
+        <section className="accueil__bloc" id="concours" aria-labelledby="concours-titre">
+          <h2 id="concours-titre" className="accueil__h2">{TITRE_CONCOURS}</h2>
           {groupes.map((groupe) => (
             <div key={groupe.id} className="tuiles">
               {groupes.length > 1 ? (
                 <h3 id={`tuiles-${groupe.id}`} className="tuiles__famille">{groupe.libelle}</h3>
               ) : null}
+              {/* Même rangée défilante que les catégories, une par famille. */}
               <ul className="tuiles__liste" role="list"
                 aria-labelledby={groupes.length > 1 ? `tuiles-${groupe.id}` : "concours-titre"}>
                 {groupe.tuiles.map((tuile) => (
@@ -110,7 +83,35 @@ export default async function Accueil() {
             </div>
           ))}
           <p className="tuiles__mention">{MENTION_LOGOS}</p>
-        </details>
+        </section>
+      )}
+
+      <section className="accueil__bloc" aria-labelledby="recentes">
+        <h2 id="recentes" className="accueil__h2">{TITRE_RECENTES}</h2>
+        {!fiches ? (
+          <p className="texte-aide accueil__message">{HORS_LIGNE_RECENTES}</p>
+        ) : dernieres.length === 0 ? (
+          <p className="texte-aide accueil__message">{VIDE_RECENTES}</p>
+        ) : (
+          <ListeEpreuves fiches={dernieres} carrousel libelle={TITRE_RECENTES} />
+        )}
+      </section>
+
+      {categories.length > 0 && (
+        <section className="accueil__bloc" aria-labelledby="categories">
+          <h2 id="categories" className="accueil__h2">{TITRE_CATEGORIES}</h2>
+          <ul className="categories" role="list">
+            {categories.map((categorie) => (
+              <li key={categorie.id}>
+                <Link href={hrefFiltres({ ...toutSupprimer(), famille: categorie.id })} className="categorie"
+                  data-famille={categorie.id}>
+                  <span className="categorie__nom">{categorie.libelle}</span>
+                  <span className="categorie__detail">{detailTuile(categorie.nombre, categorie.corrigees)}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       <p className="accueil__methode" id="methode">
