@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { createHash } from "node:crypto";
 
-import { lireEpreuves } from "./registre.ts";
+import { chargerEpreuves, lireEpreuves } from "./registre.ts";
 
 const entete = [
   "identifiant", "session", "modalité", "concours ou banque", "matière", "couverture GitHub", "site",
@@ -20,4 +21,28 @@ test("relit les signatures et les intitulés protégés d’un bilan TSV", () =>
   assert.equal(nouveau.vitesse, "Non renseignée");
   assert.throws(() => lireEpreuves(entete.join("\t") + "\nchamp unique"));
   assert.throws(() => lireEpreuves(entete.join("\t") + '\n"champ inachevé'));
+});
+
+test("partage la version Git validée et retente un téléchargement incomplet", async (t) => {
+  const fichier = "2026-11-25.tsv";
+  const tableau = (id: string) => entete.join("\t") + "\n" + [id, ...entete.slice(1).map(() => "")].join("\t");
+  const hash = (texte: string) => createHash("sha1").update(`blob ${Buffer.byteLength(texte)}\0`).update(texte).digest("hex");
+  const original = tableau("original");
+  const suivant = tableau("suivant");
+  let contenu = original;
+  const appel = t.mock.method(globalThis, "fetch", async () => new Response(contenu));
+
+  const origine = hash(original);
+  const [a, b] = await Promise.all([chargerEpreuves(fichier, origine), chargerEpreuves(fichier, origine)]);
+  assert.equal(a?.[0].identifiant, "original");
+  assert.strictEqual(a, b);
+  assert.strictEqual(await chargerEpreuves(fichier, origine), a);
+  assert.equal(appel.mock.callCount(), 1);
+
+  const nouveau = hash(suivant);
+  assert.equal(await chargerEpreuves(fichier, nouveau), null);
+  contenu = suivant;
+  const c = await chargerEpreuves(fichier, nouveau);
+  assert.equal(c?.[0].identifiant, "suivant");
+  assert.equal(appel.mock.callCount(), 4);
 });

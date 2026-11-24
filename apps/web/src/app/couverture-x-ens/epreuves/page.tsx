@@ -27,7 +27,8 @@ export default async function Epreuves({ searchParams }: { searchParams: Promise
   const bilan = await lireBilan();
   const lignes = bilan && await chargerEpreuves(bilan.fichier, bilan.blob_tableau);
   const mots = motsRecherche(recherche);
-  const resultats = (lignes ?? []).filter((e) => {
+  const epreuves = lignes ?? [];
+  const resultats = mots.length === 0 ? epreuves : epreuves.filter((e) => {
     const texte = normaliser([e.identifiant, e.épreuve, e.filière, e["concours ou banque"], e.modalité, e.matière, e["couverture GitHub"], e.site, e.intervention, e.modèle, e.effort, e.vitesse].join(" "));
     return mots.every((mot) => texte.includes(mot));
   });
