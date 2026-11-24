@@ -401,19 +401,32 @@ const parcours = {
         listes.length > 0 && listes.every((l) => l.carrousel && l.flux.includes("column") && l.defile === "auto"), JSON.stringify(listes));
     }
     await retour.goto(`${WEB}/epreuves`, { waitUntil: "networkidle" });
+    const categories = await retour.evaluate(() => {
+      const ul = document.querySelector(".entete__categories ul");
+      return { liens: ul.querySelectorAll("a").length, tient: ul.scrollWidth <= ul.clientWidth, hauteur: ul.getBoundingClientRect().height };
+    });
+    verifier("catalogue", "bureau : ligne des catégories sous le bandeau, sur une seule ligne",
+      categories.liens > 1 && categories.tient && categories.hauteur < 60, JSON.stringify(categories));
     const hauteur = await retour.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
     const cibleDefilement = Math.min(1500, hauteur);
     await retour.evaluate((y) => window.scrollTo(0, y), cibleDefilement);
     await retour.waitForFunction((y) => Math.abs(window.scrollY - y) < 2, cibleDefilement);
-    // La ligne de la marque est sortie de l'écran ; seuls ☰ + recherche restent collés en
-    // haut : les puces sont parties avec la page.
-    const { barre, marque, bas: basPuces } = await retour.evaluate(() => ({
-      barre: document.querySelector(".entete__barre").getBoundingClientRect().toJSON(),
-      marque: document.querySelector(".entete__haut").getBoundingClientRect().bottom,
-      bas: Math.max(...[...document.querySelectorAll(".puces")].map((p) => p.getBoundingClientRect().bottom)),
-    }));
-    verifier("catalogue", "au défilement : ☰ + recherche collés en haut, marque hors écran, puces parties avec la page",
-      barre.top === 0 && marque <= 0 && basPuces <= 0, `barre ${barre.top}–${barre.bottom}, marque ${marque}, bas des puces ${basPuces}`);
+    // Bureau : la ligne marque · Contribuer · recherche · liens reste collée en haut ; les
+    // catégories et les puces sont parties avec la page.
+    const bureau = await retour.evaluate(() => {
+      const r = (sel) => document.querySelector(sel).getBoundingClientRect().toJSON();
+      return {
+        entete: r(".entete"), marque: r(".entete__marque"), champ: r(".entete__recherche-champ"),
+        cta: r(".entete__cta"), categories: r(".entete__categories").bottom,
+        puces: Math.max(...[...document.querySelectorAll(".puces")].map((p) => p.getBoundingClientRect().bottom)),
+      };
+    });
+    const surLaLigne = (b) => b.top >= bureau.entete.top && b.bottom <= bureau.entete.bottom;
+    verifier("catalogue", "au défilement (bureau) : marque, Contribuer et recherche collés en haut sur une ligne, catégories et puces parties",
+      bureau.entete.top === 0 && surLaLigne(bureau.marque) && surLaLigne(bureau.champ) && surLaLigne(bureau.cta) &&
+      bureau.marque.right <= bureau.cta.left && bureau.cta.right <= bureau.champ.left &&
+      bureau.categories <= 0 && bureau.puces <= 0,
+      `en-tête ${bureau.entete.top}–${bureau.entete.bottom}, catégories ${bureau.categories}, puces ${bureau.puces}`);
     const fiche = await retour.evaluateHandle(() =>
       [...document.querySelectorAll(".cartes-epreuves a.carte-epreuve")].find((a) => {
         const r = a.getBoundingClientRect();
@@ -491,8 +504,11 @@ const parcours = {
 
     await rapides.getByRole("button", { name: "Matière", exact: true }).click();
     const matieres = await choix.allTextContents();
-    verifier("catalogue", "la puce Matière ouvre la rubrique des matières (Maths A parmi les choix)",
-      (await panneau.getByText("Matière ou épreuve").count()) > 0 && matieres.includes("Maths A"), matieres.join(" | "));
+    // La puce Matière propose des grandes matières (disciplines), pas les intitulés d'épreuve.
+    verifier("catalogue", "la puce Matière ouvre les grandes matières (Mathématiques, sans « Maths A »), « Autres » en dernier",
+      (await panneau.getByRole("heading", { name: "Matière", exact: true }).count()) > 0 &&
+      matieres.includes("Mathématiques") && !matieres.includes("Maths A") &&
+      (!matieres.includes("Autres épreuves") || matieres.at(-1) === "Autres épreuves"), matieres.join(" | "));
     await mobile.keyboard.press("Escape");
     await panneau.waitFor({ state: "hidden" });
 

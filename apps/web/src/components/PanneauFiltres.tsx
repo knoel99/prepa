@@ -20,12 +20,13 @@ import { normaliser, type Facettes, type OptionFacette } from "@/lib/recherche";
 
 export type RubriqueFiltre = CleFiltre | "famille" | "documents";
 
-const RUBRIQUES: readonly RubriqueFiltre[] = ["famille", "concours", "filiere", "matiere", "annee", "documents"];
+const RUBRIQUES: readonly RubriqueFiltre[] = ["famille", "concours", "filiere", "discipline", "matiere", "annee", "documents"];
 const TITRES: Record<RubriqueFiltre, string> = {
   famille: "Catégorie",
   concours: "Concours ou examen",
   filiere: "Filière ou voie",
-  matiere: "Matière ou épreuve",
+  discipline: "Matière",
+  matiere: "Épreuve",
   annee: "Session",
   documents: "Documents disponibles",
 };
@@ -42,7 +43,7 @@ function libelleRubrique(rubrique: RubriqueFiltre, famille: Famille | undefined)
 
 /** Valeurs de l'état ramenées sur la valeur du menu qui leur correspond (« mp » → « MP »). */
 function casesCochees(etat: EtatFiltres, rubrique: CleFiltre, options: readonly OptionFacette[]): string[] {
-  const valeurs = rubrique === "annee" ? etat.annees : etat[rubrique];
+  const valeurs = rubrique === "annee" ? etat.annees : (etat[rubrique] ?? []);
   const cle = (v: string) => normaliser(rubrique === "concours" ? libelleBanque(v) : v);
   return [
     ...new Set(
@@ -69,8 +70,10 @@ function DetailFiltre({
   const [recherche, setRecherche] = useState("");
   const cochees = casesCochees(etat, rubrique, options);
   const parValeur = new Map(options.map((o) => [o.valeur, o]));
+  // « Autres épreuves » ferme la liste des matières, hors de l'ordre alphabétique.
+  const rang = (valeur: string) => Number(rubrique === "discipline" && valeur === "autres");
   const valeurs = [...new Set([...cochees, ...options.map((o) => o.valeur)])].sort((a, b) =>
-    comparerLibellesFiltres(parValeur.get(a)?.libelle ?? a, parValeur.get(b)?.libelle ?? b),
+    rang(a) - rang(b) || comparerLibellesFiltres(parValeur.get(a)?.libelle ?? a, parValeur.get(b)?.libelle ?? b),
   );
   const visibles = valeurs.filter((valeur) => correspondFiltreListe(parValeur.get(valeur)?.libelle ?? valeur, valeur, recherche));
 
