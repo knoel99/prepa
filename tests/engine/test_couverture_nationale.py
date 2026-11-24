@@ -92,6 +92,19 @@ def test_format_ne_prouve_pas_la_disponibilite_http():
     assert format_declare(archive) == "pdf_dans_archive"
 
 
+def test_documents_pdf_du_concours_2sep_de_rennes():
+    from bellecopie.corpus.banques_donnees.ens_rennes_2026 import EPREUVES
+
+    assert len(EPREUVES) == 6
+    assert sum(bool(e.rapport_url) for e in EPREUVES) == 4
+    for e in EPREUVES:
+        assert format_declare(e) == "pdf_declare"
+        documents = {f"{e.dossier}/sujet.pdf": e.sujet_url}
+        if e.rapport_url:
+            documents[f"{e.dossier}/rapport.pdf"] = e.rapport_url
+        assert e.telechargements() == documents
+
+
 def test_les_publications_par_filiere_rejoignent_la_source_commune(tmp_path):
     ep = EpreuveExterne("BCE", "ECG-ECT", "Synthèse de textes", 2025)
     pubs = {

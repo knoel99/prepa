@@ -50,8 +50,15 @@ def format_declare(epreuve) -> str:
         return "non_renseigne"
     if "#" in url and ".zip" in url.lower():
         return "pdf_dans_archive"
+    from bellecopie.corpus.banques import est_pdf_rennes
+
     chemin = urlsplit(url).path.lower()
-    if chemin.endswith(".pdf") or "/media/" in chemin and chemin.endswith("/download"):
+    if (
+        est_pdf_rennes(url)
+        or chemin.endswith(".pdf")
+        or "/media/" in chemin
+        and chemin.endswith("/download")
+    ):
         return "pdf_declare"
     return "page_ou_autre_format_a_verifier"
 

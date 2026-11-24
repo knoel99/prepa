@@ -23,9 +23,16 @@ from typing import Literal
 from .index import slug
 
 
+def est_pdf_rennes(url: str) -> bool:
+    """Le serveur de documents de l’ENS Rennes termine les liens PDF par `-pdf`."""
+    return url.startswith("https://www.ens-rennes.fr/medias/fichier/") and url.endswith("-pdf")
+
+
 def _est_pdf(url: str) -> bool:
-    """Un `.pdf`, ou un document servi par `devenirenseignant.gouv.fr/media/<id>/download`."""
-    return url.endswith(".pdf") or bool(re.search(r"/media/\d+/download$", url))
+    """Les PDF directs et les adresses documentaires des banques de Rennes et du ministère."""
+    return (
+        url.endswith(".pdf") or est_pdf_rennes(url) or bool(re.search(r"/media/\d+/download$", url))
+    )
 
 
 @dataclass(frozen=True)
