@@ -12,8 +12,8 @@ et .pdf compilés par scripts/exporter juste avant), écrit dans la sortie :
     figures/<slug>/<nom>.svg
 
 Les liens `](figures/<nom>.svg)` du Markdown deviennent `](figures/<slug>/<nom>.svg)`, la forme
-qu'attendent ingest_catalog et sync_corriges. Le .tex garde ses chemins relatifs (figures/<nom>.pdf),
-comme les .tex publiés jusqu'ici. Bibliothèque standard seulement.
+qu'attendent ingest_catalog et sync_corriges. Le .tex garde ses chemins relatifs
+(figures/<nom>.pdf), comme les .tex publiés jusqu'ici. Bibliothèque standard seulement.
 """
 
 import json
@@ -79,6 +79,9 @@ def convertir(depot: Path, sortie: Path) -> int:
             ],
             "sorties": sorties,
         }
+        for cle in ("provenance", "modele"):
+            if cle in pub:
+                meta[cle] = pub[cle]
         (sortie / f"corrige_{slug}.meta.json").write_text(
             json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )

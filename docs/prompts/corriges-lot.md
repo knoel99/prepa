@@ -60,7 +60,9 @@ parallèle au maximum). Transmets-lui ce brief, avec le slug et la ligne du mani
 >    avec le même soin que la première.
 > 6. **Méta** : écris `corrige_<slug>.meta.json` selon le schéma de `docs/CORRIGES.md`, en
 >    recopiant `epreuve` **tel quel** depuis le `.meta.json` source et en mettant dans `questions`
->    le nombre de questions du sujet.
+>    le nombre de questions du sujet. Renseigne la signature de rédaction depuis la copie source
+>    et la signature de révision depuis la session qui a effectué la relecture. Inscris `null`
+>    pour chaque réglage qui ne figure pas dans les paramètres effectivement transmis ou observés.
 > 7. Lance `python3 scripts/verifier_corriges.py <slug>` et corrige jusqu'à obtenir `[ok]`.
 >    Examine aussi les alertes `!`.
 > 8. Réponds en 5 lignes : nombre de questions, erreurs majeures et mineures de la copie source,

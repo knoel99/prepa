@@ -29,6 +29,8 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
+from ..provenance import LIGNE_SIGNATURE
+
 try:  # sympy est optionnel (extra [capacite]) — dégradation contrôlée s'il manque.
     import sympy
     from sympy.parsing.sympy_parser import (
@@ -305,8 +307,8 @@ def _sans_reperes(ligne: str) -> str:
 def _texte_compte(texte: str, gabarit: str = "synthese", resume: bool = False) -> str:
     """Corps d'une copie Markdown à compter (docs/CORRIGES.md, « Décompte des mots »).
 
-    Toujours retirés : titres `#`, avertissement « rédigé par IA », séparateurs et annonce
-    « (N mots) ». Gabarit `synthese` : les repères de décompte (`//`, `// (100)`, `(50)`)
+    Toujours retirés : titres `#`, mention « rédigé par IA », signatures éditoriales, séparateurs
+    et annonce « (N mots) ». Gabarit `synthese` : les repères de décompte (`//`, `// (100)`, `(50)`)
     aussi. La ligne `**Problématique** : …` perd son libellé et sa question compte : c'est la
     question initiale d'une synthèse, comptée par le jury (rapport BCE 2025). Résumé de texte
     (`resume`) : il n'a pas de question initiale, la ligne `**Problématique**` est donc
@@ -317,7 +319,7 @@ def _texte_compte(texte: str, gabarit: str = "synthese", resume: bool = False) -
     gardees: list[str] = []
     for ligne in texte.splitlines():
         brute = ligne.strip()
-        if brute.startswith("#") or _ANNONCE_MOTS.match(brute):
+        if brute.startswith("#") or _ANNONCE_MOTS.match(brute) or LIGNE_SIGNATURE.fullmatch(brute):
             continue
         if re.fullmatch(r"(\*\s*){3,}|-{3,}|_{3,}", brute):
             continue

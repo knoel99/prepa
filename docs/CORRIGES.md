@@ -157,7 +157,7 @@ synthèse », « étude de synthèse », « synthèse de textes », « synthèse
 2. **Ni titre ni numérotation apparente** dans le corps (pas de `##`, pas de « I. », « 1) ») :
    le plan se lit dans l'annonce et les transitions. Une ligne `* * *` (ligne vide avant et
    après) sépare l'introduction, les parties et la conclusion.
-3. Juste après l'avertissement, une ligne `**Problématique** : …` annonce la question à laquelle
+3. Après la signature, une ligne `**Problématique** : …` annonce la question à laquelle
    répond la copie.
 4. **Références exactes** : auteur, titre et date justes. Aucune référence, aucune citation ni
    aucune donnée inventée. Une citation entre guillemets est exacte mot pour mot ; sinon, on
@@ -321,7 +321,7 @@ Le `*(N mots)*` du brut suit la convention de `benchmark.grader.compter_mots` (g
   « aujourd'hui » = 2), le trait d'union ne coupe pas (« peut-être » = 1) ; un nombre ou une date
   compte pour un mot ; chaque nom d'auteur du dossier compte pour un mot, prénom compris
   (rapport BCE 2025) ;
-- toujours hors décompte : le titre `#` et l'avertissement, les séparateurs `* * *`, l'annonce
+- toujours hors décompte : le titre `#`, l'avertissement et la signature, les séparateurs `* * *`, l'annonce
   `*(N mots)*` et les **repères de décompte** que pose le candidat : `//`, `// (100)`, ou un
   cumul seul `(50)` (multiple de 50 inférieur à 1 000, pour ne pas effacer une date entre
   parenthèses) ;
@@ -368,7 +368,7 @@ option**, sans laisser croire que le candidat doit toutes les traiter. La méta 
 par exemple `{"numero": 1, "repere": "A", "intitule": "…"}`, avec un titre `## Sujet A — …`.
 Les repères doivent être distincts ; la lettre n'est jamais renumérotée silencieusement.
 
-Après le titre et l'avertissement communs, le brut sépare les copies par `## Sujet 1 — …`,
+Après le titre, l'avertissement et la signature communs, le brut sépare les copies par `## Sujet 1 — …`,
 `## Sujet 2 — …`, dans l'ordre officiel. Chaque copie reste intégralement rédigée, sans
 sous-titres. Le guidé emploie les mêmes titres de sujets ; **chacun** contient toutes les
 sections du gabarit dissertation décalées d'un niveau (`### Analyse du sujet`,
@@ -395,6 +395,11 @@ séparément. Les intitulés et le nombre d'options doivent être confrontés à
 - Une première ligne de titre `# …`, puis une ligne d'avertissement en italique :
   `*Corrigé rédigé par IA, non officiel. Signalez toute erreur.*` (aucune marque ni nom de
   site dans le contenu publié : `tests/engine/test_sans_marque.py`)
+- **Signature** : sous la mention non officielle, écrire `**Rédaction** · Modèle : … · Effort de
+  raisonnement : … · Mode de vitesse : …`. Renseigner uniquement les valeurs connues de la session
+  de rédaction. Pour le mode de vitesse, utiliser le niveau de service demandé ou renvoyé. Écrire
+  « non renseigné » pour chaque valeur inconnue. Ajouter la même ligne avec `**Révision**` si
+  une session distincte a relu ce corrigé, avec les paramètres propres à cette révision.
 - Encodage UTF-8, français soigné, sans emoji.
 
 ## Contrat de fichiers
@@ -428,6 +433,12 @@ Slug canonique = `bellecopie.corpus.index.slug` (ex. `ccinp_mp_maths-1_2026`).
   "slug": "ccinp_mp_maths-1_2026",
   "epreuve": {"concours": "CCINP", "filiere": "MP", "matiere": "Maths 1", "annee": 2026},
   "modele": {"provider": "claude-code", "model": "<id du modèle de la session>"},
+  "provenance": {
+    "redaction": {"provider": "<fournisseur de la copie>", "model": "<modèle de la copie>",
+                  "effort": null, "service_tier": null},
+    "revision": {"provider": "<fournisseur de la révision>", "model": "<modèle de la révision>",
+                 "effort": null, "service_tier": null}
+  },
   "source": {"copie": "copie_ccinp_mp_maths-1_2026_claude-code_latex.tex",
              "sujet": ["data/sources/annales/ccinp_mp_maths-1_2026/sujet.pdf"],
              "rapport_reference": null},
@@ -442,6 +453,20 @@ Slug canonique = `bellecopie.corpus.index.slug` (ex. `ccinp_mp_maths-1_2026`).
 `epreuve` est **recopié tel quel** depuis le `.meta.json` de la copie source, jamais retapé, pour
 garder le même slug que la base. Le champ `questions` donne le nombre de questions du sujet, c'est
 aussi le nombre de questions traitées dans chacun des deux corrigés.
+
+### Signature de la rédaction et de la révision
+
+Dans une réécriture de copie, recopier la provenance de rédaction du jumeau de la **copie source**.
+Pour un corrigé entièrement original, la rédaction est celle de son auteur effectif. Renseigner
+la révision à partir de sa propre session, si elle a eu lieu. Pour chaque rôle, consigner le
+fournisseur, le modèle, l’effort de raisonnement effectivement transmis et le mode de vitesse
+(`service_tier`) observé ou explicitement demandé. Une valeur inconnue reste `null`.
+Les durées et les valeurs de configuration par défaut ne permettent pas de reconstituer ces réglages.
+
+Le versement écrit les signatures sous la mention non officielle des deux Markdown. Chaque ligne affiche
+`**Rédaction** · Modèle : … · Effort de raisonnement : … · Mode de vitesse : …` ou
+`**Révision**` pour la seconde intervention. Chaque valeur inconnue se lit « non renseigné ».
+Les exports LaTeX et PDF reprennent ces lignes.
 
 ## Figures
 
