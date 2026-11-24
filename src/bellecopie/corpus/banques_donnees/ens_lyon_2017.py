@@ -161,3 +161,28 @@ EPREUVES = [
         lien_seulement=True,
     ),
 ]
+
+_ORAL_SES = (
+    "https://www.ens-lyon.fr/sites/default/files/2017-11/sujet-ses-oral-2017_1506590888219.pdf"
+)
+_JURY_SES = "https://www.ens-lyon.fr/sites/default/files/2018-03/SES_2017.pdf"
+
+for matiere, sujet, page, page_rapport in (
+    ("Économie (oral)", _ORAL_SES, 1, 1),
+    ("Sociologie (oral)", _ORAL_SES, 5, 3),
+    ("Allemand (oral)", _ORAL_SES, 10, 7),
+    ("Anglais (oral)", _ORAL_SES, 10, 8),
+    ("Géographie (oral)", _ORAL_SES, 12, 6),
+    ("Histoire contemporaine (oral)", _ORAL_SES, 12, 7),
+):
+    EPREUVES.append(
+        EpreuveExterne(
+            "ENS de Lyon",
+            "Série SES (B/L)",
+            matiere,
+            2017,
+            f"{sujet}#page={page}",
+            f"{_JURY_SES}#page={page_rapport}",
+            lien_seulement=True,
+        )
+    )
