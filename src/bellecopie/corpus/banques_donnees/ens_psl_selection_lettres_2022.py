@@ -41,9 +41,10 @@ EPREUVES = [
             "Droit — histoire et philosophie du contrat",
             "droit-ecrit.pdf",
             "rapport-droit-sil2022.pdf",
-            "Les quatre questions sur le contrat figurent sur le même sujet. Le rapport "
-            "indique que la candidature proposée pour l’audition en droit n’a pas été "
-            "retenue par le jury commun. L’école publie le sujet préparé.",
+            "Trois questions portent sur le contrat, la quatrième sur la méthode du "
+            "projet de recherche. Le rapport indique que la candidature proposée pour "
+            "l’audition en droit n’a pas été retenue par le jury commun. L’école publie"
+            " le sujet préparé.",
         ),
         (
             "Géographie — densité, mobilité et sobriété",
@@ -78,7 +79,8 @@ EPREUVES = [
             "Philosophie — Levinas et l’insomnie",
             "philo-ecrit-sil2022-1.pdf",
             "rapport-philo-sil2022.pdf",
-            "Sujet 1 du 7 février 2022. Extrait de De l’existence à l’existant.",
+            "Sujet 1 du 7 février 2022. Extrait du Temps et l’Autre, page 27 de "
+            "l’édition PUF de 1983.",
         ),
         (
             "Philosophie — Nietzsche et l’éternel retour",
@@ -115,8 +117,9 @@ EPREUVES = [
             "Littérature — Dora Bruder de Patrick Modiano (oral)",
             "litterature-oral-sil2022.pdf",
             "rapport-litterature-sil_2022.pdf",
-            "Début du deuxième chapitre, accompagné d’une reproduction d’archive. Une heure"
-            " de préparation, vingt minutes de commentaire et dix minutes d’entretien.",
+            "Début du deuxième chapitre. Le narrateur cherche à se procurer l’acte de "
+            "naissance de Dora Bruder. Une heure de préparation, vingt minutes de "
+            "commentaire et dix minutes d’entretien.",
         ),
         (
             "Droit — la division du travail social selon Durkheim (oral)",
