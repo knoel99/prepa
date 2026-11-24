@@ -3,5 +3,17 @@
   "effortLevel": "medium",
   "env": {
     "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"
+  },
+  "extraKnownMarketplaces": {
+    "ponytail": {
+      "source": { "source": "github", "repo": "DietrichGebert/ponytail" }
+    },
+    "cursor-plugins": {
+      "source": { "source": "github", "repo": "cursor/plugins" }
+    }
+  },
+  "enabledPlugins": {
+    "ponytail@ponytail": true,
+    "pstack@cursor-plugins": true
   }
 }
