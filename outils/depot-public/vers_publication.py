@@ -12,7 +12,9 @@ et .pdf compilés par scripts/exporter juste avant), écrit dans la sortie :
     figures/<slug>/<nom>.svg
 
 Les liens `](figures/<nom>.svg)` du Markdown deviennent `](figures/<slug>/<nom>.svg)`, la forme
-qu'attendent ingest_catalog et sync_corriges. Le .tex garde ses chemins relatifs
+qu'attendent ingest_catalog et sync_corriges. Si un dossier de filière simple devient commun,
+ses figures reçoivent directement leur URL publique, utilisable sur toutes ses fiches.
+Le .tex garde ses chemins relatifs
 (figures/<nom>.pdf), comme les .tex publiés jusqu'ici. Bibliothèque standard seulement.
 """
 
@@ -34,11 +36,18 @@ def convertir(depot: Path, sortie: Path) -> int:
         if slug != src.name:
             sys.exit(f"{src} : slug {slug!r} différent du nom du dossier")
         sorties = {}
+        prefixe_figures = f"figures/{slug}/"
+        # Une publication étendue à d’autres filières conserve les dessins sous le
+        # nom de son dossier. Un lien public fonctionne aussi sur les fiches ajoutées.
+        segments = slug.split("_")
+        filieres = str((pub.get("epreuve") or {}).get("filiere", "")).casefold().split("-")
+        if len(segments) == 4 and len(filieres) > 1 and segments[1] in filieres:
+            prefixe_figures = f"/figures/corriges/{slug}/"
         for court, prefixe in NATURES.items():
             md = src / f"{court}.md"
             if not md.exists():
                 sys.exit(f"{md} absent")
-            texte = md.read_text(encoding="utf-8").replace("](figures/", f"](figures/{slug}/")
+            texte = md.read_text(encoding="utf-8").replace("](figures/", f"]({prefixe_figures}")
             (sortie / f"{prefixe}_{slug}.md").write_text(texte, encoding="utf-8")
             sorties[f"corrige_{court}"] = f"{prefixe}_{slug}.md"
             for ext in (".tex", ".pdf"):

@@ -226,7 +226,8 @@ def _corriges(corriges_dir: Path, cible: dict[str, FichierLocal], ignores: list[
     """``corriges/<slug>/brut.md`` et ``corriges/<slug>/guide.md`` par méta du contrat.
 
     Le slug est recalculé depuis ``epreuve`` (comme ``ingest_catalog``), pas lu
-    dans le champ ``slug`` ni dans le nom du fichier. La revue reste locale et
+    dans le champ ``slug`` ni dans le nom du fichier. Si un dossier de filière simple
+    devient commun, sa clé Markdown historique est également actualisée. La revue reste locale et
     en base (``analyse``) : elle ne part pas sur R2. Les figures
     (``figures/<slug source>/*.svg``) partent sous ``corriges/<slug source>/figures/``.
 
@@ -248,8 +249,13 @@ def _corriges(corriges_dir: Path, cible: dict[str, FichierLocal], ignores: list[
         except (json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
             ignores.append(f"{meta_path.name} : méta illisible ({exc})")
             continue
+        source = slug_source(meta, sg)
+        fiches = slugs_par_filiere(ep)
+        # Une fiche auparavant publiée seule peut garder sa clé Markdown en base.
+        # Son propre dossier public alimente désormais aussi les autres filières.
+        textes = (sg, source) if source in fiches else (sg,)
         if meta.get("historique"):
-            for cible_slug in {sg, *slugs_par_filiere(ep)}:
+            for cible_slug in {sg, *fiches}:
                 _ajouter(cible, ignores, meta_path, f"corriges/{cible_slug}/meta.json")
         for cle, nom in _CORRIGES:
             fichier = sorties.get(cle)
@@ -257,9 +263,10 @@ def _corriges(corriges_dir: Path, cible: dict[str, FichierLocal], ignores: list[
             if chemin is None or chemin.is_symlink() or not chemin.is_file():
                 ignores.append(f"{meta_path.name} : {cle} introuvable ({fichier})")
                 continue
-            _ajouter(cible, ignores, chemin, f"corriges/{sg}/{nom}")
-            _exports(chemin, [sg, *slugs_par_filiere(ep)], nom, cible, ignores)
-        _figures(corriges_dir, slug_source(meta, sg), cible, ignores)
+            for cible_slug in textes:
+                _ajouter(cible, ignores, chemin, f"corriges/{cible_slug}/{nom}")
+            _exports(chemin, [sg, *fiches], nom, cible, ignores)
+        _figures(corriges_dir, source, cible, ignores)
 
 
 def _exports(

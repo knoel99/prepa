@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -13,7 +15,10 @@ from catalog.client_front import AvecFront
 from catalog.document_store import CleInvalide, exiger_cle_publiee
 from catalog.models import ExamContext, GeneratedCopy, NatureCopie
 from catalog.publication import plan_canonique
+from catalog.sync_corriges import creer_corriges_absents, etags_corriges, rafraichir_corriges
+from catalog.sync_r2 import lire_objets
 from catalog.test_corriges import SLUG_DEMO, _copier_demo
+from catalog.test_sync_corriges import FauxClient
 
 COMMUN = "centrale-supelec_mp-mpi_maths-1_2026"
 
@@ -100,6 +105,81 @@ class PublicationExportsTests(SimpleTestCase):
         ):
             with self.assertRaises(CleInvalide):
                 exiger_cle_publiee(interdite)
+
+
+class PublicationEtendueTests(TestCase):
+    def test_informatique_a_garde_la_meme_edition_sur_mp_et_mpi(self):
+        historique = "x-ens_mp_informatique-a_2026"
+        commune = "x-ens_mp-mpi_informatique-a_2026"
+        mpi = "x-ens_mpi_informatique-a_2026"
+        ep = {"concours": "X-ENS", "filiere": "MP", "matiere": "Informatique A", "annee": 2026}
+        fiche = ExamContext.objects.create(slug=historique, **ep)
+        for mode in ("brut", "guide"):
+            GeneratedCopy.objects.create(
+                epreuve=fiche,
+                nature=f"corrige_{mode}",
+                provider="claude-code",
+                contenu="Ancienne édition MP",
+                meta={"epreuve": ep, "slug": historique, "r2_etag": "ancien"},
+            )
+
+        with tempfile.TemporaryDirectory() as tmp:
+            racine = Path(tmp)
+            dossier = racine / "public" / "2026" / "x-ens" / historique
+            (dossier / "figures").mkdir(parents=True)
+            (dossier / "figures/schema.svg").write_text("<svg/>")
+            (dossier / "meta.json").write_text(
+                json.dumps({"slug": historique, "epreuve": dict(ep, filiere="MP-MPI")})
+            )
+            for mode in ("brut", "guide"):
+                (dossier / f"{mode}.md").write_text(
+                    f"# Nouvelle édition {mode}\n![Figure](figures/schema.svg)"
+                )
+                (dossier / f"{mode}.pdf").write_bytes(b"%PDF-1.5")
+                (dossier / f"{mode}.tex").write_text(mode)
+            convertisseur = (
+                Path(__file__).resolve().parents[3] / "outils/depot-public/vers_publication.py"
+            )
+            plat = racine / "plat"
+            subprocess.run(
+                [sys.executable, "-I", convertisseur, racine / "public", plat],
+                check=True,
+                capture_output=True,
+            )
+            envois, ignores = plan_canonique(
+                annales_dir=None, copies_dir=None, programmes_dir=None, corriges_dir=plat
+            )
+            self.assertEqual(ignores, [])
+            cles = {e.cle: e.chemin for e in envois}
+            for mode in ("brut", "guide"):
+                for ext in ("pdf", "tex"):
+                    self.assertEqual(
+                        cles[f"corriges/{historique}/{mode}.{ext}"],
+                        cles[f"corriges/{mpi}/{mode}.{ext}"],
+                    )
+                self.assertEqual(
+                    cles[f"corriges/{historique}/{mode}.md"], cles[f"corriges/{commune}/{mode}.md"]
+                )
+                self.assertNotIn(f"corriges/{mpi}/{mode}.md", cles)
+            self.assertIn(f"corriges/{historique}/figures/schema.svg", cles)
+            client = FauxClient(
+                {k: ("nouveau", p.read_text()) for k, p in cles.items() if k.endswith(".md")}
+            )
+            etags = etags_corriges(lire_objets(client, "seau", "corriges"))
+            rafraichir_corriges(client, "seau", etags)
+            creer_corriges_absents(client, "seau", etags)
+            for slug in (historique, mpi):
+                for mode in ("brut", "guide"):
+                    ligne = GeneratedCopy.objects.get(epreuve__slug=slug, nature=f"corrige_{mode}")
+                    self.assertEqual(
+                        ligne.contenu,
+                        f"# Nouvelle édition {mode}\n"
+                        f"![Figure](/figures/corriges/{historique}/schema.svg)",
+                    )
+            client.lectures.clear()
+            rafraichir_corriges(client, "seau", etags)
+            creer_corriges_absents(client, "seau", etags)
+            self.assertEqual(client.lectures, [])
 
 
 class VueExportsTests(AvecFront, SimpleTestCase):
