@@ -9,9 +9,14 @@ const attributions = {
     libelleLicence: "Licence ouverte Etalab 2.0",
     urlLicence: "https://www.insp.gouv.fr/mentions-legales",
   },
+  ENM: {
+    organisme: "École nationale de la magistrature",
+    libelleLicence: "Licence ouverte Etalab 2.0",
+    urlLicence: "https://www.enm.justice.fr/mentions-legales",
+  },
 };
 
-const datesInsp: Readonly<Record<string, string>> = {
+const datesSources: Readonly<Record<string, string>> = {
   "insp_externe_question-contemporaine_2025": "24 mars 2025",
   "insp_externe_economie_2025": "26 mars 2025",
   "insp_externe_droit-public_2025": "27 mars 2025",
@@ -22,6 +27,11 @@ const datesInsp: Readonly<Record<string, string>> = {
   "insp_externe_droit-public_2026": "18 mars 2026",
   "insp_externe_questions-a-reponses-courtes_2026": "19 mars 2026",
   "insp_externe_cas-pratique_2026": "20 mars 2026",
+  "enm_auditeurs_composition-de-droit-civil-1er-concours_2025": "12 juin 2025",
+  "enm_auditeurs_droit-public-1er-concours_2025": "6 juin 2025",
+  "enm_auditeurs_question-de-societe-1er-2e-concours_2025": "12 juin 2025",
+  "enm_auditeurs_qrc-de-droit-civil-3e-concours_2025": "12 juin 2025",
+  "enm_auditeurs_qrc-de-droit-penal-3e-concours_2025": "11 juin 2025",
 };
 
 export function attributionApercuSujet(concours: string) {
@@ -29,5 +39,5 @@ export function attributionApercuSujet(concours: string) {
 }
 
 export function dateSourceApercu(slug: string): string | undefined {
-  return Object.hasOwn(datesInsp, slug) ? datesInsp[slug] : undefined;
+  return Object.hasOwn(datesSources, slug) ? datesSources[slug] : undefined;
 }
