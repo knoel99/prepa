@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
+import { cleCatalogue, cleFiche, SEGMENTS_RESERVES } from "@/lib/cleVue";
+
 /**
  * `skipTrailingSlashRedirect` est global : Next ne retire plus le slash tout seul.
  * Hors `/api`, on refait le 308 historique (trailingSlash false).
@@ -19,6 +21,30 @@ const PREFIXE_DOCUMENTS = "/api/catalog/documents";
 
 /** `/epreuves/<slug>.md` : version Markdown de la fiche, servie par `app/epreuves/[slug]/markdown`. */
 const FICHE_MARKDOWN = /^\/epreuves\/([^/]+)\.md$/;
+
+/** `/epreuves/<slug>` : fiche, servie en ISR par `app/epreuves/[slug]/vue/[cle]`. */
+const FICHE = /^\/epreuves\/([^/]+)$/;
+
+/**
+ * Fiche et catalogue en ISR (`lib/cleVue.ts`) : les paramètres utiles passent dans
+ * le chemin, la page ne lit plus `searchParams` et Next la garde en cache. L'adresse
+ * du navigateur ne change pas ; le reste de la query (`_rsc`…) suit la réécriture.
+ */
+function reecritureIsr(request: NextRequest): NextResponse | null {
+  const { pathname, searchParams } = request.nextUrl;
+  let chemin: string | null = null;
+  if (pathname === "/epreuves") {
+    const cle = cleCatalogue(searchParams);
+    if (cle) chemin = `/epreuves/liste/${cle}`;
+  } else {
+    const fiche = FICHE.exec(pathname);
+    if (fiche && !SEGMENTS_RESERVES.has(fiche[1]!)) chemin = `/epreuves/${fiche[1]}/vue/${cleFiche(searchParams)}`;
+  }
+  if (!chemin) return null;
+  const cible = new URL(request.url);
+  cible.pathname = chemin;
+  return NextResponse.rewrite(cible);
+}
 
 function sous(pathname: string, prefixe: string): boolean {
   return pathname === prefixe || pathname.startsWith(`${prefixe}/`);
@@ -47,6 +73,9 @@ export function proxy(request: NextRequest) {
     cible.pathname = `/epreuves/${markdown[1]}/markdown`;
     return NextResponse.rewrite(cible);
   }
+
+  const isr = reecritureIsr(request);
+  if (isr) return isr;
 
   if (pathname.length > 1 && pathname.endsWith("/")) {
     // `nextUrl.clone()` garde le drapeau « slash final » et le remet dans Location.

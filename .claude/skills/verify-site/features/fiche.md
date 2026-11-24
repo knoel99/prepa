@@ -28,6 +28,6 @@ Depuis le catalogue, cliquer une carte ; ici `/epreuves/demo_mp_maths-a_2024`.
 ## Gotchas
 - La démo n'a ni sujet ni rapport : Sujet, Rapport et Prompt sont absents, ce qui est normal. Son onglet par défaut est le corrigé, indexable (voir `referencement.md`).
 - Le HTML serveur contient le texte de la copie, formules en LaTeX ; KaTeX est ajouté par le navigateur : attendre `.katex` avant de compter les formules.
-- La fiche est mise en cache 60 s par Next (`revalidate`) : le lien d'édition n'apparaît qu'après expiration. Le parcours relit la fiche toutes les 5 s, jusqu'à 80 s.
+- Les données de la fiche sont en cache 60 s sur l'instance (`BELLECOPIE_CACHE_DONNEES_S` posé par `lancer.sh`, 5 min en production ; la page elle-même est en ISR) : le lien d'édition n'apparaît qu'après expiration. Le parcours relit la fiche toutes les 5 s, jusqu'à 80 s.
 - Le store local de l'instance est `<dépôt>/data` : le parcours ne pose `meta.json` que s'il n'existe pas déjà, et ne retire que ce qu'il a posé.
 - La fiche à copie seule vit dans la base SQLite de l'instance, effacée par `nettoyer.sh` ; son fichier de variante n'est posé que s'il n'existe pas, et retiré à la fin.

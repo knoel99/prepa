@@ -7,6 +7,7 @@ import { attributionApercuSujet, dateSourceApercu } from "@/lib/apercusSujets";
 import { familleBanque, libelleBanque, libelleFamille } from "@/lib/banques";
 import { corrigesPublies, modeCorrige } from "@/lib/corriges";
 import { CHEMIN_CATALOGUE, hrefFiltres, toutSupprimer, type EtatFiltres } from "@/lib/filtres";
+import { parametresDepuisCle } from "@/lib/cleVue";
 import { lireInstantane } from "@/lib/instantane";
 import { hrefMarkdown } from "@/lib/markdownFiche";
 import { documentsFiche, similaires } from "@/lib/recherche";
@@ -32,14 +33,30 @@ import {
   vueFiche,
 } from "@/lib/seo";
 
+/**
+ * Fiche `/epreuves/<slug>?doc=…&mode=…&vue=…&corrige=…`. Le proxy range ces
+ * paramètres dans `cle` (`lib/cleVue.ts`) : la page ne lit pas `searchParams`,
+ * Next la garde en cache (ISR) et ne la recalcule qu'au plus une fois toutes
+ * les 5 minutes (même délai que les données, `lib/api.ts`).
+ */
+export const revalidate = 300;
+
+/** Aucune fiche au build : chacune est rendue à sa première visite, puis gardée. */
+export function generateStaticParams(): { slug: string; cle: string }[] {
+  return [];
+}
+
 type Props = {
-  params: Promise<{ slug: string }>;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
+  params: Promise<{ slug: string; cle: string }>;
 };
 
-export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
-  const { slug } = await params;
-  const sp = await searchParams;
+async function lireParams(params: Props["params"]) {
+  const { slug, cle } = await params;
+  return { slug, sp: parametresDepuisCle(cle) };
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug, sp } = await lireParams(params);
   try {
     const ep = await detailEpreuve(slug);
     if (premierParam(sp.doc) === DOC_PROMPT) {
@@ -71,9 +88,8 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   }
 }
 
-export default async function PageEpreuve({ params, searchParams }: Props) {
-  const { slug } = await params;
-  const sp = await searchParams;
+export default async function PageEpreuve({ params }: Props) {
+  const { slug, sp } = await lireParams(params);
   const doc = premierParam(sp.doc);
   const vue: VueDocument = premierParam(sp.vue) === "source" ? "source" : "lecture";
   let ep;

@@ -1,5 +1,5 @@
 // Catalogue entier, lu côté serveur d'un seul appel (`GET /api/catalog/instantane/`,
-// contrat v1, `apps/api/catalog/instantane.py`), mis en cache 60 s par `lireJson`.
+// contrat v1, `apps/api/catalog/instantane.py`), mis en cache 5 min par `lireJson`.
 // Pages, routes, sitemap et MCP filtrent ensuite en mémoire (`recherche.ts`).
 import { cache } from "react";
 
