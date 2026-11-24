@@ -105,7 +105,7 @@ EPREUVES = [
         "D-E",
         "Anglais",
         2026,
-        "https://www.ens-rennes.fr/medias/fichier/sujet-lve-d-e-2026_1790867583165-pdf#page=6",
+        "https://www.ens-rennes.fr/medias/fichier/sujet-lve-d-e-2026_1790867583165-pdf#page=5",
         "https://www.ens-rennes.fr/medias/fichier/rapport-de-jury-lve-anglais-e-crit-2026_1793640873886-pdf",
     ),
     EpreuveExterne(
@@ -136,23 +136,29 @@ EPREUVES = [
         "D-E",
         "Droit public",
         2026,
-        "https://www.ens-rennes.fr/medias/fichier/sujet-e-preuves-a-options-d-e-2026_1790867571556-pdf#page=5",
+        "https://www.ens-rennes.fr/medias/fichier/sujet-e-preuves-a-options-d-e-2026_1790867571556-pdf#page=3",
     ),
     EpreuveExterne(
         "ENS Rennes",
         "D-E",
         "Espagnol",
         2026,
-        "https://www.ens-rennes.fr/medias/fichier/sujet-lve-d-e-2026_1790867583165-pdf#page=10",
+        "https://www.ens-rennes.fr/medias/fichier/sujet-lve-d-e-2026_1790867583165-pdf#page=8",
         "https://www.ens-rennes.fr/medias/fichier/rapport-de-jury-lve-espagnol-e-crit-2026_1793640885461-pdf",
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D-E",
+        "Italien",
+        2026,
+        "https://www.ens-rennes.fr/medias/fichier/sujet-lve-d-e-2026_1790867583165-pdf#page=11",
     ),
     EpreuveExterne(
         "ENS Rennes",
         "D-E",
         "Mathématiques appliquées",
         2026,
-        "https://www.ens-rennes.fr/medias/fichier/sujet-e-preuves-a-options-d-e-2026_1790867571556-pdf#page=8",
-        # Le rapport affiché pour 2026 commente une régression, des séries et des probabilités.
-        # Ces exercices ne figurent pas dans le sujet officiel (pages 8 à 10).
+        "https://www.ens-rennes.fr/medias/fichier/sujet-e-preuves-a-options-d-e-2026_1790867571556-pdf#page=5",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-de-jury-option-mathe-matiques-d-e-2026_1793640842009-pdf",
     ),
 ]
