@@ -103,3 +103,29 @@ for matiere, page, jury in (
             lien_seulement=True,
         )
     )
+
+_OPTIONS_BL = "https://www.ens-lyon.fr/sites/default/files/2017-11/ecrits-communs-optionnels-ses-2017_1506587060551.pdf"
+_PSL = "https://www.ens.psl.eu/sites/default/files"
+
+for matiere, page, rapport in (
+    ("Géographie", 1, None),
+    ("Version latine", 4, "17_latin_opt_ecrit.pdf"),
+    ("Version grecque", 5, None),
+    ("Allemand", 7, "17_allemand_opt_ecrit.pdf"),
+    ("Anglais", 13, "17_BL_anglais_opt_ecrit.pdf"),
+    ("Arabe", 20, None),
+    ("Espagnol", 24, "17_BL_espagnol_opt_ecrit.pdf"),
+    ("Italien", 30, "17_BL_italien_opt_ecrit.pdf"),
+    ("Russe", 36, "17_russe_opt_ecrit.pdf"),
+):
+    EPREUVES.append(
+        EpreuveExterne(
+            "BEL",
+            "BL",
+            matiere,
+            2017,
+            f"{_OPTIONS_BL}#page={page}",
+            f"{_PSL}/{rapport}" if rapport else None,
+            lien_seulement=True,
+        )
+    )
