@@ -118,7 +118,7 @@ export default async function PageEpreuve({ params }: Props) {
   ]);
   const proches = fiches ? similaires(fiches, ep.slug) : [];
   const attribution = fiches?.some((fiche) => fiche.slug === ep.slug && fiche.apercu_sujet)
-    ? attributionApercuSujet(ep.concours)
+    ? attributionApercuSujet(ep.concours, ep.slug)
     : null;
   const dateSource = attribution ? dateSourceApercu(ep.slug) : undefined;
 
