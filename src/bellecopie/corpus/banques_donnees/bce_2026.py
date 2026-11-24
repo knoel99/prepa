@@ -12,8 +12,7 @@ page de la banque. L'école conceptrice figure dans la matière : deux écoles c
 chacune leur sujet de la même discipline (deux fiches distinctes). La synthèse de
 textes (304) est commune aux voies ECG et ECT : filière composée, une fiche par voie.
 
-Langues (ELVi, épreuves 75 et 76) : non reprises. Un sujet couvre plusieurs langues
-et les rapports sont publiés langue par langue ; pas de programme à injecter.
+Les options ELVi de la voie ECG sont rattachées à leurs pages dans bce_elvi_2026.py.
 """
 
 from ._commerce import bce
