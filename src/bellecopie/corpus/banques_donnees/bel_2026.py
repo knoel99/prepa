@@ -1,4 +1,4 @@
-"""BEL, session 2026 : sujets et rapports des oraux B/L et des compositions communes A/L."""
+"""BEL, session 2026 : sujets et rapports des concours A/L et B/L."""
 
 from ..banques import EpreuveExterne
 
@@ -56,3 +56,154 @@ EPREUVES = [
         f"{_LYON}/2026-10/G%C3%A9ographie%202026.pdf",
     ),
 ]
+
+
+def _psl(fichier: str) -> str:
+    return f"{_PSL}/{fichier}"
+
+
+def _lyon(fichier: str) -> str:
+    return f"{_LYON}/2026-10/{fichier}"
+
+
+def _ecrit(filiere: str, matiere: str, sujet: str, rapport: str | None = None) -> EpreuveExterne:
+    return EpreuveExterne("BEL", filiere, matiere, 2026, sujet, rapport)
+
+
+# L’ENS reproduit le sujet de français avec l’orthographe rectifiée de Mouawad et
+# l’intégralité de l’intitulé de philosophie. Les deux liens « sujet » de l’index sont en 404.
+for matiere, fichier, page in (
+    ("Composition française", "2026_bl_rapport_ecrit_tronc_commun_francais.pdf", 3),
+    ("Philosophie", "2026_bl_rapport_ecrit_tronc_commun_philosophie_v2.pdf", 1),
+):
+    rapport = _psl(fichier)
+    EPREUVES.append(_ecrit("BL", matiere, f"{rapport}#page={page}", rapport))
+
+# Le livret B/L J.26 1121 a sept dossiers distincts. La garde impose la langue d’inscription.
+for langue, page, fichier_rapport in (
+    ("Allemand", 2, "2026_bl_rapport_ecrit_option_allemand.pdf"),
+    ("Anglais", 9, "fait_2026_bl_rapport_ecrit_option_anglais.pdf"),
+    ("Chinois", 14, None),
+    ("Espagnol", 19, "2026_bl_rapport_ecrit_option_espagnol.pdf"),
+    ("Italien", 27, "2026_bl_rapport_ecrit_option_italien.pdf"),
+    ("Portugais", 31, None),
+    ("Russe", 37, None),
+):
+    sujet = _psl(f"livret_lve_allege.pdf#page={page}")
+    EPREUVES.append(_ecrit("BL", langue, sujet, _psl(fichier_rapport) if fichier_rapport else None))
+
+# Livret A/L commun à Lyon et Ulm (et à Paris-Saclay pour l’anglais).
+for langue, page in (
+    ("Allemand", 2),
+    ("Anglais", 4),
+    ("Arabe", 6),
+    ("Chinois", 8),
+    ("Espagnol", 10),
+    ("Italien", 12),
+    ("Japonais", 14),
+    ("Polonais", 16),
+    ("Portugais", 18),
+    ("Russe", 20),
+):
+    sujet = _psl(f"al_lve_commun_commentaire_traduction_2026.pdf#page={page}")
+    rapport = None if langue == "Japonais" else _lyon(f"{langue}%202026.pdf#page=2")
+    EPREUVES.append(_ecrit("AL", f"{langue} (commentaire et traduction)", sujet, rapport))
+
+# Options d’arts communes aux deux ENS, cf. garde du livret J.26 1062-P.
+for matiere, page, fichier_rapport in (
+    ("Études cinématographiques", 2, "Arts%20-%20Cin%C3%A9ma%202026.pdf"),
+    ("Études théâtrales", 3, "Arts%20-%20Th%C3%A9%C3%A2tre%202026.pdf"),
+    ("Histoire et théorie des arts", 4, "Arts%20-%20Histoire%20des%20arts%202026.pdf"),
+    ("Histoire de la musique", 5, "Arts-%20Musique%202026.pdf"),
+):
+    EPREUVES.append(
+        _ecrit("AL", matiere, _psl(f"al_spe_arts.pdf#page={page}"), _lyon(fichier_rapport))
+    )
+
+# Écrits propres à l’ENS Paris-PSL. Lyon donne d’autres versions et compositions la même année.
+for matiere, sujet, jury in (
+    (
+        "Commentaire littéraire (Ulm)",
+        "options_francais_philosophie.pdf#page=2",
+        "2026_al_rapport_ecrit_francais_option.pdf",
+    ),
+    ("Commentaire philosophique (Ulm)", "options_francais_philosophie.pdf#page=3", None),
+    (
+        "Version latine (Ulm)",
+        "al_version_lat-grec_261103.pdf#page=2",
+        "2026_al_rapport_ecrit_version_latine.pdf",
+    ),
+    (
+        "Version grecque (Ulm)",
+        "al_version_lat-grec_261103.pdf#page=3",
+        "2026_al_rapport_ecrit_version_grecque.pdf",
+    ),
+    (
+        "Textes antiques latins (Ulm)",
+        "textes_antiques_261101.pdf",
+        "2026_al_rapport_latin_ecrit_textes_antiques.pdf",
+    ),
+    (
+        "Textes antiques grecs (Ulm)",
+        "al_textes_antiques_grec_261102.pdf",
+        "2026_al_rapport_ecrit_tronc_commun_grec_textes_antiques.pdf",
+    ),
+    (
+        "Version latine et court thème (Ulm)",
+        "al_opt_vers_lat_261104.pdf",
+        "fait_2026_al_rapport_option_ecrit_version_latine_court_theme.pdf",
+    ),
+    ("Géographie (option Ulm)", "al_opt_geo_261106.pdf", None),
+):
+    EPREUVES.append(_ecrit("AL", matiere, _psl(sujet), _psl(jury) if jury else None))
+
+for langue, page in (
+    ("Allemand", 2),
+    ("Anglais", 4),
+    ("Chinois", 6),
+    ("Espagnol", 8),
+    ("Italien", 10),
+    ("Japonais", 12),
+    ("Russe", 14),
+):
+    sujet = _psl(f"al_opt_lve_vers-theme_261109.pdf#page={page}")
+    rapport = (
+        _psl("2026_al_rapport_espagnol_ecrit_version_theme_option.pdf")
+        if langue == "Espagnol"
+        else None
+    )
+    EPREUVES.append(_ecrit("AL", f"{langue} (version et thème Ulm)", sujet, rapport))
+
+# Le livret lyonnais LC 663 est également utilisé par Paris-Saclay pour le thème anglais.
+_specialites = f"{_LYON}/2026-04/Epreuve%20de%20sp%C3%A9cialit%C3%A9%202026.pdf"
+for matiere, page, jury in (
+    ("Deuxième composition de philosophie (Lyon)", 3, _lyon("Philosophie%202026.pdf#page=11")),
+    ("Version latine (Lyon)", 4, _lyon("Latin%202026.pdf#page=2")),
+    ("Version grecque (Lyon)", 5, f"{_LYON}/2026-11/Grec%202026.pdf#page=2"),
+    ("Étude de texte français (Lyon)", 6, _lyon("Lettres%20Modernes%202026.pdf#page=2")),
+    ("Explication de documents historiques (Lyon)", 8, _lyon("Histoire%202026.pdf#page=7")),
+):
+    EPREUVES.append(_ecrit("AL", matiere, f"{_specialites}#page={page}", jury))
+
+for langue, page, page_rapport in (
+    ("Allemand", 10, 15),
+    ("Anglais", 11, 24),
+    ("Arabe", 12, None),
+    ("Chinois", 13, 5),
+    ("Espagnol", 14, 19),
+    ("Italien", 15, 9),
+    ("Japonais", 16, None),
+    ("Polonais", 17, 15),
+    ("Russe", 18, 11),
+):
+    rapport = _lyon(f"{langue}%202026.pdf#page={page_rapport}") if page_rapport else None
+    EPREUVES.append(_ecrit("AL", f"{langue} (thème Lyon)", f"{_specialites}#page={page}", rapport))
+
+EPREUVES.append(
+    _ecrit(
+        "AL",
+        "Commentaire de carte géographique (Lyon)",
+        f"{_LYON}/2026-04/Sp%C3%A9cialit%C3%A9%20g%C3%A9ographie%202026.pdf",
+        _lyon("G%C3%A9ographie%202026.pdf#page=10"),
+    )
+)
