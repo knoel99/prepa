@@ -7,10 +7,15 @@ modifie plus dans prepa. Seuls le Markdown, les figures SVG et une méta publiqu
 les .tex et .pdf sont compilés par scripts/exporter du dépôt public (docs/DEPOT-PUBLIC.md).
 INDEX.md est réécrit à partir de toutes les épreuves présentes dans le dépôt cible.
 """
+
 import json
 import shutil
 import sys
 from pathlib import Path
+
+# En mode -I, seul le paquet de ce checkout de confiance est ajouté aux imports.
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+from bellecopie.provenance import jumeau_copie, provenance_corrige, signer_markdown  # noqa: E402
 
 SRC = Path(sys.argv[1])
 DST = Path(sys.argv[2])
@@ -22,26 +27,42 @@ for meta_f in sorted(SRC.glob("corrige_*.meta.json")):
     banque, annee = slug.split("_")[0], slug.rsplit("_", 1)[1]
     cible = DST / annee / banque / slug
     cible.mkdir(parents=True, exist_ok=True)
+    source = jumeau_copie(SRC, slug, (meta.get("source") or {}).get("copie"))
+    copie = json.loads(source.read_text(encoding="utf-8")) if source else {}
+    provenance = provenance_corrige(meta, copie)
     for court, prefixe in NATURES.items():
         texte = (SRC / f"{prefixe}_{slug}.md").read_text()
-        (cible / f"{court}.md").write_text(texte.replace(f"](figures/{slug}/", "](figures/"))
+        texte = signer_markdown(texte, provenance)
+        (cible / f"{court}.md").write_text(
+            texte.replace(f"](figures/{slug}/", "](figures/"), encoding="utf-8"
+        )
     figs = SRC / "figures" / slug
     if figs.is_dir():
         (cible / "figures").mkdir(exist_ok=True)
         for f in figs.iterdir():
             if f.is_file() and f.suffix == ".svg":
                 shutil.copy2(f, cible / "figures" / f.name)
-    modele = (meta.get("modele") or {}).get("model", "?")
     pub = {
         "slug": slug,
         "epreuve": meta.get("epreuve"),
         "questions": meta.get("questions"),
-        "redaction": f"IA ({modele}), relue et révisée par IA",
+        "redaction": meta.get("redaction") or "Corrigé rédigé par IA, non officiel.",
+        "provenance": provenance,
         "figures": [
             dict(f, fichier=f["fichier"].replace(f"figures/{slug}/", "figures/"))
             for f in meta.get("figures", [])
         ],
     }
+    # Garder les identifiants historiques pour les consommateurs existants, sans
+    # verser les journaux ou les autres champs privés de la session de correction.
+    if isinstance(meta.get("modele"), dict):
+        pub["modele"] = {
+            cle: meta["modele"][cle] for cle in ("provider", "model") if cle in meta["modele"]
+        }
+    if isinstance(meta.get("revision"), dict):
+        pub["revision"] = {
+            cle: meta["revision"][cle] for cle in ("date", "modele") if cle in meta["revision"]
+        }
     if "sujets_au_choix" in meta:
         pub["sujets_au_choix"] = meta["sujets_au_choix"]
     (cible / "meta.json").write_text(json.dumps(pub, ensure_ascii=False, indent=2) + "\n")

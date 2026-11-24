@@ -44,8 +44,9 @@ Deux secrets facultatifs rendent le circuit automatique de bout en bout :
 
 La fiche lit la provenance publique dans `corriges/<slug>/meta.json`. Elle montre la date
 et le modèle de révision lorsqu'ils sont renseignés, puis renvoie vers les commits GitHub
-du dossier qui contient les deux versions. Le modèle utilisé à la rédaction ne vaut pas
-attestation de relecture. Le JSON complet n'est pas servi par la route des documents.
+du dossier qui contient les deux versions. Les signatures de rédaction et de révision proviennent de rôles
+distincts dans la métadonnée publique `provenance`. Le versement les inscrit dans les deux
+Markdown avant compilation. Le format plat conserve cette métadonnée pour la publication. Le JSON complet n'est pas servi par la route des documents.
 
 Publication à la main :
 

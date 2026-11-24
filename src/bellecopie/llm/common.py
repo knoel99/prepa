@@ -36,6 +36,45 @@ def compter_questions(texte: str) -> tuple[int, int]:
     return done, total
 
 
+def identite_reponse(reponse: object) -> tuple[str | None, str | None]:
+    """Champs déclarés par le SDK (Anthropic place le tier dans usage)."""
+
+    def texte(objet: object, cle: str) -> str | None:
+        valeur = getattr(objet, cle, None)
+        return valeur.strip() if isinstance(valeur, str) and valeur.strip() else None
+
+    return texte(reponse, "model"), texte(reponse, "service_tier") or texte(
+        getattr(reponse, "usage", None), "service_tier"
+    )
+
+
+def parametres_execution(
+    provider: str,
+    modele_demande: str,
+    effort_envoye: str | None,
+    reponses: list[tuple[str | None, str | None]],
+) -> dict[str, str | None]:
+    """Conserver les changements et les absences sur les continuations réussies."""
+
+    def chronologie(valeurs: list[str | None]) -> str | None:
+        if not any(valeurs):
+            return None
+        changements = [
+            valeur or "non renseigné"
+            for i, valeur in enumerate(valeurs)
+            if i == 0 or valeurs[i - 1] != valeur
+        ]
+        return " → ".join(changements)
+
+    return {
+        "provider": provider,
+        "model": chronologie([modele or modele_demande for modele, _ in reponses])
+        or modele_demande,
+        "effort": effort_envoye,
+        "service_tier": chronologie([tier for _, tier in reponses]),
+    }
+
+
 def construire_meta(
     *,
     provider: str,
@@ -49,6 +88,7 @@ def construire_meta(
     cout_usd: float | None,
     stop_reason: str | None,
     texte: str,
+    parametres_effectifs: dict[str, str | None] | None = None,
 ) -> dict:
     """Métadonnées techniques d'un run, au format commun aux deux familles de providers.
 
@@ -57,6 +97,8 @@ def construire_meta(
     done, total = compter_questions(texte)
     mn, sec = divmod(int(duree_s), 60)
     return {
+        "parametres_effectifs": parametres_effectifs
+        or parametres_execution(provider, model, None, []),
         "modele": {
             "provider": provider,
             "model": model,

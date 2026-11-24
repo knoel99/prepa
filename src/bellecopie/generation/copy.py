@@ -22,6 +22,7 @@ from pathlib import Path
 from .. import config, prompts
 from ..corpus.index import slug as _slug
 from ..llm import Document, get_provider
+from ..provenance import identite_historique, parametres, signer_latex, signer_markdown
 from .common import extract
 from .meta import construire_meta
 
@@ -151,13 +152,25 @@ def generate_copy(
     print(f"[{provider.name}] modèle={provider.model} effort={effort} — {epreuve.slug()}…")
     res = provider.generate(system, instructions, docs, max_tokens, effort)
     texte = res.text
+    effectifs = res.meta.get("parametres_effectifs")
+    redaction = (
+        parametres(effectifs)
+        if effectifs is not None
+        else identite_historique(res.meta.get("modele"))
+    )
+    provenance = {"redaction": redaction}
+    est_corrige = _est_corrige(docs)
+    copie = copie_publiable(texte)
+    if est_corrige:
+        signer = signer_latex if format == "latex" else signer_markdown
+        copie = signer(copie, provenance)
     analyse = extract("analyse_du_rapport", texte)
     return GeneratedCopy(
-        copie=copie_publiable(texte),
+        copie=copie,
         analyse=analyse,
         texte=texte,
-        meta=res.meta,
-        est_corrige=_est_corrige(docs),
+        meta={**res.meta, "provenance": provenance},
+        est_corrige=est_corrige,
     )
 
 

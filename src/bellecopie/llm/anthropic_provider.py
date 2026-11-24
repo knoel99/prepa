@@ -29,7 +29,9 @@ from .common import (
     Q_AUDIT,
     Q_COPIE,
     construire_meta,
+    identite_reponse,
     journal_fin,
+    parametres_execution,
     parser_sortie_structuree,
     relancer_api,
 )
@@ -89,7 +91,7 @@ class AnthropicProvider:
         if variant == "fable":
             self.name, self.model, self.speed = "fable", config.FABLE_MODEL, "standard"
         elif variant == "opus-fast":
-            # Même modèle qu'Opus, mais servi en mode priorité (sortie plus rapide).
+            # Même modèle qu'Opus, avec speed="fast" demandé indépendamment du service tier.
             self.name, self.model, self.speed = "opus-fast", config.ANTHROPIC_MODEL, "fast"
         elif variant == "sonnet":
             self.name, self.model, self.speed = "sonnet", config.SONNET_MODEL, "standard"
@@ -235,6 +237,7 @@ class AnthropicProvider:
         tot = {"input": 0, "cache_creation": 0, "cache_read": 0, "output": 0}
         n_parties = 0
         stop_reason = None
+        identites = []
 
         debut = time.monotonic()
         while True:
@@ -248,6 +251,7 @@ class AnthropicProvider:
             # Relance sur erreur transitoire (429/5xx/529, coupure) : la partie entière
             # est rejouée — la boucle de continuation recoud à partir du texte reçu.
             message = relancer_api(_une_partie, nom=self.name, avertissement=COUT_SOUS_ESTIME)
+            identites.append(identite_reponse(message))
             parts.append("".join(b.text for b in message.content if b.type == "text"))
             u = message.usage
             tot["input"] += getattr(u, "input_tokens", 0) or 0
@@ -287,6 +291,9 @@ class AnthropicProvider:
             model=self.model,
             speed=self.speed,
             effort=effort,
+            parametres_effectifs=parametres_execution(
+                "anthropic", self.model, output_config.get("effort"), identites
+            ),
             max_tokens=max_tokens,
             parties=n_parties,
             duree_s=duree,

@@ -39,6 +39,7 @@ from .. import config
 from ..corpus.banques import PROVENANCES_SUJETS
 from ..corpus.manifest import CORPUS
 from ..prompts import copy as prompts_copy
+from ..provenance import AVERTISSEMENT
 from ..redaction import (
     DISSERTATION,
     ETUDE_DE_CAS,
@@ -50,7 +51,6 @@ from ..redaction import (
 
 DOCTRINE = Path(__file__).resolve().parents[3] / "docs" / "CORRIGES.md"
 
-AVERTISSEMENT = "*Corrigé rédigé par IA, non officiel. Signalez toute erreur.*"
 
 #: Pièce « rapport » d'une banque qui publie rapport et corrigé officiel dans un même PDF
 #: d'annales (ECRICOME) : l'utilisateur n'en joint que les pages du rapport.
@@ -665,7 +665,8 @@ def _prompts_redactionnels(
             _bloc(
                 "tache",
                 f"{tache_brut} Première ligne : `# {titre} · Corrigé brut`, puis la "
-                f"ligne `{AVERTISSEMENT}`, puis la ligne `**Problématique** : …`. {verification}",
+                f"ligne `{AVERTISSEMENT}`, la signature et la ligne `**Problématique** : …`. "
+                f"{verification}",
             ),
         ]
     )

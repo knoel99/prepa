@@ -35,7 +35,9 @@ from .common import (
     Q_AUDIT,
     Q_COPIE,
     construire_meta,
+    identite_reponse,
     journal_fin,
+    parametres_execution,
     parser_sortie_structuree,
     relancer_api,
 )
@@ -57,6 +59,7 @@ class Variante:
 
     name: str
     api_key_env: str
+    distributeur: str
     model: str
     base_url: str | None = None
     prix: tuple[float, float] | None = None
@@ -89,7 +92,11 @@ def _registre() -> dict[str, Variante]:
             tier = t["tier"]
             name = f"{prov}-{tier}"
             over = {k: val for k, val in t.items() if k not in ("tier", "model", "prix")}
-            params = {**common, **over}  # le réglage du palier l'emporte sur le commun
+            params = {
+                "distributeur": prov,
+                **common,
+                **over,
+            }  # le réglage du palier l'emporte sur le commun
             v[name] = Variante(
                 name=name,
                 api_key_env=env,
@@ -187,7 +194,7 @@ def _registre() -> dict[str, Variante]:
         "deepseek",
         "OPENROUTER_API_KEY",
         "https://openrouter.ai/api/v1",
-        dict(max_sortie=64_000),
+        dict(max_sortie=64_000, distributeur="openrouter"),
         [dict(tier="r1", model="deepseek/deepseek-r1-0528", prix=(0.50, 2.15))],
     )
 
@@ -227,7 +234,12 @@ def _registre() -> dict[str, Variante]:
         "kimi",
         "MOONSHOT_API_KEY",
         "https://api.moonshot.ai/v1",
-        dict(max_sortie=64_000, json_schema=True, extra_body={"thinking": {"type": "enabled"}}),
+        dict(
+            max_sortie=64_000,
+            json_schema=True,
+            distributeur="moonshot",
+            extra_body={"thinking": {"type": "enabled"}},
+        ),
         [
             dict(tier="small", model="kimi-k2.5", prix=(0.60, 3.00)),
             dict(tier="medium", model="kimi-k2.6", prix=(0.95, 4.00)),
@@ -343,8 +355,10 @@ class OpenAICompatibleProvider:
                 return self._client.chat.completions.create(**kwargs)
             raise
 
-    def _suivre(self, stream) -> tuple[str, str | None, object | None]:
-        """Consomme le flux ; renvoie (texte, finish_reason, usage). Suivi en direct.
+    def _suivre(
+        self, stream, identites: list[tuple[str | None, str | None]] | None = None
+    ) -> tuple[str, str | None, object | None]:
+        """Renvoie le texte, le motif d’arrêt et l’usage ; relève l’identité à la fin du flux.
 
         Les modèles raisonneurs émettent parfois `reasoning_content` (compté comme
         réflexion, non conservé). Le texte de réponse alimente le comptage des questions.
@@ -354,7 +368,11 @@ class OpenAICompatibleProvider:
         phase = None
         finish = None
         usage = None
+        modele_recu = tier_recu = None
         for chunk in stream:
+            modele, tier = identite_reponse(chunk)
+            modele_recu = modele or modele_recu
+            tier_recu = tier or tier_recu
             if getattr(chunk, "usage", None):
                 usage = chunk.usage
             for ch in chunk.choices or []:
@@ -401,6 +419,8 @@ class OpenAICompatibleProvider:
                 if getattr(ch, "finish_reason", None):
                     finish = ch.finish_reason
         print(file=sys.stderr)
+        if identites is not None:
+            identites.append((modele_recu, tier_recu))
         return "".join(buf), finish, usage
 
     def generate(
@@ -444,6 +464,7 @@ class OpenAICompatibleProvider:
                 extra["response_format"] = {"type": "json_object"}
         tok_key = "max_completion_tokens" if self.cfg.max_completion_tokens else "max_tokens"
 
+        identites = []
         parts: list[str] = []
         tot = {"input": 0, "output": 0}
         n_parties = 0
@@ -464,7 +485,7 @@ class OpenAICompatibleProvider:
             kwargs[tok_key] = max_tokens
             # Relance sur erreur transitoire : la partie entière est rejouée.
             texte, finish, usage = relancer_api(
-                lambda kw=kwargs: self._suivre(self._creer(kw)),
+                lambda kw=kwargs: self._suivre(self._creer(kw), identites),
                 nom=self.name,
                 avertissement=COUT_SOUS_ESTIME,
             )
@@ -491,6 +512,7 @@ class OpenAICompatibleProvider:
             finish,
             duree,
             eff_used,
+            identites,
             effort,
             max_tokens,
             output_schema,
@@ -524,6 +546,7 @@ class OpenAICompatibleProvider:
             }
         client = self._client.with_options(timeout=1800.0)
 
+        identites = []
         parts: list[str] = []
         tot = {"input": 0, "output": 0}
         n_parties = 0
@@ -548,6 +571,7 @@ class OpenAICompatibleProvider:
                 nom=self.name,
                 avertissement=COUT_SOUS_ESTIME,
             )
+            identites.append(identite_reponse(resp))
             parts.append(getattr(resp, "output_text", "") or "")
             u = getattr(resp, "usage", None)
             if u is not None:
@@ -585,6 +609,7 @@ class OpenAICompatibleProvider:
             status,
             duree,
             eff_used,
+            identites,
             effort,
             max_tokens,
             output_schema,
@@ -600,6 +625,7 @@ class OpenAICompatibleProvider:
         finish,
         duree,
         eff_used,
+        identites,
         effort,
         max_tokens,
         output_schema,
@@ -627,6 +653,9 @@ class OpenAICompatibleProvider:
             model=self.model,
             speed=self.speed,
             effort=eff_used or effort,
+            parametres_effectifs=parametres_execution(
+                self.cfg.distributeur, self.model, eff_used, identites
+            ),
             max_tokens=max_tokens,
             parties=n_parties,
             duree_s=duree,
