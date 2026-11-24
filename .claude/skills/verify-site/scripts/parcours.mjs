@@ -727,9 +727,17 @@ const parcours = {
     const page = await navigateur.newPage({ viewport: { width: 1280, height: 900 } });
     await page.goto(`${WEB}/`, { waitUntil: "networkidle" });
     const tuiles = page.locator("a.tuile");
-    const ouverture = page.locator("#concours > summary");
-    verifier("accueil", "les concours sont repliés à l’arrivée", !(await tuiles.first().isVisible()));
-    await ouverture.click();
+    verifier("accueil", "les concours sont dépliés à l’arrivée", await tuiles.first().isVisible());
+    // Ordre des rubriques : Par concours, Épreuves récentes, puis Catégories en dernier.
+    const rubriques = await page.locator(".accueil > section.accueil__bloc h2").allInnerTexts();
+    verifier("accueil", "rubriques : Par concours, Épreuves récentes, Catégories",
+      rubriques.join(" | ") === "Par concours | Épreuves récentes | Catégories", rubriques.join(" | "));
+    const rangees = await page.locator("#concours .tuiles__liste").evaluateAll((uls) => uls.map((ul) => ({
+      flux: getComputedStyle(ul).gridAutoFlow, aimant: getComputedStyle(ul).scrollSnapType, defile: getComputedStyle(ul).overflowX,
+    })));
+    verifier("accueil", "une rangée défilante aimantée par famille, comme les catégories",
+      rangees.length > 0 && rangees.every((r) => r.flux.startsWith("column") && r.aimant.startsWith("x") && r.defile === "auto"),
+      JSON.stringify(rangees[0]));
     const nombre = await tuiles.count();
     verifier("accueil", "tuiles de concours présentes", nombre > 0, `${nombre} tuiles`);
     const familles = await page.locator(".tuiles__famille").allInnerTexts();

@@ -55,10 +55,13 @@ export function estDemo(ep: Pick<FicheInstantane, "concours">): boolean {
 
 // ------------------------------------------------------ Accroche (§2.1)
 
-export const TITRE_ACCUEIL = "Sujets et corrigés de concours";
+// Accroche choisie par le propriétaire du site : seuls textes autorisés à employer un
+// superlatif (garde-fou de `accueil.test.ts`). « Relus » et non « vérifiés » : chaque
+// corrigé porte la mention « Rédigé par IA, non vérifié » (`badgeCorrige.ts`).
+export const TITRE_ACCUEIL = "La plus grande base de données de corrigés de France";
 
 export const CHAPO_ACCUEIL =
-  "Sujets officiels, rapports du jury une fois parus et corrigés non officiels rédigés par IA. Accès gratuit, sans compte.";
+  "Rédigés puis relus par les meilleures IA payantes, les corrigés sont à votre disposition gratuitement.";
 
 export const LIBELLE_LECTURE = "Voir les annales corrigées";
 
