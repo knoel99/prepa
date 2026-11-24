@@ -161,6 +161,7 @@ PAR_EPREUVE: dict[tuple[str, str, str], tuple[str, ...]] = {
     ("dnb", "professionnelle", "sciences"): ("physique", "chimie", "biologie", "ingenieur"),
     ("ens-louis-lumiere", "master-photographie", "sciences"): ("physique",),
     ("ensatt", "administration-du-spectacle-vivant", "cas-pratique"): ("arts",),
+    ("ens-rennes", "d-e", "entretien-oral"): ("culture",),
     ("insp", "externe", "cas-pratique"): ("autres",),
 }
 
@@ -274,6 +275,7 @@ PAR_MATIERE: dict[str, tuple[str, ...]] = {
     "dissertation-generale---histoire-europeenne": ("culture", "histoire"),
     "droit-civil": ("economie",),
     "droit-commercial": ("economie",),
+    "droit-oral": ("economie",),
     "droit-public": ("economie",),
     "droit-public-1er-concours": ("economie",),
     "economie": ("economie",),
