@@ -135,8 +135,13 @@ def test_options_de_rennes_conservent_la_page_et_telechargent_le_fascicule():
     ]
     maths = next(e for e in options if e.matiere == "Mathématiques appliquées")
     droit = next(e for e in options if e.matiere == "Droit public")
-    assert maths.sujet_url.endswith("#page=8")
-    assert droit.sujet_url.endswith("#page=5")
+    assert maths.sujet_url.endswith("#page=5")
+    assert maths.rapport_url and "option-mathe-matiques" in maths.rapport_url
+    assert droit.sujet_url.endswith("#page=3")
+    langues = {"Allemand": 2, "Anglais": 5, "Espagnol": 8, "Italien": 11}
+    assert {e.matiere: e.sujet_url.split("#")[-1] for e in options if e.matiere in langues} == {
+        matiere: f"page={page}" for matiere, page in langues.items()
+    }
     document = maths.sujet_url.partition("#")[0]
     assert banques.est_pdf_rennes(maths.sujet_url)
     assert droit.telechargements()[f"{droit.dossier}/sujet.pdf"] == document
