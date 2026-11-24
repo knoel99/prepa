@@ -152,8 +152,8 @@ def chemins_epreuve(
                 extension = "txt" if ep.sujet_format == "html" else "pdf"
                 return ExamPaths(annee, base / f"sujet.{extension}", base / "rapport.pdf")
 
-    # Les écrits propres à la PSI utilisent aussi les chemins des banques externes.
-    if concours not in ("X", "X-ENS") or filiere.upper() == "PSI":
+    # Les écrits PSI et FUI sont déposés par le registre sous la clé de leur session.
+    if concours not in ("X", "X-ENS") or _slugify(filiere) in {"psi", "fui-ff-1", "fui-ff-2"}:
         # Import strictement différé : banques importe slug et construit son registre.
         # Seule une déclaration explicite autorise le texte, jamais un fichier voisin.
         from .banques import format_sujet
