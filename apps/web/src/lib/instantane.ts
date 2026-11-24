@@ -12,7 +12,8 @@ import type { FicheInstantane, Instantane } from "./recherche";
 const DUREE_MS = 60_000;
 
 async function lire(): Promise<FicheInstantane[] | null> {
-  const brut = await lireJson<Instantane>("instantane/");
+  // 10 s : le catalogue entier est long à produire, et `memoPartage` n'en lance qu'un à la fois.
+  const brut = await lireJson<Instantane>("instantane/", 10_000);
   return brut.version === 1 && Array.isArray(brut.fiches) ? brut.fiches : null;
 }
 
