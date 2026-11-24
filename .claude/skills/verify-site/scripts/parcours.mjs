@@ -619,6 +619,11 @@ const parcours = {
       ["/compte", "/contribuer"],
       ["/compte/connexion", "/contribuer"],
       ["/compte/depots/1", "/contribuer"],
+      ["/abonnement/annuel", "/soutenir"],
+      // Fiches HEC 2025 renommées en BCE (SLUGS_RENOMMES), sous-chemins compris.
+      ["/epreuves/hec_ecg_esh_2025", "/epreuves/bce_ecg_esh-essec-hec_2025"],
+      // Slash final retiré par le proxy (hors /api).
+      ["/methode/", "/methode"],
       ["/?q=maths&annee=2024", "/epreuves?q=maths&annee=2024"],
       ["/?concours=X-ENS", "/epreuves?concours=X-ENS"],
     ]) {
@@ -652,20 +657,28 @@ const parcours = {
     }));
     verifier("telephone", "aucun défilement horizontal à 344 px", large <= vue, `largeur ${large} px pour ${vue} px visibles`);
     await page.screenshot({ path: join(preuves, "telephone-corrige.png"), fullPage: true });
-    // Un sommaire sticky ne doit pas recouvrir le menu Outils déplié.
+    // Un sommaire sticky ne doit pas recouvrir le menu Formats déplié : le point central
+    // du lien doit appartenir au lien lui-même (sinon un autre élément intercepte le clic).
+    const auDessus = (lien) => lien.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      const dessus = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return el === dessus || el.contains(dessus);
+    });
     const vues = page.getByRole("group", { name: "Vue du document", exact: true });
     await page.getByText("Formats", { exact: false, selector: "summary" }).click();
-    await vues.getByRole("link", { name: "Markdown", exact: true }).click();
+    const markdown = vues.getByRole("link", { name: "Markdown", exact: true });
+    verifier("telephone", "menu Formats : Markdown au-dessus du sommaire (rien ne le recouvre)", await auDessus(markdown));
+    await markdown.click();
     await page.waitForURL((url) => url.searchParams.get("vue") === "source");
     await page.locator("#corps-markdown pre").waitFor();
-    verifier("telephone", "menu Formats : Markdown accessible au-dessus du sommaire", true);
     if (!(await vues.getByRole("link", { name: "Lecture", exact: true }).isVisible())) {
       await page.getByText("Formats", { exact: false, selector: "summary" }).click();
     }
-    await vues.getByRole("link", { name: "Lecture", exact: true }).click();
+    const lecture = vues.getByRole("link", { name: "Lecture", exact: true });
+    verifier("telephone", "menu Formats : Lecture au-dessus du sommaire (rien ne le recouvre)", await auDessus(lecture));
+    await lecture.click();
     await page.waitForURL((url) => url.searchParams.get("vue") !== "source");
     await page.locator(".katex").first().waitFor({ timeout: 15000 });
-    verifier("telephone", "menu Formats : retour Lecture accessible", true);
     const sommaire = page.getByRole("button", { name: "Ouvrir le sommaire" });
     await sommaire.click();
     const destination = page.locator("[data-sommaire-id]").first();
@@ -807,6 +820,11 @@ const parcours = {
     verifier("accueil", "/contribuer explique GitHub et le serveur MCP",
       (await sansJs.getByRole("link", { name: "Voir le dépôt des corrigés" }).getAttribute("href")) === DEPOT &&
       (await sansJs.getByText(`${SITE}/mcp`, { exact: true }).count()) === 1);
+    for (const [chemin, titre] of [["/mentions-legales", "Mentions légales"], ["/confidentialite", "Politique de confidentialité"]]) {
+      const reponse = await sansJs.goto(`${WEB}${chemin}`);
+      verifier("accueil", `${chemin} : 200 et titre « ${titre} »`,
+        reponse?.status() === 200 && await sansJs.getByRole("heading", { level: 1, name: titre }).isVisible(), String(reponse?.status()));
+    }
     // L'ancienne marque ne vit plus que dans les redirections de domaine (lib/marque.ts).
     const anciennes = [];
     for (const chemin of ["/", "/epreuves", `/epreuves/${SLUG}`, "/methode", "/contribuer", "/soutenir", "/confidentialite", "/mentions-legales", "/llms.txt"]) {
@@ -991,6 +1009,34 @@ const parcours = {
     verifier("theme", "theme-color du choix Sombre = fond sombre affiché",
       force.couleurs.length > 0 && force.couleurs.every((c) => c.toLowerCase() === fond.toLowerCase()), JSON.stringify(force.couleurs));
     verifier("theme", "le site ne pose aucun cookie", cookies.length === 0, cookies.map((c) => c.name).join(" "));
+  },
+
+  // Serveur MCP public (/mcp) : sans état, POST JSON-RPC seulement, outils de lecture.
+  async mcp(navigateur) {
+    const ctx = await navigateur.newContext();
+    const appel = (corps) => ctx.request.post(`${WEB}/mcp`, {
+      headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream" },
+      data: { jsonrpc: "2.0", id: 1, ...corps },
+    });
+    const get = await ctx.request.get(`${WEB}/mcp`);
+    verifier("mcp", "GET /mcp → 405 (serveur sans état)", get.status() === 405, String(get.status()));
+    const options = await ctx.request.fetch(`${WEB}/mcp`, { method: "OPTIONS" });
+    verifier("mcp", "OPTIONS /mcp → 204, CORS ouvert en POST",
+      options.status() === 204 && options.headers()["access-control-allow-origin"] === "*" &&
+      /POST/.test(options.headers()["access-control-allow-methods"] ?? ""), String(options.status()));
+    const liste = await (await appel({ method: "tools/list" })).json();
+    const outils = (liste.result?.tools ?? []).map((t) => t.name).sort();
+    const attendus = ["fetch", "lire_corrige", "lire_epreuve", "lire_rapport_jury", "lire_sujet", "rechercher_epreuves", "search"];
+    verifier("mcp", "tools/list : les sept outils de lecture", JSON.stringify(outils) === JSON.stringify(attendus), outils.join(" "));
+    const recherche = await (await appel({ method: "tools/call", params: { name: "rechercher_epreuves", arguments: { texte: "maths" } } })).json();
+    const trouve = JSON.parse(recherche.result?.content?.[0]?.text ?? "{}");
+    verifier("mcp", "rechercher_epreuves « maths » : des épreuves, toutes de maths",
+      (trouve.epreuves?.length ?? 0) > 0 && trouve.epreuves.every((e) => /math/i.test(`${e.matiere} ${e.titre}`)),
+      `${trouve.total} au total, ${trouve.epreuves?.length ?? 0} sur la page`);
+    const fiche = await (await appel({ method: "tools/call", params: { name: "lire_epreuve", arguments: { slug: SLUG } } })).json();
+    verifier("mcp", "lire_epreuve sur la démo répond sans erreur",
+      !fiche.error && !fiche.result?.isError && (fiche.result?.content?.[0]?.text ?? "").includes(SLUG), (fiche.result?.content?.[0]?.text ?? JSON.stringify(fiche)).slice(0, 120));
+    await ctx.close();
   },
 };
 
