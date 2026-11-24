@@ -133,18 +133,25 @@ def est_transitoire(exc: Exception) -> bool:
     return any(motif in nom for motif in _NOMS_TRANSITOIRES)
 
 
+# Une partie rejouée a pu être facturée avant la coupure : le coût affiché en fin de run
+# ne compte que la tentative réussie.
+COUT_SOUS_ESTIME = " Coût affiché sous-estimé (jetons de la tentative coupée non comptés)."
+
+
 def relancer_api(
     fn: Callable[[], T],
     *,
     tentatives: int = 3,
     base: float = 2.0,
     nom: str = "",
+    avertissement: str = "",
 ) -> T:
     """Exécute `fn` en relançant les échecs transitoires (backoff exponentiel + jitter).
 
     À poser autour de l'ouverture d'un appel/flux — pas au milieu d'un flux entamé :
     une coupure en cours de flux relance la partie entière, ce qui reste correct
     (la boucle de continuation recoud à partir du texte effectivement reçu).
+    `avertissement` est ajouté au message de chaque relance.
     """
     derniere: Exception | None = None
     for essai in range(1, tentatives + 1):
@@ -157,7 +164,7 @@ def relancer_api(
             attente = base * (2 ** (essai - 1)) * (1 + random.random() * 0.25)
             print(
                 f"[{nom or 'llm'}] erreur transitoire ({type(exc).__name__}), "
-                f"relance {essai}/{tentatives - 1} dans {attente:.1f} s…",
+                f"relance {essai}/{tentatives - 1} dans {attente:.1f} s…{avertissement}",
                 file=sys.stderr,
                 flush=True,
             )

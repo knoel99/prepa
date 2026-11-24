@@ -25,6 +25,7 @@ import anthropic
 from .. import config
 from .base import _MAX_PARTIES, _RELANCE, Document, GenerationResult
 from .common import (
+    COUT_SOUS_ESTIME,
     Q_AUDIT,
     Q_COPIE,
     construire_meta,
@@ -246,7 +247,7 @@ class AnthropicProvider:
 
             # Relance sur erreur transitoire (429/5xx/529, coupure) : la partie entière
             # est rejouée — la boucle de continuation recoud à partir du texte reçu.
-            message = relancer_api(_une_partie, nom=self.name)
+            message = relancer_api(_une_partie, nom=self.name, avertissement=COUT_SOUS_ESTIME)
             parts.append("".join(b.text for b in message.content if b.type == "text"))
             u = message.usage
             tot["input"] += getattr(u, "input_tokens", 0) or 0

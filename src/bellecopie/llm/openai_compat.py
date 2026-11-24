@@ -31,6 +31,7 @@ from dataclasses import dataclass
 from .. import config
 from .base import _MAX_PARTIES, _RELANCE, Document, GenerationResult
 from .common import (
+    COUT_SOUS_ESTIME,
     Q_AUDIT,
     Q_COPIE,
     construire_meta,
@@ -463,7 +464,9 @@ class OpenAICompatibleProvider:
             kwargs[tok_key] = max_tokens
             # Relance sur erreur transitoire : la partie entière est rejouée.
             texte, finish, usage = relancer_api(
-                lambda kw=kwargs: self._suivre(self._creer(kw)), nom=self.name
+                lambda kw=kwargs: self._suivre(self._creer(kw)),
+                nom=self.name,
+                avertissement=COUT_SOUS_ESTIME,
             )
             parts.append(texte)
             if usage is not None:
@@ -540,7 +543,11 @@ class OpenAICompatibleProvider:
             else:
                 kwargs["previous_response_id"] = prev_id
                 kwargs["input"] = _RELANCE
-            resp = relancer_api(lambda kw=kwargs: client.responses.create(**kw), nom=self.name)
+            resp = relancer_api(
+                lambda kw=kwargs: client.responses.create(**kw),
+                nom=self.name,
+                avertissement=COUT_SOUS_ESTIME,
+            )
             parts.append(getattr(resp, "output_text", "") or "")
             u = getattr(resp, "usage", None)
             if u is not None:
