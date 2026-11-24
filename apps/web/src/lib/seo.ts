@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { libelleBanque } from "./banques.ts";
+import { hrefModeCorrige, modeCorrige, type ModeCorrige } from "./corriges.ts";
 import { ongletActif, type Onglet } from "./onglets.ts";
+import type { FicheInstantane } from "./recherche.ts";
 import { MARQUE, SITE_URL } from "./marque.ts";
 
 export { SITE_URL };
@@ -35,42 +37,110 @@ export function titreEpreuve(ep: Identite): string {
   return `${libelleBanque(ep.concours)} ${ep.filiere_libelle} ${ep.matiere_libelle} ${ep.annee}`;
 }
 
-export function descriptionEpreuve(ep: Identite): string {
-  return `${titreEpreuve(ep)}. Énoncé, rapport de jury et documents du catalogue.`;
+/** Vue affichée d'une fiche, pour son titre et sa description. */
+export type VueFiche = Onglet | "corrige_guide" | null;
+
+const OBJET_VUE: Record<Exclude<VueFiche, null>, string> = {
+  corrige: "Corrigé",
+  corrige_guide: "Corrigé guidé",
+  copie: "Copie IA",
+  sujet: "Sujet",
+  rapport: "Rapport du jury",
+};
+
+/** `<title>` d'une fiche : ce que la vue donne à lire, puis l'épreuve (« Corrigé CCINP MP Maths 1 2025 »). */
+export function titreVueEpreuve(ep: Identite, vue: VueFiche): string {
+  return vue ? `${OBJET_VUE[vue]} ${titreEpreuve(ep)}` : titreEpreuve(ep);
+}
+
+const DESCRIPTION_VUE: Record<Exclude<VueFiche, null>, (titre: string) => string> = {
+  corrige: (t) =>
+    `Corrigé complet de l'épreuve ${t}, rédigé par IA question par question à partir du sujet, du rapport du jury et du programme officiel. Lecture libre, sans compte.`,
+  corrige_guide: (t) =>
+    `Corrigé guidé de l'épreuve ${t} : indications graduées, solution, méthode et pièges signalés par le jury. Rédigé par IA, lecture libre.`,
+  copie: (t) => `Copie rédigée par IA pour l'épreuve ${t}, avec le sujet officiel. Lecture libre, sans compte.`,
+  sujet: (t) => `Sujet officiel de l'épreuve ${t}, transcrit en texte, avec le lien vers le PDF de la banque et le corrigé.`,
+  rapport: (t) => `Rapport du jury de l'épreuve ${t} : attentes, erreurs fréquentes et conseils, avec le sujet et le corrigé.`,
+};
+
+export function descriptionEpreuve(ep: Identite, vue: VueFiche = null): string {
+  const titre = titreEpreuve(ep);
+  return vue ? DESCRIPTION_VUE[vue](titre) : `${titre}. Énoncé, rapport de jury et documents du catalogue.`;
+}
+
+/** Vue de la fiche : l'onglet, le corrigé guidé distingué du brut. */
+export function vueFiche(actif: Onglet | null, mode: ModeCorrige | null): VueFiche {
+  return actif === "corrige" && mode === "guide" ? "corrige_guide" : actif;
 }
 
 /**
- * URL indexable de l'épreuve. Le corrigé n'y figure pas : s'il est l'onglet
- * par défaut, la fiche canonique est l'énoncé, le rapport ou la copie IA.
+ * Ressource pédagogique schema.org de la fiche : l'épreuve, sa banque, ses
+ * documents officiels (`isBasedOn`) et l'origine IA du corrigé.
  */
-export function urlFiche(slug: string, dispo: Record<Onglet, boolean>): string | null {
-  const defaut = ongletActif(undefined, dispo);
-  if (defaut && defaut !== "corrige") return `/epreuves/${slug}`;
-  for (const id of ["sujet", "rapport", "copie"] as const) {
-    if (dispo[id]) return `/epreuves/${slug}?doc=${id}`;
-  }
-  return null;
+export function donneesRessource(
+  ep: Identite & { sujet_url?: string | null; rapport_url?: string | null },
+  vue: VueFiche,
+  canonical: string,
+) {
+  const sources = [ep.sujet_url, ep.rapport_url].filter((u): u is string => Boolean(u));
+  const corrige = vue === "corrige" || vue === "corrige_guide" || vue === "copie";
+  return {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    name: titreVueEpreuve(ep, vue),
+    description: descriptionEpreuve(ep, vue),
+    url: urlAbsolue(canonical),
+    inLanguage: "fr",
+    isAccessibleForFree: true,
+    learningResourceType: vue ? OBJET_VUE[vue] : "Épreuve de concours",
+    educationalLevel: "Enseignement supérieur",
+    about: [ep.matiere_libelle, `${libelleBanque(ep.concours)} ${ep.filiere_libelle}`],
+    temporalCoverage: String(ep.annee),
+    ...(sources.length ? { isBasedOn: sources } : {}),
+    ...(corrige ? { creativeWorkStatus: "Rédigé par IA, à relire" } : {}),
+    publisher: { "@type": "Organization", name: MARQUE, url: SITE_URL },
+  };
 }
 
-export function cheminCourant(
-  slug: string,
-  demande: string | undefined,
-  actif: Onglet | null,
-): string {
-  if (demande && actif && demande === actif) return `/epreuves/${slug}?doc=${actif}`;
-  return `/epreuves/${slug}`;
-}
+/** Choix du corrigé publié : mode demandé (`?mode=`) et corrigés présents. */
+export type ModesFiche = { demande: string | undefined; publies: Record<ModeCorrige, unknown> };
 
+/**
+ * Adresse canonique de la vue affichée. Chaque vue a la sienne : la vue par
+ * défaut (corrigé, sinon copie, énoncé, rapport) a l'adresse nue, les autres
+ * gardent `?doc=` (et `&mode=guide` pour le corrigé guidé quand le brut est
+ * la lecture par défaut). Toutes sont indexables, corrigés compris : le texte
+ * est rendu par le serveur et signale son origine IA. Seule une fiche sans
+ * aucun document reste hors index.
+ */
 export function referencementEpreuve(
   slug: string,
   demande: string | undefined,
   dispo: Record<Onglet, boolean>,
+  modes?: ModesFiche,
 ): { noindex: boolean; canonical: string; actif: Onglet | null } {
+  const base = `/epreuves/${slug}`;
   const actif = ongletActif(demande, dispo);
-  const fiche = urlFiche(slug, dispo);
-  const noindex = actif === "corrige" || fiche === null;
-  const canonical = noindex || !fiche ? cheminCourant(slug, demande, actif) : fiche;
-  return { noindex, canonical, actif };
+  if (!actif) return { noindex: true, canonical: base, actif };
+  if (actif === "corrige" && modes) {
+    const choisi = modeCorrige(modes.demande, modes.publies);
+    if (choisi && choisi !== modeCorrige(undefined, modes.publies)) {
+      return { noindex: false, canonical: hrefModeCorrige(slug, choisi), actif };
+    }
+  }
+  const canonical = actif === ongletActif(undefined, dispo) ? base : `${base}?doc=${actif}`;
+  return { noindex: false, canonical, actif };
+}
+
+/** Adresses du plan du site pour une fiche : l'adresse nue, plus le corrigé guidé s'il n'est pas la vue par défaut. */
+export function cheminsSitemap(
+  f: Pick<FicheInstantane, "slug" | "sujet" | "rapport" | "corrige_brut" | "corrige_guide" | "copie_ia">,
+): string[] {
+  const publie = f.corrige_brut || f.corrige_guide;
+  if (!publie && !f.copie_ia && !f.sujet && !f.rapport) return [];
+  const chemins = [`/epreuves/${f.slug}`];
+  if (f.corrige_brut && f.corrige_guide) chemins.push(hrefModeCorrige(f.slug, "guide"));
+  return chemins;
 }
 
 export const IMAGE_ACCUEIL = "/og-image.png";
@@ -96,13 +166,18 @@ export function metaPage(opts: {
   canonical: string;
   noindex?: boolean;
   image?: { url: string; width: number; height: number; alt: string };
+  /** Version Markdown de la page (`<link rel="alternate" type="text/markdown">`). */
+  markdown?: string;
 }): Metadata {
   const url = urlAbsolue(opts.canonical);
   const titrePartage = opts.titrePartage ?? opts.titre;
   return {
     title: opts.titreAbsolu ? { absolute: opts.titre } : opts.titre,
     description: opts.description,
-    alternates: { canonical: url },
+    alternates: {
+      canonical: url,
+      ...(opts.markdown ? { types: { "text/markdown": urlAbsolue(opts.markdown) } } : {}),
+    },
     ...(opts.noindex ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       ...OG,

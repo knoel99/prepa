@@ -17,6 +17,9 @@ import { NextRequest, NextResponse } from "next/server";
  */
 const PREFIXE_DOCUMENTS = "/api/catalog/documents";
 
+/** `/epreuves/<slug>.md` : version Markdown de la fiche, servie par `app/epreuves/[slug]/markdown`. */
+const FICHE_MARKDOWN = /^\/epreuves\/([^/]+)\.md$/;
+
 function sous(pathname: string, prefixe: string): boolean {
   return pathname === prefixe || pathname.startsWith(`${prefixe}/`);
 }
@@ -36,6 +39,13 @@ export function proxy(request: NextRequest) {
     }
     // Relais par la route `app/api/catalog/documents/[...cle]` (secret posé côté serveur).
     return NextResponse.next();
+  }
+
+  const markdown = FICHE_MARKDOWN.exec(pathname);
+  if (markdown) {
+    const cible = new URL(request.url);
+    cible.pathname = `/epreuves/${markdown[1]}/markdown`;
+    return NextResponse.rewrite(cible);
   }
 
   if (pathname.length > 1 && pathname.endsWith("/")) {

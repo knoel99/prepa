@@ -11,5 +11,6 @@
 | Accueil : catégories, récentes, tuiles par concours, pages fixes, Soutenir | [accueil.md](accueil.md) | `accueil`, `telephoneAccueil` |
 | Thème clair/sombre | [theme.md](theme.md) | `theme` |
 | Serveur MCP public | [mcp.md](mcp.md) | `mcp` |
+| Référencement : canoniques, Markdown des fiches, llms.txt, plan du site | [referencement.md](referencement.md) | `referencement` |
 
 Comptes, discussions, « Modifier un passage », validation par un compte vérifié et compteur de vues ont été retirés du site : les contributions passent par GitHub (`fiche`).
