@@ -34,6 +34,13 @@ function Tableau({ titre, premiereColonne, lignes }: { titre: string; premiereCo
   );
 }
 
+function TableauxEcrits({ matieres, banques }: { matieres: Ligne[]; banques: Ligne[] }) {
+  return <>
+    <Tableau titre="Écrits par matière" premiereColonne="Matière" lignes={matieres} />
+    <Tableau titre="Écrits par concours ou banque" premiereColonne="Concours ou banque" lignes={banques} />
+  </>;
+}
+
 export default async function CouvertureXEns() {
   const bilan = await lireBilan();
   return (
@@ -49,8 +56,14 @@ export default async function CouvertureXEns() {
         </p>
         <Tableau titre="Ensemble des épreuves" premiereColonne="Périmètre" lignes={bilan.perimetres} />
         <p className="mt-2 text-sm text-gris">Une épreuve commune compte une fois. Un fascicule oral peut regrouper plusieurs planches.</p>
-        <Tableau titre="Écrits par matière" premiereColonne="Matière" lignes={bilan.matieres} />
-        <Tableau titre="Écrits par concours ou banque" premiereColonne="Concours ou banque" lignes={bilan.banques} />
+        {bilan.toutes_modalites ? <>
+          <Tableau titre="Toutes les épreuves par matière" premiereColonne="Matière" lignes={bilan.toutes_modalites.matieres} />
+          <Tableau titre="Toutes les épreuves par concours ou banque" premiereColonne="Concours ou banque" lignes={bilan.toutes_modalites.banques} />
+          <details className="mt-8">
+            <summary className="lien cursor-pointer">Voir le détail des écrits</summary>
+            <TableauxEcrits matieres={bilan.matieres} banques={bilan.banques} />
+          </details>
+        </> : <TableauxEcrits matieres={bilan.matieres} banques={bilan.banques} />}
       </> : <p className="mt-4">Le relevé est temporairement indisponible sur cette page. <a className="lien" href={`${campagne}/bilans`}>Consulter les bilans sur GitHub</a>.</p>}
     </div>
   );

@@ -10,7 +10,7 @@ export const colonnes = [
 ] as const;
 type Colonne = typeof colonnes[number][0];
 export type Ligne = { nom: string; partiels_production?: number } & Record<Exclude<Colonne, "partiels_production">, number>;
-type Bilan = { blob_tableau?: string; date: string; fichier: string; perimetres: Ligne[]; matieres: Ligne[]; banques: Ligne[] };
+type Bilan = { blob_tableau?: string; date: string; fichier: string; perimetres: Ligne[]; matieres: Ligne[]; banques: Ligne[]; toutes_modalites?: { matieres: Ligne[]; banques: Ligne[] } };
 
 function lignesValides(lignes: unknown): lignes is Ligne[] {
   return Array.isArray(lignes) && lignes.length > 0 && lignes.every((l) =>
@@ -28,6 +28,7 @@ export async function lireBilan(): Promise<Bilan | null> {
     if (!d || typeof d.date !== "string" || !Number.isFinite(Date.parse(d.date)) ||
         typeof d.fichier !== "string" || !/^\d{4}-\d{2}-\d{2}\.tsv$/.test(d.fichier) ||
         ![d.perimetres, d.matieres, d.banques].every(lignesValides)) return null;
+    if (d.toutes_modalites && ![d.toutes_modalites.matieres, d.toutes_modalites.banques].every(lignesValides)) return null;
     return d;
   } catch {
     return null;
