@@ -124,7 +124,7 @@ async function parcoursFiche(navigateur) {
   await bascule.getByRole("link", { name: /Guidé/ }).click();
   await page.waitForURL(/mode=guide/);
   verifier("fiche", "bascule Guidé → ?doc=corrige&mode=guide", /doc=corrige/.test(page.url()) && /mode=guide/.test(page.url()), page.url());
-  await page.locator(".katex").first().waitFor({ timeout: 15000 }); // déjà dans le HTML serveur
+  await page.locator(".katex").first().waitFor({ timeout: 15000 }); // rendu côté client
   const replis = await page.locator(".copie-prose details").count();
   verifier("fiche", "en mode guidé, indications et solutions repliées", replis > 0, `${replis} <details>`);
   verifier("fiche", "plus de sélection de blocs ni de lien Commenter",
@@ -140,15 +140,16 @@ async function parcoursFiche(navigateur) {
   }
   await page.close();
 
-  // Sans JavaScript : le HTML serveur porte les liens GitHub et le corrigé rendu (KaTeX compris),
-  // lisible par les robots d'indexation et les agents IA qui n'exécutent pas JavaScript.
+  // Sans JavaScript : le HTML serveur porte les liens GitHub et le texte du corrigé (formules en LaTeX),
+  // lisible par les robots d'indexation et les agents IA ; KaTeX reste au navigateur (coût serveur).
   const cache = { includeHidden: true };
   const ctx = await navigateur.newContext({ javaScriptEnabled: false });
   const sansJs = await ctx.newPage();
   const reponse = await sansJs.goto(`${WEB}/epreuves/${SLUG}?doc=corrige&mode=guide`);
   const html = await reponse.text();
   verifier("fiche", "sans JS, Signaler une erreur est dans le HTML", await sansJs.locator(`a[href="${hrefErreur(SLUG, "Corrigé guidé")}"]`).count() === 1);
-  verifier("fiche", "le HTML serveur embarque le corrigé rendu (KaTeX)", html.includes('class="katex"'));
+  verifier("fiche", "le HTML serveur porte les formules en LaTeX, sans rendu KaTeX",
+    html.includes('class="language-math') && !html.includes('class="katex"'));
   verifier("fiche", "sans JS, l'article du corrigé a du texte et des <details> repliés",
     (await sansJs.locator(".copie-prose").innerText()).trim().length > 200 && (await sansJs.locator(".copie-prose details").count()) > 0);
   // KaTeX, unified et htmlCopie tournent sur le serveur seulement :

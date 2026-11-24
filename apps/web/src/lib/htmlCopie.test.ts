@@ -596,3 +596,17 @@ describe("propriétés (fast-check) : tout Markdown, pas seulement les exemples"
     );
   });
 });
+
+describe("rendu servi par le serveur (rendreTexte)", () => {
+  it("garde texte, titres ancrés et replis, formules en LaTeX, sans KaTeX", async () => {
+    const { rendreTexte } = await import("./htmlCopie.ts");
+    const md = "## Partie I\n\n### Question 1\n\nOn pose $x^2 + 1$.\n\n> [!INDICATION]\n> Penser à $\\sum_k k$.\n";
+    const { html, sommaire } = rendreTexte(md, { guide: true });
+    assert.match(html, /On pose/);
+    assert.match(html, /language-math/);
+    assert.match(html, /x\^2 \+ 1/);
+    assert.doesNotMatch(html, /class="katex"/);
+    assert.match(html, /<details/);
+    assert.deepEqual(sommaire.map((e) => e.niveau), [2, 3]);
+  });
+});

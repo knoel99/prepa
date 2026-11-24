@@ -615,8 +615,8 @@ function collerPonctuationMaths() {
 
 /**
  * Dessine une copie à partir du Markdown, formules comprises, et relève ses
- * titres ancrés pour le sommaire. Appelé côté serveur (`DocumentPanneau`) :
- * c'est le HTML servi. Aucun composant client ne doit importer ce module.
+ * titres ancrés pour le sommaire. Lourd (KaTeX) : appelé dans le navigateur
+ * seulement, par l'import différé de `CopieViewer`.
  *
  * `guide` : corrigé guidé, indications et solutions repliées (`alertesCorrige`).
  * Sans lui, les alertes `> [!…]` restent des encadrés visibles.
@@ -625,42 +625,43 @@ export function rendreCopie(
   contenu: string,
   options?: { guide?: boolean },
 ): { html: string; sommaire: EntreeSommaire[] } {
+  return rendre(contenu, { guide: options?.guide, katex: true });
+}
+
+/**
+ * Même copie, formules laissées en LaTeX (`<code class="language-math">`) :
+ * c'est le HTML servi par le serveur. Texte, titres, encadrés et replis y sont,
+ * lisibles sans JavaScript par les robots et les agents IA, pour un coût de
+ * l'ordre de la dizaine de millisecondes. KaTeX (plus de 150 ms par corrigé,
+ * HTML dix fois plus lourd) reste dans le navigateur : rendu sur le serveur,
+ * il saturait la petite instance Render sous l'afflux des robots.
+ */
+export function rendreTexte(
+  contenu: string,
+  options?: { guide?: boolean },
+): { html: string; sommaire: EntreeSommaire[] } {
+  return rendre(contenu, { guide: options?.guide, katex: false });
+}
+
+function rendre(
+  contenu: string,
+  options: { guide?: boolean; katex: boolean },
+): { html: string; sommaire: EntreeSommaire[] } {
   const sommaire: EntreeSommaire[] = [];
-  const fichier = unified()
+  const base = unified()
     .use(remarkParse)
     .use(remarkMath)
     .use(remarkRehype, { allowDangerousHtml: true })
-    .use(preparerFormules)
-    .use(rehypeKatex, optionsKatex())
-    .use(collerPonctuationMaths)
+    .use(preparerFormules);
+  const formules = options.katex ? base.use(rehypeKatex, optionsKatex()).use(collerPonctuationMaths) : base;
+  const fichier = formules
     .use(preparerCopie, { sommaire })
     .use(figuresCorrige)
-    .use(alertesCorrige, { guide: options?.guide })
+    .use(alertesCorrige, { guide: options.guide })
     .use(orienterBlocsDeTexte)
     .use(rehypeStringify)
     .processSync(decouperCalculsLongs(normaliserMaths(contenu)));
   return { html: String(fichier), sommaire };
-}
-
-type Rendu = { html: string; sommaire: EntreeSommaire[] };
-
-/** Derniers rendus, du plus ancien au plus récent : une fiche relue ne repasse pas par KaTeX. */
-const RENDUS = new Map<string, Rendu>();
-const RENDUS_MAX = 32;
-
-/** `rendreCopie` mémoïsé (LRU de 32 documents, clé = mode + Markdown). */
-export function rendreCopieMemo(contenu: string, options?: { guide?: boolean }): Rendu {
-  const cle = `${options?.guide ? "g" : "b"}:${contenu}`;
-  const connu = RENDUS.get(cle);
-  if (connu) {
-    RENDUS.delete(cle);
-    RENDUS.set(cle, connu);
-    return connu;
-  }
-  const rendu = rendreCopie(contenu, options);
-  RENDUS.set(cle, rendu);
-  if (RENDUS.size > RENDUS_MAX) RENDUS.delete(RENDUS.keys().next().value!);
-  return rendu;
 }
 
 export function htmlCopie(contenu: string, options?: { guide?: boolean }): string {

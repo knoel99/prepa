@@ -11,11 +11,12 @@ function replisDe(article: HTMLElement | null): HTMLDetailsElement[] {
 }
 
 /**
- * Le serveur rend la copie (`rendreCopie`, `htmlCopie.ts`, KaTeX compris) :
- * le HTML servi contient déjà le texte et les formules, lisibles par les
- * robots d'indexation et les agents IA qui n'exécutent pas JavaScript.
- * Ce composant n'ajoute que l'interactif : sommaire, « Tout déplier »,
- * ouverture d'un titre replié visé par l'ancre de l'URL.
+ * Le serveur sert la copie en texte (`rendreTexte`, formules en LaTeX) : texte,
+ * titres et replis sont dans le HTML, lisibles sans JavaScript par les robots
+ * et les agents IA. Ici, dans le navigateur, l'import différé de `htmlCopie`
+ * (unified, KaTeX) redessine la copie avec les formules et relève le sommaire :
+ * aucun import statique de ce composant ne doit le tirer dans le chunk initial.
+ * KaTeX ne tourne pas sur le serveur : trop lent pour l'instance Render.
  *
  * `sommaire` (corrigés) : `SommaireCopie` saute aux titres déjà ancrés
  * (`id`), relevés par `rendreCopie` sur la copie rendue.
@@ -25,30 +26,49 @@ function replisDe(article: HTMLElement | null): HTMLDetailsElement[] {
  * Un lien `#ancre` vers un titre replié ouvre ses `<details>` parents.
  */
 export function CopieViewer({
-  html,
-  sommaire = [],
+  contenu,
+  htmlServeur,
+  sommaire: avecSommaire = false,
   guide = false,
 }: {
-  /** HTML rendu par le serveur (`rendreCopie`). */
-  html: string;
-  /** Corrigé : titres du sommaire (vide sans sommaire). */
-  sommaire?: EntreeSommaire[];
+  contenu: string;
+  /** HTML servi par le serveur (`rendreTexte`), affiché jusqu'au rendu KaTeX. */
+  htmlServeur: string;
+  /** Corrigé : sommaire des titres. */
+  sommaire?: boolean;
   /** Corrigé guidé : replis et bouton « Tout déplier ». */
   guide?: boolean;
 }) {
+  const [html, setHtml] = useState(htmlServeur);
+  const [sommaire, setSommaire] = useState<EntreeSommaire[]>([]);
   const [nbReplis, setNbReplis] = useState(0);
   const [toutOuvert, setToutOuvert] = useState(false);
   const idArticle = useId();
   const articleRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    let ignore = false;
+    import("@/lib/htmlCopie").then(({ rendreCopie }) => {
+      const rendu = rendreCopie(contenu, { guide });
+      if (ignore) return;
+      setHtml(rendu.html);
+      setSommaire(avecSommaire ? rendu.sommaire : []);
+    });
+    return () => {
+      ignore = true;
+    };
+  }, [contenu, avecSommaire, guide]);
+
+  // Après le rendu KaTeX seulement : il remplace le HTML servi, replis compris.
+  useEffect(() => {
+    if (html === htmlServeur) return;
     const id = decodeURIComponent(window.location.hash.replace(/^#/, ""));
     if (!id) return;
     const vise = document.getElementById(id);
     if (!vise) return;
     deplierVers(vise);
     vise.scrollIntoView({ block: "center" });
-  }, [html]);
+  }, [html, htmlServeur]);
 
   // Le libellé du bouton suit les ouvertures faites une à une (événement `toggle`).
   useEffect(() => {
