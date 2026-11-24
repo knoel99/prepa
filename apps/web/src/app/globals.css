@@ -3086,7 +3086,7 @@ ul.prompt-public__liste {
 
 /* ------------------------------------------------- Cartes d'épreuve (partout) */
 
-/* Façon offre d'emploi : carte à bordure fine, sans vignette ; matière, corrigé,
+/* Façon offre d'emploi : carte à bordure fine ; matière, corrigé,
    filière · session, détails gris + statut vert, puis logo carré et banque. */
 .cartes-epreuves {
   display: grid;
@@ -3185,6 +3185,26 @@ ul.prompt-public__liste {
 
 .carte-epreuve__meta strong {
   font-weight: 650;
+}
+
+.carte-epreuve > .carte-epreuve__apercu {
+  margin-block: 0.5rem 0.25rem;
+}
+
+.carte-epreuve__apercu img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--color-filet-fort);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.carte-epreuve__apercu figcaption {
+  margin-top: 0.25rem;
+  color: var(--color-gris);
+  font-size: 0.8125rem;
 }
 
 .carte-epreuve__banque {

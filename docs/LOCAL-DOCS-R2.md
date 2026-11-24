@@ -16,6 +16,21 @@ Ce service **sert le contenu** d'un arbre de fichiers identifié par une clé
 stable (chemin relatif). Il ne stocke pas de blob PDF en base. Le modèle
 `Document` a été retiré (migration `0004`) : on ne le réintroduit pas.
 
+## Aperçus des sujets
+
+Le workflow manuel `publication-sujets.yml` lit les lots vérifiés de
+`data/publication-sujets/`. Un lot associe chaque PDF à ses fiches, sa source,
+son empreinte SHA-256, ses conditions de réutilisation et, le cas échéant, la
+page entière à mettre en aperçu. Le PDF et sa provenance vont dans le bucket
+privé `annales-sources-privees`. Le WebP va dans le bucket du catalogue, sous
+`apercus/sujets/<slug>.webp`. Le workflow relit les objets déposés pour vérifier
+leur empreinte.
+
+`sync_catalog_from_r2` remplit le drapeau `presence.apercu_sujet` transmis par
+l’instantané. Le front charge l’image à la demande via
+`/api/catalog/documents/apercus/sujets/<slug>.webp`. Réexécuter la
+synchronisation du catalogue après la publication du lot.
+
 ## Variables d'environnement
 
 | Variable | Défaut | Rôle |

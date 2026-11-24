@@ -22,6 +22,7 @@ export type FicheInstantane = {
   disciplines?: string[];
   annee: number;
   sujet: boolean;
+  apercu_sujet?: boolean;
   rapport: boolean;
   corrige_brut: boolean;
   corrige_guide: boolean;

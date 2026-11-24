@@ -1,0 +1,46 @@
+name: Publication des sujets et de leurs aperçus
+
+on:
+  push:
+    branches: [apercus-sujets-catalogue]
+    paths:
+      - .github/workflows/publication-sujets.yml
+      - scripts/publier_sujets.py
+      - data/publication-sujets/*.json
+  workflow_dispatch:
+    inputs:
+      lot:
+        description: Nom d’un lot approuvé dans data/publication-sujets, sans extension
+        required: true
+        type: string
+
+permissions:
+  contents: read
+concurrency: publication-sujets
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Installer les dépendances de publication
+        run: pip install -e '.[web]' 'PyMuPDF>=1.24,<2' Pillow pypdf requests
+      - name: Archiver et vérifier le lot
+        env:
+          LOT: ${{ inputs.lot || 'mines-ponts-2026' }}
+          R2_ARCHIVES_BUCKET: annales-sources-privees
+          R2_ARCHIVES_ENDPOINT: https://757f2951f874b0b987121d9cd78cc32e.r2.cloudflarestorage.com
+          R2_ARCHIVES_ACCESS_KEY_ID: ${{ secrets.R2_ARCHIVES_ACCESS_KEY_ID }}
+          R2_ARCHIVES_SECRET_ACCESS_KEY: ${{ secrets.R2_ARCHIVES_SECRET_ACCESS_KEY }}
+          R2_DIFFUSION_BUCKET: ${{ secrets.R2_BUCKET || secrets.R2_BUCKET_NAME }}
+          R2_DIFFUSION_ENDPOINT: ${{ secrets.R2_ENDPOINT_URL || secrets.R2_ENDPOINT || format('https://{0}.r2.cloudflarestorage.com', secrets.R2_ACCOUNT_ID) }}
+          R2_DIFFUSION_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_DIFFUSION_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          set -euo pipefail
+          [[ "$LOT" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]
+          python scripts/publier_sujets.py "data/publication-sujets/$LOT.json" \
+            --cache "$RUNNER_TEMP/sujets" --publier

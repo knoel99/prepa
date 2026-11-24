@@ -3,6 +3,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
 import { ApiException, detailEpreuve, lirePrompt, lireTexte } from "@/lib/api";
 import { hrefAliasEpreuve } from "@/lib/adresseEpreuve";
+import { attributionApercuSujet, LICENCE_SUJET_MINES_PONTS } from "@/lib/apercusSujets";
 import { familleBanque, libelleBanque, libelleFamille } from "@/lib/banques";
 import { corrigesPublies } from "@/lib/corriges";
 import { CHEMIN_CATALOGUE, hrefFiltres, toutSupprimer, type EtatFiltres } from "@/lib/filtres";
@@ -87,6 +88,9 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
     lireInstantane(),
   ]);
   const proches = fiches ? similaires(fiches, ep.slug) : [];
+  const attribution = fiches?.some((fiche) => fiche.slug === ep.slug && fiche.apercu_sujet)
+    ? attributionApercuSujet(ep.concours, ep.annee)
+    : null;
 
   // Copie lue en vue Lecture : la fiche réserve une colonne de marge au sommaire (≥ 1280 px).
   const avecMarge =
@@ -171,6 +175,12 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
               ) : null
             }
           />
+          {attribution ? (
+            <p className="text-gris text-sm">
+              Aperçu d’une page du sujet officiel, propriété du GIP Concours commun Mines-Ponts.
+              {" "}<a className="underline" href={LICENCE_SUJET_MINES_PONTS}>Licence CC BY-NC-ND 4.0</a>.
+            </p>
+          ) : null}
           {proches.length > 0 && (
             <section className="similaires" aria-labelledby="similaires">
               <h2 id="similaires" className="similaires__titre">Épreuves similaires</h2>
