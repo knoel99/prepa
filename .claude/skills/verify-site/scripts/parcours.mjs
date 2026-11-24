@@ -192,7 +192,7 @@ async function parcoursFiche(navigateur) {
   verifier("fiche", "copie seule : la variante enregistrée s'affiche (source Markdown dans le HTML)",
     (await sansJs.locator("#corps-markdown").count()) === 1);
   const ongletsCopie = await sansJs.getByRole("navigation", { name: "Documents de l'épreuve" }).getByRole("link").allInnerTexts();
-  verifier("fiche", "copie seule : lien Corrigé IA et badge « Rédigé par IA »",
+  verifier("fiche", "copie seule : lien Corrigé IA, sans badge « Rédigé par IA, non vérifié »",
     ongletsCopie.includes("Corrigé IA") && (await sansJs.locator('[data-badge="redige-ia"], .badge-ia').count()) === 0, ongletsCopie.join(" | "));
   const signalerCopie = sansJs.getByRole("link", { name: "Signaler une erreur", ...cache });
   verifier("fiche", "copie seule : Signaler une erreur → erreur.yml (Autre)",
