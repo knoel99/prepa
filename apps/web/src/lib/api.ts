@@ -9,7 +9,9 @@ import type { PromptPublic } from "./promptPublic";
 import { fetchAvecReprise } from "./reprise";
 import { poserSecretFront } from "./secretFront";
 
-const DELAI_API_MS = 20_000;
+// 8 s : une API qui redémarre refuse vite (ECONNREFUSED) ou ne répond plus ; attendre 20 s
+// par appel laissait s'empiler les requêtes et leur mémoire (24 novembre 2026).
+const DELAI_API_MS = 8_000;
 
 export class ApiException extends Error {
   status: number;
