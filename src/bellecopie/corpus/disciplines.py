@@ -188,6 +188,8 @@ PAR_EPREUVE: dict[tuple[str, str, str], tuple[str, ...]] = {
 
 #: Slug de la matière → disciplines.
 PAR_MATIERE: dict[str, tuple[str, ...]] = {
+    "expression-graphique-chromatique-ou-volumique": ("arts",),
+    "projet-de-design": ("arts",),
     "anglais-oral-tronc-commun-16-juin": ("langues",),
     "anglais-oral-tronc-commun-17-juin": ("langues",),
     "anglais-oral-tronc-commun-18-juin": ("langues",),
