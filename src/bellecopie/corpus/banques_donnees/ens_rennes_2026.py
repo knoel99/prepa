@@ -18,7 +18,8 @@ EPREUVES = [
     )
     for matiere, sujet, rapport in (
         (
-            "Culture générale",  # Culture générale liée aux activités physiques et sportives (CGAPS).
+            # CGAPS : culture générale liée aux activités physiques et sportives.
+            "Culture générale",
             "sujet-cgaps-2sep-2026_1791303234845-pdf",
             "rapport-de-jury-2sep-cgaps-2026_1791304664652-pdf",
         ),
