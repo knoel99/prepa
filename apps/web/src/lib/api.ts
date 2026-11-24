@@ -9,9 +9,14 @@ import type { PromptPublic } from "./promptPublic";
 import { fetchAvecReprise } from "./reprise";
 import { poserSecretFront } from "./secretFront";
 
-// 8 s : une API qui redémarre refuse vite (ECONNREFUSED) ou ne répond plus ; attendre 20 s
-// par appel laissait s'empiler les requêtes et leur mémoire (24 novembre 2026).
-const DELAI_API_MS = 8_000;
+// 3 s et 2 tentatives : pendant un redéploiement de l'API, ses appels restent bloqués.
+// À 8 s × 3 tentatives (plusieurs appels par page), les requêtes des robots
+// s'empilaient jusqu'à ce que Render refuse toute connexion au front, sonde
+// /healthz comprise (502 à 22:17, 22:51 et 23:02 UTC le 24 novembre 2026, à
+// chaque bascule de l'API). Une donnée déjà en cache reste servie ; les autres
+// pages répondent vite une erreur au lieu de bloquer le serveur.
+const DELAI_API_MS = 3_000;
+const TENTATIVES_API = 2;
 
 export class ApiException extends Error {
   status: number;
@@ -25,14 +30,14 @@ export class ApiException extends Error {
 }
 
 /** Appel GET de `/api/catalog/<chemin>`, secret front posé, données en cache 60 s. */
-function appeler(chemin: string, accept?: string): Promise<Response> {
+function appeler(chemin: string, accept?: string, delaiMs = DELAI_API_MS): Promise<Response> {
   const entetes = new Headers();
   poserSecretFront(entetes);
   if (accept) entetes.set("Accept", accept);
   return fetchAvecReprise(
     `${origineApi()}/api/catalog/${chemin}`,
     { headers: entetes, next: { revalidate: 60 } },
-    { delaiMs: DELAI_API_MS },
+    { delaiMs, tentatives: TENTATIVES_API },
   );
 }
 
@@ -47,8 +52,8 @@ async function echec(r: Response): Promise<never> {
 }
 
 /** JSON de `/api/catalog/<chemin>` (secret front posé, cache 60 s). */
-export async function lireJson<T>(chemin: string): Promise<T> {
-  const r = await appeler(chemin);
+export async function lireJson<T>(chemin: string, delaiMs?: number): Promise<T> {
+  const r = await appeler(chemin, undefined, delaiMs);
   if (!r.ok) await echec(r);
   return r.json() as Promise<T>;
 }
