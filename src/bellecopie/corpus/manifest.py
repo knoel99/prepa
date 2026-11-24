@@ -119,6 +119,8 @@ CORPUS: dict[str, str] = {
     # 2026 : nom générique « courant » (l'X ne stampe plus l'année). Rapport 2026 : 2026-11-10.
     "annales/x_mp_physique/2026_MP_SUJET_PHYSIQUE_X.pdf": "https://www.polytechnique.edu/admission-cycle-ingenieur/sites/admission/files/content/Physique%20MP_0.pdf",
     "annales/x_mp_physique/2026_MP_RAPPORT_PHYSIQUE_X.pdf": "https://www.polytechnique.edu/admission-cycle-ingenieur/sites/admission/files/content/MP_Physique%20OK%20.pdf",
+    # Ces deux anciens chemins contiennent le sujet et le rapport des ENS en 2010.
+    # L’épreuve propre à l’X dispose de son entrée Informatique (option) au registre.
     "annales/x_mp_info/2010_MP_SUJET_INFO_A_X.pdf": "https://www.ens.psl.eu/IMG/file/concours/2010/MPI/mp-sujet-info.pdf",
     "annales/x_mp_info/2010_MP_RAPPORT_INFO_A_X.pdf": "https://www.ens.psl.eu/IMG/file/concours/2010/MPI/mp-ecrit-info.pdf",
     "annales/x_mp_info/2011_MP_SUJET_INFO_A_X.pdf": "https://www.alloschool.com/assets/documents/course-269/x-ens-informatique-2011-mp-option-info-epreuve.pdf",

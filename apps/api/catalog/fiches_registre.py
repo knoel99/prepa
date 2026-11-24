@@ -65,7 +65,7 @@ def fiches_du_registre() -> list[FicheRegistre]:
     vues: dict[str, FicheRegistre] = {}
     for entree in entrees_registre():
         for concours, filiere, matiere, annee, sg in identites_par_filiere(*entree):
-            if sg in vues or est_source_alias(*_identite(concours, filiere, matiere, annee)[:3]):
+            if sg in vues or est_source_alias(*_identite(concours, filiere, matiere, annee)):
                 continue
             vues[sg] = FicheRegistre(sg, concours, filiere, matiere, annee)
     return list(vues.values())

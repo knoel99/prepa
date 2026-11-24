@@ -147,13 +147,13 @@ def chemins_epreuve(
     """
     # Les compositions communes aux quatre filières ont un seul dossier, même si on
     # prépare la copie d'une seule filière. Le registre porte le périmètre de la session.
-    if concours.upper() == "X-ENS" and matiere.strip().lower() not in _EPREUVES:
+    if concours.upper() in {"X", "X-ENS"} and matiere.strip().lower() not in _EPREUVES:
         from .banques import BANQUES_EXTERNES
 
         for ep in BANQUES_EXTERNES:
             if (
                 ep.annee == annee
-                and ep.concours == "X-ENS"
+                and ep.concours == concours.upper()
                 and _slugify(ep.matiere) == _slugify(matiere)
                 and filiere.upper() in (ep.filiere, *ep.filiere.split("-"))
             ):
@@ -171,7 +171,7 @@ def chemins_epreuve(
                 ep.annee != annee
                 or ep.concours != concours
                 or ep.matiere.lower() != matiere.strip().lower()
-                or ep.filiere not in {"MP", "MPI", "PC", "MP-PC-PSI"}
+                or ep.filiere not in {"MP", "MPI", "PC", "MP-PC", "MP-PC-PSI"}
                 or filiere.upper() not in (ep.filiere, *ep.filiere.split("-"))
             ):
                 continue

@@ -182,7 +182,9 @@ def decouper(cle: str) -> CleHierarchique | None:
 
 def appliquer_alias_identite(parse: CleHierarchique) -> CleHierarchique:
     """Réécrit concours/filière/matière selon ``ALIAS_IDENTITE``. La clé R2 ne bouge pas."""
-    concours, filiere, matiere = identite_canonique(parse.concours, parse.filiere, parse.matiere)
+    concours, filiere, matiere = identite_canonique(
+        parse.concours, parse.filiere, parse.matiere, parse.annee
+    )
     if (concours, filiere, matiere) == (parse.concours, parse.filiere, parse.matiere):
         return parse
     return CleHierarchique(
@@ -449,6 +451,7 @@ def preparer(annales: set[str], copies: set[str], epreuves, liens=None) -> Plan:
             _slugify(getattr(epreuve, "concours", "") or ""),
             _slugify(getattr(epreuve, "filiere", "") or ""),
             _slugify(getattr(epreuve, "matiere", "") or ""),
+            getattr(epreuve, "annee", None),
         ):
             fichiers_vides = Fichiers()
             if not _aligne(epreuve, fichiers_vides, (), ()):
