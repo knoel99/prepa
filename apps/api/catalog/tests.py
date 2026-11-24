@@ -177,6 +177,33 @@ class ApiTests(AvecFront, TestCase):
             ):
                 detail = self.client.get(f"/api/catalog/epreuves/{slug}/").json()
                 self.assertEqual(detail["historique_corrige"], historique)
+                contribution = {
+                    "phase": "redaction",
+                    "modele": "gpt-6.2-astra",
+                    "effort": "ultra",
+                    "date": "2026-11-24",
+                }
+                fichier.write_text(
+                    json.dumps(
+                        {
+                            "historique": historique,
+                            "contributions": [contribution, {"phase": "autocontrole"}],
+                            "couverture": {"statut": "partiel", "questions_non_traitees": [7]},
+                        }
+                    )
+                )
+                derniere = self.client.get(f"/api/catalog/epreuves/{slug}/").json()[
+                    "historique_corrige"
+                ]
+                self.assertEqual(
+                    derniere,
+                    {
+                        **historique,
+                        "signature": "Rédaction · GPT-6.2 Astra Ultra · vitesse non renseignée",
+                        "date_signature": "2026-11-24",
+                        "couverture": "partiel",
+                    },
+                )
                 fiches = self.client.get("/api/catalog/instantane/").json()["fiches"]
                 self.assertNotIn("historique_corrige", fiches[0])
                 self.assertEqual(

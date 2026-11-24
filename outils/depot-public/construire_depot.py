@@ -73,6 +73,9 @@ for meta_f in sorted(SRC.glob("corrige_*.meta.json")):
         pub["revision"] = {
             cle: meta["revision"][cle] for cle in ("date", "modele") if cle in meta["revision"]
         }
+    couverture = meta.get("couverture", precedent.get("couverture"))
+    if isinstance(couverture, dict):
+        pub["couverture"] = couverture
     if "sujets_au_choix" in meta:
         pub["sujets_au_choix"] = meta["sujets_au_choix"]
     (cible / "meta.json").write_text(json.dumps(pub, ensure_ascii=False, indent=2) + "\n")

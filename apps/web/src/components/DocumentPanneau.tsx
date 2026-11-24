@@ -20,18 +20,21 @@ const formatDate = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZon
 
 function Entete({ entete }: { entete: EnteteCorrige }) {
   const historique = entete.historique;
+  const date = historique?.signature ? historique.date_signature : historique?.date;
   return (
     <div className="entete-corrige">
       {historique ? (
         <p className="m-0 basis-full text-xs leading-relaxed wrap-anywhere text-gris">
-          {historique.modele ? <>Révisé par <strong>{historique.modele}</strong>{" "}</> : null}
-          {historique.date ? (
+          {historique.couverture === "partiel" ? <><strong>Corrigé partiel</strong>{" · "}</> : null}
+          {historique.signature ? <strong>{historique.signature}</strong> :
+            historique.modele ? <>Révisé par <strong>{historique.modele}</strong></> : null}
+          {date ? (
             <>
-              {historique.modele ? "le " : "Révisé le "}
-              <time dateTime={historique.date}>{formatDate.format(new Date(historique.date))}</time>
+              {historique.signature ? " · " : historique.modele ? " le " : "Révisé le "}
+              <time dateTime={date}>{formatDate.format(new Date(date))}</time>
             </>
           ) : null}
-          {historique.modele || historique.date ? " · " : null}
+          {historique.signature || historique.modele || date ? " · " : null}
           <a className="lien" href={`${DEPOT_CORRIGES_URL}/commits/master/${historique.dossier}`}>
             Historique sur GitHub
           </a>
