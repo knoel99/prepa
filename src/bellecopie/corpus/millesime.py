@@ -84,6 +84,10 @@ _MATIERE_CODE = {
     "allemand": "",
     "arabe": "",
     "espagnol": "",
+    "chinois": "",
+    "italien": "",
+    "portugais": "",
+    "russe": "",
     # ECG / ECT : épreuves de culture et d'expression sans BO. La culture générale a un
     # thème annuel (« Juger » en 2025-2026), non déposé dans le corpus ; la synthèse et le
     # résumé de texte n'ont pas de programme. Catalogue oui, injection non (liste vide).
