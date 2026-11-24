@@ -1,0 +1,22 @@
+[
+  {
+    "slugs": [
+      "x-ens_mp_allemand_2026"
+    ],
+    "source": "https://www.polytechnique.edu/admission-cycle-ingenieur/sites/admission/files/content/LVE%20Allemand.pdf",
+    "sha256": "5d2bd028f23e60d074c5d9da7d165e81092e794156b565f7c3b877c4fa557d85",
+    "pages": 11,
+    "recupere_le": "2026-11-24T20:06:32+00:00",
+    "attribution": "École polytechnique, ESPCI et Écoles normales supérieures",
+    "autorisation": "Publication d’une vignette du sujet d’allemand X-ENS MP 2026 confirmée par le responsable de sujet-corriges.ai le 24 novembre 2026.",
+    "conditions": "https://www.polytechnique.edu/admission-cycle-ingenieur/mentions-legales",
+    "archiver": false,
+    "page_apercu": 1,
+    "cadre": [
+      0.1,
+      0.588,
+      0.925,
+      0.941
+    ]
+  }
+]

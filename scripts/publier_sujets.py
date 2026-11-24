@@ -27,11 +27,15 @@ def lire_lot(chemin: Path) -> list[dict]:
     slugs = set()
     for document in lot:
         url = urlsplit(document["source"])
-        licence = urlsplit(document["licence"])
+        lien_licence = document.get("licence")
+        licence = urlsplit(lien_licence or "")
+        autorisation = document.get("autorisation", "").strip()
         if url.scheme != "https" or not url.hostname or url.username or url.password:
             raise ValueError("source HTTPS officielle requise")
-        if licence.scheme != "https" or not licence.hostname or not document["attribution"]:
-            raise ValueError("attribution et lien de licence requis")
+        if lien_licence and (licence.scheme != "https" or not licence.hostname):
+            raise ValueError("lien de licence HTTPS requis")
+        if not document["attribution"] or not (lien_licence or autorisation):
+            raise ValueError("attribution et licence ou autorisation requises")
         if not MOTIF_SHA.fullmatch(document["sha256"]):
             raise ValueError("empreinte SHA-256 attendue")
         page = document.get("page_apercu")
