@@ -28,6 +28,14 @@ def est_pdf_rennes(url: str) -> bool:
     return url.startswith("https://www.ens-rennes.fr/medias/fichier/") and url.endswith("-pdf")
 
 
+def _sans_page_pdf(url: str) -> str:
+    """Retire l’ancre du lecteur PDF pour le téléchargement du fascicule entier.
+
+    Les fragments désignant un membre d’archive ZIP restent significatifs.
+    """
+    return re.sub(r"(\.pdf)#page=[1-9]\d*$", r"\1", url)
+
+
 def _est_pdf(url: str) -> bool:
     """Les PDF directs et les adresses documentaires des banques de Rennes et du ministère."""
     return (
@@ -68,12 +76,15 @@ class EpreuveExterne:
         if self.lien_seulement:
             return out
         if self.sujet_url:
+            sujet = _sans_page_pdf(self.sujet_url)
             if self.sujet_format == "html":
                 out[f"{self.dossier}/sujet.txt"] = self.sujet_url
-            elif _est_pdf(self.sujet_url):
-                out[f"{self.dossier}/sujet.pdf"] = self.sujet_url
-        if self.rapport_url and _est_pdf(self.rapport_url):
-            out[f"{self.dossier}/rapport.pdf"] = self.rapport_url
+            elif _est_pdf(sujet):
+                out[f"{self.dossier}/sujet.pdf"] = sujet
+        if self.rapport_url:
+            rapport = _sans_page_pdf(self.rapport_url)
+            if _est_pdf(rapport):
+                out[f"{self.dossier}/rapport.pdf"] = rapport
         return out
 
 

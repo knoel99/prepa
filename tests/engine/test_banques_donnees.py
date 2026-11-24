@@ -111,3 +111,17 @@ def test_telechargement_d_un_membre_et_d_une_archive_imbriquee(monkeypatch, tmp_
     download._telecharger(e.sujet_url, dest)
     assert dest.read_bytes() == b"%PDF-interne"
     assert appels == ["https://x.fr/2019.zip"] * 2
+
+
+def test_page_du_fascicule_conservee_dans_la_fiche_seule():
+    sujet = "https://banque.fr/sujets.pdf"
+    rapport = "https://banque.fr/jury.pdf"
+    ep = banques.EpreuveExterne(
+        "BEL", "BL", "Anglais", 2026, sujet + "#page=9", rapport + "#page=2"
+    )
+    assert ep.sujet_url == sujet + "#page=9"
+    assert ep.rapport_url == rapport + "#page=2"
+    assert ep.telechargements() == {
+        f"{ep.dossier}/sujet.pdf": sujet,
+        f"{ep.dossier}/rapport.pdf": rapport,
+    }
