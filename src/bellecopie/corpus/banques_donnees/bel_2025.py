@@ -63,3 +63,79 @@ EPREUVES = [
         f"{_LYON}/G%C3%A9ographie%202025%20RELU.pdf",
     ),
 ]
+
+# Épreuves B/L identifiées individuellement sur la page officielle d’Ulm.
+EPREUVES += [
+    EpreuveExterne(
+        "BEL", "BL", matiere, 2025, f"{_PSL}/{sujet}", f"{_PSL}/{rapport}" if rapport else None
+    )
+    for matiere, sujet, rapport in (
+        (
+            "Version latine",
+            "2025_blses_epreuve_a_option_sujet_version_latine.pdf",
+            "2025_bl_rapport_ecrit_latin.pdf",
+        ),
+        (
+            "Version grecque",
+            "2025_blses_sujet_version_grecque.pdf",
+            "2025_bl_grec_ancien_ecrit_et_oral_option.pdf",
+        ),
+        (
+            "Géographie",
+            "2025_blses_epreuve_a_option_sujet_geographie.pdf",
+            "2025_bl_rapport_ecrit_geographie_option.pdf",
+        ),
+        (
+            "Allemand",
+            "2025_blses_epreuve_a_option_sujet_allemand.pdf",
+            "2025_bl_rapport_ecrit_allemand_option.pdf",
+        ),
+        (
+            "Allemand (oral, tronc commun)",
+            "sujets_allemand_oral_tc.pdf",
+            "2025_bl_rapport_oral_allemand_tc.pdf",
+        ),
+        (
+            "Allemand (oral, option)",
+            "sujets_allemand_oral_option.pdf",
+            "2025_bl_rapport_oral_allemandl_option.pdf",
+        ),
+        (
+            "Anglais",
+            "2025_blses_epreuve_a_option_sujet_anglais.pdf",
+            "2025_bl_rapport_ecrit_anglais_option.pdf",
+        ),
+        ("Arabe", "2025_blses_epreuve_a_option_sujet_arabe.pdf", None),
+        (
+            "Chinois",
+            "2025_blses_epreuve_a_option_sujet_chinois.pdf",
+            "2025_bl_rapport_ecrit_chinois_option.pdf",
+        ),
+        (
+            "Espagnol",
+            "2025_blses_epreuve_a_option_sujet_espagnol.pdf",
+            "2025_bl_rapport_espagnol_ecrit_option.pdf",
+        ),
+        ("Hébreu", "2025_blses_epreuve_a_option_sujet_hebreu.pdf", None),
+        (
+            "Italien",
+            "2025_blses_epreuve_a_option_sujet_italien.pdf",
+            "2025_bl_rapport_ecrit_italien_option.pdf",
+        ),
+        (
+            "Russe",
+            "2025_blses_epreuve_a_option_sujet_russe.pdf",
+            "2025_bl_rapport_russe_ecrit_option.pdf",
+        ),
+    )
+] + [
+    # Le lien de rapport de l’ENS est en 404. L’APML diffuse le document signé du jury.
+    EpreuveExterne(
+        "BEL",
+        "BL",
+        "Mathématiques",
+        2025,
+        f"{_PSL}/2025_blses_sujet_mathematiques.pdf",
+        "https://apml-maths.com/wp-content/uploads/2025/11/2025_bl_rapport_ecrit_mathematiques.pdf",
+    ),
+]
