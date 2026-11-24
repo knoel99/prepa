@@ -12,20 +12,23 @@ export type Epreuve = Record<typeof colonnes[number], string> & { épreuve?: str
 export function lireEpreuves(texte: string): Epreuve[] {
   const lignes: string[][] = [];
   let ligne: string[] = [], champ = "", entreGuillemets = false;
+  let debut = 0;
   for (let i = 0; i < texte.length; i++) {
     const c = texte[i];
     if (c === '"') {
+      champ += texte.slice(debut, i);
       if (entreGuillemets && texte[i + 1] === '"') { champ += '"'; i++; }
       else entreGuillemets = !entreGuillemets;
+      debut = i + 1;
     } else if (!entreGuillemets && c === "\t") {
-      ligne.push(champ); champ = "";
+      ligne.push(champ + texte.slice(debut, i)); champ = ""; debut = i + 1;
     } else if (!entreGuillemets && c === "\n") {
-      ligne.push(champ.replace(/\r$/, "")); lignes.push(ligne); ligne = []; champ = "";
-    } else {
-      champ += c;
+      ligne.push((champ + texte.slice(debut, i)).replace(/\r$/, ""));
+      lignes.push(ligne); ligne = []; champ = ""; debut = i + 1;
     }
   }
   if (entreGuillemets) throw new Error("Champ TSV incomplet");
+  champ += texte.slice(debut);
   if (champ || ligne.length) lignes.push([...ligne, champ.replace(/\r$/, "")]);
   const entete = lignes.shift();
   if (!entete || !colonnes.every((c) => entete.includes(c))) throw new Error("Colonnes du bilan manquantes");
@@ -35,8 +38,22 @@ export function lireEpreuves(texte: string): Epreuve[] {
   });
 }
 
+let versionEnMemoire: { blob: string; lecture: Promise<Epreuve[] | null> } | undefined;
+
 export async function chargerEpreuves(fichier: string, blob?: string): Promise<Epreuve[] | null> {
   if (!/^\d{4}-\d{2}-\d{2}\.tsv$/.test(fichier) || (blob && !/^[0-9a-f]{40}$/.test(blob))) return null;
+  if (!blob) return telechargerEpreuves(fichier);
+  if (versionEnMemoire?.blob === blob) return versionEnMemoire.lecture;
+
+  // Toutes les pages de recherche partagent la lecture du même objet Git immuable.
+  const version = { blob, lecture: telechargerEpreuves(fichier, blob) };
+  versionEnMemoire = version;
+  const epreuves = await version.lecture;
+  if (!epreuves && versionEnMemoire === version) versionEnMemoire = undefined;
+  return epreuves;
+}
+
+async function telechargerEpreuves(fichier: string, blob?: string): Promise<Epreuve[] | null> {
   const brut = `https://raw.githubusercontent.com/knoel99/corriges-concours/master/campagnes/x-ens/bilans/${fichier}`;
   const urls = blob
     ? [`${brut}?version=${blob}`, `https://api.github.com/repos/knoel99/corriges-concours/git/blobs/${blob}`]
