@@ -6,9 +6,10 @@
 | Familles de concours, année par défaut | [familles.md](familles.md) | `familles` |
 | Fiche-annonce : fil d'Ariane, documents, actions, similaires | [fiche.md](fiche.md) | `fiche` |
 | Figures SVG des corrigés | [figures.md](figures.md) | `figures` |
-| Redirections des pages retirées, plan du site | [redirections.md](redirections.md) | `redirections` |
+| Redirections des pages retirées, slugs renommés, plan du site | [redirections.md](redirections.md) | `redirections` |
 | Lecture au téléphone | [telephone.md](telephone.md) | `telephone` |
-| Accueil : catégories, récentes, tuiles par concours, Soutenir | [accueil.md](accueil.md) | `accueil`, `telephoneAccueil` |
+| Accueil : catégories, récentes, tuiles par concours, pages fixes, Soutenir | [accueil.md](accueil.md) | `accueil`, `telephoneAccueil` |
 | Thème clair/sombre | [theme.md](theme.md) | `theme` |
+| Serveur MCP public | [mcp.md](mcp.md) | `mcp` |
 
 Comptes, discussions, « Modifier un passage », validation par un compte vérifié et compteur de vues ont été retirés du site : les contributions passent par GitHub (`fiche`).
