@@ -21,7 +21,7 @@ type OptionsCarte = {
 export function CarteEpreuve({ fiche, sansBanque, compacte }: { fiche: FicheInstantane } & OptionsCarte) {
   const carte = lignesCarte(fiche, { sansBanque });
   const ficheSujet = !compacte && fiche.sujet && !fiche.apercu_sujet;
-  const attribution = fiche.apercu_sujet ? attributionApercuSujet(fiche.concours) : null;
+  const attribution = fiche.apercu_sujet ? attributionApercuSujet(fiche.concours, fiche.slug) : null;
   const href = `/epreuves/${fiche.slug}${ficheSujet ? "?doc=sujet" : ""}`;
 
   return (

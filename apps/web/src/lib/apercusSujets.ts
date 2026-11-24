@@ -31,7 +31,16 @@ const attributions = {
   },
 };
 
+const attributionsParEpreuve: Readonly<Record<string, (typeof attributions)[keyof typeof attributions]>> = {
+  "x-ens_mp_allemand_2026": {
+    organisme: "École polytechnique, ESPCI et ENS",
+    libelleLicence: "Mentions légales de la source",
+    urlLicence: "https://www.polytechnique.edu/admission-cycle-ingenieur/mentions-legales",
+  },
+};
+
 const datesSources: Readonly<Record<string, string>> = {
+  "x-ens_mp_allemand_2026": "27 janvier 2026",
   "insp_externe_question-contemporaine_2025": "24 mars 2025",
   "insp_externe_economie_2025": "26 mars 2025",
   "insp_externe_droit-public_2025": "27 mars 2025",
@@ -70,7 +79,8 @@ const datesSources: Readonly<Record<string, string>> = {
   "douanes_inspecteur-externe_epreuve-2---institutions-droit-et-politiques-communautaires-option-b_2026": "2 décembre 2025",
 };
 
-export function attributionApercuSujet(concours: string) {
+export function attributionApercuSujet(concours: string, slug: string) {
+  if (Object.hasOwn(attributionsParEpreuve, slug)) return attributionsParEpreuve[slug];
   return Object.hasOwn(attributions, concours) ? attributions[concours as keyof typeof attributions] : null;
 }
 
