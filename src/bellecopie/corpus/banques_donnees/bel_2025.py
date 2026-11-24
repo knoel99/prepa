@@ -54,4 +54,12 @@ EPREUVES = [
         f"{_PSL}/2025_al_tronc_commun_histoire.pdf",
         f"{_LYON}/Histoire%202025%20OK%20Lyon%20RELU.pdf",
     ),
+    EpreuveExterne(
+        "BEL",
+        "AL",
+        "Géographie",
+        2025,
+        "https://www.ens-lyon.fr/sites/default/files/2025-07/Composition%20de%20g%C3%A9ographie.pdf",
+        f"{_LYON}/G%C3%A9ographie%202025%20RELU.pdf",
+    ),
 ]
