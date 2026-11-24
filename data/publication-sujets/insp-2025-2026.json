@@ -1,0 +1,202 @@
+[
+  {
+    "slugs": [
+      "insp_externe_question-contemporaine_2025"
+    ],
+    "source": "https://www.insp.gouv.fr/files/files/concours/ressources-utiles/sujets-meilleurs-copies/sujets-copies-rapports/Sujets%202025/Voie%20g%C3%A9n%C3%A9rale/1_2025_ce_ce_talents_question_contemporaine.pdf",
+    "sha256": "dfd0ad6493f0ea76dd229a7760e43a754adfdcbde915db75b11974579f225659",
+    "pages": 1,
+    "recupere_le": "2026-11-24T15:04:56+00:00",
+    "attribution": "Institut national du service public",
+    "licence": "https://www.insp.gouv.fr/mentions-legales",
+    "conditions": "https://www.insp.gouv.fr/mentions-legales",
+    "archiver": true,
+    "page_apercu": 1,
+    "cadre": [
+      0.065,
+      0.45,
+      0.94,
+      0.8
+    ]
+  },
+  {
+    "slugs": [
+      "insp_externe_economie_2025"
+    ],
+    "source": "https://www.insp.gouv.fr/files/files/concours/ressources-utiles/sujets-meilleurs-copies/sujets-copies-rapports/Sujets%202025/Voie%20g%C3%A9n%C3%A9rale/2_2025_ce_ce_talents_question_economie.pdf",
+    "sha256": "9185c9ffeb0ddd37e259831d41d5f13aa5ae355298dad4e7e80ded93e82e0414",
+    "pages": 34,
+    "recupere_le": "2026-11-24T15:05:05+00:00",
+    "attribution": "Institut national du service public",
+    "licence": "https://www.insp.gouv.fr/mentions-legales",
+    "conditions": "https://www.insp.gouv.fr/mentions-legales",
+    "archiver": false,
+    "page_apercu": 1,
+    "cadre": [
+      0.065,
+      0.19,
+      0.94,
+      0.63
+    ]
+  },
+  {
+    "slugs": [
+      "insp_externe_droit-public_2025"
+    ],
+    "source": "https://www.insp.gouv.fr/files/files/concours/ressources-utiles/sujets-meilleurs-copies/sujets-copies-rapports/Sujets%202025/Voie%20g%C3%A9n%C3%A9rale/3_2025_ce_ce_talents_droit_public.pdf",
+    "sha256": "b89668953102641c7f2808565864b912da95aebccf81d3420f61a8f26d10bd8e",
+    "pages": 38,
+    "recupere_le": "2026-11-24T15:05:06+00:00",
+    "attribution": "Institut national du service public",
+    "licence": "https://www.insp.gouv.fr/mentions-legales",
+    "conditions": "https://www.insp.gouv.fr/mentions-legales",
+    "archiver": false,
+    "page_apercu": 1,
+    "cadre": [
+      0.065,
+      0.19,
+      0.94,
+      0.63
+    ]
+  },
+  {
+    "slugs": [
+      "insp_externe_questions-a-reponses-courtes_2025"
+    ],
+    "source": "https://www.insp.gouv.fr/files/files/concours/ressources-utiles/sujets-meilleurs-copies/sujets-copies-rapports/Sujets%202025/Voie%20g%C3%A9n%C3%A9rale/4_2025_ce_qrc.pdf",
+    "sha256": "aae8e1480e864e448c08d33300f0344bdc0fbb7cf8828ba60da42cec6eace30c",
+    "pages": 20,
+    "recupere_le": "2026-11-24T15:05:09+00:00",
+    "attribution": "Institut national du service public",
+    "licence": "https://www.insp.gouv.fr/mentions-legales",
+    "conditions": "https://www.insp.gouv.fr/mentions-legales",
+    "archiver": false,
+    "page_apercu": 1,
+    "cadre": [
+      0.065,
+      0.19,
+      0.94,
+      0.63
+    ]
+  },
+  {
+    "slugs": [
+      "insp_externe_cas-pratique_2025"
+    ],
+    "source": "https://www.insp.gouv.fr/files/files/concours/ressources-utiles/sujets-meilleurs-copies/sujets-copies-rapports/Sujets%202025/Voie%20g%C3%A9n%C3%A9rale/5_2025_ce_ce_talents_cas_pratique.pdf",
+    "sha256": "abf888b3df2f27920bc295819be30db48ffe227b27fc96653b1e9f09e3b79857",
+    "pages": 45,
+    "recupere_le": "2026-11-24T15:05:21+00:00",
+    "attribution": "Institut national du service public",
+    "licence": "https://www.insp.gouv.fr/mentions-legales",
+    "conditions": "https://www.insp.gouv.fr/mentions-legales",
+    "archiver": false,
+    "page_apercu": 1,
+    "cadre": [
+      0.065,
+      0.19,
+      0.94,
+      0.63
+    ]
+  },
+  {
+    "slugs": [
+      "insp_externe_question-contemporaine_2026"
+    ],
+    "source": "https://www.insp.gouv.fr/files/files/concours/ressources-utiles/sujets-meilleurs-copies/sujets-2026/voie-generale/voie_generale_concours_externe_2026_question_contemporaine.pdf",
+    "sha256": "ca0d4633b1d83fc03098475abcb41e76b2752c273d810b70fd9bf76f84bec539",
+    "pages": 1,
+    "recupere_le": "2026-11-24T15:05:23+00:00",
+    "attribution": "Institut national du service public",
+    "licence": "https://www.insp.gouv.fr/mentions-legales",
+    "conditions": "https://www.insp.gouv.fr/mentions-legales",
+    "archiver": true,
+    "page_apercu": 1,
+    "cadre": [
+      0.065,
+      0.45,
+      0.94,
+      0.8
+    ]
+  },
+  {
+    "slugs": [
+      "insp_externe_economie_2026"
+    ],
+    "source": "https://www.insp.gouv.fr/files/files/concours/ressources-utiles/sujets-meilleurs-copies/sujets-2026/voie-generale/voie_generale_concours_externe_2026_economie.pdf",
+    "sha256": "c443673dc1523b64e68daca9e142f6dbaf9e8a53eca88249b1bf5890cd2d0b88",
+    "pages": 38,
+    "recupere_le": "2026-11-24T15:06:04+00:00",
+    "attribution": "Institut national du service public",
+    "licence": "https://www.insp.gouv.fr/mentions-legales",
+    "conditions": "https://www.insp.gouv.fr/mentions-legales",
+    "archiver": false,
+    "page_apercu": 1,
+    "cadre": [
+      0.065,
+      0.19,
+      0.94,
+      0.63
+    ]
+  },
+  {
+    "slugs": [
+      "insp_externe_droit-public_2026"
+    ],
+    "source": "https://www.insp.gouv.fr/files/files/concours/ressources-utiles/sujets-meilleurs-copies/sujets-2026/voie-generale/voie_generale_concours_externe_2026_droit_public.pdf",
+    "sha256": "246611adca514f2a6ce4fd507e00fa65267cfe7003be2157d865b9e0b0d27228",
+    "pages": 30,
+    "recupere_le": "2026-11-24T15:06:09+00:00",
+    "attribution": "Institut national du service public",
+    "licence": "https://www.insp.gouv.fr/mentions-legales",
+    "conditions": "https://www.insp.gouv.fr/mentions-legales",
+    "archiver": false,
+    "page_apercu": 1,
+    "cadre": [
+      0.065,
+      0.19,
+      0.94,
+      0.63
+    ]
+  },
+  {
+    "slugs": [
+      "insp_externe_questions-a-reponses-courtes_2026"
+    ],
+    "source": "https://www.insp.gouv.fr/files/files/concours/ressources-utiles/sujets-meilleurs-copies/sujets-2026/voie-generale/voie_generale_concours_externe_2026_questions_a_reponses_courtes.pdf",
+    "sha256": "48c499b9e98695ae5bee2a5a1209d7598c4f9872ff64c33ab2db973cb4a58183",
+    "pages": 10,
+    "recupere_le": "2026-11-24T15:06:19+00:00",
+    "attribution": "Institut national du service public",
+    "licence": "https://www.insp.gouv.fr/mentions-legales",
+    "conditions": "https://www.insp.gouv.fr/mentions-legales",
+    "archiver": false,
+    "page_apercu": 1,
+    "cadre": [
+      0.065,
+      0.19,
+      0.94,
+      0.63
+    ]
+  },
+  {
+    "slugs": [
+      "insp_externe_cas-pratique_2026"
+    ],
+    "source": "https://www.insp.gouv.fr/files/files/concours/ressources-utiles/sujets-meilleurs-copies/sujets-2026/voie-generale/voie_generale_concours_externe_2026_cas_pratique.pdf",
+    "sha256": "ad3251cf3f6d2806f179833c6c2a3b109af671ebbb10aaaaad3cd6064a74f4c4",
+    "pages": 51,
+    "recupere_le": "2026-11-24T15:06:56+00:00",
+    "attribution": "Institut national du service public",
+    "licence": "https://www.insp.gouv.fr/mentions-legales",
+    "conditions": "https://www.insp.gouv.fr/mentions-legales",
+    "archiver": false,
+    "page_apercu": 1,
+    "cadre": [
+      0.065,
+      0.19,
+      0.94,
+      0.63
+    ]
+  }
+]

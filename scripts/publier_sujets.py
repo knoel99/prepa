@@ -41,6 +41,8 @@ def lire_lot(chemin: Path) -> list[dict]:
             raise ValueError("archivage booléen et numéro de page positif attendus")
         if not document["archiver"] and not document.get("page_apercu"):
             raise ValueError("aucune opération autorisée pour ce document")
+        if document.get("cadre") is not None and "/by-nc-nd/" in licence.path:
+            raise ValueError("les aperçus CC BY-NC-ND doivent conserver la page entière")
         if not document["slugs"]:
             raise ValueError("au moins une fiche requise")
         for slug in document["slugs"]:
@@ -75,12 +77,21 @@ def lire_pdf(document: dict, collecteur: Collecteur) -> bytes:
     return contenu
 
 
-def vignette(document_pdf, numero: int) -> bytes:
+def vignette(document_pdf, numero: int, cadre: list[float] | None) -> bytes:
+    import pymupdf
     from PIL import Image
 
     page = document_pdf[numero - 1]
-    echelle = min(640 / page.rect.width, 360 / page.rect.height)
-    pixels = page.get_pixmap(dpi=max(1, int(72 * echelle)), alpha=False)
+    zone = page.rect
+    if cadre is not None:
+        gauche, haut, droite, bas = cadre
+        if not (0 <= gauche < droite <= 1 and 0 <= haut < bas <= 1):
+            raise ValueError("cadrage hors page")
+        zone = pymupdf.Rect(
+            zone.width * gauche, zone.height * haut, zone.width * droite, zone.height * bas
+        )
+    echelle = min(640 / zone.width, 360 / zone.height)
+    pixels = page.get_pixmap(dpi=max(1, int(72 * echelle)), clip=zone, alpha=False)
     image = Image.frombytes("RGB", (pixels.width, pixels.height), pixels.samples)
     image.thumbnail((640, 360), Image.Resampling.LANCZOS)
     fond = Image.new("RGB", (640, 360), "white")
@@ -159,7 +170,7 @@ def main() -> int:
                     raise ValueError("nombre de pages inattendu")
                 if numero and not 1 <= numero <= pdf.page_count:
                     raise ValueError("page d’aperçu hors du document")
-                webp = vignette(pdf, numero) if numero else None
+                webp = vignette(pdf, numero, document.get("cadre")) if numero else None
             if webp and len(webp) > 512 * 1024:
                 raise ValueError("aperçu trop lourd pour le catalogue")
             bilan["sources_validees"] += 1

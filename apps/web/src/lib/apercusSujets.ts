@@ -1,6 +1,33 @@
-export const LICENCE_SUJET_MINES_PONTS = "https://creativecommons.org/licenses/by-nc-nd/4.0/";
+const attributions = {
+  "Mines-Ponts": {
+    organisme: "GIP Concours commun Mines-Ponts",
+    libelleLicence: "CC BY-NC-ND 4.0",
+    urlLicence: "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+  },
+  INSP: {
+    organisme: "Institut national du service public",
+    libelleLicence: "Licence ouverte Etalab 2.0",
+    urlLicence: "https://www.insp.gouv.fr/mentions-legales",
+  },
+};
 
-export function attributionApercuSujet(concours: string, annee: number): string | null {
-  // Licence publiée par le GIP pour les sujets du lot Mines-Ponts 2026.
-  return concours === "Mines-Ponts" && annee === 2026 ? "GIP CCMP · CC BY-NC-ND 4.0" : null;
+const datesInsp: Readonly<Record<string, string>> = {
+  "insp_externe_question-contemporaine_2025": "24 mars 2025",
+  "insp_externe_economie_2025": "26 mars 2025",
+  "insp_externe_droit-public_2025": "27 mars 2025",
+  "insp_externe_questions-a-reponses-courtes_2025": "28 mars 2025",
+  "insp_externe_cas-pratique_2025": "28 mars 2025",
+  "insp_externe_question-contemporaine_2026": "16 mars 2026",
+  "insp_externe_economie_2026": "17 mars 2026",
+  "insp_externe_droit-public_2026": "18 mars 2026",
+  "insp_externe_questions-a-reponses-courtes_2026": "19 mars 2026",
+  "insp_externe_cas-pratique_2026": "20 mars 2026",
+};
+
+export function attributionApercuSujet(concours: string) {
+  return Object.hasOwn(attributions, concours) ? attributions[concours as keyof typeof attributions] : null;
+}
+
+export function dateSourceApercu(slug: string): string | undefined {
+  return Object.hasOwn(datesInsp, slug) ? datesInsp[slug] : undefined;
 }
