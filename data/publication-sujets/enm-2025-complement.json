@@ -1,0 +1,82 @@
+[
+  {
+    "slugs": [
+      "enm_auditeurs_cas-pratique-de-droit-civil-2e-3e-concours_2025"
+    ],
+    "source": "https://www.enm.justice.fr/api/getFile/sites/default/files/2026-03/1-ANNALES%20CRAJ%202025.zip#1-ANNALES%20CRAJ%202025/ANNALES%20CRAJ%202025.zip#CPC%202e3eCA2025.pdf",
+    "sha256": "6e4b3184cff1bf69d3263f2fd0a8f6a592909085cb5ce1e8f88b8502e52f78a3",
+    "pages": 4,
+    "recupere_le": "2026-11-24T15:16:14+00:00",
+    "attribution": "École nationale de la magistrature",
+    "licence": "https://www.enm.justice.fr/mentions-legales",
+    "conditions": "https://www.enm.justice.fr/mentions-legales",
+    "archiver": true,
+    "page_apercu": 2,
+    "cadre": [
+      0.1,
+      0.087,
+      0.91,
+      0.52
+    ]
+  },
+  {
+    "slugs": [
+      "enm_auditeurs_cas-pratique-de-droit-penal-1er-concours_2025"
+    ],
+    "source": "https://www.enm.justice.fr/api/getFile/sites/default/files/2026-03/1-ANNALES%20CRAJ%202025.zip#1-ANNALES%20CRAJ%202025/ANNALES%20CRAJ%202025.zip#CP%20principal%201er%20CA2025.pdf",
+    "sha256": "249651027614f2c9c977d71b610578aea2d27c7322d9ce7943b13bf2378080ce",
+    "pages": 6,
+    "recupere_le": "2026-11-24T15:16:14+00:00",
+    "attribution": "École nationale de la magistrature",
+    "licence": "https://www.enm.justice.fr/mentions-legales",
+    "conditions": "https://www.enm.justice.fr/mentions-legales",
+    "archiver": true,
+    "page_apercu": 2,
+    "cadre": [
+      0.1,
+      0.087,
+      0.91,
+      0.52
+    ]
+  },
+  {
+    "slugs": [
+      "enm_auditeurs_cas-pratique-de-droit-penal-2e-3e-concours_2025"
+    ],
+    "source": "https://www.enm.justice.fr/api/getFile/sites/default/files/2026-03/1-ANNALES%20CRAJ%202025.zip#1-ANNALES%20CRAJ%202025/ANNALES%20CRAJ%202025.zip#CP%20p%C3%A9nal%20%202e3eme%20CA%202025.pdf",
+    "sha256": "a6398d2c744506ef4f3efed61c4a013efa4430be7a41d76f349d7add75d42617",
+    "pages": 6,
+    "recupere_le": "2026-11-24T15:16:14+00:00",
+    "attribution": "École nationale de la magistrature",
+    "licence": "https://www.enm.justice.fr/mentions-legales",
+    "conditions": "https://www.enm.justice.fr/mentions-legales",
+    "archiver": true,
+    "page_apercu": 2,
+    "cadre": [
+      0.1,
+      0.087,
+      0.91,
+      0.52
+    ]
+  },
+  {
+    "slugs": [
+      "enm_auditeurs_note-de-synthese-1er-2e-3e-concours_2025"
+    ],
+    "source": "https://www.enm.justice.fr/api/getFile/sites/default/files/2026-03/1-ANNALES%20CRAJ%202025.zip#1-ANNALES%20CRAJ%202025/ANNALES%20CRAJ%202025.zip#Note%20de%20synth%C3%A8se%20-%201ers2e3eCA2025.pdf",
+    "sha256": "fdfaafedec41ba2306179be945a3917a3f0ccc5532a528f6f2993fca8d8226d3",
+    "pages": 2,
+    "recupere_le": "2026-11-24T15:16:14+00:00",
+    "attribution": "École nationale de la magistrature",
+    "licence": "https://www.enm.justice.fr/mentions-legales",
+    "conditions": "https://www.enm.justice.fr/mentions-legales",
+    "archiver": true,
+    "page_apercu": 1,
+    "cadre": [
+      0.065,
+      0.51,
+      0.94,
+      0.89
+    ]
+  }
+]

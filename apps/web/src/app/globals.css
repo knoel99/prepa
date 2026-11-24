@@ -3165,6 +3165,28 @@ ul.prompt-public__liste {
   color: var(--color-encre);
 }
 
+.carte-epreuve__identite {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.carte-epreuve__fiche-sujet {
+  align-content: center;
+  min-height: 7rem;
+  padding: 0.75rem;
+  border: 1px solid var(--color-filet-fort);
+  border-inline-start: 3px solid var(--color-accent-filet);
+  border-radius: 8px;
+  background: var(--color-surface-douce);
+}
+
+.carte-epreuve__ouvrir-sujet {
+  margin-top: 0.375rem;
+  color: var(--color-accent-encre);
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+
 .carte-epreuve__titre {
   font-size: 1.0625rem;
   font-weight: 700;
