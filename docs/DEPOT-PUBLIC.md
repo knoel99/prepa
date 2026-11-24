@@ -44,9 +44,14 @@ Deux secrets facultatifs rendent le circuit automatique de bout en bout :
 
 La fiche lit la provenance publique dans `corriges/<slug>/meta.json`. Elle montre la date
 et le modèle de révision lorsqu'ils sont renseignés, puis renvoie vers les commits GitHub
-du dossier qui contient les deux versions. Les signatures de rédaction et de révision proviennent de rôles
-distincts dans la métadonnée publique `provenance`. Le versement les inscrit dans les deux
-Markdown avant compilation. Le format plat conserve cette métadonnée pour la publication. Le JSON complet n'est pas servi par la route des documents.
+du dossier qui contient les deux versions. Le journal `contributions[]` conserve les phases et
+tours de rédaction, relecture, retouches et vérification, avec leurs valeurs historiques et leur
+périmètre. Les lignes sous la mention non officielle reprennent le rôle et les valeurs groupées
+de la session, par exemple `**Rédaction** · GPT-6.2 Astra Ultra standard`. Les champs inconnus
+sont explicités, par exemple `**Révision** · GPT-6.2 Sol High · vitesse non renseignée`.
+Le versement les inscrit dans les deux Markdown avant compilation LaTeX et PDF. Le JSON
+public et l’export plat conservent le journal détaillé. La route des documents donne accès
+aux versions destinées à la lecture.
 
 Publication à la main :
 

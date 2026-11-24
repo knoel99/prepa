@@ -48,12 +48,15 @@ def identite_reponse(reponse: object) -> tuple[str | None, str | None]:
     )
 
 
+ParametresEffectifs = dict[str, str | None | list[dict[str, str | None]]]
+
+
 def parametres_execution(
     provider: str,
     modele_demande: str,
     effort_envoye: str | None,
     reponses: list[tuple[str | None, str | None]],
-) -> dict[str, str | None]:
+) -> ParametresEffectifs:
     """Conserver les changements et les absences sur les continuations réussies."""
 
     def chronologie(valeurs: list[str | None]) -> str | None:
@@ -66,13 +69,19 @@ def parametres_execution(
         ]
         return " → ".join(changements)
 
-    return {
+    parametres: ParametresEffectifs = {
         "provider": provider,
         "model": chronologie([modele or modele_demande for modele, _ in reponses])
         or modele_demande,
         "effort": effort_envoye,
         "service_tier": chronologie([tier for _, tier in reponses]),
     }
+    if len(set(reponses)) > 1:
+        # Une entrée par requête aboutie, même si deux requêtes voisines ont le même couple.
+        parametres["continuations"] = [
+            {"model": modele, "service_tier": tier} for modele, tier in reponses
+        ]
+    return parametres
 
 
 def construire_meta(
@@ -88,7 +97,7 @@ def construire_meta(
     cout_usd: float | None,
     stop_reason: str | None,
     texte: str,
-    parametres_effectifs: dict[str, str | None] | None = None,
+    parametres_effectifs: ParametresEffectifs | None = None,
 ) -> dict:
     """Métadonnées techniques d'un run, au format commun aux deux familles de providers.
 

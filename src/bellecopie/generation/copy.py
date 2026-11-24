@@ -17,12 +17,19 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass, field
+from datetime import datetime
 from pathlib import Path
 
 from .. import config, prompts
 from ..corpus.index import slug as _slug
 from ..llm import Document, get_provider
-from ..provenance import identite_historique, parametres, signer_latex, signer_markdown
+from ..provenance import (
+    contributions_redaction,
+    identite_historique,
+    parametres,
+    signer_latex,
+    signer_markdown,
+)
 from .common import extract
 from .meta import construire_meta
 
@@ -158,18 +165,23 @@ def generate_copy(
         if effectifs is not None
         else identite_historique(res.meta.get("modele"))
     )
-    provenance = {"redaction": redaction}
+    contributions = contributions_redaction(
+        redaction,
+        (effectifs or {}).get("continuations", []),
+        datetime.now().astimezone().isoformat(timespec="seconds"),
+        modele_demande=provider.model,
+    )
     est_corrige = _est_corrige(docs)
     copie = copie_publiable(texte)
     if est_corrige:
         signer = signer_latex if format == "latex" else signer_markdown
-        copie = signer(copie, provenance)
+        copie = signer(copie, contributions)
     analyse = extract("analyse_du_rapport", texte)
     return GeneratedCopy(
         copie=copie,
         analyse=analyse,
         texte=texte,
-        meta={**res.meta, "provenance": provenance},
+        meta={**res.meta, "contributions": contributions, "provenance": {"redaction": redaction}},
         est_corrige=est_corrige,
     )
 

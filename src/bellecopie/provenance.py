@@ -3,24 +3,44 @@
 from __future__ import annotations
 
 import re
+from itertools import groupby
 from pathlib import Path
 
 CHAMPS = ("provider", "model", "effort", "service_tier")
 AVERTISSEMENT = "*Corrigé rédigé par IA, non officiel. Signalez toute erreur.*"
-LIGNE_SIGNATURE = re.compile(r"\*\*(?:Rédaction|Révision)\*\* · Modèle : [^\n]*")
-ROLES = {"redaction": "Rédaction", "revision": "Révision"}
-_INCONNU = "non renseigné"
+PHASES = {
+    "lecture_rapport_jury": "Lecture du rapport du jury",
+    "redaction": "Rédaction",
+    "relecture_corrige": "Révision",
+    "revision": "Révision",
+    "retouches": "Retouches",
+    "autocontrole": "Autocontrôle",
+    "verification_gel": "Vérification finale",
+}
+_NOMS_PHASES = "|".join(map(re.escape, set(PHASES.values())))
+LIGNE_SIGNATURE = re.compile(
+    rf"\*\*(?:{_NOMS_PHASES}|Contribution \([^)]+\))(?: \(tour [^)]+\))?\*\* · [^\n]*"
+)
 
 
 def parametres(donnees: object) -> dict[str, str | None]:
     """Ne publier que les quatre valeurs textuelles de la signature."""
     source = donnees if isinstance(donnees, dict) else {}
-    return {
+    valeurs = {
         cle: " ".join(valeur.split())
         if isinstance(valeur := source.get(cle), str) and valeur.strip()
         else None
         for cle in CHAMPS
     }
+    famille = source.get("famille_modele")
+    # Des données versées avec le premier gabarit qualifient la famille dans la valeur.
+    famille_annotee = re.fullmatch(r"(.+?)\s*\(famille\)", valeurs["model"] or "", re.I)
+    if famille_annotee:
+        valeurs["model"] = None
+        famille = famille or famille_annotee[1].strip()
+    if not valeurs["model"] and isinstance(famille, str) and famille.strip():
+        valeurs["famille_modele"] = " ".join(famille.split())
+    return valeurs
 
 
 def identite_historique(donnees: object) -> dict[str, str | None]:
@@ -52,27 +72,135 @@ def provenance_corrige(meta: dict, copie_source: dict | None = None) -> dict:
     return signatures
 
 
-def _libelles(valeurs: dict):
-    return (
-        ("Modèle", valeurs.get("model") or _INCONNU),
-        ("Effort de raisonnement", valeurs.get("effort") or _INCONNU),
-        ("Mode de vitesse", valeurs.get("service_tier") or _INCONNU),
+def contribution(
+    phase: str, param: dict, date: str | None = None, perimetre: str | None = None
+) -> dict:
+    """Construire une entrée du journal historique à partir d’une intervention attestée."""
+    return {
+        "phase": phase,
+        "modele": param.get("model"),
+        **({"famille_modele": param["famille_modele"]} if param.get("famille_modele") else {}),
+        "vitesse": param.get("service_tier"),
+        "effort": param.get("effort"),
+        "date": date,
+        "modifications": True if phase == "redaction" else None,
+        "perimetre": perimetre,
+    }
+
+
+def contributions_redaction(
+    param: dict, continuations: list[dict], date: str, modele_demande: str | None = None
+) -> list[dict]:
+    """Associer le modèle et la vitesse de chaque partie de la copie au même appel."""
+    if not continuations:
+        return [contribution("redaction", param, date, "Copie générée")]
+    interventions = []
+    debut = 1
+    for reglage, groupe in groupby(continuations):
+        fin = debut + sum(1 for _ in groupe) - 1
+        perimetre = f"partie {debut}" if debut == fin else f"parties {debut} à {fin}"
+        parametres_partie = {**param, **reglage, "model": reglage.get("model") or modele_demande}
+        interventions.append(
+            contribution("redaction", parametres_partie, None, f"Copie générée, {perimetre}")
+        )
+        debut = fin + 1
+    return interventions
+
+
+def contributions_corrige(
+    meta: dict, copie_source: dict | None = None, publiees: list[dict] | None = None
+) -> list[dict]:
+    """Garder le journal éditorial dans son ordre d’origine et compléter les rôles absents."""
+    source = copie_source or {}
+    journal = list(publiees or [])
+    # Une copie déjà versée peut contenir des tours de relecture absents de la source privée.
+    # Comparer des occurrences entières garde aussi les éventuelles entrées identiques répétées.
+    deja_publiees = journal.copy()
+    for entree in meta.get("contributions") or []:
+        if entree in deja_publiees:
+            deja_publiees.remove(entree)
+        else:
+            journal.append(entree)
+    roles_anciens = provenance_corrige(meta, source)
+    phases = {entree.get("phase") for entree in journal}
+    if "redaction" not in phases:
+        auteurs = [e for e in source.get("contributions", []) if e.get("phase") == "redaction"]
+        if auteurs:
+            journal = auteurs + journal
+        else:
+            param = roles_anciens["redaction"]
+            journal.insert(0, contribution("redaction", param, source.get("horodatage")))
+    if not phases.intersection({"revision", "relecture_corrige"}):
+        param = roles_anciens.get("revision")
+        if param is not None:
+            journal.append(
+                contribution("relecture_corrige", param, (meta.get("revision") or {}).get("date"))
+            )
+    return journal
+
+
+def _libelle_modele(identifiant: str) -> str:
+    """Afficher la version et la déclinaison archivées sans compléter un identifiant inconnu."""
+    modele = re.fullmatch(
+        r"gpt-(\d+(?:\.\d+)*)(?:-(astra|sol|terra|luna))?(?:-(\d{4}-\d{2}-\d{2}))?",
+        identifiant,
+        re.I,
     )
+    if modele:
+        version, variante, date = modele.groups()
+        nom = f"GPT-{version}" + (f" {variante.capitalize()}" if variante else "")
+        return nom + (f" ({date})" if date else "")
+    claude = re.fullmatch(
+        r"claude-([a-z]+)-(\d{1,2})(?:-(\d{1,2}))?(?:-(\d{8}))?", identifiant, re.I
+    )
+    if claude:
+        variante, majeure, mineure, date = claude.groups()
+        nom = f"Claude {variante.capitalize()} {majeure}" + (f".{mineure}" if mineure else "")
+        return nom + (f" ({date})" if date else "")
+    return identifiant
 
 
-def signer_markdown(texte: str, provenance: dict) -> str:
+def _signature(entree: dict) -> tuple[str, str]:
+    phase = str(entree.get("phase") or "non renseignée")
+    nom = PHASES.get(phase) or f"Contribution ({phase.replace('_', ' ')})"
+    if entree.get("tour") is not None:
+        nom += f" (tour {entree['tour']})"
+    modele = entree.get("modele")
+    famille = entree.get("famille_modele")
+    if modele:
+        texte = _libelle_modele(modele)
+    elif famille:
+        texte = f"modèle exact non renseigné (famille {_libelle_modele(famille)})"
+    else:
+        texte = "modèle non renseigné"
+    effort = entree.get("effort")
+    vitesse = entree.get("vitesse")
+    if effort:
+        texte += " " + (
+            effort.capitalize()
+            if effort.lower() in {"low", "medium", "high", "xhigh", "max", "ultra"}
+            else effort
+        )
+    if vitesse:
+        texte += " " + (
+            vitesse.lower() if vitesse.lower() in {"standard", "ultrafast", "fast"} else vitesse
+        )
+    if not effort:
+        texte += " · effort non renseigné"
+    if not vitesse:
+        texte += " · vitesse non renseignée"
+    return nom, texte
+
+
+def signer_markdown(texte: str, contributions: list[dict]) -> str:
     """Actualiser les signatures placées sous la mention non officielle de l’en-tête."""
 
     def proteger(valeur: str) -> str:
         return re.sub(r"([\\`*_{}\[\]<>$|])", r"\\\1", valeur)
 
     lignes = [
-        f"**{nom}** · "
-        + " · ".join(
-            f"{libelle} : {proteger(valeur)}" for libelle, valeur in _libelles(provenance[role])
-        )
-        for role, nom in ROLES.items()
-        if role in provenance
+        f"**{proteger(nom)}** · {proteger(libelle)}"
+        for nom, libelle in map(_signature, contributions)
     ]
     titre = re.match(r"\A(?:[^\S\n]*\n)*#[ \t]+[^\n]*(?:\n|$)", texte)
     position = titre.end() if titre else 0
@@ -81,7 +209,12 @@ def signer_markdown(texte: str, provenance: dict) -> str:
     bloc = re.compile(r"\A(?:\n*" + LIGNE_SIGNATURE.pattern + r"(?:\n|$))*")
     apres = bloc.sub("", texte[position:]).lstrip("\n")
     mention, _, suite = apres.partition("\n")
-    if mention.rstrip() == AVERTISSEMENT:
+    italique = mention.strip()
+    if (
+        italique.startswith(("*", "_"))
+        and italique.endswith(italique[0])
+        and "Corrigé rédigé par IA, non officiel." in italique
+    ):
         apres = bloc.sub("", suite).lstrip("\n")
     else:
         mention = ""
@@ -90,7 +223,7 @@ def signer_markdown(texte: str, provenance: dict) -> str:
     )
 
 
-def signer_latex(document: str, provenance: dict) -> str:
+def signer_latex(document: str, contributions: list[dict]) -> str:
     """Ajouter la signature au début du document autonome, en échappant les valeurs."""
     substitutions = {
         "\\": r"\textbackslash{}",
@@ -103,17 +236,17 @@ def signer_latex(document: str, provenance: dict) -> str:
         "_": r"\_",
         "~": r"\textasciitilde{}",
         "^": r"\textasciicircum{}",
+        "→": r"\ensuremath{\to}",
+        "·": r"\ensuremath{\cdot}",
     }
-    lignes = []
-    for role, nom in ROLES.items():
-        if role in provenance:
-            champs = [
-                libelle + " : " + "".join(substitutions.get(c, c) for c in valeur)
-                for libelle, valeur in _libelles(provenance[role])
-            ]
-            lignes.append(
-                r"\noindent\textbf{" + nom + r"} $\cdot$ " + r" $\cdot$ ".join(champs) + r"\par"
-            )
+
+    def proteger(texte: str) -> str:
+        return "".join(substitutions.get(c, c) for c in texte)
+
+    lignes = [
+        r"\noindent\textbf{" + proteger(nom) + r"} $\cdot$ " + proteger(libelle) + r"\par"
+        for nom, libelle in map(_signature, contributions)
+    ]
     debut = r"\begin{document}"
     signature = "\n".join(lignes) + "\n"
     if debut in document:

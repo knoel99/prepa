@@ -60,9 +60,16 @@ parallèle au maximum). Transmets-lui ce brief, avec le slug et la ligne du mani
 >    avec le même soin que la première.
 > 6. **Méta** : écris `corrige_<slug>.meta.json` selon le schéma de `docs/CORRIGES.md`, en
 >    recopiant `epreuve` **tel quel** depuis le `.meta.json` source et en mettant dans `questions`
->    le nombre de questions du sujet. Renseigne la signature de rédaction depuis la copie source
->    et la signature de révision depuis la session qui a effectué la relecture. Inscris `null`
->    pour chaque réglage qui ne figure pas dans les paramètres effectivement transmis ou observés.
+>    le nombre de questions du sujet. Alimente `contributions[]` avec la phase, le tour et le
+>    périmètre de chaque intervention. Rattache la rédaction à la copie source, la révision à sa
+>    propre session. Conserve les phases, valeurs brutes et portées des contributions antérieures.
+>    Pour chaque session, consigne `modele`, `effort` et `vitesse` attestés, et `null` pour les valeurs
+>    inconnues. Si seule la famille est attestée, indique par exemple `"modele": null, "famille_modele": "GPT-6"`.
+>    Dans les deux copies, place après la mention non officielle des lignes de la forme
+>    `**Rédaction** · GPT-6.2 Astra Ultra standard` et, pour la relecture attestée,
+>    `**Révision** · GPT-6.2 Sol High ultrafast`. Ce sont des exemples de forme.
+>    Écris `modèle non renseigné`, `modèle exact non renseigné (famille GPT-6)`,
+>    ` · effort non renseigné` ou ` · vitesse non renseignée` lorsque l’information correspondante manque.
 > 7. Lance `python3 scripts/verifier_corriges.py <slug>` et corrige jusqu'à obtenir `[ok]`.
 >    Examine aussi les alertes `!`.
 > 8. Réponds en 5 lignes : nombre de questions, erreurs majeures et mineures de la copie source,

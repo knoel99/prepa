@@ -43,6 +43,11 @@ def test_chat_effort_plafonne_tiers_des_continuations():
         "model": "modele-date",
         "effort": "high",
         "service_tier": "priority → non renseigné → default",
+        "continuations": [
+            {"model": "modele-date", "service_tier": "priority"},
+            {"model": "modele-date", "service_tier": None},
+            {"model": "modele-date", "service_tier": "default"},
+        ],
     }
     assert resultat.meta["modele"]["model"] == moteur.model
     assert resultat.meta["modele"]["provider"] == "openai-small"
@@ -79,6 +84,10 @@ def test_responses_modele_et_tier_declares():
     resultat = moteur.generate("", "répondre", [])
     assert resultat.meta["parametres_effectifs"]["model"] == "m1 → m2"
     assert resultat.meta["parametres_effectifs"]["service_tier"] == "default → priority"
+    assert resultat.meta["parametres_effectifs"]["continuations"] == [
+        {"model": "m1", "service_tier": "default"},
+        {"model": "m2", "service_tier": "priority"},
+    ]
     assert appel.call_args.kwargs["previous_response_id"] == "r1"
 
 
@@ -124,3 +133,18 @@ def test_chat_publie_le_distributeur_de_la_variante(nom, distributeur):
     resultat = moteur.generate("", "répondre", [])
     assert resultat.meta["parametres_effectifs"]["provider"] == distributeur
     assert resultat.meta["modele"]["provider"] == nom
+
+
+def test_chronologie_des_couples_garde_les_repetitions_et_les_absences():
+    from bellecopie.llm.common import parametres_execution
+
+    a = ("version-a", "default")
+    b = (None, "priority")
+    journal = parametres_execution("openai", "alias", None, [a, a, b, a])
+    assert journal["continuations"] == [
+        {"model": "version-a", "service_tier": "default"},
+        {"model": "version-a", "service_tier": "default"},
+        {"model": None, "service_tier": "priority"},
+        {"model": "version-a", "service_tier": "default"},
+    ]
+    assert "continuations" not in parametres_execution("openai", "alias", None, [a, a])

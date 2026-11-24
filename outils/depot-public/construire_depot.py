@@ -15,7 +15,12 @@ from pathlib import Path
 
 # En mode -I, seul le paquet de ce checkout de confiance est ajouté aux imports.
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
-from bellecopie.provenance import jumeau_copie, provenance_corrige, signer_markdown  # noqa: E402
+from bellecopie.provenance import (  # noqa: E402
+    contributions_corrige,
+    jumeau_copie,
+    provenance_corrige,
+    signer_markdown,
+)
 
 SRC = Path(sys.argv[1])
 DST = Path(sys.argv[2])
@@ -29,10 +34,12 @@ for meta_f in sorted(SRC.glob("corrige_*.meta.json")):
     cible.mkdir(parents=True, exist_ok=True)
     source = jumeau_copie(SRC, slug, (meta.get("source") or {}).get("copie"))
     copie = json.loads(source.read_text(encoding="utf-8")) if source else {}
-    provenance = provenance_corrige(meta, copie)
+    meta_cible = cible / "meta.json"
+    precedent = json.loads(meta_cible.read_text(encoding="utf-8")) if meta_cible.is_file() else {}
+    contributions = contributions_corrige(meta, copie, precedent.get("contributions"))
     for court, prefixe in NATURES.items():
         texte = (SRC / f"{prefixe}_{slug}.md").read_text()
-        texte = signer_markdown(texte, provenance)
+        texte = signer_markdown(texte, contributions)
         (cible / f"{court}.md").write_text(
             texte.replace(f"](figures/{slug}/", "](figures/"), encoding="utf-8"
         )
@@ -47,12 +54,15 @@ for meta_f in sorted(SRC.glob("corrige_*.meta.json")):
         "epreuve": meta.get("epreuve"),
         "questions": meta.get("questions"),
         "redaction": meta.get("redaction") or "Corrigé rédigé par IA, non officiel.",
-        "provenance": provenance,
+        "contributions": contributions,
         "figures": [
             dict(f, fichier=f["fichier"].replace(f"figures/{slug}/", "figures/"))
             for f in meta.get("figures", [])
         ],
     }
+    provenance = provenance_corrige(meta, copie)
+    if any(any(role.values()) for role in provenance.values()) or meta.get("provenance"):
+        pub["provenance"] = provenance
     # Garder les identifiants historiques pour les consommateurs existants, sans
     # verser les journaux ou les autres champs privés de la session de correction.
     if isinstance(meta.get("modele"), dict):
