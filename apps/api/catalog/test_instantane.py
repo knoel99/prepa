@@ -21,6 +21,7 @@ _CLES_FICHE = {
     "filiere_libelle",
     "matiere",
     "matiere_libelle",
+    "disciplines",
     "annee",
     "sujet",
     "rapport",
