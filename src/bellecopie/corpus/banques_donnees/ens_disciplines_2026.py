@@ -152,6 +152,7 @@ EPREUVES = [
         "Mathématiques appliquées",
         2026,
         "https://www.ens-rennes.fr/medias/fichier/sujet-e-preuves-a-options-d-e-2026_1790867571556-pdf#page=8",
-        "https://www.ens-rennes.fr/medias/fichier/rapport-de-jury-option-mathe-matiques-d-e-2026_1793640842009-pdf",
+        # Le rapport affiché pour 2026 commente une régression, des séries et des probabilités.
+        # Ces exercices ne figurent pas dans le sujet officiel (pages 8 à 10).
     ),
 ]
