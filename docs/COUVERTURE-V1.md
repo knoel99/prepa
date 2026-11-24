@@ -1,6 +1,6 @@
 # Couverture V1 — Maths A, X / X-ENS
 
-Archive figée : la commande `couverture_v1` qui produisait ce relevé a été retirée (2026-11). Elle lisait le manifeste versionné (`src/bellecopie/corpus/manifest.py`), les PDF déjà sur le disque et les `.meta.json` de `data/generated/copies/`, sans rien télécharger.
+Relevé reproductible : `python manage.py couverture_v1` (depuis `apps/api/`). Il lit le manifeste versionné (`src/bellecopie/corpus/manifest.py`), les PDF déjà sur le disque et les `.meta.json` de `data/generated/copies/`. Il ne télécharge rien.
 
 Maths A est l'épreuve commune X + ENS, filière MP. Le catalogue la range sous le concours `X-ENS`. Il n'y a pas de Maths A réservée à l'X (Maths B est l'épreuve X seule, hors V1).
 
@@ -8,10 +8,11 @@ Maths A est l'épreuve commune X + ENS, filière MP. Le catalogue la range sous 
 
 - Sessions : **17** (2010–2026).
 - Sujet connu au manifeste : **17/17**.
-- Rapport de jury connu au manifeste : **17/17**.
+- Rapport de jury connu au manifeste : **14/17**.
 - PDF sujet présents sur ce disque : **0/17**.
 - PDF rapport présents sur ce disque : **0/17**.
 - Sessions avec un corrigé généré (`.meta.json`) : **0/17**.
+- Années avec sujet et sans URL de rapport : 2010, 2013, 2015 (rapport non publié au manifeste).
 
 Les énoncés et les copies générées ne sont pas versionnés (`.gitignore`, droit d'auteur des banques). Sur un checkout public, les colonnes PDF et corrigés valent donc « — ». Un poste qui a déjà le corpus les voit ici sans nouvelle collecte.
 
@@ -21,18 +22,18 @@ Les runs historiques Maths A 2022 (opus, sonnet, haiku) sont décrits dans `docs
 
 | Année | Slug | Sujet | Rapport | PDF sujet | PDF rapport | Corrigés | Copies IA |
 |------:|------|-------|---------|:---------:|:-----------:|----------|-----------|
-| 2010 | `x-ens_mp_maths-a_2010` | www.vmaths.fr | www.ens.psl.eu | — | — | — | — |
-| 2011 | `x-ens_mp_maths-a_2011` | www.vmaths.fr | www.ens.psl.eu | — | — | — | — |
-| 2012 | `x-ens_mp_maths-a_2012` | www.vmaths.fr | www.ens.psl.eu | — | — | — | — |
-| 2013 | `x-ens_mp_maths-a_2013` | www.vmaths.fr | www.ens.psl.eu | — | — | — | — |
-| 2014 | `x-ens_mp_maths-a_2014` | www.vmaths.fr | www.ens.psl.eu | — | — | — | — |
-| 2015 | `x-ens_mp_maths-a_2015` | www.vmaths.fr | www.ens.psl.eu | — | — | — | — |
-| 2016 | `x-ens_mp_maths-a_2016` | www.vmaths.fr | www.ens.psl.eu | — | — | — | — |
-| 2017 | `x-ens_mp_maths-a_2017` | www.vmaths.fr | www.ens.psl.eu | — | — | — | — |
-| 2018 | `x-ens_mp_maths-a_2018` | www.vmaths.fr | www.ens.psl.eu | — | — | — | — |
-| 2019 | `x-ens_mp_maths-a_2019` | www.vmaths.fr | www.bibmath.net | — | — | — | — |
+| 2010 | `x-ens_mp_maths-a_2010` | www.vmaths.fr | — | — | — | — | — |
+| 2011 | `x-ens_mp_maths-a_2011` | banques-ecoles.fr | banques-ecoles.fr | — | — | — | — |
+| 2012 | `x-ens_mp_maths-a_2012` | banques-ecoles.fr | banques-ecoles.fr | — | — | — | — |
+| 2013 | `x-ens_mp_maths-a_2013` | banques-ecoles.fr | — | — | — | — | — |
+| 2014 | `x-ens_mp_maths-a_2014` | banques-ecoles.fr | banques-ecoles.fr | — | — | — | — |
+| 2015 | `x-ens_mp_maths-a_2015` | banques-ecoles.fr | — | — | — | — | — |
+| 2016 | `x-ens_mp_maths-a_2016` | banques-ecoles.fr | banques-ecoles.fr | — | — | — | — |
+| 2017 | `x-ens_mp_maths-a_2017` | banques-ecoles.fr | banques-ecoles.fr | — | — | — | — |
+| 2018 | `x-ens_mp_maths-a_2018` | banques-ecoles.fr | banques-ecoles.fr | — | — | — | — |
+| 2019 | `x-ens_mp_maths-a_2019` | banques-ecoles.fr | banques-ecoles.fr | — | — | — | — |
 | 2020 | `x-ens_mp_maths-a_2020` | www.polytechnique.edu | www.polytechnique.edu | — | — | — | — |
-| 2021 | `x-ens_mp_maths-a_2021` | www.vmaths.fr | www.polytechnique.edu | — | — | — | — |
+| 2021 | `x-ens_mp_maths-a_2021` | banques-ecoles.fr | www.polytechnique.edu | — | — | — | — |
 | 2022 | `x-ens_mp_maths-a_2022` | www.polytechnique.edu | www.polytechnique.edu | — | — | — | — |
 | 2023 | `x-ens_mp_maths-a_2023` | www.polytechnique.edu | www.polytechnique.edu | — | — | — | — |
 | 2024 | `x-ens_mp_maths-a_2024` | www.polytechnique.edu | www.polytechnique.edu | — | — | — | — |

@@ -13,7 +13,7 @@ from django.db.models import BooleanField, Count, Exists, ExpressionWrapper, Out
 from django.db.models.functions import Length, Trim
 from django.db.models.lookups import GreaterThan
 
-from bellecopie.corpus.index import _slugify
+from bellecopie.corpus.index import RAPPORTS_MP_REATTRIBUES, _slugify
 from bellecopie.corpus.urls import urls_epreuve
 
 from .alias_identite import identite_canonique
@@ -114,14 +114,23 @@ def epreuve_par_slug(qs, slug: str):
 def url_officielle(epreuve, role: Role) -> str | None:
     """URL stockée sur la fiche, sinon celle du registre, sinon ``None``."""
     stockee = epreuve.sujet_url if role == "sujet" else epreuve.rapport_url
-    if stockee:
+    # Les rapports C/D et les anciens miroirs de l'X subsistent sur certaines fiches
+    # ingérées avant la correction du manifeste. L'original vérifié fait alors foi.
+    retire = role == "rapport" and epreuve.slug in RAPPORTS_MP_REATTRIBUES
+    miroir = (stockee or "").startswith(
+        ("https://www.vmaths.fr/", "https://www.bibmath.net/")
+    ) and epreuve.slug.startswith(("x-ens_mp_maths-a_", "x_mp_maths-b_", "x-ens_mp_maths-b_"))
+    if stockee and not retire and not miroir:
         return stockee
     sujet, rapport = urls_epreuve(epreuve.concours, epreuve.filiere, epreuve.matiere, epreuve.annee)
-    return (sujet if role == "sujet" else rapport) or None
+    officielle = sujet if role == "sujet" else rapport
+    return officielle or (None if retire else stockee) or None
 
 
 def document_disponible(epreuve, presence: PresenceDocuments, role: Role) -> bool:
     """Drapeau stocké, URL officielle résolue, ou Markdown / PDF hébergé."""
+    if role == "rapport" and epreuve.slug in RAPPORTS_MP_REATTRIBUES:
+        return bool(url_officielle(epreuve, role))
     if role == "sujet":
         stocke, md, pdf = epreuve.has_sujet, presence.sujet_md, presence.sujet_pdf
     else:

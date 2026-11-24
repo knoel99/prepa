@@ -8,11 +8,13 @@ pour ne pas afficher tous les fichiers comme absents avant le premier passage.
 from __future__ import annotations
 
 import logging
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from django.conf import settings
 from django.core.cache import cache
 from django.core.exceptions import ImproperlyConfigured
+
+from bellecopie.corpus.index import RAPPORTS_MP_REATTRIBUES
 
 from .cles import segments_epreuve
 from .document_store import StockageIndisponible, get_document_store
@@ -135,16 +137,20 @@ def aligner_presence(cles: frozenset[str], *, seulement_vides: bool = False) -> 
 def presence_de(epreuve, cles: frozenset[str]) -> PresenceDocuments:
     """Colonne déjà écrite, sinon drapeaux recalculés sur l'inventaire ``cles``."""
     if epreuve.presence is not None:
-        return lire_presence(epreuve.presence)
-    return presence_pour(
-        epreuve.slug,
-        cles,
-        segments=segments_epreuve(
-            epreuve.concours, epreuve.filiere, epreuve.matiere, epreuve.annee
-        ),
-        cles_copies=list(epreuve.cles_copies or []),
-        cles_annales=list(epreuve.cles_annales or []),
-    )
+        presence = lire_presence(epreuve.presence)
+    else:
+        presence = presence_pour(
+            epreuve.slug,
+            cles,
+            segments=segments_epreuve(
+                epreuve.concours, epreuve.filiere, epreuve.matiere, epreuve.annee
+            ),
+            cles_copies=list(epreuve.cles_copies or []),
+            cles_annales=list(epreuve.cles_annales or []),
+        )
+    if epreuve.slug in RAPPORTS_MP_REATTRIBUES:
+        return replace(presence, rapport_md=False, rapport_pdf=False)
+    return presence
 
 
 def presence_fiche(epreuve) -> PresenceDocuments:
