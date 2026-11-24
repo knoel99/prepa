@@ -25,7 +25,8 @@ class SansPaginationTests(TestCase):
     def test_le_front_lit_l_instantane_et_l_api_ne_pagine_plus(self):
         """Le catalogue lit l'instantané ; l'API n'a plus de liste paginée."""
         racine = Path(__file__).resolve().parents[3]
-        page_tsx = racine / "apps" / "web" / "src" / "app" / "epreuves" / "page.tsx"
+        # Code commun aux routes `/epreuves` (rendu à la requête) et `liste/[cle]` (ISR).
+        page_tsx = racine / "apps" / "web" / "src" / "app" / "epreuves" / "catalogue.tsx"
         api_ts = racine / "apps" / "web" / "src" / "lib" / "api.ts"
         if not page_tsx.exists():  # API installée hors du monorepo : rien à vérifier
             self.skipTest("front absent")
