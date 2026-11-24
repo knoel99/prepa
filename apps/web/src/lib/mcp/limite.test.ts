@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { cleClient } from "../client.ts";
+import { cleClient, prefixeClient } from "../client.ts";
 import { Limiteur } from "./limite.ts";
 
 describe("Limiteur", () => {
@@ -51,7 +51,7 @@ describe("cleClient", () => {
     assert.equal(cleClient(new Headers({ "x-forwarded-for": "2606:4700::1" })), "inconnu");
     assert.equal(
       cleClient(new Headers({ "x-forwarded-for": "203.0.113.10, 2a06:98c8::1" })),
-      "2a06:98c8::1",
+      "2a06:98c8:0:0::/64",
     );
   });
 
@@ -71,5 +71,21 @@ describe("cleClient", () => {
       "198.51.100.7",
     );
     assert.equal(cleClient(new Headers({ "x-forwarded-for": "104.16.0.1" })), "inconnu");
+  });
+});
+
+describe("prefixeClient", () => {
+  it("regroupe une IPv6 par /64, sous toutes ses écritures", () => {
+    const cle = prefixeClient("2001:db8:0:1::1");
+    assert.equal(cle, "2001:db8:0:1::/64");
+    assert.equal(prefixeClient("2001:0db8:0000:0001:ffff:ffff:ffff:ffff"), cle);
+    assert.equal(cleClient(new Headers({ "x-forwarded-for": "2001:db8:0:1::2" })), cle);
+    assert.notEqual(prefixeClient("2001:db8:0:2::1"), cle);
+  });
+
+  it("laisse IPv4 telle quelle et déballe l'IPv4 dans IPv6", () => {
+    assert.equal(prefixeClient("203.0.113.5"), "203.0.113.5");
+    assert.equal(prefixeClient("::ffff:203.0.113.5"), "203.0.113.5");
+    assert.equal(prefixeClient("::1"), "0:0:0:0::/64");
   });
 });

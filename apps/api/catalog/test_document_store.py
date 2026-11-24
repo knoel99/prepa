@@ -597,6 +597,11 @@ class VueDocumentsTests(AvecFront, SimpleTestCase):
             self.client.post("/api/catalog/documents/copies/x-ens_mp_maths-a_2022.md").status_code,
             405,
         )
+        # HEAD, annoncé par le proxy du front, répond comme GET (sans corps).
+        self.assertNotEqual(
+            self.client.head("/api/catalog/documents/copies/x-ens_mp_maths-a_2022.md").status_code,
+            405,
+        )
 
     def test_fichier_hors_arbre_reste_introuvable(self):
         dossier = self.racine / "generated" / "evaluations"

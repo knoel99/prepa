@@ -156,6 +156,17 @@ Une session Claude **peut fusionner ses propres PR**, sans demander de confirmat
 
 La fusion se fait en **squash**, puis on supprime la branche distante si le proxy git l'autorise. Sinon, la branche à supprimer figure dans le rapport final. Une session ne fusionne jamais une PR à la CI rouge, ni la PR d'une autre session sans l'accord du propriétaire. Les **branches de données** (`donnees/*`) ne sont jamais fusionnées dans `master` : une fois la branche publiée et vérifiée, on la garde en tag `archive/<branche>`, puis on la supprime (`docs/PIPELINE.md`). Cette règle remplace la consigne « n'ouvre que des PR, ne fusionne jamais » des anciens prompts.
 
+## Plugins Claude Code
+
+`.claude/settings.json` déclare Ponytail (`DietrichGebert/ponytail`, figé au tag `v5.3.3`) et pstack (`cursor/plugins`, sans tag publié). Une session non interactive (`claude -p`, sessions cloud) ignore les plugins activés seulement par le dépôt (« enabled only by repo-authored settings ») : il faut les installer au niveau utilisateur, une fois par machine ou conteneur :
+
+```bash
+claude plugin marketplace add DietrichGebert/ponytail && claude plugin install ponytail@ponytail
+claude plugin marketplace add cursor/plugins && claude plugin install pstack@cursor-plugins
+```
+
+La plupart des skills pstack (`interrogate`, `blast-radius`, `reflect`…) ne se lancent que tapées par l'utilisateur (`/pstack:<nom>`) ; leur adaptateur Claude Code est `docs/harness/claude-code.md` du plugin.
+
 ## Données et versionnement
 `data/sources/` = entrées (`annales/` sujets+rapports, `programmes/`, `capacity/`) ; `data/generated/` = sorties (`copies/`, `subjects/`, `evaluations/`, `charts/`). Les **PDF d'annales et les sorties générées ne sont pas versionnés** (`.gitignore`) — sur une branche `donnees/*`, un nouveau corrigé est donc ignoré en silence : `scripts/verifier_corriges.py` le signale, `make donnees-add` fait le `git add -f` (`docs/PIPELINE.md`) ; les programmes officiels (publics), les README, et la doctrine (`docs/BAREME.md`, `docs/BILAN.md`) le sont. État détaillé du corpus : `INVENTAIRE.md`. Plan d'extension des banques (ingénieurs manquants, écoles de commerce, autres concours) : `docs/PLAN-BANQUES.md`. Ses rôles récurrents (collecte, vérification des URL, programmes, relecture) sont des fiches neutres dans `agents/`, valables pour tout fournisseur d'IA ; `.claude/agents/` en est généré par `scripts/generer_agents.py` (test de synchronisation dans `pytest`). `AGENTS.md` renvoie les autres agents vers ce fichier. Revue des corrigés 2026 (défauts confirmés, écarts aux attentes du jury) : `docs/AUDIT-2026.md` ; le détail question par question reste hors dépôt sous `data/generated/evaluations/evaluation_audit_*_2026.md`.
 

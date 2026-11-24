@@ -210,6 +210,10 @@ describe("slash du proxy /api", { timeout: 180_000 }, () => {
 
     const document = await chaine(`${base}/api/catalog/documents/a.pdf`);
     assert.deepEqual(document.map((saut) => saut.status), [200], detail(document));
+    // L'hôte privé de l'API ne s'affiche pas au navigateur (plus de rewrite du proxy).
+    const brute = await fetch(`${base}/api/catalog/documents/a.pdf`);
+    await brute.arrayBuffer();
+    assert.equal(brute.headers.get("x-middleware-rewrite"), null);
     assert.equal(document[0]?.front, null);
     const vu = recus.find((recu) => recu.url === "/api/catalog/documents/a.pdf");
     assert.ok(vu, JSON.stringify(recus));

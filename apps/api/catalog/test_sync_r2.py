@@ -511,6 +511,14 @@ class SyncCatalogTests(TestCase):
                     {(CLE_CCINP_MD, CANON_CCINP_MD), (CLE_CCINP_PDF, CANON_CCINP_PDF)},
                 )
                 self.assertEqual(len(deplaces), 2)
+                # Copies avant la base, suppressions des sources après.
+                self.assertEqual(
+                    [
+                        appel.kwargs.get("supprimer_sources", True)
+                        for appel in _commande.deplacer.call_args_list
+                    ],
+                    [False, True],
+                )
 
                 voisine.refresh_from_db()
                 self.assertEqual(voisine.updated_at, avant)

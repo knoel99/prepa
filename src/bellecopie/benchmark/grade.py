@@ -534,9 +534,16 @@ def main(argv: list[str] | None = None) -> int:
     res = provider.generate(
         system, tache, docs, max_tokens=args.max_tokens, effort=args.effort, output_schema=schema
     )
+    slug = slug_epreuve(args.concours, args.filiere, args.matiere, args.annee)
     verdict = res.data
     if verdict is None:
-        print(f"[erreur] sortie non-JSON. Réponse brute :\n{res.text[:2000]}", file=sys.stderr)
+        # Sortie payée : on la garde pour la reprendre à la main plutôt que la perdre.
+        config.EVALUATIONS_DIR.mkdir(parents=True, exist_ok=True)
+        brut = config.EVALUATIONS_DIR / (
+            f"evaluation_{slug}_{label}_juge-{args.juge}_brut_{datetime.now():%Y%m%d-%H%M%S}.txt"
+        )
+        brut.write_text(res.text, encoding="utf-8")
+        print(f"[erreur] sortie non-JSON, réponse brute sauvée : {brut}", file=sys.stderr)
         return 1
 
     copie_md = (
@@ -556,7 +563,6 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     score20 = bilan["score_qualite_20"]
 
-    slug = slug_epreuve(args.concours, args.filiere, args.matiere, args.annee)
     usage = res.meta.get("usage", {})
     meta = {
         "epreuve": f"{args.concours} {args.matiere} {args.filiere} {args.annee}",

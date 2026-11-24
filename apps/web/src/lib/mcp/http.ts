@@ -6,6 +6,7 @@
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 
 import { cleClient } from "../client.ts";
+import { lireBorne } from "../lectureBornee.ts";
 import { Limiteur } from "./limite.ts";
 import { creerServeur, type SourceCatalogue } from "./serveur.ts";
 
@@ -60,8 +61,9 @@ export async function traiterPost(
   if (Number.isFinite(declare) && declare > MAX_CORPS) {
     return erreurRpc(413, -32000, "Requête trop volumineuse.");
   }
-  const brut = await requete.text();
-  if (brut.length > MAX_CORPS) return erreurRpc(413, -32000, "Requête trop volumineuse.");
+  const octets = await lireBorne(requete.body, MAX_CORPS);
+  if (!octets) return erreurRpc(413, -32000, "Requête trop volumineuse.");
+  const brut = new TextDecoder().decode(octets);
   let corps: unknown;
   try {
     corps = JSON.parse(brut);

@@ -19,7 +19,7 @@ from django.core.exceptions import ImproperlyConfigured
 from django.http import FileResponse, HttpResponse, HttpResponseRedirect, JsonResponse
 from django.urls import reverse
 from django.utils.cache import patch_cache_control
-from django.views.decorators.http import require_GET, require_safe
+from django.views.decorators.http import require_safe
 
 from .cles import cle_plate_pdf, reecrire_cle_plate
 from .corriges import cle_figure, nom_valide, slug_valide
@@ -143,7 +143,7 @@ def _alias_annale(store, cle: str):
     )
 
 
-@require_GET
+@require_safe
 @limiter_lecture
 def document_contenu(request, cle: str):
     """Sert une clé de l'arbre publié. 404 unique pour clé interdite et objet absent.

@@ -6,7 +6,7 @@
   },
   "extraKnownMarketplaces": {
     "ponytail": {
-      "source": { "source": "github", "repo": "DietrichGebert/ponytail" }
+      "source": { "source": "github", "repo": "DietrichGebert/ponytail", "ref": "v5.3.3" }
     },
     "cursor-plugins": {
       "source": { "source": "github", "repo": "cursor/plugins" }

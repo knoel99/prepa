@@ -194,3 +194,22 @@ def test_penalite_orthographe_bce():
         4,
         4,
     ]
+
+
+def test_expr_refuse_le_code_injecte(tmp_path):
+    """parse_expr fait un eval : une réponse de modèle ne doit jamais exécuter de code."""
+    temoin = tmp_path / "pwned"
+    charge = f"__import__('os').system('touch {temoin}')"
+    for type_ in ("expr", "numeric"):
+        assert grader.corriger_reponse(type_, charge, "1").correct is False
+    # Même sans `_` ni guillemet : eval(chr(95)+…) rebâtit la charge en lettres et chiffres.
+    en_lettres = "eval(" + "+".join(f"chr({ord(c)})" for c in charge.replace("'", '"')) + ")"
+    for type_ in ("expr", "numeric"):
+        grader.corriger_reponse(type_, en_lettres, "1")
+        grader.corriger_reponse(type_, "exec(chr(49))", "1")
+    assert not temoin.exists()
+    assert grader.corriger_reponse("expr", r"\frac{1}{2}x", "x/2").correct is True
+    assert grader.corriger_reponse("expr", r"\sqrt{2}\sin(x)", "sqrt(2)*sin(x)").correct is True
+    assert grader.corriger_reponse("numeric", r"\pi", "3.14159", 1e-3).correct is True
+    assert grader.corriger_reponse("numeric", "2π − 1", "5.2832", 1e-3).correct is True
+    assert grader.corriger_reponse("expr", "x\n+ 1", "1 + x").correct is True

@@ -104,6 +104,13 @@ def test_est_transitoire():
     assert not est_transitoire(_ErreurStatut(400))
     assert est_transitoire(_FausseConnectionError())
     assert not est_transitoire(ValueError("boom"))
+    # urllib (téléchargement du corpus) : HTTPError porte `code`, URLError = réseau.
+    from urllib.error import HTTPError, URLError
+
+    assert est_transitoire(HTTPError("https://x", 503, "indispo", {}, None))
+    assert est_transitoire(HTTPError("https://x", 429, "trop", {}, None))
+    assert not est_transitoire(HTTPError("https://x", 404, "absent", {}, None))
+    assert est_transitoire(URLError(ConnectionRefusedError()))
 
 
 def test_relancer_api_reussit_apres_echecs(monkeypatch):

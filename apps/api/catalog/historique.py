@@ -26,7 +26,16 @@ def lire_historique(slug: str) -> dict[str, str | None] | None:
     cache_cle = f"historique-corrige:{slug}"
     valeur = cache.get(cache_cle)
     if valeur is not None:
-        return valeur
+        return valeur or None
+    valeur = _lire(cle)
+    # `{}` marque l'absence en cache : sans lui, chaque visite relirait R2. Absence
+    # gardée 60 s seulement, comme le cache des pages Next, pour qu'un meta.json
+    # tout juste publié apparaisse vite.
+    cache.set(cache_cle, valeur or {}, timeout=300 if valeur else 60)
+    return valeur
+
+
+def _lire(cle: str) -> dict[str, str | None] | None:
     try:
         meta = json.loads(get_document_store().lire_texte(cle))
         historique = meta.get("historique") if isinstance(meta, dict) else None
@@ -53,5 +62,4 @@ def lire_historique(slug: str) -> dict[str, str | None] | None:
         "date": jour,
         "modele": modele if isinstance(modele, str) else None,
     }
-    cache.set(cache_cle, valeur, timeout=300)
     return valeur

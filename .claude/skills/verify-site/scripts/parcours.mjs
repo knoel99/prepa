@@ -375,14 +375,32 @@ const parcours = {
     retour.on("request", (r) => appels.push(new URL(r.url()).pathname));
     await retour.goto(`${WEB}/epreuves`, { waitUntil: "networkidle" });
     // Au bureau, les cartes remplissent la largeur en grille : plusieurs par rangée, sans vide à droite.
+    // On mesure les cartes elles-mêmes : la liste (<ul> en grille) fait toujours toute la largeur.
     const grille = await retour.evaluate(() => {
-      const liste = document.querySelector(".cartes-epreuves").getBoundingClientRect();
-      const tops = [...document.querySelectorAll(".cartes-epreuves > li")].slice(0, 8).map((li) => Math.round(li.getBoundingClientRect().top));
       const resultats = document.querySelector(".resultats-catalogue").getBoundingClientRect();
-      return { parRangee: tops.filter((t) => t === tops[0]).length, liste: Math.round(liste.width), resultats: Math.round(resultats.width) };
+      const cartes = [...document.querySelectorAll(".cartes-epreuves > li")].map((li) => li.getBoundingClientRect());
+      const rangee = cartes.filter((r) => Math.round(r.top) === Math.round(cartes[0].top));
+      return {
+        parRangee: rangee.length,
+        gauche: Math.round(rangee[0].left - resultats.left),
+        droite: Math.round(resultats.right - Math.max(...rangee.map((r) => r.right))),
+      };
     });
-    verifier("catalogue", "bureau (1280 px) : grille d'au moins trois cartes par rangée, sur toute la largeur des résultats",
-      grille.parRangee >= 3 && grille.liste === grille.resultats, `${grille.parRangee} par rangée, liste ${grille.liste} px / ${grille.resultats} px`);
+    verifier("catalogue", "bureau (1280 px) : au moins trois cartes par rangée, qui vont d'un bord à l'autre des résultats",
+      grille.parRangee >= 3 && Math.abs(grille.gauche) <= 1 && Math.abs(grille.droite) <= 1,
+      `${grille.parRangee} par rangée, vide à gauche ${grille.gauche} px, à droite ${grille.droite} px`);
+    // La grille ne vise que la liste du catalogue : les carrousels (accueil, similaires) défilent toujours.
+    for (const chemin of ["/", `/epreuves/${SLUG}`]) {
+      await retour.goto(`${WEB}${chemin}`, { waitUntil: "networkidle" });
+      const listes = await retour.evaluate(() => [...document.querySelectorAll(".cartes-epreuves")].map((ul) => ({
+        carrousel: ul.classList.contains("cartes-epreuves--carrousel"),
+        flux: getComputedStyle(ul).gridAutoFlow,
+        defile: getComputedStyle(ul).overflowX,
+      })));
+      verifier("catalogue", `${chemin} : listes de cartes en carrousel défilant, aucune en grille`,
+        listes.length > 0 && listes.every((l) => l.carrousel && l.flux.includes("column") && l.defile === "auto"), JSON.stringify(listes));
+    }
+    await retour.goto(`${WEB}/epreuves`, { waitUntil: "networkidle" });
     const hauteur = await retour.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
     const cibleDefilement = Math.min(1500, hauteur);
     await retour.evaluate((y) => window.scrollTo(0, y), cibleDefilement);

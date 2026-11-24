@@ -12,6 +12,7 @@ import random
 import re
 import sys
 import time
+import urllib.error
 from collections.abc import Callable
 from typing import TypeVar
 
@@ -121,11 +122,20 @@ def journal_fin(
 
 def est_transitoire(exc: Exception) -> bool:
     """Vrai si l'erreur mérite une relance : 429/5xx/529 ou coupure réseau/timeout."""
-    statut = getattr(exc, "status_code", None)
+    # SDK : `status_code` ; urllib.error.HTTPError : `code`.
+    statut = getattr(exc, "status_code", None) or getattr(exc, "code", None)
     if statut in _STATUTS_TRANSITOIRES:
+        return True
+    # URLError hors HTTPError = échec réseau (refus de connexion, DNS, timeout).
+    if isinstance(exc, urllib.error.URLError) and not isinstance(exc, urllib.error.HTTPError):
         return True
     nom = type(exc).__name__.lower()
     return any(motif in nom for motif in _NOMS_TRANSITOIRES)
+
+
+# Une partie rejouée a pu être facturée avant la coupure : le coût affiché en fin de run
+# ne compte que la tentative réussie.
+COUT_SOUS_ESTIME = " Coût affiché sous-estimé (jetons de la tentative coupée non comptés)."
 
 
 def relancer_api(
@@ -134,12 +144,14 @@ def relancer_api(
     tentatives: int = 3,
     base: float = 2.0,
     nom: str = "",
+    avertissement: str = "",
 ) -> T:
     """Exécute `fn` en relançant les échecs transitoires (backoff exponentiel + jitter).
 
     À poser autour de l'ouverture d'un appel/flux — pas au milieu d'un flux entamé :
     une coupure en cours de flux relance la partie entière, ce qui reste correct
     (la boucle de continuation recoud à partir du texte effectivement reçu).
+    `avertissement` est ajouté au message de chaque relance.
     """
     derniere: Exception | None = None
     for essai in range(1, tentatives + 1):
@@ -152,7 +164,7 @@ def relancer_api(
             attente = base * (2 ** (essai - 1)) * (1 + random.random() * 0.25)
             print(
                 f"[{nom or 'llm'}] erreur transitoire ({type(exc).__name__}), "
-                f"relance {essai}/{tentatives - 1} dans {attente:.1f} s…",
+                f"relance {essai}/{tentatives - 1} dans {attente:.1f} s…{avertissement}",
                 file=sys.stderr,
                 flush=True,
             )

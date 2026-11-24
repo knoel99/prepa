@@ -124,3 +124,29 @@ def test_cli_dissertation_auto(tmp_path, monkeypatch):
     rapport = sortie.with_suffix(".md").read_text(encoding="utf-8")
     assert "## Crédit par unité" in rapport and "**Partie I** — référence inventée" in rapport
     assert "7 critères pondérés" in rapport
+
+
+def test_cli_sortie_non_json_sauvee(tmp_path, monkeypatch):
+    """Verdict non parsable : la réponse payée est écrite sous EVALUATIONS_DIR, pas perdue."""
+
+    class Juge:
+        model = "juge-factice"
+
+        def generate(self, system, tache, docs, **kw):
+            return SimpleNamespace(data=None, meta={}, text="réponse brute du juge")
+
+    monkeypatch.setattr(grade, "get_provider", lambda nom: Juge())
+    monkeypatch.setattr(config, "EVALUATIONS_DIR", tmp_path / "evaluations")
+    sujet = tmp_path / "sujet.pdf"
+    sujet.write_bytes(b"%PDF-1.4")
+    copie = tmp_path / "copie.md"
+    copie.write_text("# Copie\n", encoding="utf-8")
+    code = grade.main(
+        [
+            "--sujet", str(sujet), "--copie", str(copie), "--concours", "HEC",
+            "--filiere", "ECG", "--matiere", "Culture générale", "--annee", "2025",
+        ]
+    )  # fmt: skip
+    assert code == 1
+    brut = next((tmp_path / "evaluations").glob("evaluation_*_brut_*.txt"))
+    assert brut.read_text(encoding="utf-8") == "réponse brute du juge"

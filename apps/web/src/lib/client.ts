@@ -45,10 +45,28 @@ function estRelaisCloudflare(hop: string): boolean {
   }
 }
 
+/** En-tête qui porte la clé du visiteur jusqu'à l'API (plafonds de débit par visiteur). */
+export const ENTETE_CLIENT = "x-bellecopie-client";
+
+/**
+ * Une adresse IPv6 devient son préfixe /64 : un abonné reçoit tout un /64 et pourrait,
+ * sinon, changer d'adresse à chaque requête pour échapper aux plafonds. IPv4 inchangée.
+ */
+export function prefixeClient(ip: string): string {
+  if (!isIPv6(ip)) return ip;
+  const v4 = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/i.exec(ip);
+  if (v4?.[1]) return v4[1];
+  const [tete = "", queue = ""] = ip.toLowerCase().split("::");
+  const debut = tete ? tete.split(":") : [];
+  const fin = ip.includes("::") ? (queue ? queue.split(":") : []) : [];
+  const groupes = [...debut, ...Array(8 - debut.length - fin.length).fill("0"), ...fin];
+  return `${groupes.slice(0, 4).map((g) => g.replace(/^0+(?=.)/, "")).join(":")}::/64`;
+}
+
 /**
  * Adresse du visiteur : hop le plus à droite de X-Forwarded-For qui n'est pas une
  * plage Cloudflare (le client peut préfixer l'en-tête, et le dernier hop peut être
- * un relais). Sans hop utilisable, X-Real-IP, puis « inconnu ».
+ * un relais). Sans hop utilisable, X-Real-IP, puis « inconnu ». IPv6 regroupée par /64.
  */
 export function cleClient(entetes: Headers): string {
   const hops = (entetes.get("x-forwarded-for") ?? "")
@@ -57,7 +75,8 @@ export function cleClient(entetes: Headers): string {
     .filter((hop) => hop.length > 0);
   for (let i = hops.length - 1; i >= 0; i--) {
     const hop = hops[i];
-    if (hop !== undefined && !estRelaisCloudflare(hop)) return hop;
+    if (hop !== undefined && !estRelaisCloudflare(hop)) return prefixeClient(hop);
   }
-  return entetes.get("x-real-ip")?.trim() || "inconnu";
+  const reel = entetes.get("x-real-ip")?.trim();
+  return reel ? prefixeClient(reel) : "inconnu";
 }

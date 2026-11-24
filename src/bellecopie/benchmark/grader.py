@@ -42,6 +42,11 @@ try:  # sympy est optionnel (extra [capacite]) — dégradation contrôlée s'il
     # On insère la multiplication implicite (2x, (a)(b)) SANS `split_symbols` : ce dernier
     # découperait les noms de fonctions multi-lettres (ln → l*n), ce qu'on ne veut pas.
     _TRANSFOS = standard_transformations + (implicit_multiplication, implicit_application)
+    # Espace de noms de `parse_expr` : celui de `from sympy import *`, SANS les fonctions
+    # intégrées de Python. Sinon `eval(chr(95)+…)`, écrit en lettres, chiffres et
+    # parenthèses, passe la liste blanche et exécute du code.
+    _ESPACE = {nom: getattr(sympy, nom) for nom in sympy.__all__}
+    _ESPACE["__builtins__"] = {}
 except Exception:  # pragma: no cover - chemin de repli sans sympy
     _SYMPY = False
 
@@ -163,16 +168,29 @@ def _latex_vers_sympy(s: str) -> str:
         s.replace(r"\cdot", "*")
         .replace(r"\times", "*")
         .replace(r"\pi", "pi")
+        # Écritures Unicode courantes : sinon la liste blanche les refuse.
+        .replace("π", "pi")
+        .replace("−", "-")
+        .replace("×", "*")
+        .replace("·", "*")
         .replace("^", "**")
         .replace("{", "(")
         .replace("}", ")")
     )
-    return s.strip()
+    return " ".join(s.split())
+
+
+# parse_expr fait un eval : seuls ces caractères passent (ni `_`, ni guillemet, ni `[`, ni `:`),
+# ce qui interdit __import__, l'accès aux attributs privés et les littéraux de chaîne.
+_SUR = re.compile(r"[A-Za-z0-9 +\-*/^().,=]*")
 
 
 def _sympifier(s: str):
     """Parse une chaîne (éventuellement LaTeX) en expression sympy, ou lève."""
-    return parse_expr(_latex_vers_sympy(s), transformations=_TRANSFOS, evaluate=True)
+    expr = _latex_vers_sympy(s)
+    if not _SUR.fullmatch(expr):
+        raise ValueError(f"caractère interdit dans l'expression : {expr!r}")
+    return parse_expr(expr, global_dict=dict(_ESPACE), transformations=_TRANSFOS, evaluate=True)
 
 
 # --- Graders par type ----------------------------------------------------------------------

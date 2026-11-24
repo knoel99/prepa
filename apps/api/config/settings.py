@@ -231,10 +231,10 @@ REST_FRAMEWORK = {
     ],
     "DEFAULT_THROTTLE_RATES": {
         # Par visiteur (X-Bellecopie-Client). Large : un étudiant ne doit pas s'y heurter.
-        "anon": os.getenv("API_THROTTLE_ANON", "600/min"),
+        "anon": os.getenv("API_THROTTLE_ANON") or "600/min",
         # Appels du serveur Next sans adresse de visiteur (rendu serveur, MCP), tous
         # ensemble. Haut : le cache Next (revalidate) absorbe déjà l'essentiel.
-        "anon_serveur": os.getenv("API_THROTTLE_ANON_SERVEUR", "6000/min"),
+        "anon_serveur": os.getenv("API_THROTTLE_ANON_SERVEUR") or "6000/min",
     },
 }
 
