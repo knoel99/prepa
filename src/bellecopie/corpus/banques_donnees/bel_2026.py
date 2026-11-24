@@ -384,3 +384,88 @@ EPREUVES += [
         ),
     ),
 ]
+
+# Le jury de la banque B/L publie chaque journée de philosophie et d’histoire séparément.
+for matiere, document, jury in (
+    (
+        "Philosophie (oral, tronc commun) — 16 juin",
+        "sujet_oraux_bl_philosophie.pdf",
+        "2026_bl_rapport_oral_tronc_commun_philosophie.pdf",
+    ),
+    (
+        "Philosophie (oral, tronc commun) — 17 juin",
+        "sujet_oraux_bl_17_juin.pdf",
+        "2026_bl_rapport_oral_tronc_commun_philosophie.pdf",
+    ),
+    (
+        "Philosophie (oral, tronc commun) — 18 juin",
+        "sujet_oraux_bl_18_juin_philosophie.pdf",
+        "2026_bl_rapport_oral_tronc_commun_philosophie.pdf",
+    ),
+    (
+        "Philosophie (oral, tronc commun) — 19 juin",
+        "sujet_oraux_philosophie_bl_19_juin.pdf",
+        "2026_bl_rapport_oral_tronc_commun_philosophie.pdf",
+    ),
+    (
+        "Philosophie (oral, tronc commun) — 22 juin",
+        "sujet_oraux_philosophie_22_juin_b.pdf",
+        "2026_bl_rapport_oral_tronc_commun_philosophie.pdf",
+    ),
+    (
+        "Philosophie (oral, tronc commun) — 25 juin",
+        "sujet_oraux_philosophie_bl.pdf",
+        "2026_bl_rapport_oral_tronc_commun_philosophie.pdf",
+    ),
+    (
+        "Histoire contemporaine (oral, tronc commun) — 16 juin",
+        "sujet_oraux_histoire_b_l_j1.pdf",
+        "2026_bl_rapport_oral_tronc_commun_histoire_contemporaine_v2.pdf",
+    ),
+    (
+        "Histoire contemporaine (oral, tronc commun) — 17 juin",
+        "sujet_oraux_histoire_b_l_j2.pdf",
+        "2026_bl_rapport_oral_tronc_commun_histoire_contemporaine_v2.pdf",
+    ),
+    (
+        "Histoire contemporaine (oral, tronc commun) — 22 juin",
+        "sujet_oraux_histoire_b_l_j3.pdf",
+        "2026_bl_rapport_oral_tronc_commun_histoire_contemporaine_v2.pdf",
+    ),
+    (
+        "Allemand (oral, tronc commun) — 23 juin",
+        "allemand_ulm_2026.pdf",
+        "2026_bl_rapport_oral_tronc_commun_allemand.pdf",
+    ),
+):
+    EPREUVES.append(_ecrit("BL", matiere, _psl(document), _psl(jury)))
+
+EPREUVES.append(
+    EpreuveExterne(
+        "BEL",
+        "BL",
+        "Économie (oral à option)",
+        2026,
+        _psl("2026_bl_rapport_oral_economie_option.pdf#page=3"),
+        _psl("2026_bl_rapport_oral_economie_option.pdf"),
+        sujet_provenance=(
+            "Le rapport du jury donne sept paires d’intitulés à la page 3. "
+            "Les documents d’accompagnement ne figurent pas dans cette liste."
+        ),
+    )
+)
+
+EPREUVES.append(
+    EpreuveExterne(
+        "BEL",
+        "BL",
+        "Anglais (oral à option) — Bamford et Peterloo",
+        2026,
+        _psl("2026_bl_rapport_oral_option_anglais.pdf#page=2"),
+        _psl("2026_bl_rapport_oral_option_anglais.pdf"),
+        sujet_provenance=(
+            "Le jury reproduit cet exemple de la session 2026 aux pages 2 et 3 de son rapport. "
+            "Le passage est tiré des mémoires de Samuel Bamford édités par Henry Dunckley."
+        ),
+    )
+)
