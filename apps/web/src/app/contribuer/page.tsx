@@ -40,6 +40,7 @@ export default function Contribuer() {
         améliorent sur GitHub, où ils sont publiés : aucun compte sur ce site, un compte GitHub
         suffit. Chaque fiche liste ses contributions par son lien « Contributions sur GitHub ».
       </p>
+      <p className="mt-3 text-sm"><Link className="lien" href="/couverture-x-ens">Suivi des corrigés de Polytechnique et des ENS</Link></p>
       <div className="mt-6 flex flex-col gap-4">
         {FACONS.map((f) => (
           <section key={f.titre} className="surface p-5">
