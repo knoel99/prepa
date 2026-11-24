@@ -14,6 +14,7 @@ export const revalidate = 60;
 const PAGES_FIXES: MetadataRoute.Sitemap = [
   { url: SITE_URL, changeFrequency: "weekly", priority: 1 },
   { url: `${SITE_URL}/epreuves`, changeFrequency: "weekly", priority: 0.8 },
+  { url: `${SITE_URL}/couverture-x-ens`, changeFrequency: "daily", priority: 0.6 },
   { url: `${SITE_URL}/methode`, changeFrequency: "monthly", priority: 0.5 },
   { url: `${SITE_URL}/contribuer`, changeFrequency: "monthly", priority: 0.5 },
   { url: `${SITE_URL}/soutenir`, changeFrequency: "monthly", priority: 0.5 },
