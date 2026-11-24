@@ -32,7 +32,7 @@ const PUCES: readonly { rubrique: RubriqueFiltre; libelle: string }[] = [
   { rubrique: "famille", libelle: "Catégorie" },
   { rubrique: "concours", libelle: "Concours" },
   { rubrique: "filiere", libelle: "Filière" },
-  { rubrique: "matiere", libelle: "Matière" },
+  { rubrique: "discipline", libelle: "Matière" },
   { rubrique: "annee", libelle: "Session" },
   { rubrique: "documents", libelle: "Documents" },
 ];

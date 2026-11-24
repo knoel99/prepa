@@ -85,11 +85,92 @@ export function aUnCorrige(f: FicheInstantane): boolean {
   return f.corrige_brut || f.corrige_guide || f.copie_ia;
 }
 
+// ------------------------------------------------------------- Disciplines
+
+/**
+ * Grandes matières du filtre « Matière » : des centaines d'intitulés d'épreuve
+ * (« Maths 2 », « Physique-chimie (spécialité) — jour 1 », « C4B41 — admissibilité — … »)
+ * rangés en une douzaine de disciplines. Motifs sur le libellé normalisé (`normaliser`) ;
+ * une épreuve peut relever de plusieurs disciplines (« Physique-chimie »).
+ */
+export const DISCIPLINES = [
+  { id: "maths", libelle: "Mathématiques", motif: /\bmath|\balgebre|probabilit|statisti|geometri|methodes de calcul/ },
+  { id: "physique", libelle: "Physique", motif: /physique/ },
+  { id: "chimie", libelle: "Chimie", motif: /chimi/ },
+  { id: "informatique", libelle: "Informatique", motif: /informati|\bnsi\b|algorithm|programmation|numerique|\breseaux?\b/ },
+  {
+    id: "ingenieur",
+    libelle: "Sciences de l'ingénieur",
+    motif: /industriel|sciences de l ingenieur|\bsi\b|mecaniq|electr|automati|technolog|modelisation|materiaux|instrument|controle commande|\bgenie\b/,
+  },
+  {
+    id: "biologie",
+    libelle: "Biologie et géologie",
+    motif: /biolog|\bsvt\b|sciences de la vie|sciences de la terre|\bvivant|geolog|ecolog|agronom|zootechn|vegetal|animal|geo naturel/,
+  },
+  { id: "lettres", libelle: "Français et philosophie", motif: /francais|philosoph|\blettres\b|litterat|\bhlp\b|\blatin\b|\bgrec\b|humanites|commentaire de texte/ },
+  {
+    id: "langues",
+    libelle: "Langues",
+    motif: /anglais|allemand|espagnol|arabe|italien|chinois|russe|portugais|japonais|hebreu|polonais|langue|\bllcer\b|\blv[ae12]?\b|traduction|\bversion\b/,
+  },
+  {
+    id: "culture",
+    libelle: "Culture générale et synthèse",
+    motif: /culture generale|redaction|synthese|questions? contemporaines?|question de societe|production ecrite|resume|contraction|dissertation|expression ecrite/,
+  },
+  { id: "arts", libelle: "Arts", motif: /\barts?\b|musique|cinema|\bdanse\b|theatre|arts plastiques/ },
+  { id: "histoire", libelle: "Histoire et géographie", motif: /histoire|geograph|\bhggsp\b|\bhggmc\b|geopolit/ },
+  { id: "economie", libelle: "Économie, gestion et droit", motif: /econom|\bses\b|\besh\b|\bgestion\b|\bdroit\b|management|comptab|financ|juridiq|marketing/ },
+  { id: "autres", libelle: "Autres épreuves", motif: /(?!)/ },
+] as const;
+
+export type Discipline = (typeof DISCIPLINES)[number]["id"];
+const LIBELLES_DISCIPLINE = new Map<string, string>(DISCIPLINES.map((d) => [d.id, d.libelle]));
+export const libelleDiscipline = (id: string): string | undefined => LIBELLES_DISCIPLINE.get(id);
+
+/** Concours ITRF : la lettre de la BAP (branche d'activité professionnelle) du code « C4B41 ». */
+const BAP: Readonly<Record<string, Discipline>> = { a: "biologie", b: "chimie", c: "ingenieur", e: "informatique", j: "economie" };
+
+const disciplinesCache = new WeakMap<FicheInstantane, Discipline[]>();
+
+/**
+ * Disciplines d'une épreuve : d'après son intitulé, sinon sa filière (enseignement :
+ * « Épreuve disciplinaire » en filière Maths), sinon la BAP d'un code ITRF, sinon « autres ».
+ */
+export function disciplinesFiche(f: FicheInstantane): Discipline[] {
+  const deja = disciplinesCache.get(f);
+  if (deja) return deja;
+  // « ingénieur-e » est un grade ITRF, pas une matière ; « hors mathématiques » exclut.
+  const intitule = normaliser(f.matiere_libelle).replace(/\bingenieur e\b/g, "").replace(/\bhors \S+/g, "");
+  const parMotif = (texte: string) => DISCIPLINES.filter((d) => d.motif.test(texte)).map((d) => d.id);
+  let ids: Discipline[] = parMotif(intitule);
+  if (ids.length === 0) ids = parMotif(normaliser(f.filiere_libelle));
+  if (ids.length === 0) {
+    const bap = /^([a-j])\d[a-z]\d{2}\b/.exec(intitule)?.[1];
+    const discipline = bap ? BAP[bap] : undefined;
+    ids = discipline ? [discipline] : [];
+  }
+  const resultat: Discipline[] = ids.length ? ids : ["autres"];
+  disciplinesCache.set(f, resultat);
+  return resultat;
+}
+
 // ------------------------------------------------------------------ Filtres
 
 type Critere = Pick<
   EtatFiltres,
-  "famille" | "concours" | "filiere" | "matiere" | "annees" | "q" | "corrige" | "formatsCorrige" | "sujet" | "rapport"
+  | "famille"
+  | "concours"
+  | "filiere"
+  | "discipline"
+  | "matiere"
+  | "annees"
+  | "q"
+  | "corrige"
+  | "formatsCorrige"
+  | "sujet"
+  | "rapport"
 >;
 
 function ensemble(valeurs: readonly string[]): Set<string> {
@@ -100,6 +181,7 @@ function ensemble(valeurs: readonly string[]): Set<string> {
 export function predicat(etat: Critere): (f: FicheInstantane) => boolean {
   const concours = ensemble(etat.concours.map(libelleBanque));
   const filieres = ensemble(etat.filiere);
+  const disciplines = new Set(etat.discipline ?? []);
   const matieres = ensemble(etat.matiere);
   const annees = new Set(etat.annees.filter((a) => /^\d{4}$/.test(a)).map(Number));
   // Des sessions demandées, toutes illisibles : rien ne convient.
@@ -113,6 +195,7 @@ export function predicat(etat: Critere): (f: FicheInstantane) => boolean {
     (filieres.size === 0 ||
       filieres.has(normaliser(f.filiere)) ||
       filieresFiche(f).some((p) => filieres.has(normaliser(p)))) &&
+    (disciplines.size === 0 || disciplinesFiche(f).some((d) => disciplines.has(d))) &&
     (matieres.size === 0 || matieres.has(normaliser(f.matiere)) || matieres.has(normaliser(f.matiere_libelle))) &&
     (annees.size === 0 || annees.has(f.annee)) &&
     (!etat.corrige || aUnCorrige(f)) &&
@@ -134,6 +217,7 @@ export type Facettes = {
   famille: OptionFacette[];
   concours: OptionFacette[];
   filiere: OptionFacette[];
+  discipline: OptionFacette[];
   matiere: OptionFacette[];
   annee: OptionFacette[];
 };
@@ -180,6 +264,9 @@ export function facettes(fiches: readonly FicheInstantane[], etat: Critere): Fac
     }),
     filiere: compter(sans({ filiere: [] }), (f) =>
       filieresFiche(f).map((p) => ({ cle: normaliser(p), valeur: p, libelle: p })),
+    ),
+    discipline: compter(sans({ discipline: [] }), (f) =>
+      disciplinesFiche(f).map((id) => ({ cle: id, valeur: id, libelle: libelleDiscipline(id) ?? id })),
     ),
     matiere: compter(sans({ matiere: [] }), (f) => [
       { cle: normaliser(f.matiere_libelle), valeur: f.matiere, libelle: f.matiere_libelle },

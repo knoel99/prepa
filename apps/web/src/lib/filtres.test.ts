@@ -100,6 +100,14 @@ describe("filtres actifs", () => {
     assert.deepEqual(validerPanneau(etat, "filiere", ["PC"]).matiere, ["physique"]);
   });
 
+  it("discipline : lue, écrite et décrite ; un identifiant inconnu est ignoré", () => {
+    const etat = lireFiltres({ discipline: ["maths", "inconnue"] });
+    assert.deepEqual(etat.discipline, ["maths"]);
+    assert.equal(hrefFiltres(etat), "/epreuves?discipline=maths");
+    assert.equal(titreRecherche(etat), "Annales Mathématiques : toutes les sessions");
+    assert.deepEqual(retirerTag(etat, { cle: "discipline", valeur: "maths" }).discipline, []);
+  });
+
   it("une valeur sans lettre ni chiffre n'est pas un filtre", () => {
     assert.deepEqual(lireFiltres({ matiere: "---", concours: ["CCINP", " "] }).matiere, []);
     assert.deepEqual(lireFiltres({ concours: ["CCINP", " "] }).concours, ["CCINP"]);

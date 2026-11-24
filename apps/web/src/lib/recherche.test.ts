@@ -5,6 +5,7 @@ import fc from "fast-check";
 
 import { toutSupprimer, type EtatFiltres } from "./filtres.ts";
 import {
+  disciplinesFiche,
   colonnesPied,
   documentsFiche,
   effectifsFamilles,
@@ -309,5 +310,41 @@ describe("pied de page", () => {
       assert.ok(colonne.concours.length > 0);
     }
     assert.deepEqual(colonnesPied([]), []);
+  });
+});
+
+describe("disciplines (filtre Matière)", () => {
+  const de = (matiere_libelle: string, filiere_libelle = "MP") =>
+    disciplinesFiche(fiche({ slug: matiere_libelle, matiere_libelle, filiere_libelle }));
+
+  it("range les intitulés d'épreuve en grandes matières", () => {
+    assert.deepEqual(de("Maths 2"), ["maths"]);
+    assert.deepEqual(de("Physique-chimie (spécialité) — jour 1"), ["physique", "chimie"]);
+    assert.deepEqual(de("LLCER anglais (spécialité)"), ["langues"]);
+    assert.deepEqual(de("Sciences industrielles B"), ["ingenieur"]);
+    assert.deepEqual(de("Épreuves écrites de spécialité hors mathématiques"), ["autres"]);
+  });
+
+  it("ITRF : « ingénieur-e » est un grade ; sans mot-clé, la lettre de BAP décide", () => {
+    assert.deepEqual(de("A3A43 — admissibilité — Assistant-e ingénieur-e en biologie, sciences de la vie et de la terre", ""), ["biologie"]);
+    assert.deepEqual(de("E3B42 — admissibilité — Gestionnaire d'infrastructures", ""), ["informatique"]);
+    assert.deepEqual(de("G3B47 — admissibilité — Gestionnaire logistique", ""), ["autres"]);
+  });
+
+  it("enseignement : la filière (discipline) décide quand l'intitulé est muet", () => {
+    assert.deepEqual(de("Épreuve disciplinaire (bac+5)", "Maths"), ["maths"]);
+  });
+
+  it("le filtre et ses effectifs vont ensemble", () => {
+    const lot = [
+      fiche({ slug: "a", matiere_libelle: "Maths 1" }),
+      fiche({ slug: "b", matiere_libelle: "Physique-chimie" }),
+      fiche({ slug: "c", matiere_libelle: "Anglais" }),
+    ];
+    const etat = { ...toutSupprimer(), discipline: ["chimie"] };
+    assert.deepEqual(filtrer(lot, etat).map((f) => f.slug), ["b"]);
+    const menu = facettes(lot, etat).discipline;
+    assert.equal(menu.find((o) => o.valeur === "physique")?.nombre, 1);
+    assert.equal(menu.find((o) => o.valeur === "maths")?.nombre, 1);
   });
 });

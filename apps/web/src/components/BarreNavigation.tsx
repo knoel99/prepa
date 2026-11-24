@@ -55,9 +55,6 @@ function FormulaireRecherche({ id, idChamp, q }: ProprietesRecherche & { q: stri
       <label htmlFor={idChamp} className="sr-only">
         Rechercher une épreuve
       </label>
-      <span className="entete__recherche-loupe">
-        <IconeLoupe taille={18} />
-      </span>
       <input
         id={idChamp}
         type="search"
@@ -69,8 +66,9 @@ function FormulaireRecherche({ id, idChamp, q }: ProprietesRecherche & { q: stri
         autoComplete="off"
         enterKeyHint="search"
       />
-      <button type="submit" className="sr-only">
-        Rechercher
+      <button type="submit" className="entete__recherche-bouton">
+        <IconeLoupe taille={18} />
+        <span className="sr-only">Rechercher</span>
       </button>
     </form>
   );
@@ -98,10 +96,23 @@ function LienBarre({
 
 export type FamilleMenu = { id: Famille; libelle: string };
 
+/** Libellés courts de la ligne des catégories du bureau : les onze tiennent sur une ligne. */
+const COURTS: Partial<Record<Famille, string>> = {
+  lettres: "Lettres",
+  "post-bac": "Post-bac",
+  "examens-scolaires": "Examens",
+  "diplomes-professionnels": "Diplômes pro",
+  "arts-culture": "Arts",
+  "competitions-scolaires": "Compétitions",
+};
+
 /**
- * Bandeau du haut, en deux lignes dans un seul `<header>` collant à `top` négatif :
- * la ligne de la marque défile et sort de l'écran, la ligne ☰ + recherche reste
- * collée en haut (CSS seul, aucun écouteur de défilement).
+ * Bandeau du haut. Au téléphone, deux lignes dans un seul `<header>` collant à `top`
+ * négatif : la ligne de la marque défile et sort de l'écran, la ligne ☰ + recherche
+ * reste collée en haut (CSS seul, aucun écouteur de défilement).
+ * Au bureau (≥ 1024 px), à la façon d'un site d'annonces : une seule ligne collée,
+ * centrée sur la largeur du contenu (marque, Contribuer, recherche, liens, ☰), puis
+ * la ligne des catégories, qui défile avec la page.
  *
  * ☰ ouvre le menu latéral, un `<dialog>` modal (Échap, focus piégé, voile cliquable) ;
  * sans JavaScript, c'est un simple lien vers le catalogue.
@@ -115,7 +126,9 @@ export function BarreNavigation({ soutenir, familles }: { soutenir: boolean; fam
   const fermer = () => dialogue.current?.close();
 
   return (
+    <>
     <header className="entete">
+      <div className="entete__ligne">
       <div className="entete__haut">
         <Link href="/" className="entete__marque">
           {MARQUE}
@@ -154,6 +167,7 @@ export function BarreNavigation({ soutenir, familles }: { soutenir: boolean; fam
           <span className="sr-only">Ouvrir le menu</span>
         </Link>
         <RechercheBandeau id={IDS_RECHERCHE_BANDEAU[0]} idChamp={`${rechercheId}-champ`} />
+      </div>
       </div>
 
       {/* Un clic sur le voile vise le <dialog> lui-même ; un lien suivi referme le menu. */}
@@ -238,5 +252,20 @@ export function BarreNavigation({ soutenir, familles }: { soutenir: boolean; fam
         </div>
       </dialog>
     </header>
+    {familles.length > 0 ? (
+      <nav className="entete__categories" aria-label="Catégories de concours">
+        <ul role="list">
+          {familles.map((famille) => (
+            <li key={famille.id}>
+              <Link href={hrefFiltres({ ...toutSupprimer(), famille: famille.id })} prefetch={false}
+                title={COURTS[famille.id] ? famille.libelle : undefined}>
+                {COURTS[famille.id] ?? famille.libelle}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    ) : null}
+    </>
   );
 }

@@ -3,12 +3,12 @@
  * lecture, écriture, filtres actifs. Le filtrage lui-même est dans `recherche.ts`.
  */
 import { libelleBanque, libelleFamille, lireFamille, type Famille } from "./banques.ts";
-import { libelleOption, normaliser, type Facettes } from "./recherche.ts";
+import { libelleDiscipline, libelleOption, normaliser, type Facettes } from "./recherche.ts";
 
 /** Le catalogue vit sur `/epreuves` ; l'accueil est la page d'arrivée. */
 export const CHEMIN_CATALOGUE = "/epreuves";
 
-export type CleFiltre = "concours" | "filiere" | "matiere" | "annee";
+export type CleFiltre = "concours" | "filiere" | "discipline" | "matiere" | "annee";
 export const comparerLibellesFiltres = new Intl.Collator("fr", { sensitivity: "base", numeric: true }).compare;
 export const FORMATS_CORRIGE = ["brut", "guide"] as const;
 export type FormatCorrige = (typeof FORMATS_CORRIGE)[number];
@@ -32,6 +32,8 @@ export type EtatFiltres = {
   famille?: Famille;
   concours: string[];
   filiere: string[];
+  /** Grande matière (`DISCIPLINES` de `recherche.ts`, `discipline=maths`). */
+  discipline?: string[];
   matiere: string[];
   /** Vide : toutes les sessions. */
   annees: string[];
@@ -79,6 +81,11 @@ export function lireAffichage(valeur: string | undefined): "sessions" | undefine
   return valeur === "sessions" || valeur === "galerie" ? "sessions" : undefined;
 }
 
+/** Identifiants de discipline reconnus ; un inconnu ne filtrerait rien. */
+function disciplinesConnues(valeurs: readonly string[]): string[] {
+  return valeurs.filter((v) => libelleDiscipline(v) !== undefined);
+}
+
 /** Lit la query string du catalogue. Seul `corrige=1` active le filtre corrigé. */
 export function lireFiltres(sp: Parametres): EtatFiltres {
   const famille = lireFamille(lireValeurs(sp, "famille")[0]);
@@ -92,6 +99,9 @@ export function lireFiltres(sp: Parametres): EtatFiltres {
     ...(famille ? { famille } : {}),
     concours: lireValeurs(sp, "concours"),
     filiere: lireValeurs(sp, "filiere"),
+    ...(disciplinesConnues(lireValeurs(sp, "discipline")).length
+      ? { discipline: disciplinesConnues(lireValeurs(sp, "discipline")) }
+      : {}),
     matiere: lireValeurs(sp, "matiere"),
     annees: lireValeurs(sp, "annee"),
     q: lireValeurs(sp, "q")[0] ?? "",
@@ -144,6 +154,7 @@ export function tagsActifs(etat: EtatFiltres, menus?: Pick<Facettes, "filiere" |
   for (const t of distinctes(etat.filiere, (v) => (menus ? libelleOption(menus.filiere, v) : v))) {
     tags.push({ cle: "filiere", ...t });
   }
+  for (const id of etat.discipline ?? []) tags.push({ cle: "discipline", valeur: id, libelle: libelleDiscipline(id) ?? id });
   for (const t of distinctes(etat.matiere, (v) => (menus ? libelleOption(menus.matiere, v) : v))) {
     tags.push({ cle: "matiere", ...t });
   }
@@ -174,6 +185,7 @@ export function titreRecherche(etat: EtatFiltres, menus?: Pick<Facettes, "filier
   const objet = [
     concours.length ? liste.format(concours) : etat.famille ? libelleFamille(etat.famille) : "",
     liste.format(valeurs("filiere")),
+    liste.format(valeurs("discipline")),
     liste.format(valeurs("matiere")),
     etat.q ? `« ${etat.q} »` : "",
   ].filter(Boolean);
@@ -197,7 +209,7 @@ export function retirerTag(etat: EtatFiltres, tag: Pick<TagFiltre, "cle" | "vale
     return validerPanneau(etat, "concours", etat.concours.filter((v) => libelleBanque(v) !== libelle));
   }
   const cle = normaliser(tag.valeur);
-  return validerPanneau(etat, tag.cle, etat[tag.cle].filter((v) => normaliser(v) !== cle));
+  return validerPanneau(etat, tag.cle, (etat[tag.cle] ?? []).filter((v) => normaliser(v) !== cle));
 }
 
 /** Aucun filtre ni recherche. L'adresse nue affiche toutes les sessions. */
@@ -237,6 +249,7 @@ export function serialiserFiltres(etat: EtatFiltres): string {
   if (etat.famille) params.append("famille", etat.famille);
   for (const valeur of etat.concours) params.append("concours", valeur);
   for (const valeur of etat.filiere) params.append("filiere", valeur);
+  for (const valeur of etat.discipline ?? []) params.append("discipline", valeur);
   for (const valeur of etat.matiere) params.append("matiere", valeur);
   for (const valeur of etat.annees) params.append("annee", valeur);
   if (etat.q) params.append("q", etat.q);

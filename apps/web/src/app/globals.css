@@ -434,7 +434,8 @@ main:focus {
   box-shadow: inset 0 0 0 2px var(--color-accent);
 }
 
-/* Recherche du bandeau : formulaire GET vers /epreuves (paramètre q), en pilule. */
+/* Recherche du bandeau : formulaire GET vers /epreuves (paramètre q), en pilule,
+   bouton loupe plein à droite (comme un site d'annonces). */
 .entete__recherche {
   position: relative;
   flex: 1 1 auto;
@@ -442,14 +443,25 @@ main:focus {
   max-width: 44rem;
 }
 
-.entete__recherche-loupe {
+.entete__recherche-bouton {
   position: absolute;
   top: 50%;
-  left: 14px;
+  right: 4px;
   display: inline-flex;
-  color: var(--color-encre-douce);
-  pointer-events: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--color-accent);
+  color: var(--color-sur-accent);
+  cursor: pointer;
   transform: translateY(-50%);
+}
+
+.entete__recherche-bouton:hover {
+  filter: brightness(1.08);
 }
 
 /* 16 px : iOS ne zoome pas au focus. */
@@ -457,7 +469,7 @@ main:focus {
   display: block;
   width: 100%;
   height: 42px;
-  padding: 0 16px 0 42px;
+  padding: 0 46px 0 18px;
   border: 1px solid transparent;
   border-radius: 999px;
   background: var(--color-survol);
@@ -496,6 +508,124 @@ main:focus {
 @media (min-width: 900px) {
   .entete__liens {
     display: flex;
+  }
+}
+
+/* Catégories sous le bandeau : seulement au bureau (au téléphone, dans le menu ☰). */
+.entete__categories {
+  display: none;
+}
+
+/* Bureau : une seule ligne collée, centrée sur la largeur du contenu (80rem), puis les
+   catégories qui défilent avec la page. Les deux lignes du téléphone se fondent dans
+   `.entete__ligne` (`display: contents`) et s'ordonnent : marque, Contribuer,
+   recherche, liens, ☰. */
+@media (min-width: 1024px) {
+  :root {
+    --hauteur-barre: 72px;
+  }
+
+  .entete {
+    top: 0;
+    border-bottom: 1px solid var(--color-filet);
+  }
+
+  .entete__ligne {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    max-width: 80rem;
+    height: var(--hauteur-barre);
+    margin-inline: auto;
+    padding: 0 var(--cadre-pad-x);
+  }
+
+  .entete__haut,
+  .entete__barre {
+    display: contents;
+  }
+
+  .entete__marque {
+    order: 1;
+    flex-shrink: 0;
+    margin-right: 0;
+    font-size: 20px;
+  }
+
+  .entete__cta {
+    order: 2;
+    min-height: 44px;
+    margin-left: 0;
+    padding: 0 1.1rem;
+    font-size: 15px;
+  }
+
+  .entete__recherche {
+    order: 3;
+    max-width: 36rem;
+  }
+
+  .entete__recherche-champ {
+    height: 46px;
+  }
+
+  .entete__liens {
+    order: 4;
+    margin-left: auto;
+  }
+
+  .entete__lien {
+    font-size: 14px;
+  }
+
+  .entete__barre > .entete__icone {
+    order: 5;
+  }
+
+  .entete__categories {
+    display: block;
+    border-bottom: 1px solid var(--color-filet);
+  }
+
+  /* Une seule ligne ; si elle déborde, elle défile (sans barre) plutôt que de passer à la ligne. */
+  .entete__categories ul {
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+    max-width: 80rem;
+    min-height: 44px;
+    margin: 0 auto;
+    padding: 0 var(--cadre-pad-x);
+    list-style: none;
+  }
+
+  .entete__categories li + li::before {
+    content: "·";
+    margin: 0 0.45rem;
+    color: var(--color-gris);
+  }
+
+  .entete__categories a {
+    color: var(--color-encre);
+    font-size: 13px;
+    text-decoration: none;
+  }
+
+  .entete__categories a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+}
+
+@media (min-width: 1280px) {
+  .entete__categories li + li::before {
+    margin: 0 0.55rem;
+  }
+
+  .entete__categories a {
+    font-size: 14px;
   }
 }
 
