@@ -478,7 +478,11 @@ EPREUVES.append(
         2026,
         _psl("2026_bl_rapport_oral_tronc_commun_histoire_contemporaine_v2.pdf#page=5"),
         _psl("2026_bl_rapport_oral_tronc_commun_histoire_contemporaine_v2.pdf"),
-        sujet_provenance="Les pages 5 à 7 du rapport donnent les tirages 37 à 69 après les 36 paires des feuilles des 16, 17 et 22 juin. Les dates de ces 33 tirages ne sont pas précisées.",
+        sujet_provenance=(
+            "Les pages 5 à 7 du rapport donnent les tirages 37 à 69 après les 36 paires "
+            "des feuilles des 16, 17 et 22 juin. Les dates de ces 33 tirages ne sont pas "
+            "précisées."
+        ),
     )
 )
 
@@ -490,6 +494,10 @@ EPREUVES.append(
         2026,
         _psl("2026_bl_rapport_oral_tronc_commun_philosophie.pdf#page=7"),
         _psl("2026_bl_rapport_oral_tronc_commun_philosophie.pdf"),
-        sujet_provenance="Le rapport énumère 68 paires pour 69 personnes interrogées. Les six feuilles datées en donnent 63. La page 7 donne cinq paires supplémentaires dont la date n’est pas précisée.",
+        sujet_provenance=(
+            "Le rapport énumère 68 paires pour 69 personnes interrogées. Les six "
+            "feuilles datées en donnent 63. La page 7 donne cinq paires supplémentaires "
+            "dont la date n’est pas précisée."
+        ),
     )
 )
