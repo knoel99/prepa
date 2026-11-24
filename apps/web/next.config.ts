@@ -12,6 +12,13 @@ const ENTETES_SANS_SCRIPT = entetesSecurite()
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Cache de Next (réponses `fetch` de l'API, pages statiques) sur le disque seulement
+  // (`.next/cache`). En mémoire, il grossissait avec chaque fiche visitée par les robots
+  // jusqu'à la limite du tas Node de l'instance starter (environ 256 Mo) : « JavaScript
+  // heap out of memory » 15 à 30 min après chaque démarrage, le 24 novembre 2026, avec
+  // ou sans ISR. Reproduit en local (tas limité à 256 Mo) : 430 Mo et arrêt en
+  // 1 500 pages ; 282 Mo stables sur 2 400 pages avec ce réglage.
+  cacheMaxMemorySize: 0,
   // `make dev` cite localhost et 127.0.0.1 : les deux doivent charger le JS de dev.
   allowedDevOrigins: ["127.0.0.1"],
   turbopack: {
