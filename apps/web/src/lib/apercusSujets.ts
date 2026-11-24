@@ -19,6 +19,16 @@ const attributions = {
     libelleLicence: "Licence ouverte Etalab 2.0",
     urlLicence: "https://eduscol.education.gouv.fr/4656/mentions-legales",
   },
+  Douanes: {
+    organisme: "Ministère de l’Économie et des Finances · Douanes",
+    libelleLicence: "Licence ouverte Etalab 2.0",
+    urlLicence: "https://www.economie.gouv.fr/mentions-legales",
+  },
+  DGFiP: {
+    organisme: "Direction générale des finances publiques",
+    libelleLicence: "Licence ouverte Etalab 2.0",
+    urlLicence: "https://rejoindrelesfinancespubliques.economie.gouv.fr/mentions-legales",
+  },
 };
 
 const datesSources: Readonly<Record<string, string>> = {
@@ -52,6 +62,12 @@ const datesSources: Readonly<Record<string, string>> = {
   "dnb_professionnelle_mathematiques-metropole-antilles-guyane_2025": "19 juin 2025",
   "dnb_professionnelle_mathematiques-polynesie_2025": "11 mars 2025",
   "dnb_professionnelle_mathematiques-septembre_2025": "5 septembre 2025",
+  "dgfip_controleur-externe_analyse-de-dossier_2026": "19 décembre 2025",
+  "dgfip_inspecteur-externe_qrc---mathematiques-statistiques-et-probabilites_2026": "28 octobre 2025",
+  "douanes_agent-de-constatation-externe-surveillance_cas-pratique---concours-commun-de-categorie-c_2025": "19 août 2025",
+  "douanes_controleur-externe-operations-commerciales_epreuve-2---economie-option-c_2026": "21 janvier 2026",
+  "douanes_controleur-externe-surveillance_epreuve-2---economie-option-c_2026": "21 janvier 2026",
+  "douanes_inspecteur-externe_epreuve-2---institutions-droit-et-politiques-communautaires-option-b_2026": "2 décembre 2025",
 };
 
 export function attributionApercuSujet(concours: string) {
