@@ -135,6 +135,26 @@ PAR_CODE_ITRF: dict[str, tuple[str, ...]] = {
 
 #: (concours, filière, matière) en slugs → disciplines, quand le contexte décide.
 PAR_EPREUVE: dict[tuple[str, str, str], tuple[str, ...]] = {
+    ("ens-psl", "selection-internationale-lettres", "economie-choix-residentiels"): ("economie",),
+    ("ens-psl", "selection-internationale-lettres", "economie-methodes-de-machine-learning"): (
+        "economie",
+    ),
+    ("ens-psl", "selection-internationale-lettres", "economie-previsions-economiques"): (
+        "economie",
+    ),
+    ("ens-psl", "selection-internationale-lettres", "economie-parcours-scolaires-oral"): (
+        "economie",
+    ),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "economie-evaluation-des-politiques-publiques-oral",
+    ): ("economie",),
+    ("ens-psl", "selection-internationale-lettres", "economie-donnees-et-modeles-oral"): (
+        "economie",
+    ),
+    ("ens-psl", "selection-internationale-lettres", "etudes-classiques"): ("lettres",),
+    ("ens-psl", "selection-internationale-lettres", "etudes-classiques-oral"): ("lettres",),
     ("ens-psl", "selection-internationale-lettres", "etudes-cognitives-oral"): ("lettres",),
     ("ens-psl", "selection-internationale-lettres", "etudes-cognitives"): ("lettres",),
     ("bac-technologique", "sthr", "epreuves-ecrites-de-specialite-hors-mathematiques"): (
