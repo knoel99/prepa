@@ -28,7 +28,9 @@ EPREUVES = [
     ecrit_psi(
         2017,
         "Sciences industrielles",
-        "https://sciencesindustrielles.com/Annales/2017%20PSI%20SI%20XENS%20S.pdf",
-        provenance="Fac-similé du sujet publié par SciencesIndustrielles.com",
+        f"{SACLAY}/ANNALES_2C/2C_Physique/2017_Sujet_PSI_SI.pdf",
+        provenance=(
+            "Original de l’ENS Paris-Saclay. Le cahier de 40 pages porte sur le robot ROBOVOLC."
+        ),
     ),
 ]
