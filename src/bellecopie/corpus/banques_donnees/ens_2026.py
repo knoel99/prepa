@@ -1,6 +1,7 @@
-"""Écrits de français et de langues de la banque ENS–Ponts en BCPST, 2026."""
+"""Épreuves écrites des ENS, session 2026."""
 
 from ..banques import EpreuveExterne
+from ._ens_pc import ecrit_pc
 
 _PSL = "https://www.ens.psl.eu/sites/default/files"
 EPREUVES = [
@@ -15,3 +16,12 @@ for langue, page in (("Allemand", 2), ("Anglais", 6), ("Espagnol", 10)):
             "ENS", "BCPST", langue, 2026, f"{_PSL}/261243_bcpst_lve_2026.pdf#page={page}"
         )
     )
+
+EPREUVES += [
+    ecrit_pc(
+        2026,
+        "Physique-chimie",
+        "https://generation-prepa.com/wp-content/uploads/2026/04/PhysiqueChimie2026-PC-concours-X-ENS.pdf",
+        provenance="Fac-similé du sujet diffusé par Génération Prépa (CPGE Paradise)",
+    ),
+]
