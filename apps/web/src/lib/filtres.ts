@@ -2,7 +2,7 @@
  * État des filtres du catalogue dans l'adresse (`/epreuves?famille=…&concours=…`) :
  * lecture, écriture, filtres actifs. Le filtrage lui-même est dans `recherche.ts`.
  */
-import { libelleBanque, libelleFamille, lireFamille, type Famille } from "./banques.ts";
+import { familleBanque, libelleBanque, libelleFamille, lireFamille, type Famille } from "./banques.ts";
 import { libelleDiscipline, libelleOption, normaliser, type Facettes } from "./recherche.ts";
 
 /** Le catalogue vit sur `/epreuves` ; l'accueil est la page d'arrivée. */
@@ -271,4 +271,42 @@ export function hrefPage(etat: EtatFiltres, page: number): string {
   const base = hrefFiltres(etat);
   if (page <= 1) return base;
   return `${base}${base.includes("?") ? "&" : "?"}page=${page}`;
+}
+
+/** Une seule valeur distincte (comparée sans accents ni casse), sinon `[]`. */
+function seule(valeurs: readonly string[]): string[] {
+  return new Set(valeurs.map(normaliser)).size === 1 ? [valeurs[0]!] : [];
+}
+
+/**
+ * Part indexable d'une recherche : une banque (et sa catégorie, comme le fil
+ * d'Ariane des fiches), une filière, une session ; sans banque, la catégorie.
+ * Mot-clé, matière, documents, tri et présentation n'ont pas d'adresse propre :
+ * la page canonique est cette part, et `/epreuves` quand il n'en reste rien.
+ */
+export function etatReferencable(etat: EtatFiltres): EtatFiltres {
+  const banque = banqueSeule(etat);
+  const famille = banque ? familleBanque(banque) : etat.famille;
+  return {
+    ...toutSupprimer(),
+    ...(famille ? { famille } : {}),
+    concours: banque ? [banque] : [],
+    filiere: seule(etat.filiere),
+    annees: seule(etat.annees),
+  };
+}
+
+/** Pages de catalogue du plan du site : chaque banque, banque × filière, banque × filière × session. */
+export function cheminsCatalogue(
+  fiches: readonly { concours: string; filiere_libelle: string; annee: number }[],
+): string[] {
+  const chemins = new Set<string>();
+  for (const f of fiches) {
+    const banque = libelleBanque(f.concours);
+    const base = etatReferencable({ ...toutSupprimer(), concours: [banque] });
+    chemins.add(hrefFiltres(base));
+    chemins.add(hrefFiltres({ ...base, filiere: [f.filiere_libelle] }));
+    chemins.add(hrefFiltres({ ...base, filiere: [f.filiere_libelle], annees: [String(f.annee)] }));
+  }
+  return [...chemins].sort();
 }

@@ -257,6 +257,15 @@ const LECTURE_SEULE = {
   openWorldHint: false,
 } as const;
 
+/**
+ * Schéma d'arguments strict : une clé inconnue (« q » au lieu de « texte »)
+ * est refusée avec son nom, au lieu d'être ignorée en silence. Le JSON Schema
+ * publié porte `additionalProperties: false`.
+ */
+function strict<T extends z.ZodRawShape>(forme: T) {
+  return z.object(forme).strict();
+}
+
 const slugSchema = z
   .string()
   .min(1)
@@ -308,7 +317,7 @@ export function creerServeur(source: SourceCatalogue): McpServer {
       description:
         "Cherche des épreuves de concours par texte libre, banque (ex. X-ENS, Mines-Ponts), filière (ex. MP) et année. " +
         `Renvoie au plus ${LIMITE_MAX} épreuves par appel, avec leur identifiant (slug).`,
-      inputSchema: {
+      inputSchema: strict({
         texte: z.string().max(200).optional().describe("Mots-clés : matière, banque, année…"),
         banque: z.string().max(60).optional().describe("Banque d'épreuves, ex. X-ENS, Mines-Ponts, CCINP."),
         filiere: z.string().max(40).optional().describe("Filière, ex. MP, PC, PSI."),
@@ -316,7 +325,7 @@ export function creerServeur(source: SourceCatalogue): McpServer {
         avec_corrige: z.boolean().optional().describe("Ne garder que les épreuves qui ont un corrigé publié."),
         limite: z.number().int().min(1).max(LIMITE_MAX).optional().describe(`Résultats par appel (défaut ${LIMITE_DEFAUT}).`),
         page: z.number().int().min(1).max(1000).optional().describe("Page de résultats, à partir de 1."),
-      },
+      }),
       annotations: { title: "Rechercher des épreuves", ...LECTURE_SEULE },
     },
     (a) =>
@@ -340,7 +349,7 @@ export function creerServeur(source: SourceCatalogue): McpServer {
       title: "Lire la fiche d'une épreuve",
       description:
         "Fiche d'une épreuve et liste des documents disponibles (sujet, rapport du jury, corrigés brut et guidé, exports PDF).",
-      inputSchema: { slug: slugSchema },
+      inputSchema: strict({ slug: slugSchema }),
       annotations: { title: "Lire la fiche d'une épreuve", ...LECTURE_SEULE },
     },
     ({ slug }) => proteger(async () => json(fiche(await source.detail(slug)))),
@@ -355,11 +364,11 @@ export function creerServeur(source: SourceCatalogue): McpServer {
         "Donnez « question » (ex. « 2a », « 3 », ou « Exercice 2 Q3 » quand la numérotation repart à 1 à chaque exercice) " +
         "pour ne recevoir que cette question : sans elle, le texte est tronqué à " +
         `${MAX_CARACTERES} caractères. Corrigé rédigé par IA : à vérifier.`,
-      inputSchema: {
+      inputSchema: strict({
         slug: slugSchema,
         mode: z.enum(["brut", "guide"]).optional().describe("Défaut : brut."),
         question: z.string().min(1).max(80).optional().describe("Numéro de question (ex. « 2a »), qualifié par l'exercice si la numérotation repart à 1 (« Exercice 2 Q3 », « Exercice 2 > Question 3 »), ou section d'un corrigé de dissertation (« Problématique », « Partie I »)."),
-      },
+      }),
       annotations: { title: "Lire un corrigé", ...LECTURE_SEULE },
     },
     ({ slug, mode, question }) =>
@@ -381,7 +390,7 @@ export function creerServeur(source: SourceCatalogue): McpServer {
       title: "Lire le sujet",
       description:
         "Lien officiel du sujet (banque d'origine) et, quand le site le sert, son texte en Markdown.",
-      inputSchema: { slug: slugSchema },
+      inputSchema: strict({ slug: slugSchema }),
       annotations: { title: "Lire le sujet", ...LECTURE_SEULE },
     },
     ({ slug }) => proteger(() => lireDocument(source, slug, "sujet")),
@@ -393,7 +402,7 @@ export function creerServeur(source: SourceCatalogue): McpServer {
       title: "Lire le rapport du jury",
       description:
         "Lien officiel du rapport du jury et, quand le site le sert, son texte en Markdown.",
-      inputSchema: { slug: slugSchema },
+      inputSchema: strict({ slug: slugSchema }),
       annotations: { title: "Lire le rapport du jury", ...LECTURE_SEULE },
     },
     ({ slug }) => proteger(() => lireDocument(source, slug, "rapport")),
@@ -406,7 +415,7 @@ export function creerServeur(source: SourceCatalogue): McpServer {
       title: "Rechercher",
       description:
         "Recherche des épreuves du catalogue par texte libre. Renvoie une liste de résultats {id, title, url}.",
-      inputSchema: { query: z.string().min(1).max(200).describe("Texte de recherche.") },
+      inputSchema: strict({ query: z.string().min(1).max(200).describe("Texte de recherche.") }),
       annotations: { title: "Rechercher", ...LECTURE_SEULE },
     },
     ({ query }) =>
@@ -426,7 +435,7 @@ export function creerServeur(source: SourceCatalogue): McpServer {
       title: "Récupérer une épreuve",
       description:
         "Récupère une épreuve par son id (slug ou adresse de fiche) : fiche et corrigé publié (tronqué si long ; lire_corrige permet de choisir une question).",
-      inputSchema: { id: z.string().min(1).max(300).describe("Identifiant renvoyé par search.") },
+      inputSchema: strict({ id: z.string().min(1).max(300).describe("Identifiant renvoyé par search.") }),
       annotations: { title: "Récupérer une épreuve", ...LECTURE_SEULE },
     },
     ({ id }) =>

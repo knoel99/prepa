@@ -8,6 +8,7 @@ import { FiltresCatalogue } from "@/components/FiltresCatalogue";
 import { IDS_RECHERCHE_BANDEAU } from "@/lib/accueil";
 import {
   banqueSeule,
+  etatReferencable,
   hrefFiltres,
   hrefPage,
   lireFiltres,
@@ -24,13 +25,31 @@ import { DESCRIPTION_CATALOGUE, TITRE_CATALOGUE, metaPage, numeroPage, premierPa
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
+/**
+ * Une recherche par banque, filière et session a sa page canonique (titre et
+ * description propres, plan du site) ; les autres filtres pointent vers elle.
+ * Une recherche par mot-clé ou sans résultat reste hors index.
+ */
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const page = numeroPage((await searchParams).page);
+  const sp = await searchParams;
+  const page = numeroPage(sp.page);
+  const etat = lireFiltres(sp);
+  const ref = etatReferencable(etat);
+  const filtre = hrefFiltres(ref) !== hrefFiltres(toutSupprimer());
+  const fiches = filtre || etat.q ? await lireInstantane() : null;
+  const nombre = fiches ? filtrer(fiches, etat).length : null;
+  const titre = filtre && fiches ? titreRecherche(ref, facettes(fiches, ref)) : TITRE_CATALOGUE;
+  const n = fiches && filtre ? filtrer(fiches, ref).length : null;
   return metaPage({
-    titre: page > 1 ? `${TITRE_CATALOGUE}, page ${page} — ${MARQUE}` : `${TITRE_CATALOGUE} — ${MARQUE}`,
+    titre: page > 1 ? `${titre}, page ${page} — ${MARQUE}` : `${titre} — ${MARQUE}`,
     titreAbsolu: true,
-    description: DESCRIPTION_CATALOGUE,
-    canonical: page > 1 ? `/epreuves?page=${page}` : "/epreuves",
+    titrePartage: titre,
+    description:
+      n !== null
+        ? `${titre}. ${n.toLocaleString("fr-FR")} ${n === 1 ? "épreuve" : "épreuves"} : sujets, rapports du jury et corrigés rédigés par IA, en lecture libre.`
+        : DESCRIPTION_CATALOGUE,
+    canonical: hrefPage(ref, page),
+    noindex: Boolean(etat.q) || nombre === 0,
   });
 }
 

@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { ANCRE_MARKDOWN, type LienPdf } from "@/lib/affichageFiche";
+import { rendreCopieMemo } from "@/lib/htmlCopie";
 import { DEPOT_CORRIGES_URL } from "@/lib/marque";
 import type { HistoriqueCorrige } from "@/lib/types";
 
@@ -65,6 +66,12 @@ function LiensFichiers({ pdf, latex }: { pdf: LienPdf | null; latex: LienPdf | n
   );
 }
 
+/** Rendu serveur de la vue Lecture : le HTML servi porte le texte et les formules. */
+function CopieRendue({ contenu, sommaire, guide }: { contenu: string; sommaire: boolean; guide: boolean }) {
+  const rendu = rendreCopieMemo(contenu, { guide });
+  return <CopieViewer html={rendu.html} sommaire={sommaire ? rendu.sommaire : []} guide={guide} />;
+}
+
 function DocumentPanneau({
   contenu,
   baseHref,
@@ -118,7 +125,7 @@ function DocumentPanneau({
 
       <div className="feuille">
         {vue === "lecture" ? (
-          <CopieViewer contenu={contenu} sommaire={sommaire} guide={guide} />
+          <CopieRendue contenu={contenu} sommaire={sommaire} guide={guide} />
         ) : (
           <pre dir="auto" className="text-[0.9rem] leading-relaxed whitespace-pre-wrap wrap-anywhere [unicode-bidi:plaintext]">
             {contenu}

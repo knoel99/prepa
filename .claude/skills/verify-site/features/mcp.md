@@ -11,8 +11,7 @@ Les IA des visiteurs lisent le catalogue par ce serveur (mode d'emploi sur `/con
 Ajouter `https://sujet-corriges.ai/mcp` comme serveur MCP dans son assistant.
 
 ## Driving it with Playwright
-`parcours.mjs mcp` : GET (405), OPTIONS (204, `Access-Control-Allow-Origin: *`, POST permis), `tools/list` (les sept outils), `rechercher_epreuves` avec `texte: "maths"` (des épreuves, toutes de maths) et `lire_epreuve` sur la démo.
+`parcours.mjs mcp` : GET (405), OPTIONS (204, `Access-Control-Allow-Origin: *`, POST permis), `tools/list` (les sept outils), `rechercher_epreuves` avec `texte: "maths"` (des épreuves, toutes de maths) `lire_epreuve` sur la démo, et le refus d'un argument inconnu (`q` au lieu de `texte`), message qui le nomme.
 
 ## Gotchas
-- Un argument inconnu est ignoré sans erreur : `rechercher_epreuves` avec `requete` au lieu de `texte` renvoie tout le catalogue.
 - Le débit est compté par processus : relancer le parcours en boucle sur la même instance peut finir en 429.

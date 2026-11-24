@@ -11,10 +11,11 @@ function replisDe(article: HTMLElement | null): HTMLDetailsElement[] {
 }
 
 /**
- * La fiche envoie le Markdown. KaTeX ne tourne qu'ici, dans le navigateur :
- * la réponse serveur n'embarque ni le HTML des formules, ni de MathML.
- * `htmlCopie` (unified, KaTeX) n'est chargé que par l'import différé ci-dessous :
- * aucun import statique de ce composant ne doit le tirer dans le chunk initial.
+ * Le serveur rend la copie (`rendreCopie`, `htmlCopie.ts`, KaTeX compris) :
+ * le HTML servi contient déjà le texte et les formules, lisibles par les
+ * robots d'indexation et les agents IA qui n'exécutent pas JavaScript.
+ * Ce composant n'ajoute que l'interactif : sommaire, « Tout déplier »,
+ * ouverture d'un titre replié visé par l'ancre de l'URL.
  *
  * `sommaire` (corrigés) : `SommaireCopie` saute aux titres déjà ancrés
  * (`id`), relevés par `rendreCopie` sur la copie rendue.
@@ -24,38 +25,23 @@ function replisDe(article: HTMLElement | null): HTMLDetailsElement[] {
  * Un lien `#ancre` vers un titre replié ouvre ses `<details>` parents.
  */
 export function CopieViewer({
-  contenu,
-  sommaire: avecSommaire = false,
+  html,
+  sommaire = [],
   guide = false,
 }: {
-  contenu: string;
-  /** Corrigé : sommaire des titres. */
-  sommaire?: boolean;
+  /** HTML rendu par le serveur (`rendreCopie`). */
+  html: string;
+  /** Corrigé : titres du sommaire (vide sans sommaire). */
+  sommaire?: EntreeSommaire[];
   /** Corrigé guidé : replis et bouton « Tout déplier ». */
   guide?: boolean;
 }) {
-  const [html, setHtml] = useState<string | null>(null);
-  const [sommaire, setSommaire] = useState<EntreeSommaire[]>([]);
   const [nbReplis, setNbReplis] = useState(0);
   const [toutOuvert, setToutOuvert] = useState(false);
   const idArticle = useId();
   const articleRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    let ignore = false;
-    import("@/lib/htmlCopie").then(({ rendreCopie }) => {
-      const rendu = rendreCopie(contenu, { guide });
-      if (ignore) return;
-      setHtml(rendu.html);
-      setSommaire(avecSommaire ? rendu.sommaire : []);
-    });
-    return () => {
-      ignore = true;
-    };
-  }, [contenu, avecSommaire, guide]);
-
-  useEffect(() => {
-    if (!html) return;
     const id = decodeURIComponent(window.location.hash.replace(/^#/, ""));
     if (!id) return;
     const vise = document.getElementById(id);
@@ -67,7 +53,7 @@ export function CopieViewer({
   // Le libellé du bouton suit les ouvertures faites une à une (événement `toggle`).
   useEffect(() => {
     const article = articleRef.current;
-    if (!article || !html || !guide) return;
+    if (!article || !guide) return;
     const lire = () => {
       const tous = replisDe(article);
       setNbReplis(tous.length);
@@ -86,7 +72,7 @@ export function CopieViewer({
 
   return (
     <>
-      {avecSommaire && sommaire.length > 0 ? <SommaireCopie entrees={sommaire} articleRef={articleRef} /> : null}
+      {sommaire.length > 0 ? <SommaireCopie entrees={sommaire} articleRef={articleRef} /> : null}
       {guide && nbReplis > 0 ? (
         <div className="replis-corrige">
           <button
@@ -104,7 +90,7 @@ export function CopieViewer({
         id={idArticle}
         ref={articleRef}
         className="copie-prose text-[1rem] text-encre"
-        {...(html ? { dangerouslySetInnerHTML: { __html: html } } : {})}
+        dangerouslySetInnerHTML={{ __html: html }}
       />
     </>
   );

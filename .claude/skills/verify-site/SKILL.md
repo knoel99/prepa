@@ -32,7 +32,7 @@ node .claude/skills/verify-site/scripts/parcours.mjs                 # tout
 node .claude/skills/verify-site/scripts/parcours.mjs fiche figures   # une sélection
 ```
 
-Fonctionnalités : `catalogue`, `familles`, `fiche`, `figures`, `redirections`, `telephone`, `accueil`, `telephoneAccueil`, `theme`, `mcp`. Le détail de chacune est dans [`features/`](features/README.md). Le script utilise le Playwright de `apps/web`. S'il ne trouve pas son navigateur, passer un Chromium déjà installé : `VERIFY_CHROMIUM=/opt/pw-browsers/chromium node …`. Ne pas lancer `playwright install`.
+Fonctionnalités : `catalogue`, `familles`, `fiche`, `figures`, `redirections`, `telephone`, `accueil`, `telephoneAccueil`, `theme`, `mcp`, `referencement`. Le détail de chacune est dans [`features/`](features/README.md). Le script utilise le Playwright de `apps/web`. S'il ne trouve pas son navigateur, passer un Chromium déjà installé : `VERIFY_CHROMIUM=/opt/pw-browsers/chromium node …`. Ne pas lancer `playwright install`.
 
 Quand la demande vise la prod (sujet-corriges.ai), la vérification ne s'arrête pas à l'instance : après fusion, attendre le déploiement Render (quelques minutes, boucle `curl` jusqu'à ce que le HTML servi porte le changement), puis mesurer la même chose sur `https://sujet-corriges.ai`.
 
