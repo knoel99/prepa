@@ -63,7 +63,9 @@ CORPUS: dict[str, str] = {
     "annales/x-ens_mp_maths_2016/2016_MP_RAPPORT_MATHS_B_BANQUE.pdf": "https://banques-ecoles.fr/cms/wp-content/uploads/2017/03/16_MP_rap_EmathB.pdf",
     "annales/x-ens_mp_maths_2017/2017_MP_SUJET_MATHS_B_X.pdf": "https://banques-ecoles.fr/cms/wp-content/uploads/2017/07/2017_MP_sujet_MathB.pdf",
     "annales/x-ens_mp_maths_2017/2017_MP_RAPPORT_MATHS_B_BANQUE.pdf": "https://banques-ecoles.fr/cms/wp-content/uploads/2017/12/17_MP_rap_eMathB.pdf",
-    "annales/x-ens_mp_maths_2018/2018_MP_SUJET_MATHS_B_X.pdf": "https://banques-ecoles.fr/cms/wp-content/uploads/2018/10/18_MP_sujet_eMathB_1.pdf",
+    # Le sujet initial (_1.pdf, oscillations) a été annulé. La composition du 5 mai,
+    # sur les polynômes positifs et les polynômes de Legendre, correspond au rapport.
+    "annales/x-ens_mp_maths_2018/2018_MP_SUJET_MATHS_B_X.pdf": "https://banques-ecoles.fr/cms/wp-content/uploads/2018/10/18_MP_sujet_eMathB_2.pdf",
     "annales/x-ens_mp_maths_2018/2018_MP_RAPPORT_MATHS_B_BANQUE.pdf": "https://banques-ecoles.fr/cms/wp-content/uploads/2018/11/18_MP_rap_eMathB.pdf",
     "annales/x-ens_mp_maths_2019/2019_MP_SUJET_MATHS_B_X.pdf": "https://banques-ecoles.fr/cms/wp-content/uploads/2019/10/2019_MPI_sujet_MathB.pdf",
     "annales/x-ens_mp_maths_2019/2019_MP_RAPPORT_MATHS_B_X.pdf": "https://banques-ecoles.fr/cms/wp-content/uploads/2019/11/19_MP_rap_eMathB.pdf",
