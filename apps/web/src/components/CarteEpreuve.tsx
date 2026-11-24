@@ -18,17 +18,23 @@ type OptionsCarte = {
  */
 export function CarteEpreuve({ fiche, sansBanque }: { fiche: FicheInstantane } & OptionsCarte) {
   const carte = lignesCarte(fiche, { sansBanque });
-  const attribution = attributionApercuSujet(fiche.concours);
+  const ficheSujet = fiche.sujet && !fiche.apercu_sujet;
+  const attribution = fiche.apercu_sujet ? attributionApercuSujet(fiche.concours) : null;
+  const href = `/epreuves/${fiche.slug}${ficheSujet ? "?doc=sujet" : ""}`;
+
   return (
-    <Link className="carte-epreuve" href={`/epreuves/${fiche.slug}`} prefetch={false} data-slug={fiche.slug}>
+    <Link className="carte-epreuve" href={href} prefetch={false} data-slug={fiche.slug}>
       {carte.badge ? (
         <span className={`carte-epreuve__badge${fiche.corrige_guide ? "" : " carte-epreuve__badge--neutre"}`}>{carte.badge}</span>
       ) : null}
-      <h3 className="carte-epreuve__titre">{carte.titre}</h3>
-      <p className="carte-epreuve__meta">
-        {carte.filiere ? `${carte.filiere} · ` : null}
-        <strong>{carte.session}</strong>
-      </p>
+      <div className={`carte-epreuve__identite${ficheSujet ? " carte-epreuve__fiche-sujet" : ""}`}>
+        <h3 className="carte-epreuve__titre">{carte.titre}</h3>
+        <p className="carte-epreuve__meta">
+          {carte.filiere ? `${carte.filiere} · ` : null}
+          <strong>{carte.session}</strong>
+        </p>
+        {ficheSujet ? <span className="carte-epreuve__ouvrir-sujet">Consulter le sujet</span> : null}
+      </div>
       {carte.note ? <p className="carte-epreuve__details">{carte.note}</p> : null}
       {fiche.apercu_sujet ? (
         <figure className="carte-epreuve__apercu">
