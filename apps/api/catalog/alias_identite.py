@@ -30,14 +30,21 @@ ALIAS_IDENTITE: dict[tuple[str, str, str], tuple[str, str, str]] = {
 }
 
 
-def identite_canonique(concours: str, filiere: str, matiere: str) -> tuple[str, str, str]:
-    """Identité catalogue après alias. Inchangée si absente de la table."""
-    return ALIAS_IDENTITE.get((concours, filiere, matiere), (concours, filiere, matiere))
+# En 2010, les fichiers historiquement rangés sous « Informatique A X-ENS »
+# sont les deux originaux des trois ENS. L’X proposait une composition distincte.
+ALIAS_PAR_SESSION = {("x-ens", "mp", "informatique-a", 2010): ("ens", "mp", "informatique")}
 
 
-def est_source_alias(concours: str, filiere: str, matiere: str) -> bool:
-    """Vrai si cette identité est une clé d'alias (ancienne fiche à ne plus créer)."""
-    return (concours, filiere, matiere) in ALIAS_IDENTITE
+def identite_canonique(
+    concours: str, filiere: str, matiere: str, annee: int | None = None
+) -> tuple[str, str, str]:
+    """Identité catalogue après résolution des alias de session et des alias permanents."""
+    identite = (concours, filiere, matiere)
+    return ALIAS_PAR_SESSION.get((*identite, annee)) or ALIAS_IDENTITE.get(identite, identite)
+
+
+def est_source_alias(concours: str, filiere: str, matiere: str, annee: int | None = None) -> bool:
+    return identite_canonique(concours, filiere, matiere, annee) != (concours, filiere, matiere)
 
 
 def libelles_canoniques(
@@ -52,7 +59,8 @@ def libelles_canoniques(
     from bellecopie.corpus.index import _slugify
     from catalog.libelles_registre import libelles_officiels
 
-    cible = ALIAS_IDENTITE.get((_slugify(concours), _slugify(filiere), _slugify(matiere)))
-    if cible is None:
+    identite = (_slugify(concours), _slugify(filiere), _slugify(matiere))
+    cible = identite_canonique(*identite, annee)
+    if cible == identite:
         return concours, filiere, matiere
     return libelles_officiels(*cible, int(annee)) or cible

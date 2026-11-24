@@ -71,7 +71,7 @@ def _identite_alias(slug: str):
     if segments is None:
         return None
     concours, filiere, matiere, annee = segments
-    canon_c, canon_f, canon_m = identite_canonique(concours, filiere, matiere)
+    canon_c, canon_f, canon_m = identite_canonique(concours, filiere, matiere, int(annee))
     if (canon_c, canon_f, canon_m) != (concours, filiere, matiere):
         return canon_c, canon_f, canon_m, int(annee)
     liste = decouper_liste(filiere)

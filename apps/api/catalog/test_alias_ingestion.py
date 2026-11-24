@@ -43,6 +43,36 @@ class LibellesCanoniquesTests(TestCase):
             ("BCE", "ECT", "Management (HEC)"),
         )
 
+    def test_informatique_2010_conserve_les_deux_concours(self):
+        from catalog.fiches import epreuve_par_slug
+        from catalog.sync_r2 import appliquer_alias_identite, decouper
+
+        for concours, matiere, identifiant in (
+            ("ENS", "Informatique", "ens_mp_informatique_2010"),
+            ("X", "Informatique (option)", "x_mp_informatique-option_2010"),
+            ("X-ENS", "Informatique A", "x-ens_mp_informatique-a_2010"),
+        ):
+            ExamContext.objects.create(
+                concours=concours, matiere=matiere, filiere="MP", annee=2010, slug=identifiant
+            )
+        for annee, cible in (
+            (2010, "ens_mp_informatique_2010"),
+            (2011, "x-ens_mp_informatique-a_2011"),
+        ):
+            cle = f"annales/x-ens/mp/informatique-a/{annee}/sujet.pdf"
+            canon = appliquer_alias_identite(decouper(cle))
+            self.assertEqual((canon.slug, canon.cle), (cible, cle))
+        self.assertEqual(
+            libelles_canoniques("X-ENS", "MP", "Informatique A", 2010),
+            ("ENS", "MP", "Informatique"),
+        )
+        fiches = ExamContext.objects.all()
+        self.assertEqual(
+            epreuve_par_slug(fiches, "x-ens_mp_informatique-a_2010").slug,
+            "ens_mp_informatique_2010",
+        )
+        self.assertEqual(epreuve_par_slug(fiches, "x_mp_informatique-option_2010").concours, "X")
+
     def test_hors_alias_inchange(self):
         self.assertEqual(
             libelles_canoniques("X-ENS", "MP", "Maths A", 2022), ("X-ENS", "MP", "Maths A")

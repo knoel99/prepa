@@ -231,7 +231,7 @@ def identite_depuis_slug(sg: str) -> Identite | None:
 
     fiches = []
     for simple in simples:
-        c, f, m = identite_canonique(concours, simple, matiere)
+        c, f, m = identite_canonique(concours, simple, matiere, annee)
         libelles = libelles_officiels(c, f, m, annee) or (c, f, m)
         fiches.append((slug_epreuve(c, f, m, annee), libelles))
 
