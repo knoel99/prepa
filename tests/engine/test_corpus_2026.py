@@ -143,3 +143,24 @@ def test_archives_pc_conservent_les_pdf_historiques_jusqu_au_telechargement(tmp_
     courant.mkdir()
     (courant / "sujet.pdf").touch()
     assert chemins_epreuve("Maths PC", 2015, "X-ENS", "PC").sujet == courant / "sujet.pdf"
+
+
+def test_informatique_b_2025_partage_les_documents_entre_trois_filieres(tmp_path, monkeypatch):
+    from bellecopie import config
+    from bellecopie.corpus.index import chemins_historiques_x
+
+    monkeypatch.setattr(config, "ANNALES_DIR", tmp_path)
+    collectif = "MP-PC-PSI"
+    cible = tmp_path / "x-ens_mp-pc-psi_informatique-b_2025"
+    cible.mkdir()
+    (cible / "sujet.pdf").touch()
+    ancien = chemins_historiques_x("Informatique B", 2025)
+    ancien.rapport.parent.mkdir(parents=True)
+    ancien.rapport.touch()
+    for voie in (collectif, *collectif.split("-")):
+        chemins = chemins_epreuve("Informatique B", 2025, "X-ENS", voie)
+        assert chemins.sujet == cible / "sujet.pdf"
+        assert chemins.rapport == ancien.rapport
+        assert urls_epreuve("X-ENS", voie, "Informatique B", 2025) == urls_epreuve(
+            "X-ENS", collectif, "Informatique B", 2025
+        )
