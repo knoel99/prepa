@@ -160,7 +160,8 @@ def _libelle_modele(identifiant: str) -> str:
     return identifiant
 
 
-def _signature(entree: dict) -> tuple[str, str]:
+def signature_contribution(entree: dict) -> tuple[str, str]:
+    """Libellé du rôle et réglages attestés pour les différentes éditions publiques."""
     phase = str(entree.get("phase") or "non renseignée")
     nom = PHASES.get(phase) or f"Contribution ({phase.replace('_', ' ')})"
     if entree.get("tour") is not None:
@@ -200,7 +201,7 @@ def signer_markdown(texte: str, contributions: list[dict]) -> str:
 
     lignes = [
         f"**{proteger(nom)}** · {proteger(libelle)}"
-        for nom, libelle in map(_signature, contributions)
+        for nom, libelle in map(signature_contribution, contributions)
     ]
     titre = re.match(r"\A(?:[^\S\n]*\n)*#[ \t]+[^\n]*(?:\n|$)", texte)
     position = titre.end() if titre else 0
@@ -245,7 +246,7 @@ def signer_latex(document: str, contributions: list[dict]) -> str:
 
     lignes = [
         r"\noindent\textbf{" + proteger(nom) + r"} $\cdot$ " + proteger(libelle) + r"\par"
-        for nom, libelle in map(_signature, contributions)
+        for nom, libelle in map(signature_contribution, contributions)
     ]
     debut = r"\begin{document}"
     signature = "\n".join(lignes) + "\n"

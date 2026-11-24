@@ -88,7 +88,7 @@ def convertir(depot: Path, sortie: Path) -> int:
             ],
             "sorties": sorties,
         }
-        for cle in ("contributions", "provenance", "modele"):
+        for cle in ("contributions", "provenance", "modele", "couverture"):
             if cle in pub:
                 meta[cle] = pub[cle]
         (sortie / f"corrige_{slug}.meta.json").write_text(

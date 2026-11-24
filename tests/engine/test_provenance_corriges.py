@@ -67,6 +67,7 @@ def test_versement_et_publication_de_la_paire(tmp_path):
         "slug": SLUG,
         "epreuve": {"matiere": "Physique"},
         "questions": 7,
+        "couverture": {"statut": "partiel", "questions_non_traitees": [7]},
         "source": {"copie": nom},
         "modele": {"provider": "codex", "model": "modele-B"},
         "provenance": {"revision": RELECTEUR},
@@ -82,6 +83,7 @@ def test_versement_et_publication_de_la_paire(tmp_path):
     export = json.loads((plat / f"corrige_{SLUG}.meta.json").read_text())
     assert json.loads((dossier / "meta.json").read_text())["provenance"] == signatures
     assert export["provenance"] == signatures
+    assert export["couverture"] == meta["couverture"]
     assert export["modele"] == meta["modele"]
     assert export["historique"]["modele"] == "modele-B"
     for mode in ["brut", "guide"]:

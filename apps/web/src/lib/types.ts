@@ -70,6 +70,9 @@ export interface EpreuveDetail extends EpreuveList {
 }
 
 export interface HistoriqueCorrige {
+  signature?: string;
+  date_signature?: string | null;
+  couverture?: "partiel";
   dossier: string;
   date: string | null;
   modele: string | null;

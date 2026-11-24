@@ -9,6 +9,8 @@ from datetime import date
 from django.core.cache import cache
 from django.core.exceptions import ImproperlyConfigured
 
+from bellecopie.provenance import signature_contribution
+
 from .document_store import (
     CleInvalide,
     DocumentIllisible,
@@ -62,4 +64,28 @@ def _lire(cle: str) -> dict[str, str | None] | None:
         "date": jour,
         "modele": modele if isinstance(modele, str) else None,
     }
+    couverture = meta.get("couverture")
+    if isinstance(couverture, dict) and couverture.get("statut") == "partiel":
+        valeur["couverture"] = "partiel"
+    journal = meta.get("contributions")
+    if isinstance(journal, list):
+        for entree in reversed(journal):
+            if not isinstance(entree, dict) or entree.get("phase") not in (
+                "redaction",
+                "relecture_corrige",
+                "revision",
+                "retouches",
+            ):
+                continue
+            champs = ("modele", "famille_modele", "effort", "vitesse")
+            signature = {
+                **entree,
+                **{c: v if isinstance(v := entree.get(c), str) else None for c in champs},
+            }
+            valeur["signature"] = " · ".join(signature_contribution(signature))
+            try:
+                valeur["date_signature"] = date.fromisoformat(entree.get("date")).isoformat()
+            except (TypeError, ValueError):
+                valeur["date_signature"] = None
+            break
     return valeur
