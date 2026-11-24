@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { ANCRE_MARKDOWN, type LienPdf } from "@/lib/affichageFiche";
-import { rendreCopieMemo } from "@/lib/htmlCopie";
+import { rendreTexte } from "@/lib/htmlCopie";
 import { DEPOT_CORRIGES_URL } from "@/lib/marque";
 import type { HistoriqueCorrige } from "@/lib/types";
 
@@ -60,10 +60,10 @@ function LiensFichiers({ pdf, latex }: { pdf: LienPdf | null; latex: LienPdf | n
   );
 }
 
-/** Rendu serveur de la vue Lecture : le HTML servi porte le texte et les formules. */
+/** Vue Lecture : le serveur sert le texte (formules en LaTeX), le navigateur ajoute KaTeX. */
 function CopieRendue({ contenu, sommaire, guide }: { contenu: string; sommaire: boolean; guide: boolean }) {
-  const rendu = rendreCopieMemo(contenu, { guide });
-  return <CopieViewer html={rendu.html} sommaire={sommaire ? rendu.sommaire : []} guide={guide} />;
+  const rendu = rendreTexte(contenu, { guide });
+  return <CopieViewer contenu={contenu} htmlServeur={rendu.html} sommaire={sommaire} guide={guide} />;
 }
 
 function DocumentPanneau({
