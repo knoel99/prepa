@@ -33,6 +33,11 @@ def parametres(donnees: object) -> dict[str, str | None]:
         for cle in CHAMPS
     }
     famille = source.get("famille_modele")
+    # Des données versées avec le premier gabarit qualifient la famille dans la valeur.
+    famille_annotee = re.fullmatch(r"(.+?)\s*\(famille\)", valeurs["model"] or "", re.I)
+    if famille_annotee:
+        valeurs["model"] = None
+        famille = famille or famille_annotee[1].strip()
     if not valeurs["model"] and isinstance(famille, str) and famille.strip():
         valeurs["famille_modele"] = " ".join(famille.split())
     return valeurs
@@ -204,7 +209,12 @@ def signer_markdown(texte: str, contributions: list[dict]) -> str:
     bloc = re.compile(r"\A(?:\n*" + LIGNE_SIGNATURE.pattern + r"(?:\n|$))*")
     apres = bloc.sub("", texte[position:]).lstrip("\n")
     mention, _, suite = apres.partition("\n")
-    if mention.rstrip() == AVERTISSEMENT:
+    italique = mention.strip()
+    if (
+        italique.startswith(("*", "_"))
+        and italique.endswith(italique[0])
+        and "Corrigé rédigé par IA, non officiel." in italique
+    ):
         apres = bloc.sub("", suite).lstrip("\n")
     else:
         mention = ""

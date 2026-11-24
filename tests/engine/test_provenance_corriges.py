@@ -264,3 +264,31 @@ def test_continuation_qui_omet_le_modele_garde_la_demande_attestee():
         ("id-primaire", "priority"),
         ("variante", "default"),
     ]
+
+
+@pytest.mark.parametrize(
+    "mention",
+    [
+        "*Corrigé rédigé par IA, non officiel.*",
+        "*Corrigé rédigé par IA, non officiel. Exemple de production écrite.*",
+        "*Épreuve EST MAT 1. Corrigé rédigé par IA, non officiel.*",
+    ],
+)
+def test_reversement_du_stock_garde_sa_mention_et_remplace_les_anciennes_lignes(mention):
+    ancien = (
+        f"# Épreuve\n\n{mention}\n\n"
+        "**Rédaction** · Modèle : GPT-6 (famille) · Effort de raisonnement : non renseigné"
+        " · Mode de vitesse : non renseigné\n\n"
+        "**Révision** · Modèle : Codex · Effort de raisonnement : non renseigné"
+        " · Mode de vitesse : non renseigné\n\nCorps du corrigé.\n"
+    )
+    meta = {"provenance": {"redaction": {"model": "GPT-6 (famille)"}, "revision": {}}}
+    journal = contributions_corrige(meta)
+    assert journal[0]["modele"] is None
+    assert journal[0]["famille_modele"] == "GPT-6"
+    signe = signer_markdown(ancien, journal)
+    assert signe.startswith(f"# Épreuve\n\n{mention}\n\n**Rédaction**")
+    assert signe.count("**Rédaction**") == signe.count("**Révision**") == 1
+    assert "Modèle :" not in signe and "modèle exact non renseigné (famille GPT-6)" in signe
+    assert signer_markdown(signe, journal) == signe
+    assert signe.endswith("Corps du corrigé.\n")
