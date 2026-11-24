@@ -461,6 +461,324 @@ PAR_EPREUVE: dict[tuple[str, str, str], tuple[str, ...]] = {
         "selection-internationale-lettres",
         "geographie-la-production-de-la-ville-latino-americaine",
     ): ("histoire",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "archeologie-lexploitation-rurale-a-rome-oral",
+    ): ("histoire",),
+    ("ens-psl", "selection-internationale-lettres", "cinema-stromboli-de-rossellini-oral"): (
+        "arts",
+    ),
+    ("ens-psl", "selection-internationale-lettres", "droit-kelsen-et-letat-oral"): ("economie",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "economie-immigration-et-marche-du-travail-oral",
+    ): ("economie",),
+    ("ens-psl", "selection-internationale-lettres", "economie-la-sante-a-t-elle-un-prix-oral"): (
+        "economie",
+    ),
+    ("ens-psl", "selection-internationale-lettres", "economie-les-defis-du-vieillissement-oral"): (
+        "economie",
+    ),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "etudes-classiques-quest-ce-que-la-technique-oral",
+    ): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "etudes-classiques-thucydide-et-la-puissance-oral",
+    ): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "etudes-classiques-vetement-et-jugement-moral-a-rome-oral",
+    ): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "etudes-cognitives-fodor-et-le-probleme-corps-esprit-oral",
+    ): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "etudes-cognitives-la-modularite-de-lesprit-oral",
+    ): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "etudes-politiques-achin-et-la-feminisation-du-metier-de-depute-oral",
+    ): ("economie",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "etudes-politiques-brabant-et-la-recherche-en-ong-oral",
+    ): ("economie",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "etudes-politiques-bustamante-et-les-politiques-culturelles-oral",
+    ): ("economie",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "etudes-politiques-cardon-et-les-algorithmes-oral",
+    ): ("economie",),
+    ("ens-psl", "selection-internationale-lettres", "histoire-bede-et-leveque-dyork-oral"): (
+        "histoire",
+    ),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "histoire-billault-et-la-police-a-paris-oral",
+    ): ("histoire",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "histoire-de-lart-art-et-fin-de-lhistoire-oral",
+    ): ("arts",),
+    ("ens-psl", "selection-internationale-lettres", "histoire-de-lart-la-mort-oral"): ("arts",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "histoire-ginzburg-et-les-preuves-de-lhistorien-oral",
+    ): ("histoire",),
+    ("ens-psl", "selection-internationale-lettres", "histoire-la-publication-du-monologion-oral"): (
+        "histoire",
+    ),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "histoire-la-vie-religieuse-a-buenos-aires-oral",
+    ): ("histoire",),
+    ("ens-psl", "selection-internationale-lettres", "histoire-le-bernin-a-paris-oral"): (
+        "histoire",
+    ),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "histoire-le-bulletin-periodique-de-la-presse-turque-oral",
+    ): ("histoire",),
+    ("ens-psl", "selection-internationale-lettres", "histoire-le-geographe-ibn-hawqal-oral"): (
+        "histoire",
+    ),
+    ("ens-psl", "selection-internationale-lettres", "histoire-les-croquants-de-saintonge-oral"): (
+        "histoire",
+    ),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "histoire-les-domaines-de-saint-denis-au-temps-de-suger-oral",
+    ): ("histoire",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "histoire-les-refugies-armeniens-en-france-oral",
+    ): ("histoire",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "histoire-monteil-et-lhistoire-des-francais-oral",
+    ): ("histoire",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "histoire-panafieu-et-la-diplomatie-a-varsovie-oral",
+    ): ("histoire",),
+    ("ens-psl", "selection-internationale-lettres", "histoire-renan-et-la-nation-oral"): (
+        "histoire",
+    ),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "linguistique-erreurs-phonologiques-et-sujet-silencieux-oral",
+    ): ("langues",),
+    ("ens-psl", "selection-internationale-lettres", "linguistique-la-telicite-oral"): ("langues",),
+    ("ens-psl", "selection-internationale-lettres", "litterature-andre-gide-et-thesee-oral"): (
+        "lettres",
+    ),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "litterature-assia-djebar-a-lacademie-francaise-oral",
+    ): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "litterature-assia-djebar-et-lamour-la-fantasia-oral",
+    ): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "litterature-cendrars-et-la-guerre-au-luxembourg-oral",
+    ): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "litterature-du-bellay-et-le-retour-dulysse-oral",
+    ): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "litterature-giono-et-lhomme-qui-plantait-des-arbres-oral",
+    ): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "litterature-olivier-rolin-et-tigre-en-papier-oral",
+    ): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "litterature-rene-char-et-les-feuillets-dhypnos-oral",
+    ): ("lettres",),
+    ("ens-psl", "selection-internationale-lettres", "litterature-romain-rolland-et-tolstoi-oral"): (
+        "lettres",
+    ),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "litterature-rousseau-et-les-confessions-oral",
+    ): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "litterature-villon-et-la-ballade-des-pendus-oral",
+    ): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "philosophie-comment-se-passe-t-on-de-la-notion-de-race-oral",
+    ): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "philosophie-comment-une-communaute-trouve-t-elle-son-identite-oral",
+    ): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "philosophie-foucault-et-larcheologie-du-savoir-oral",
+    ): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "philosophie-foucault-et-les-rapports-de-pouvoir-oral",
+    ): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "philosophie-kant-et-le-jugement-de-gout-oral",
+    ): ("lettres",),
+    ("ens-psl", "selection-internationale-lettres", "philosophie-la-reconnaissance-oral"): (
+        "lettres",
+    ),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "philosophie-le-pouvoir-est-il-un-theatre-oral",
+    ): ("lettres",),
+    ("ens-psl", "selection-internationale-lettres", "philosophie-lemancipation-oral"): ("lettres",),
+    ("ens-psl", "selection-internationale-lettres", "philosophie-les-autres-est-ce-lenfer-oral"): (
+        "lettres",
+    ),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "philosophie-litterature-et-philosophie-oral",
+    ): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "philosophie-merleau-ponty-et-la-science-oral",
+    ): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "philosophie-peut-on-dire-de-lhistoire-quelle-est-depourvue-de-sens-oral",
+    ): ("lettres",),
+    ("ens-psl", "selection-internationale-lettres", "philosophie-pourquoi-doute-t-on-oral"): (
+        "lettres",
+    ),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "philosophie-que-veut-on-dire-quand-on-parle-de-la-mort-de-la-metaphysique-oral",
+    ): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "philosophie-quelle-est-la-place-de-la-parole-en-democratie-oral",
+    ): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "philosophie-quest-ce-qui-fait-le-monde-oral",
+    ): ("lettres",),
+    ("ens-psl", "selection-internationale-lettres", "philosophie-quest-ce-quune-analyse-oral"): (
+        "lettres",
+    ),
+    ("ens-psl", "selection-internationale-lettres", "philosophie-science-et-ideologie-oral"): (
+        "lettres",
+    ),
+    ("ens-psl", "selection-internationale-lettres", "philosophie-simone-weil-et-le-passe-oral"): (
+        "lettres",
+    ),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "sociologie-biland-et-les-cadres-territoriaux-oral",
+    ): ("economie",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "sociologie-casella-colombeau-et-le-controle-des-frontieres-oral",
+    ): ("economie",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "sociologie-fresia-et-les-fonctionnaires-du-hcr-oral",
+    ): ("economie",),
+    ("ens-psl", "selection-internationale-lettres", "sociologie-grignon-et-passeron-oral"): (
+        "economie",
+    ),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "sociologie-inda-et-la-communaute-villageoise-oral",
+    ): ("economie",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "sociologie-jouanneau-et-les-vocations-dimams-oral",
+    ): ("economie",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "sociologie-mainsant-et-les-pratiques-policieres-oral",
+    ): ("economie",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "sociologie-matonti-et-les-intellectuels-communistes-oral",
+    ): ("economie",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "sociologie-schotte-et-les-excellences-corporelles-oral",
+    ): ("economie",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "sociologie-tocqueville-et-ses-souvenirs-oral",
+    ): ("economie",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "sociologie-wagner-et-les-elites-de-la-mondialisation-oral",
+    ): ("economie",),
     ("ens-psl", "selection-internationale-lettres", "etudes-classiques"): ("lettres",),
     ("ens-psl", "selection-internationale-lettres", "etudes-classiques-oral"): ("lettres",),
     ("ens-psl", "selection-internationale-lettres", "etudes-cognitives-oral"): ("lettres",),
