@@ -1,23 +1,20 @@
 // Catalogue entier, lu côté serveur d'un seul appel (`GET /api/catalog/instantane/`,
-// contrat v1, `apps/api/catalog/instantane.py`), mis en cache 60 s par `lireJson`.
-// Pages, routes, sitemap et MCP filtrent ensuite en mémoire (`recherche.ts`).
-import { cache } from "react";
-
+// contrat v1, `apps/api/catalog/instantane.py`). Pages, routes, sitemap et MCP filtrent
+// ensuite en mémoire (`recherche.ts`).
+//
+// Une seule copie décodée par processus (`memoPartage`), relue au plus chaque minute :
+// toutes les requêtes la partagent, au lieu de décoder chacune les ~3 000 fiches.
+// Une panne de l'API sert la dernière copie au lieu de « momentanément indisponible ».
 import { lireJson } from "./api";
+import { memoPartage } from "./memoPartage";
 import type { FicheInstantane, Instantane } from "./recherche";
 
-// Dernière copie valide, par processus : une panne de l'API sert le catalogue d'avant
-// au lieu de « momentanément indisponible ».
-let dernierBon: FicheInstantane[] | null = null;
+const DUREE_MS = 60_000;
+
+async function lire(): Promise<FicheInstantane[] | null> {
+  const brut = await lireJson<Instantane>("instantane/");
+  return brut.version === 1 && Array.isArray(brut.fiches) ? brut.fiches : null;
+}
 
 /** Fiches de l'instantané ; la dernière copie valide si l'API échoue ; `null` sans aucune. */
-export const lireInstantane = cache(async (): Promise<FicheInstantane[] | null> => {
-  try {
-    const brut = await lireJson<Instantane>("instantane/");
-    if (brut.version === 1 && Array.isArray(brut.fiches)) dernierBon = brut.fiches;
-    else return dernierBon;
-  } catch {
-    // La dernière copie, ci-dessous.
-  }
-  return dernierBon;
-});
+export const lireInstantane = memoPartage(lire, DUREE_MS);
