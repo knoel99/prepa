@@ -126,3 +126,20 @@ def test_niveau_manquant_ne_reprend_pas_la_mpsi(monkeypatch):
     )
     with pytest.warns(UserWarning, match="pcsi"):
         assert millesime.programme_pour_annee(2026, "Physique A", "PC") == ["pc_physique"]
+
+
+def test_archives_pc_conservent_les_pdf_historiques_jusqu_au_telechargement(tmp_path, monkeypatch):
+    from bellecopie import config
+    from bellecopie.corpus.index import chemins_historiques_x
+
+    monkeypatch.setattr(config, "ANNALES_DIR", tmp_path)
+    historique = chemins_historiques_x("Maths PC", 2015)
+    historique.sujet.parent.mkdir(parents=True)
+    historique.sujet.touch()
+    chemins = chemins_epreuve("Maths PC", 2015, "X-ENS", "PC")
+    assert chemins.sujet == historique.sujet
+    courant = tmp_path / "x-ens_pc_maths-pc_2015"
+    assert chemins.rapport == courant / "rapport.pdf"
+    courant.mkdir()
+    (courant / "sujet.pdf").touch()
+    assert chemins_epreuve("Maths PC", 2015, "X-ENS", "PC").sujet == courant / "sujet.pdf"

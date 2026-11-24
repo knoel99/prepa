@@ -80,7 +80,7 @@ class CreationFichesRegistreTests(AvecFront, TestCase):
         # Une lecture, puis des INSERT par lots de 500 : pas une requête par fiche.
         inserts = [q for q in _ecritures(requetes) if q.lstrip().upper().startswith("INSERT")]
         self.assertLessEqual(len(inserts), len(attendues) // 500 + 1)
-        self.assertLess(len(requetes.captured_queries), 10)
+        self.assertLessEqual(len(requetes.captured_queries) - len(inserts), 3)
 
         fiche = ExamContext.objects.get(slug=MATHS_1_MPI)
         self.assertEqual(
