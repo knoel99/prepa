@@ -161,17 +161,21 @@ def chemins_epreuve(
                 extension = "txt" if ep.sujet_format == "html" else "pdf"
                 return ExamPaths(annee, base / f"sujet.{extension}", base / "rapport.pdf")
 
-    # Les archives PC ajoutées au registre coexistent avec les chemins historiques
-    # des corpus déjà téléchargés. Chaque fichier disponible reste utilisable.
-    if concours in ("X", "X-ENS") and filiere.upper() == "PC" and matiere.lower() in _EPREUVES:
+    # Les archives enregistrées sous leur identifiant coexistent avec les PDF déjà
+    # téléchargés sous la nomenclature historique de l’X.
+    if concours in ("X", "X-ENS") and matiere.strip().lower() in _EPREUVES:
         from .banques import BANQUES_EXTERNES
 
-        if any(
-            (ep.concours, ep.filiere, ep.matiere.lower(), ep.annee)
-            == (concours, "PC", matiere.lower(), annee)
-            for ep in BANQUES_EXTERNES
-        ):
-            base = config.ANNALES_DIR / slug(concours, filiere, matiere, annee)
+        for ep in BANQUES_EXTERNES:
+            if (
+                ep.annee != annee
+                or ep.concours != concours
+                or ep.matiere.lower() != matiere.strip().lower()
+                or ep.filiere not in {"MP", "MPI", "PC", "MP-PC-PSI"}
+                or filiere.upper() not in (ep.filiere, *ep.filiere.split("-"))
+            ):
+                continue
+            base = config.ANNALES_DIR / slug(ep.concours, ep.filiere, ep.matiere, annee)
             ancien = chemins_historiques_x(matiere, annee)
             sujet = base / "sujet.pdf"
             rapport = base / "rapport.pdf"
