@@ -135,6 +135,7 @@ PAR_CODE_ITRF: dict[str, tuple[str, ...]] = {
 
 #: (concours, filière, matière) en slugs → disciplines, quand le contexte décide.
 PAR_EPREUVE: dict[tuple[str, str, str], tuple[str, ...]] = {
+    ("ens-psl", "selection-internationale-lettres", "etudes-cognitives-oral"): ("lettres",),
     ("ens-psl", "selection-internationale-lettres", "etudes-cognitives"): ("lettres",),
     ("bac-technologique", "sthr", "epreuves-ecrites-de-specialite-hors-mathematiques"): (
         "economie",
@@ -484,10 +485,17 @@ PAR_MATIERE: dict[str, tuple[str, ...]] = {
     "musicologie": ("arts",),
     "histoire-de-la-musique": ("arts",),
     "histoire-de-lart": ("arts", "histoire"),
+    "design-d-espace": ("arts",),
+    "design-de-produit": ("arts",),
+    "design-graphique": ("arts",),
+    "techno-design": ("arts",),
     "histoire-de-l-art": ("arts",),
     "histoire-et-theorie-des-arts": ("arts",),
     "histoire-geographie-emc": ("histoire",),
     "histoire-geographie-et-enseignement-moral-et-civique": ("histoire",),
+    "histoire-oral-1": ("histoire",),
+    "histoire-oral-2": ("histoire",),
+    "histoire-oral-3": ("histoire",),
     "histoire-oral": ("histoire",),
     "hlp-specialite-26-hlpj1me1": ("lettres",),
     "hlp-specialite-26-hlpj2me1": ("lettres",),
