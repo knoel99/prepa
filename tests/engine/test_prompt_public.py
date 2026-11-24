@@ -444,3 +444,22 @@ def test_prompt_attribue_le_releve_de_l_intitule_bl():
     assert "Que peut-on attendre d’une banque centrale ?" in pieces[0].libelle
     assert "Metzger-Debrune" in pieces[0].libelle
     assert "copies" in pieces[0].note
+
+
+def test_deux_sujets_economiques_du_meme_feuillet():
+    for numero, titre in enumerate(
+        [
+            "Économie — la fin de la croissance",
+            "Économie — les instruments de la politique climatique",
+        ],
+        start=1,
+    ):
+        resultat = prompt_public(
+            concours="ENS-PSL",
+            filiere="Sélection internationale Lettres",
+            matiere=titre,
+            annee=2022,
+            sujet_url="https://www.ens.psl.eu/sites/default/files/eco-ecrits-sil2022.pdf",
+            rapport_url=None,
+        )
+        assert f"Sujet individuel {numero}" in resultat["documents"][0]["libelle"]

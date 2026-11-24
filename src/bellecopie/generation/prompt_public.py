@@ -36,7 +36,8 @@ from functools import lru_cache
 from pathlib import Path
 
 from .. import config
-from ..corpus.banques import PROVENANCES_SUJETS
+from ..corpus.banques import provenance_sujet
+from ..corpus.index import slug
 from ..corpus.manifest import CORPUS
 from ..prompts import copy as prompts_copy
 from ..provenance import AVERTISSEMENT
@@ -349,6 +350,7 @@ _DOSSIER_ENTIER = {
 
 def documents(
     *,
+    concours: str | None = None,
     filiere: str,
     matiere: str,
     annee: int,
@@ -367,7 +369,8 @@ def documents(
     """
     notes = [] if sujet_url else ["Énoncé officiel à récupérer sur le site de la banque."]
     html = sujet_format == "html"
-    provenance = PROVENANCES_SUJETS.get(sujet_url)
+    identifiant = slug(concours, filiere, matiere, annee) if concours else None
+    provenance = provenance_sujet(sujet_url, identifiant)
     if provenance and sujet_url and ".pdf" not in sujet_url.rsplit("/", 1)[-1]:
         notes.append(
             "Utiliser l’intitulé de la session indiqué ici. "
@@ -907,6 +910,7 @@ def prompt_public(
 
         sujet_format = format_sujet(concours, filiere, matiere, annee)
     pieces = documents(
+        concours=concours,
         filiere=filiere,
         matiere=matiere,
         annee=annee,

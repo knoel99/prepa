@@ -198,6 +198,112 @@ PAR_EPREUVE: dict[tuple[str, str, str], tuple[str, ...]] = {
     ),
     ("ens-psl", "selection-internationale-lettres", "litterature-lucia-de-leone"): ("lettres",),
     ("ens-psl", "selection-internationale-lettres", "litterature-paul-valery"): ("lettres",),
+    ("ens-psl", "selection-internationale-lettres", "cinema-commentaire-de-film-oral"): ("arts",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "cinema-le-documentaire-et-ses-faux-semblants",
+    ): ("arts",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "cinema-les-choix-esthetiques-du-documentaire",
+    ): ("arts",),
+    ("ens-psl", "selection-internationale-lettres", "droit-histoire-et-philosophie-du-contrat"): (
+        "economie",
+    ),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "droit-la-division-du-travail-social-selon-durkheim-oral",
+    ): ("economie",),
+    ("ens-psl", "selection-internationale-lettres", "economie-a-quoi-sert-leducation-oral"): (
+        "economie",
+    ),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "economie-decroissance-ou-croissance-verte-oral",
+    ): ("economie",),
+    ("ens-psl", "selection-internationale-lettres", "economie-la-fin-de-la-croissance"): (
+        "economie",
+    ),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "economie-les-instruments-de-la-politique-climatique",
+    ): ("economie",),
+    ("ens-psl", "selection-internationale-lettres", "etudes-classiques-galien-oral"): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "etudes-cognitives-signaux-de-communication-oral",
+    ): ("lettres",),
+    ("ens-psl", "selection-internationale-lettres", "geographie-densite-mobilite-et-sobriete"): (
+        "histoire",
+    ),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "geographie-presentation-du-projet-de-recherche-oral",
+    ): ("histoire",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "histoire-de-lart-le-cabinet-de-porcelaine-de-charlottenburg-oral",
+    ): ("arts",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "histoire-de-lart-les-echanges-en-europe-moderne",
+    ): ("arts",),
+    ("ens-psl", "selection-internationale-lettres", "litterature-christa-wolf"): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "litterature-dora-bruder-de-patrick-modiano-oral",
+    ): ("lettres",),
+    ("ens-psl", "selection-internationale-lettres", "litterature-erich-auerbach"): ("lettres",),
+    ("ens-psl", "selection-internationale-lettres", "litterature-jean-michel-maulpoix"): (
+        "lettres",
+    ),
+    ("ens-psl", "selection-internationale-lettres", "philosophie-aristote-et-la-vertu"): (
+        "lettres",
+    ),
+    ("ens-psl", "selection-internationale-lettres", "philosophie-foucault-et-le-pouvoir"): (
+        "lettres",
+    ),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "philosophie-la-difference-ontologique-chez-heidegger-oral",
+    ): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "philosophie-la-natalite-chez-hannah-arendt-oral",
+    ): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "philosophie-le-concept-de-norme-selon-canguilhem-oral",
+    ): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "philosophie-le-reve-source-derreur-ou-de-verite-oral",
+    ): ("lettres",),
+    ("ens-psl", "selection-internationale-lettres", "philosophie-levinas-et-linsomnie"): (
+        "lettres",
+    ),
+    ("ens-psl", "selection-internationale-lettres", "philosophie-nietzsche-et-leternel-retour"): (
+        "lettres",
+    ),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "sociologie-le-conseil-et-les-dispositifs-de-jugement-oral",
+    ): ("economie",),
     ("ens-psl", "selection-internationale-lettres", "etudes-classiques"): ("lettres",),
     ("ens-psl", "selection-internationale-lettres", "etudes-classiques-oral"): ("lettres",),
     ("ens-psl", "selection-internationale-lettres", "etudes-cognitives-oral"): ("lettres",),
