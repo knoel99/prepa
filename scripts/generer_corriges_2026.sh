@@ -66,7 +66,8 @@ for LIGNE in "${EPREUVES[@]}"; do
   [[ -n "$FILTRE_MATIERE" && "$FILTRE_MATIERE" != "$MATIERE" ]] && continue
   # Idempotent, comme `bellecopie corpus` : une épreuve déjà produite est sautée, si bien
   # qu'une reprise après interruption (crédit épuisé, coupure) ne régénère que le reste.
-  if [[ -z "$FORCE" ]] && compgen -G "data/generated/copies/copie_*$(SLUG "$CONCOURS" "$FILIERE" "$MATIERE")*_latex.tex" > /dev/null; then
+  # On teste le PDF : le .tex reste quand pdflatex échoue, l'épreuve serait sautée sans PDF.
+  if [[ -z "$FORCE" ]] && compgen -G "data/generated/copies/copie_*$(SLUG "$CONCOURS" "$FILIERE" "$MATIERE")*_latex.pdf" > /dev/null; then
     echo "  [déjà produit] $MATIERE"
     continue
   fi

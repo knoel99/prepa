@@ -305,12 +305,19 @@ def main(argv: list[str] | None = None) -> int:
         effort=args.effort,
         output_schema=COMPARAISON_SCHEMA,
     )
+    slug = slug_epreuve(args.concours, args.filiere, args.matiere, args.annee)
     verdict = res.data
     if verdict is None:
-        print(f"[erreur] sortie non-JSON. Réponse brute :\n{res.text[:2000]}", file=sys.stderr)
+        # Sortie payée : on la garde pour la reprendre à la main plutôt que la perdre.
+        config.EVALUATIONS_DIR.mkdir(parents=True, exist_ok=True)
+        brut = config.EVALUATIONS_DIR / (
+            f"comparaison_{slug}_{labelA}_vs_{labelB}_juge-{args.juge}"
+            f"_brut_{datetime.now():%Y%m%d-%H%M%S}.txt"
+        )
+        brut.write_text(res.text, encoding="utf-8")
+        print(f"[erreur] sortie non-JSON, réponse brute sauvée : {brut}", file=sys.stderr)
         return 1
 
-    slug = slug_epreuve(args.concours, args.filiere, args.matiere, args.annee)
     usage = res.meta.get("usage", {})
     meta = {
         "epreuve": f"{args.concours} {args.matiere} {args.filiere} {args.annee}",

@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import functools
 import io
+import os
 import shutil
 import struct
 import urllib.parse
@@ -63,6 +64,9 @@ def _membre_par_signatures(data: bytes, membre: str) -> bytes:
         brut = data[pos + 30 : pos + 30 + n_nom]
         nom = brut.decode("utf-8" if drapeaux & 0x800 else "cp437", errors="replace")
         if nom == membre:
+            if mode == 0 and drapeaux & 0x8:
+                # Taille dans le descripteur qui suit les données : l'en-tête local dit 0.
+                raise KeyError(f"{membre} : membre stocké à taille différée non géré")
             if mode == 0:
                 return data[debut : debut + taille_comp]
             if mode == 8:
@@ -93,22 +97,26 @@ def _telecharger(url: str, dest) -> None:
     `a.zip#b.zip#c.pdf` descend dans une archive imbriquée (Mines-Ponts SI 2019).
     """
     url, *membres = url.split("#")
+    # Écriture dans un .part renommé à la fin : un Ctrl-C ne laisse pas de PDF tronqué
+    # que la passe suivante croirait « déjà présent ».
+    part = dest.with_name(dest.name + ".part")
     if not membres:
 
         def _essai() -> None:
             req = urllib.request.Request(url, headers={"User-Agent": _USER_AGENT})
             with (
                 urllib.request.urlopen(req, timeout=_TIMEOUT_S) as reponse,
-                dest.open("wb") as f,
+                part.open("wb") as f,
             ):
                 shutil.copyfileobj(reponse, f)
 
         relancer_api(_essai, nom="corpus")
-        return
-    data = _archive(url)
-    for membre in membres:
-        data = _extraire_membre(data, urllib.parse.unquote(membre))
-    dest.write_bytes(data)
+    else:
+        data = _archive(url)
+        for membre in membres:
+            data = _extraire_membre(data, urllib.parse.unquote(membre))
+        part.write_bytes(data)
+    os.replace(part, dest)
 
 
 def main(argv: list[str] | None = None) -> int:

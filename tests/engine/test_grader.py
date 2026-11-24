@@ -194,3 +194,13 @@ def test_penalite_orthographe_bce():
         4,
         4,
     ]
+
+
+def test_expr_refuse_le_code_injecte(tmp_path):
+    """parse_expr fait un eval : une réponse de modèle ne doit jamais exécuter de code."""
+    temoin = tmp_path / "pwned"
+    charge = f"__import__('os').system('touch {temoin}')"
+    for type_ in ("expr", "numeric"):
+        assert grader.corriger_reponse(type_, charge, "1").correct is False
+    assert not temoin.exists()
+    assert grader.corriger_reponse("expr", r"\frac{1}{2}x", "x/2").correct is True

@@ -82,3 +82,17 @@ def test_plusieurs_oublis_refermes_dans_l_ordre_d_imbrication():
     assert corrige.endswith("\\end{tikzpicture}\n\\end{axis}\n")
     corrige, _ = equilibrer_environnements("\\begin{a}\\begin{z}\\begin{b}\\end{a}")
     assert corrige == "\\begin{a}\\begin{z}\\begin{b}\\end{b}\n\\end{z}\n\\end{a}"
+
+
+def test_compilation_sans_shell_escape_ni_lecture_hors_dossier(tmp_path, monkeypatch):
+    """Le corps vient du modèle : \\input{/…/.env} ne doit pas entrer dans le PDF publié."""
+    from bellecopie.generation import latex
+
+    appels = []
+    monkeypatch.setattr(latex.subprocess, "run", lambda cmd, **kw: appels.append((cmd, kw)))
+    latex._compiler_passes("pdflatex", tmp_path / "copie.tex")
+    assert appels
+    for cmd, kw in appels:
+        assert "-no-shell-escape" in cmd
+        assert kw["env"]["openin_any"] == "p"
+        assert kw["env"]["openout_any"] == "p"

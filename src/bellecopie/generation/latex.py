@@ -10,6 +10,7 @@ alors sur disque, corrigeable à la main.
 
 from __future__ import annotations
 
+import os
 import re
 import shutil
 import subprocess
@@ -89,13 +90,23 @@ def erreurs(log: Path, limite: int = 5) -> list[str]:
 
 
 def _compiler_passes(moteur: str, tex: Path) -> None:
+    # Le corps vient du modèle : ni shell-escape, ni \input d'un fichier hors du dossier
+    # (kpathsea « paranoid » : pas de chemin absolu ni de ..) qui finirait dans le PDF publié.
+    env = {**os.environ, "openin_any": "p", "openout_any": "p"}
     for _ in range(_PASSES):
         try:
             subprocess.run(
-                [moteur, "-interaction=nonstopmode", "-halt-on-error=0", tex.name],
+                [
+                    moteur,
+                    "-no-shell-escape",
+                    "-interaction=nonstopmode",
+                    "-halt-on-error=0",
+                    tex.name,
+                ],
                 cwd=tex.parent,
                 capture_output=True,
                 timeout=_TIMEOUT_S,
+                env=env,
             )
         except subprocess.TimeoutExpired:
             print(f"  [latex] compilation interrompue après {_TIMEOUT_S} s.")
