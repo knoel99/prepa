@@ -27,4 +27,13 @@ EPREUVES = [
         "https://www.polytechnique.edu/admission-cycle-ingenieur/sites/admission/files/content/Physique%20B%20PC.pdf",
         "https://www.polytechnique.edu/admission-cycle-ingenieur/sites/admission/files/content/Ecrits_PC_Physique_B%20OK.pdf",
     ),
+    # Sujet de l’X et reproduction du rapport sur les miroirs à retournement temporel.
+    EpreuveExterne(
+        "X",
+        "PC",
+        "Physique A",
+        2025,
+        "https://www.polytechnique.edu/admission-cycle-ingenieur/sites/admission/files/content/Physique%20A%20PC%20sujet.pdf",
+        "https://www.doc-solus.fr/prepa/sci/adc/pdf/rapports.pdf/2025/PC_PHYSIQUE_X_1_2025.rapport.pdf",
+    ),
 ]
