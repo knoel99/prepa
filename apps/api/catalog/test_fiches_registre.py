@@ -93,6 +93,24 @@ class CreationFichesRegistreTests(AvecFront, TestCase):
         self.assertFalse(ExamContext.objects.filter(presence__isnull=False).exists())
         self.assertFalse(ExamContext.objects.filter(slug=MATHS_1_COMPOSITE).exists())
 
+    def test_source_secondaire_attribuee_sur_la_fiche(self):
+        url = "https://pe-dm.pages-perso.free.fr/sujets/sujets/maths/2026.pdf"
+        ep = ExamContext.objects.create(
+            slug="bel_bl_mathematiques_2026",
+            concours="BEL",
+            filiere="BL",
+            matiere="Mathématiques",
+            annee=2026,
+        )
+        adresse = f"/api/catalog/epreuves/{ep.slug}/"
+        corps = self.client.get(adresse).json()
+        self.assertEqual(corps["sujet_url"], url)
+        self.assertIn("Metzger-Debrune", corps["sujet_provenance"])
+        self.assertIn("ens.psl.eu", corps["rapport_url"])
+        ep.sujet_url = "https://banque.example/enonce.pdf"
+        ep.save(update_fields=["sujet_url"])
+        self.assertIsNone(self.client.get(adresse).json()["sujet_provenance"])
+
     def test_idempotent_sans_ecriture_au_second_passage(self):
         creer_fiches_registre()
         avant = ExamContext.objects.count()

@@ -708,6 +708,7 @@ PAR_MATIERE: dict[str, tuple[str, ...]] = {
     "ses-specialite-jour-1": ("economie",),
     "ses-specialite-jour-1-2": ("economie",),
     "ses-specialite-jour-2": ("economie",),
+    "sociologie": ("economie",),
     "sujets-fondamentales-pratiques": ("sante",),
     "svt": ("biologie",),
     "svt-specialite-26-svtj1me1": ("biologie",),

@@ -81,6 +81,9 @@ const source: SourceCatalogue = {
     return [FICHE, ...AUTRES];
   },
   async detail(slug) {
+    if (slug === "bel_bl_sciences-sociales_2026") {
+      return { ...DETAIL, slug, sujet_url: "https://enseignant.example/sujet.pdf", sujet_provenance: "Fac-similé publié par l’enseignant" };
+    }
     if (slug !== BASE.slug) throw Object.assign(new Error("404"), { status: 404 });
     return DETAIL;
   },
@@ -192,6 +195,17 @@ describe("serveur MCP sans état", () => {
     assert.match(s.message, /lien officiel/);
     const r = JSON.parse((await outil("lire_rapport_jury", { slug: BASE.slug })).content[0]!.text);
     assert.equal(r.lien_officiel, null);
+  });
+
+  it("attribue le fac-similé sans le présenter comme un lien officiel", async () => {
+    const slug = "bel_bl_sciences-sociales_2026";
+    const fiche = JSON.parse((await outil("lire_epreuve", { slug })).content[0]!.text);
+    const sujet = JSON.parse((await outil("lire_sujet", { slug })).content[0]!.text);
+    for (const doc of [fiche.documents.sujet, sujet]) {
+      assert.equal(doc.lien_officiel, null);
+      assert.equal(doc.lien_source, "https://enseignant.example/sujet.pdf");
+      assert.equal(doc.provenance, "Fac-similé publié par l’enseignant");
+    }
   });
 
   it("search et fetch suivent le format des connecteurs ChatGPT", async () => {
