@@ -12,6 +12,7 @@ import random
 import re
 import sys
 import time
+import urllib.error
 from collections.abc import Callable
 from typing import TypeVar
 
@@ -121,8 +122,12 @@ def journal_fin(
 
 def est_transitoire(exc: Exception) -> bool:
     """Vrai si l'erreur mérite une relance : 429/5xx/529 ou coupure réseau/timeout."""
-    statut = getattr(exc, "status_code", None)
+    # SDK : `status_code` ; urllib.error.HTTPError : `code`.
+    statut = getattr(exc, "status_code", None) or getattr(exc, "code", None)
     if statut in _STATUTS_TRANSITOIRES:
+        return True
+    # URLError hors HTTPError = échec réseau (refus de connexion, DNS, timeout).
+    if isinstance(exc, urllib.error.URLError) and not isinstance(exc, urllib.error.HTTPError):
         return True
     nom = type(exc).__name__.lower()
     return any(motif in nom for motif in _NOMS_TRANSITOIRES)
