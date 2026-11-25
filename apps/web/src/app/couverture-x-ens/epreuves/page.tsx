@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { motsRecherche, normaliser } from "@/lib/recherche";
 import { metaPage } from "@/lib/seo";
 import { campagne, lireBilan } from "../bilan";
-import { chargerEpreuves, duGroupe, groupeDemande, type Epreuve } from "./registre";
+import { chargerEpreuves, chercherEpreuves, duGroupe, groupeDemande, type Epreuve } from "./registre";
 
 const chemin = "/couverture-x-ens/epreuves";
 const taille = 30;
@@ -27,12 +26,8 @@ export default async function Epreuves({ searchParams }: { searchParams: Promise
   const pageDemandee = typeof params.page === "string" ? Number(params.page) : 1;
   const bilan = await lireBilan();
   const lignes = bilan && await chargerEpreuves(bilan.fichier, bilan.blob_tableau);
-  const mots = motsRecherche(recherche);
   const epreuves = (lignes ?? []).filter((e) => duGroupe(e, groupe));
-  const resultats = mots.length === 0 ? epreuves : epreuves.filter((e) => {
-    const texte = normaliser([e.identifiant, e.épreuve, e.filière, e["concours ou banque"], e.modalité, e.matière, e["couverture GitHub"], e.site, e.intervention, e.modèle, e.effort, e.vitesse, e["sessions IA"], e["historique éditorial"]].join(" "));
-    return mots.every((mot) => texte.includes(mot));
-  });
+  const resultats = chercherEpreuves(epreuves, recherche);
   const pages = Math.max(1, Math.ceil(resultats.length / taille));
   const page = Number.isSafeInteger(pageDemandee) ? Math.min(pages, Math.max(1, pageDemandee)) : 1;
   const debut = (page - 1) * taille;
