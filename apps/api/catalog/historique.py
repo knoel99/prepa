@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import re
-from datetime import date
+from datetime import date, datetime
 
 from django.core.cache import cache
 from django.core.exceptions import ImproperlyConfigured
@@ -22,7 +22,7 @@ from .document_store import (
 _DOSSIER = re.compile(r"\d{4}/[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9_-]*")
 
 
-def lire_historique(slug: str) -> dict[str, str | None] | None:
+def lire_historique(slug: str) -> dict[str, object] | None:
     """Lit uniquement les champs de provenance publiables de la fiche."""
     cle = f"corriges/{slug}/meta.json"
     cache_cle = f"historique-corrige:{slug}"
@@ -37,7 +37,7 @@ def lire_historique(slug: str) -> dict[str, str | None] | None:
     return valeur
 
 
-def _lire(cle: str) -> dict[str, str | None] | None:
+def _lire(cle: str) -> dict[str, object] | None:
     try:
         meta = json.loads(get_document_store().lire_texte(cle))
         historique = meta.get("historique") if isinstance(meta, dict) else None
@@ -59,7 +59,7 @@ def _lire(cle: str) -> dict[str, str | None] | None:
     except (TypeError, ValueError):
         jour = None
     modele = historique.get("modele")
-    valeur = {
+    valeur: dict[str, object] = {
         "dossier": dossier,
         "date": jour,
         "modele": modele if isinstance(modele, str) else None,
@@ -69,7 +69,8 @@ def _lire(cle: str) -> dict[str, str | None] | None:
         valeur["couverture"] = "partiel"
     journal = meta.get("contributions")
     if isinstance(journal, list):
-        for entree in reversed(journal):
+        interventions = []
+        for entree in journal:
             if not isinstance(entree, dict) or entree.get("phase") not in (
                 "redaction",
                 "relecture_corrige",
@@ -82,10 +83,26 @@ def _lire(cle: str) -> dict[str, str | None] | None:
                 **entree,
                 **{c: v if isinstance(v := entree.get(c), str) else None for c in champs},
             }
-            valeur["signature"] = " · ".join(signature_contribution(signature))
+            libelle = " · ".join(signature_contribution(signature))
             try:
-                valeur["date_signature"] = date.fromisoformat(entree.get("date")).isoformat()
+                jour_intervention = datetime.fromisoformat(entree.get("date")).date().isoformat()
             except (TypeError, ValueError):
-                valeur["date_signature"] = None
-            break
+                jour_intervention = None
+            auteurs = dict.fromkeys(
+                nom.strip()
+                for nom in (entree.get("agent"), entree.get("session"))
+                if isinstance(nom, str) and nom.strip()
+            )
+            interventions.append(
+                {
+                    "signature": libelle,
+                    "date": jour_intervention,
+                    "session": " / ".join(auteurs) or None,
+                }
+            )
+        if interventions:
+            derniere = interventions[-1]
+            valeur["signature"] = derniere["signature"]
+            valeur["date_signature"] = derniere["date"]
+            valeur["interventions"] = interventions
     return valeur

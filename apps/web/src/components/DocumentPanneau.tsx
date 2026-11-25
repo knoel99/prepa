@@ -40,6 +40,25 @@ function Entete({ entete }: { entete: EnteteCorrige }) {
           </a>
         </p>
       ) : null}
+      {historique?.interventions?.length ? (
+        <details className="basis-full text-xs leading-relaxed wrap-anywhere text-gris">
+          <summary className="cursor-pointer">Signatures par intervention</summary>
+          <ol className="my-2 list-decimal space-y-1 pl-5">
+            {historique.interventions.map((intervention, index) => (
+              <li key={index}>
+                {intervention.signature}{" · "}
+                {intervention.session ? `session ${intervention.session}` : "session non renseignée"}{" · "}
+                {intervention.date ? (
+                  <time dateTime={intervention.date}>{formatDate.format(new Date(intervention.date))}</time>
+                ) : "date non renseignée"}
+              </li>
+            ))}
+          </ol>
+          <a className="lien" href={`${DEPOT_CORRIGES_URL}/blob/master/${historique.dossier}/meta.json`}>
+            Journal des interventions sur GitHub
+          </a>
+        </details>
+      ) : null}
     </div>
   );
 }
