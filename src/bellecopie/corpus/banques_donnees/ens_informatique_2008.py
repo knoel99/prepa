@@ -42,4 +42,17 @@ EPREUVES = [
             " de caractères."
         ),
     ),
+    EpreuveExterne(
+        "X",
+        "PSI-PT",
+        "Informatique",
+        2008,
+        "https://fichiers.wikiprepa.fr/data/x-ens_info-commune_psi-pt_2008.pdf",
+        None,
+        sujet_provenance=(
+            "La garde indique l’École polytechnique. Le cahier d’informatique pour les "
+            "filières PSI et PT dure deux heures et porte sur le thème « Lissage de vecteurs "
+            "obliques »."
+        ),
+    ),
 ]

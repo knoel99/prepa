@@ -44,4 +44,18 @@ EPREUVES = [
             "l’épreuve. Fac-similé publié par WikiPrépa."
         ),
     ),
+    EpreuveExterne(
+        "X",
+        "PSI-PT",
+        "Informatique facultative",
+        2002,
+        "https://fichiers.wikiprepa.fr/data/x-ens_info-commune_psi-pt_2002.pdf",
+        "https://fichiers.wikiprepa.fr/data/x-ens_info-commune_psi-pt_2002.pdf#page=3",
+        sujet_provenance=(
+            "Le cahier étudie les mesures du rayonnement gamma d’un pulsar. La garde nomme "
+            "l’École polytechnique et l’ESPCI. Le rapport décrit la première édition de "
+            "l’option informatique propre à l’X pour les candidats PSI et PT. Le sujet "
+            "occupe les pages 1 et 2, le rapport les pages 3 à 6."
+        ),
+    ),
 ]

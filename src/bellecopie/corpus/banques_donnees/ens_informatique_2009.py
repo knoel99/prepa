@@ -41,4 +41,16 @@ EPREUVES = [
             "positivité d’un polynôme avec la base de Bernstein."
         ),
     ),
+    EpreuveExterne(
+        "X",
+        "PSI-PT",
+        "Informatique",
+        2009,
+        "https://fichiers.wikiprepa.fr/data/x_info-commune_psi-pt_2009.pdf",
+        None,
+        sujet_provenance=(
+            "La garde indique l’École polytechnique. Les douze questions de cette épreuve de "
+            "deux heures portent sur les nombres premiers et les nombres de Carmichael."
+        ),
+    ),
 ]

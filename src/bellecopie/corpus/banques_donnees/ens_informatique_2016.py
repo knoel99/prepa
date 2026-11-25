@@ -27,4 +27,17 @@ EPREUVES = [
             "des requêtes en base de données."
         ),
     ),
+    EpreuveExterne(
+        "X-ENS",
+        "PSI-PT",
+        "Informatique",
+        2016,
+        "https://fichiers.wikiprepa.fr/data/x-ens_info-commune_psi-pt_2016.pdf",
+        None,
+        sujet_provenance=(
+            "La garde porte la mention École polytechnique et Écoles normales supérieures "
+            "(XCR). Le cahier d’informatique pour les filières PSI et PT dure deux heures et "
+            "porte sur le thème « Détection de collisions entre particules »."
+        ),
+    ),
 ]
