@@ -84,6 +84,8 @@ _MATIERE_CODE = {
     "langue vivante": "",
     "grec ancien (le2)": "",
     "latin (le2)": "",
+    "grec (langue étrangère b)": "",
+    "latin (langue étrangère b)": "",
     "lv1": "",
     "lv2": "",
     "anglais": "",
