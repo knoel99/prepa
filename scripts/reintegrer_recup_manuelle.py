@@ -36,6 +36,12 @@ concours général des métiers, BTS STI) :
 
     python3 scripts/reintegrer_recup_manuelle.py \
         --dossier docs/couverture-nationale/collecte-masse --vague 6
+
+Vague 7 (lots 49 à 51 : douanes CTL24/CTL25, dernier passage, pages
+education.gouv.fr) :
+
+    python3 scripts/reintegrer_recup_manuelle.py \
+        --dossier docs/couverture-nationale/collecte-masse --vague 7
 """
 
 from __future__ import annotations
@@ -73,6 +79,9 @@ LOTS_VAGUE_3 = ("26", "27", "28", "29", "30")
 LOTS_VAGUE_4 = ("36", "37")
 LOTS_VAGUE_5 = ("38", "39", "40", "41", "42")
 LOTS_VAGUE_6 = ("43", "44", "45", "46", "47", "48")
+LOTS_VAGUE_7 = ("49", "50", "51")
+# Pièces ajoutées à un bloc déjà écrit, que le rendu ne doit pas remplacer.
+MARQUEUR_COMPLEMENT = "sans réécrire"
 
 
 def _dequoter_champ(champ: str) -> str:
@@ -119,6 +128,11 @@ def ecrire(chemin: Path, colonnes: list[str], lignes: list[dict[str, str]]) -> N
 
 def cle(ligne: dict[str, str]) -> tuple[str, ...]:
     return tuple(ligne[c] for c in COLONNES_ID)
+
+
+def est_complement(ligne: dict[str, str]) -> bool:
+    """Pièce à ajouter après un groupe déjà récupéré, sans remplacer sa principale."""
+    return MARQUEUR_COMPLEMENT in (ligne.get("remarque") or "")
 
 
 def est_piece(ligne: dict[str, str]) -> bool:
@@ -360,16 +374,20 @@ def reintegrer_vague(
             print(f"déjà réintégré : {chemin.name} ({len(lot)} lignes)")
             bilan.append((lettre, len(lot), 0, 0))
             continue
-        if rendus and all(est_piece(ligne) for ligne in rendus):
-            sortie, pieces = inserer_pieces_apres(lot, rendus)
-            ecrire_brut(chemin, colonnes, sortie)
-            print(
-                f"0 lignes remplacées, {pieces} pièces insérées, "
-                f"{len(sortie)} lignes dans {chemin.name}"
+        complements = [ligne for ligne in rendus if est_complement(ligne)]
+        ordinaires = [ligne for ligne in rendus if not est_complement(ligne)]
+        remplacees = 0
+        pieces = 0
+        sortie = lot
+        if ordinaires and all(est_piece(ligne) for ligne in ordinaires):
+            sortie, pieces = inserer_pieces_apres(sortie, ordinaires)
+        elif ordinaires:
+            sortie, remplacees, pieces = reintegrer(
+                sortie, ordinaires, remplacable=remplacable_reprise
             )
-            bilan.append((lettre, len(sortie), 0, pieces))
-            continue
-        sortie, remplacees, pieces = reintegrer(lot, rendus, remplacable=remplacable_reprise)
+        if complements:
+            sortie, ajoutes = inserer_pieces_apres(sortie, complements)
+            pieces += ajoutes
         ecrire_brut(chemin, colonnes, sortie)
         print(
             f"{remplacees} lignes remplacées, {pieces} pièces insérées, "
@@ -388,10 +406,10 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         help="dossier des lot-<lettre>.tsv (vague 2, avec --vague 2)",
     )
-    analyseur.add_argument("--vague", choices=("1", "2", "3", "4", "5", "6"))
+    analyseur.add_argument("--vague", choices=("1", "2", "3", "4", "5", "6", "7"))
     args = analyseur.parse_args(argv)
 
-    if args.vague in {"2", "3", "4", "5", "6"}:
+    if args.vague in {"2", "3", "4", "5", "6", "7"}:
         dossier = args.dossier or Path("docs/couverture-nationale/collecte-masse")
         rendus = args.rendus or (dossier / "recup-manuelle")
         numeros = {
@@ -400,9 +418,12 @@ def main(argv: list[str] | None = None) -> int:
             "4": LOTS_VAGUE_4,
             "5": LOTS_VAGUE_5,
             "6": LOTS_VAGUE_6,
+            "7": LOTS_VAGUE_7,
         }[args.vague]
         try:
-            reintegrer_vague(dossier, rendus, numeros, dequoter=args.vague in {"3", "4", "5", "6"})
+            reintegrer_vague(
+                dossier, rendus, numeros, dequoter=args.vague in {"3", "4", "5", "6", "7"}
+            )
         except ValueError as exc:
             print(exc, file=sys.stderr)
             return 1

@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import html
 import re
 import subprocess
 import sys
@@ -75,6 +76,15 @@ _HOTES = {
     "douanes": "www.economie.gouv.fr",
     "dgccrf": "www.economie.gouv.fr",
     "bts": "sti.eduscol.education.fr",
+    "cpe": "www.education.gouv.fr",
+    "psyen": "www.education.gouv.fr",
+    "direction": "www.education.gouv.fr",
+    "saenes": "www.education.gouv.fr",
+    "delf": "www.france-education-international.fr",
+    "bac_techno": "eduscol.education.gouv.fr",
+    "bac_general": "eduscol.education.gouv.fr",
+    "ensa": "ensa-bourges.fr",
+    "olympiades": "mathematiques.ac-normandie.fr",
 }
 _INTRO = {
     "agregation": "Sujets d'agrégation vérifiés, session {annee}.",
@@ -92,14 +102,24 @@ _INTRO = {
     "douanes": "Sujets des douanes vérifiés, session {annee}.",
     "dgccrf": "Sujets de la DGCCRF vérifiés, session {annee}.",
     "bts": "Sujets de BTS STI vérifiés, session {annee}.",
+    "cpe": "Sujets des concours de CPE vérifiés, session {annee}.",
+    "psyen": "Sujets des concours de PsyEN vérifiés, session {annee}.",
+    "direction": "Sujets des personnels de direction vérifiés, session {annee}.",
+    "saenes": "Sujets de SAENES vérifiés, session {annee}.",
+    "delf": "Exemples officiels du DELF vérifiés, session {annee}.",
+    "bac_techno": "Sujets du bac technologique vérifiés, session {annee}.",
+    "bac_general": "Sujets du bac général vérifiés, session {annee}.",
+    "ensa": "Sujet d'admission de l'ENSA Bourges vérifié, session {annee}.",
+    "olympiades": "Sujet des Olympiades de mathématiques vérifié, session {annee}.",
 }
 
 LOTS_VAGUE_3 = ("26", "27", "28", "29", "30")
 LOTS_VAGUE_4 = ("36", "37")
 LOTS_VAGUE_5 = ("38", "39", "40", "41", "42")
 LOTS_VAGUE_6 = ("43", "44", "45", "46", "47", "48")
+LOTS_VAGUE_7 = ("49", "50", "51")
 # Le registre réécrit les fichiers marqués : il relit toutes les vagues ensemble.
-LOTS_REGISTRE = LOTS_VAGUE_3 + LOTS_VAGUE_4 + LOTS_VAGUE_5 + LOTS_VAGUE_6
+LOTS_REGISTRE = LOTS_VAGUE_3 + LOTS_VAGUE_4 + LOTS_VAGUE_5 + LOTS_VAGUE_6 + LOTS_VAGUE_7
 
 
 @dataclass(frozen=True)
@@ -169,6 +189,24 @@ def _domaine(ligne: dict[str, str]) -> str:
         return "capet"
     if concours == "Bac technologique" and ligne["voie_filiere"] in {"STI2D", "STD2A"}:
         return "bac_sti"
+    if concours == "Bac technologique":
+        return "bac_techno"
+    if concours == "Bac général":
+        return "bac_general"
+    if concours == "CPE":
+        return "cpe"
+    if concours == "PsyEN":
+        return "psyen"
+    if concours.startswith("Personnels de direction"):
+        return "direction"
+    if concours.startswith("Secrétaire administratif"):
+        return "saenes"
+    if concours.startswith("DELF"):
+        return "delf"
+    if "ensa-bourges.fr" in (ligne.get("url") or ""):
+        return "ensa"
+    if concours.startswith("Olympiades nationales de mathématiques"):
+        return "olympiades"
     if concours.startswith("Concours général des lycées"):
         return "concours_general"
     if concours == "Concours général des métiers":
@@ -340,7 +378,75 @@ def _concours_filiere(ligne: dict[str, str]) -> tuple[str, str] | None:
         return "Douanes", filiere
     if domaine == "dgccrf":
         return "DGCCRF", "Inspecteur"
+    if domaine == "ensa":
+        return "ENSA Bourges", "1re année"
+    if domaine == "olympiades":
+        return "Olympiades de mathématiques", "Première"
+    if domaine == "saenes":
+        return "SAENES", "Externe"
+    if domaine == "bac_techno":
+        return "Bac technologique", ligne["voie_filiere"]
+    if domaine == "bac_general":
+        return "Bac général", "Terminale"
+    if domaine == "delf":
+        niveau = re.search(r"(?i)\b([abc][12])\b", ligne.get("url") or "")
+        return "DELF", niveau.group(1).upper() if niveau else "DELF"
+    if domaine in {"cpe", "psyen", "direction"}:
+        noms = {"cpe": "CPE", "psyen": "PsyEN", "direction": "Personnels de direction"}
+        return noms[domaine], _voie_recrutement(ligne)
     return None
+
+
+def _voie_recrutement(ligne: dict[str, str]) -> str:
+    blob = f"{ligne.get('url') or ''} {ligne.get('epreuve') or ''}".lower()
+    if "troisi" in blob:
+        return "Troisième concours"
+    if "interne" in blob:
+        return "Interne"
+    if "externe" in blob:
+        return "Externe"
+    return "Concours"
+
+
+def _annee_epreuve(ligne: dict[str, str]) -> int:
+    """Année lue sur le fichier, pas la plage « 2015-2026 » de la ligne d'origine.
+
+    À défaut, l'année unique de la session, ou la fin d'une plage.
+    """
+    nom = unquote(urlsplit(ligne.get("url") or "").path)
+    trouvees = re.findall(r"20(?:1[5-9]|2[0-6])", nom)
+    if trouvees:
+        return int(trouvees[-1])
+    preuve = re.sub(r"(?<=\d)\s+(?=\d)", "", ligne.get("preuve") or "")
+    trouvees = re.findall(r"20(?:1[5-9]|2[0-6])", preuve)
+    if trouvees:
+        return int(trouvees[-1])
+    session = ligne.get("session") or ""
+    if re.fullmatch(r"20\d\d", session):
+        return int(session)
+    if re.fullmatch(r"20\d\d-20\d\d", session):
+        return int(session[-4:])
+    raise ValueError(f"année illisible : {ligne.get('url')}")
+
+
+def _titre_page(ligne: dict[str, str]) -> str:
+    """Intitulé lisible : le nom du fichier, ou le numéro du PDF s'il n'a que ça."""
+    if _domaine(ligne) == "bac_general":
+        trouve = re.search(
+            r": sujet(?: \+ annexes vidéo)? (.+?) \(libellé", ligne.get("remarque") or ""
+        )
+        if trouve:
+            return " ".join(trouve.group(1).split())
+    if _domaine(ligne) == "bac_techno":
+        return "Culture et sciences chorégraphiques"
+    if _domaine(ligne) == "ensa":
+        return "Questionnaire d'admission"
+    if _domaine(ligne) == "olympiades":
+        return "Exercices nationaux"
+    nom = html.unescape(html.unescape(_lisible(_nom_fichier(ligne.get("url") or ""))))
+    if re.fullmatch(r"\d+", nom.replace(" ", "")):
+        return f"Sujet {nom}"
+    return nom or "épreuve"
 
 
 def _fiche_bts(ligne: dict[str, str]) -> str:
@@ -394,6 +500,19 @@ def _label(ligne: dict[str, str]) -> tuple[str, str, str, int]:
         return "Inspecteur", _avec_mois(texte, mois), "", annee
     if domaine == "bts":
         return _label_bts(ligne)
+    if domaine in {
+        "cpe",
+        "psyen",
+        "direction",
+        "saenes",
+        "delf",
+        "bac_techno",
+        "bac_general",
+        "ensa",
+        "olympiades",
+    }:
+        _concours, filiere = _concours_filiere(ligne) or (ligne["concours"], "")
+        return filiere, _titre_page(ligne), "", _annee_epreuve(ligne)
     court = _concours_filiere(ligne)
     if court is not None:
         annee, mois = _annee_mois(ligne["session"])

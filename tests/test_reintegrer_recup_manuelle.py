@@ -208,6 +208,28 @@ def test_dequoter_un_champ_cite(tmp_path):
     assert brut[0]["epreuve"].startswith('"')
 
 
+def test_complement_n_ecrase_pas_le_bloc_incomplet():
+    lot = [
+        _ligne(
+            session="2021",
+            statut="incomplet",
+            url="https://eduscol.education.gouv.fr/metropole.pdf",
+        ),
+        _ligne(session="2024", statut="bloque", url="https://eduscol.education.gouv.fr/autre.pdf"),
+    ]
+    piece = _ligne(
+        session="2021",
+        url="https://eduscol.education.gouv.fr/etranger.pdf",
+        remarque="manuel : pièce complémentaire sans réécrire le bloc Métropole",
+    )
+    assert rm.est_complement(piece)
+    sortie, nombre = rm.inserer_pieces_apres(lot, [piece])
+    assert nombre == 1
+    assert sortie[0]["statut"] == "incomplet"
+    assert sortie[1]["url"].endswith("etranger.pdf")
+    assert sortie[2]["session"] == "2024"
+
+
 def test_pieces_seules_suivent_le_groupe_deja_ecrit():
     lot = [
         _ligne(session="2024", url="https://eduscol.education.gouv.fr/ancien.pdf"),
