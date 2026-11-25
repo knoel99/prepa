@@ -99,7 +99,7 @@ CORPUS: dict[str, str] = {
     "annales/x_mp_physique/2016_MP_RAPPORT_PHYSIQUE_X.pdf": "https://www.ens.psl.eu/IMG/file/concours/2016/rapports/mpi-i/16_mp_rap_ephy.pdf",
     "annales/x_mp_physique/2017_MP_SUJET_PHYSIQUE_X.pdf": "https://www.ens.psl.eu/sites/default/files/2017_MP_sujet_Phy.pdf",
     "annales/x_mp_physique/2017_MP_RAPPORT_PHYSIQUE_X.pdf": "https://www.ens.psl.eu/sites/default/files/17_MP_rap_ePhy.pdf",
-    "annales/x_mp_physique/2018_MP_SUJET_PHYSIQUE_X.pdf": "https://www.alloschool.com/assets/documents/course-250/x-ens-mp-2018-physique-epreuve.pdf",
+    "annales/x_mp_physique/2018_MP_SUJET_PHYSIQUE_X.pdf": "https://banques-ecoles.fr/cms/wp-content/uploads/2018/05/18_mp_suj_phy.pdf",
     "annales/x_mp_physique/2018_MP_RAPPORT_PHYSIQUE_X.pdf": "https://www.ens.psl.eu/sites/default/files/18_mp_rap_ephy.pdf",
     "annales/x_mp_physique/2019_MP_SUJET_PHYSIQUE_X.pdf": "https://www.ens.psl.eu/sites/default/files/19_mpi_phy_sujet.pdf",
     "annales/x_mp_physique/2019_MP_RAPPORT_PHYSIQUE_X.pdf": "https://banques-ecoles.fr/cms/wp-content/uploads/2019/11/19_MPI_rap_ePhy.pdf",
