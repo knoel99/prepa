@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { libelleBanque } from "./banques.ts";
+import { libelleConcoursSession } from "./banques.ts";
 import { hrefModeCorrige, modeCorrige, type ModeCorrige } from "./corriges.ts";
 import { ongletActif, type Onglet } from "./onglets.ts";
 import type { FicheInstantane } from "./recherche.ts";
@@ -34,7 +34,7 @@ type Identite = { concours: string; filiere_libelle: string; matiere_libelle: st
 
 /** Titre de partage et `<title>` : mêmes libellés que la page. */
 export function titreEpreuve(ep: Identite): string {
-  return `${libelleBanque(ep.concours)} ${ep.filiere_libelle} ${ep.matiere_libelle} ${ep.annee}`;
+  return `${libelleConcoursSession(ep.concours, ep.annee)} ${ep.filiere_libelle} ${ep.matiere_libelle} ${ep.annee}`;
 }
 
 /** Vue affichée d'une fiche, pour son titre et sa description. */
@@ -94,7 +94,7 @@ export function donneesRessource(
     isAccessibleForFree: true,
     learningResourceType: vue ? OBJET_VUE[vue] : "Épreuve de concours",
     educationalLevel: "Enseignement supérieur",
-    about: [ep.matiere_libelle, `${libelleBanque(ep.concours)} ${ep.filiere_libelle}`],
+    about: [ep.matiere_libelle, `${libelleConcoursSession(ep.concours, ep.annee)} ${ep.filiere_libelle}`],
     temporalCoverage: String(ep.annee),
     ...(sources.length ? { isBasedOn: sources } : {}),
     ...(corrige ? { creativeWorkStatus: "Rédigé par IA, à relire" } : {}),

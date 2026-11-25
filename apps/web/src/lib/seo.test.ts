@@ -18,6 +18,12 @@ import {
 } from "./seo.ts";
 
 describe("titre d'une fiche", () => {
+  it("distingue les concours de Polytechnique et des ENS en 2010", () => {
+    const session = { filiere_libelle: "MP", matiere_libelle: "Informatique", annee: 2010 };
+    assert.equal(titreEpreuve({ ...session, concours: "X" }), "École polytechnique MP Informatique 2010");
+    assert.equal(titreEpreuve({ ...session, concours: "ENS" }), "ENS MP Informatique 2010");
+  });
+
   it("reprend les libellés de l'API, banque comprise", () => {
     assert.equal(
       titreEpreuve({ concours: "x", filiere_libelle: "MP", matiere_libelle: "Maths B", annee: 2023 }),
