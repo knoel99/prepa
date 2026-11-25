@@ -8,6 +8,11 @@
  * il en faisait coexister des dizaines de copies sous l'afflux des robots et
  * pendant les redémarrages de l'API, et le tas Node de l'instance starter
  * débordait (« heap out of memory », 24 novembre 2026).
+ *
+ * Une valeur échue est servie tout de suite pendant sa relecture en arrière-plan :
+ * seule la toute première lecture fait attendre. Sinon, pendant une bascule de l'API,
+ * chaque page attendait la relecture de l'instantané (jusqu'à deux fois 10 s) alors
+ * qu'une copie d'une minute suffisait (banc 0,5 CPU, 25 novembre 2026).
  */
 export function memoPartage<T>(
   lire: () => Promise<T | null>,
@@ -33,6 +38,6 @@ export function memoPartage<T>(
           enCours = null;
         });
     }
-    return enCours;
+    return valeur !== null ? Promise.resolve(valeur) : enCours;
   };
 }

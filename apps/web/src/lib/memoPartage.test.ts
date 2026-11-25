@@ -15,7 +15,31 @@ describe("copie partagée d'une lecture", () => {
     t = 999;
     assert.equal(await lire(), a);
     t = 1000;
+    // Échue : la copie d'avant tout de suite, la relecture en arrière-plan.
+    assert.equal(await lire(), a);
+    await new Promise((r) => setImmediate(r));
     assert.deepEqual(await lire(), { n: 2 });
+    assert.equal(lectures, 2);
+  });
+
+  it("une copie échue ne fait pas attendre une relecture lente", async () => {
+    let t = 0;
+    let liberer: (v: string) => void = () => {};
+    let premiere = true;
+    const lire = memoPartage(() => {
+      if (premiere) {
+        premiere = false;
+        return Promise.resolve("v1");
+      }
+      return new Promise<string>((r) => { liberer = r; });
+    }, 10, () => t);
+    assert.equal(await lire(), "v1");
+    t = 20;
+    assert.equal(await lire(), "v1");
+    assert.equal(await lire(), "v1");
+    liberer("v2");
+    await new Promise((r) => setImmediate(r));
+    assert.equal(await lire(), "v2");
   });
 
   it("garde la dernière valeur si la relecture échoue ou rend null", async () => {
@@ -29,7 +53,10 @@ describe("copie partagée d'une lecture", () => {
     t = 20;
     mode = "erreur";
     assert.equal(await lire(), "catalogue");
+    await new Promise((r) => setImmediate(r));
     mode = "null";
+    assert.equal(await lire(), "catalogue");
+    await new Promise((r) => setImmediate(r));
     assert.equal(await lire(), "catalogue");
   });
 

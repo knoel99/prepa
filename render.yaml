@@ -52,7 +52,9 @@ services:
     # trafic tient dans trois fils. max-requests recycle le worker, la RSS
     # montait sans redescendre. -c retire /healthz de ce compteur. La sonde
     # Render (~14 fois par minute) redémarrait sinon le worker en moins
-    # d'une heure. Pas de --preload : le maître ne garde pas une copie du tas.
+    # d'une heure. config/gunicorn_conf.py règle aussi le préchargement
+    # (preload_app) et relève le plafond à 3000 (±500) par post_fork : la
+    # commande enregistrée dans Render ne suit pas ce fichier, celui-là si.
     # La synchro R2 est un process qui se termine avant gunicorn. Pas de fil
     # dans wsgi.py, pas de service cron.
     preDeployCommand: "cd apps/api && python manage.py sync_catalog_from_r2"

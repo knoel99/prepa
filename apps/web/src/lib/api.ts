@@ -6,6 +6,7 @@ import type { AdresseTexte } from "./onglets";
 import type { ApiError, EpreuveDetail } from "./types";
 import { origineApi } from "./origine";
 import type { PromptPublic } from "./promptPublic";
+import { creerDisjoncteur } from "./disjoncteur";
 import { fetchAvecReprise } from "./reprise";
 import { poserSecretFront } from "./secretFront";
 
@@ -29,15 +30,19 @@ export class ApiException extends Error {
   }
 }
 
+// Un par processus : pendant une bascule de l'API, les pages jamais vues échouent tout de
+// suite au lieu d'attendre deux délais de 3 s chacune (`lib/disjoncteur.ts`).
+const disjoncteur = creerDisjoncteur({ noter: (message) => console.warn(`[disjoncteur] ${message}`) });
+
 /** Appel GET de `/api/catalog/<chemin>`, secret front posé, données en cache 60 s. */
 function appeler(chemin: string, accept?: string, delaiMs = DELAI_API_MS): Promise<Response> {
   const entetes = new Headers();
   poserSecretFront(entetes);
   if (accept) entetes.set("Accept", accept);
-  return fetchAvecReprise(
-    `${origineApi()}/api/catalog/${chemin}`,
-    { headers: entetes, next: { revalidate: 60 } },
-    { delaiMs, tentatives: TENTATIVES_API },
+  const url = `${origineApi()}/api/catalog/${chemin}`;
+  const init = { headers: entetes, next: { revalidate: 60 } };
+  return disjoncteur.appeler((coupe) =>
+    coupe ? fetch(url, { ...init, signal: coupe }) : fetchAvecReprise(url, init, { delaiMs, tentatives: TENTATIVES_API }),
   );
 }
 
