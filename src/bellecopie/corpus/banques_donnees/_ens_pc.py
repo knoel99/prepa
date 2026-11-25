@@ -17,6 +17,9 @@ def ecrit_pc(
     *,
     provenance: str | None = None,
 ) -> EpreuveExterne:
+    if matiere == "Physique C" and 2015 <= annee <= 2025:
+        garde = "La garde indique le code U de l’ENS de Paris (Ulm) et une durée de six heures."
+        provenance = f"{provenance} {garde}" if provenance else garde
     return EpreuveExterne(
         "ENS",
         "PC",

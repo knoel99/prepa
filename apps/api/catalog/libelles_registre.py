@@ -10,6 +10,7 @@ Une épreuve commune (filière composée) prête ses libellés à chacune de ses
 
 from __future__ import annotations
 
+import re
 from functools import cache
 
 from bellecopie.corpus.index import _slugify
@@ -42,6 +43,11 @@ def libelles_officiels(concours: str, filiere: str, matiere: str, annee: int):
     if slug_epreuve(*libelles, int(annee)) != slug_epreuve(concours, filiere, matiere, int(annee)):
         return None
     return libelles
+
+
+def contient_marqueur_demo(texte: str) -> bool:
+    """Repérer le mot réservé « demo » parmi les segments d’une clé de publication."""
+    return "demo" in re.split(r"[\W_]+", texte.casefold())
 
 
 def est_segment(valeur: str) -> bool:

@@ -55,7 +55,7 @@ from django.db import transaction
 from catalog.alias_identite import identite_canonique
 from catalog.corriges import reecrire_figures, slug_source, slug_valide
 from catalog.filieres import decouper_liste, libelle_filiere
-from catalog.libelles_registre import libelles_officiels
+from catalog.libelles_registre import contient_marqueur_demo, libelles_officiels
 from catalog.models import ExamContext, GeneratedCopy, NatureCopie
 
 logger = logging.getLogger(__name__)
@@ -224,7 +224,7 @@ def identite_depuis_slug(sg: str) -> Identite | None:
     if len(morceaux) != 4 or not (morceaux[3].isdigit() and len(morceaux[3]) == 4):
         return None
     concours, filiere, matiere, annee_s = morceaux
-    if not all((concours, filiere, matiere)) or "demo" in sg:
+    if not all((concours, filiere, matiere)) or contient_marqueur_demo(sg):
         return None
     annee = int(annee_s)
     simples = decouper_liste(filiere) or (filiere,)

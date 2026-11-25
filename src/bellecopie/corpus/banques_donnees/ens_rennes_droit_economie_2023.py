@@ -104,4 +104,76 @@ EPREUVES = [
             "tirages associent une question de droit et un cas pratique."
         ),
     ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D-E",
+        "Allemand (oral)",
+        2023,
+        "https://www.ens-rennes.fr/medias/fichier/annales-oral-allemand-d-e-2023_1698768826825-pdf",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-de-jury-lve-oral-allemand-d-e-2023_1698421392577-pdf",
+        sujet_provenance=("Le fascicule distribué comporte 5 billets."),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D-E",
+        "Allemand",
+        2023,
+        "https://www.ens-rennes.fr/medias/fichier/sujet-e-crit-allemand-d-e-2023_1682689391162-pdf",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-de-jury-lve-e-crit-allemand-d-e-2023_1698423068759-pdf",
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D-E",
+        "Anglais (oral)",
+        2023,
+        "https://www.ens-rennes.fr/medias/fichier/annales-oral-anglais-d-e-2023_1698768003648-pdf",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-de-jury-lve-oral-anglais-d-e-2023_1698421690709-pdf",
+        sujet_provenance=("Le fascicule distribué comporte 4 billets."),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D-E",
+        "Anglais",
+        2023,
+        "https://www.ens-rennes.fr/medias/fichier/sujet-e-crit-anglais-d-e-2023_1682689417872-pdf",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-de-jury-lve-e-crit-anglais-d-e-2023_1698422078589-pdf",
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D-E",
+        "Espagnol (oral)",
+        2023,
+        "https://www.ens-rennes.fr/medias/fichier/annales-oral-espagnol-d-e-2023_1698768975803-pdf",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-de-jury-lve-oral-espagnol-d-e-2023_1698421409828-pdf",
+        sujet_provenance=(
+            "Les six feuillets portent la mention « session 2022 ». Le rapport de 2023 et "
+            "les dates des six articles (janvier à mai 2023) établissent leur "
+            "rattachement à 2023."
+        ),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D-E",
+        "Espagnol",
+        2023,
+        "https://www.ens-rennes.fr/medias/fichier/sujet-e-crit-espagnol-d-e-2023_1682689432627-pdf",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-de-jury-lve-e-crit-espagnol-d-e-2023_1698422123293-pdf",
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D-E",
+        "Italien (oral)",
+        2023,
+        "https://www.ens-rennes.fr/medias/fichier/annales-oral-italien-d-e-2023_1698769099652-pdf",
+        None,
+        sujet_provenance=("Le fascicule distribué comporte un billet."),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D-E",
+        "Italien",
+        2023,
+        "https://www.ens-rennes.fr/medias/fichier/sujet-e-crit-italien-d-e-2023_1682689443858-pdf",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-de-jury-lve-e-crit-italien-d-e-2023_1698422109389-pdf",
+    ),
 ]

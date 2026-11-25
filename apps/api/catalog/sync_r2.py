@@ -18,7 +18,12 @@ from bellecopie.corpus.index import slug as slug_epreuve
 from catalog.alias_identite import est_source_alias, identite_canonique
 from catalog.fiches_registre import slugs_registre
 from catalog.filieres import decouper_liste, est_simple
-from catalog.libelles_registre import est_segment, libelles_a_corriger, libelles_officiels
+from catalog.libelles_registre import (
+    contient_marqueur_demo,
+    est_segment,
+    libelles_a_corriger,
+    libelles_officiels,
+)
 
 _EXT_PUBLIEES = frozenset({"pdf", "md", "markdown"})
 _EXT_MD = frozenset({"md", "markdown"})
@@ -311,10 +316,10 @@ def _lire_cle(cle: str) -> CleHierarchique | None:
     ``annales/<c>/<f>/<m>/<année>/sujet|rapport.<ext>`` et
     ``copies/<c>/<f>/<m>/<année>/<variante>.<ext>``.
 
-    Ignorées : clé plate, ``programmes/``, tout nom contenant ``demo``,
+    Ignorées : clé plate, ``programmes/``, tout nom portant le marqueur ``demo``,
     suffixe autre que pdf, md ou markdown (tex, meta, aux, log, …).
     """
-    if not isinstance(cle, str) or not cle or "demo" in cle.lower():
+    if not isinstance(cle, str) or not cle or contient_marqueur_demo(cle):
         return None
     if cle.startswith("programmes/"):
         return None

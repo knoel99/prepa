@@ -20,11 +20,17 @@ from bellecopie.corpus.index import chemins_epreuve, slug, slugs_rattaches
 
 
 def registre_connu(debut: int, fin: int) -> list:
-    """Registre des banques et douze sujets X 2026 ; pas d'années extrapolées."""
-    from bellecopie.corpus.banques import BANQUES_EXTERNES, EPREUVES_X_2026, EpreuveExterne
+    """Registre des banques, du manifeste MP historique et des douze sujets X 2026."""
+    from bellecopie.corpus.banques import (
+        BANQUES_EXTERNES,
+        EPREUVES_X_2026,
+        EpreuveExterne,
+        epreuves_x_historiques,
+    )
     from bellecopie.corpus.manifest import CORPUS
 
     entrees = [e for e in BANQUES_EXTERNES if debut <= e.annee <= fin]
+    entrees.extend(epreuves_x_historiques(debut, fin))
     if debut <= 2026 <= fin:
         for concours, filiere, matiere in EPREUVES_X_2026:
             chemins = chemins_epreuve(matiere, 2026, concours, filiere)

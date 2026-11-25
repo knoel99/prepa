@@ -68,6 +68,15 @@ class IdentiteTests(TestCase):
         )
         self.assertEqual(identite.fiches[0][1], ("CCINP", "MP", "Anglais"))
 
+    def test_intitule_sur_la_democratie(self):
+        slug = (
+            "ens-psl_selection-internationale-lettres_philosophie-"
+            "quelle-est-la-place-de-la-parole-en-democratie-oral_2019"
+        )
+        identite = identite_depuis_slug(slug)
+        self.assertIsNotNone(identite)
+        self.assertEqual(identite.fiches[0][0], slug)
+
     def test_slug_hors_contrat(self):
         for slug in ("pas-un-slug", "a_b_c", "a_b_c_20x6", "demo_mp_maths-a_2024", "A_B_C_2026"):
             self.assertIsNone(identite_depuis_slug(slug), slug)

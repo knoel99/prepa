@@ -73,6 +73,26 @@ class LibellesCanoniquesTests(TestCase):
         )
         self.assertEqual(epreuve_par_slug(fiches, "x_mp_informatique-option_2010").concours, "X")
 
+    def test_physique_2010_distingue_les_deux_ecoles(self):
+        from catalog.fiches import epreuve_par_slug, url_officielle
+
+        for concours, matiere, segment in (
+            ("ENS", "Physique MPI", "ens_mp_physique-mpi_2010"),
+            ("X", "Composition de physique", "x_mp_composition-de-physique_2010"),
+        ):
+            ExamContext.objects.create(
+                concours=concours, filiere="MP", matiere=matiere, annee=2010, slug=segment
+            )
+        fiches = ExamContext.objects.all()
+        ens = epreuve_par_slug(fiches, "x-ens_mp_physique_2010")
+        polytechnique = epreuve_par_slug(fiches, "x_mp_composition-de-physique_2010")
+        self.assertEqual((ens.concours, polytechnique.concours), ("ENS", "X"))
+        self.assertIn("mp-sujet-physique.pdf", url_officielle(ens, "sujet"))
+        self.assertIn("MP_PHYSIQUE_X_1_2010", url_officielle(polytechnique, "sujet"))
+        self.assertEqual(
+            libelles_canoniques("X-ENS", "MP", "Physique", 2011), ("X-ENS", "MP", "Physique")
+        )
+
     def test_les_deux_compositions_de_polytechnique_en_2010(self):
         from bellecopie.corpus.index import slug
         from catalog.fiches import epreuve_par_slug, url_officielle

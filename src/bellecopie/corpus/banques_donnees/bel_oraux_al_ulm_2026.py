@@ -11,6 +11,28 @@ _BILLET_PLOUTOS = DocumentComplementaire(
     "https://sujet-corriges.ai/epreuves/bel_al_grec-oral-option-exemple-du-jury-ploutos_2026?doc=corrige&mode=guide",
 )
 
+_RAPPORT_PLUTARQUE = "2026_al_rapport_oral_grec_tronc_commun_traduction_commentaire.pdf"
+_RAPPORT_CHARITON = "2026_al_rapport_oral_grec_tronc_commun_textes_antiques.pdf"
+_LECTEUR = "https://sujet-corriges.ai/epreuves"
+_PLUTARQUE = DocumentComplementaire(
+    "sujet",
+    "Exemple de billet du jury et son corrigé (Plutarque, Les noces de la veuve)",
+    f"{_LECTEUR}/bel_al_grec-oral-tronc-commun-exemple-du-jury-les-noces-de-la-veuve_2026"
+    "?doc=corrige&mode=guide",
+)
+_CHARITON_EURIPIDE = DocumentComplementaire(
+    "sujet",
+    "Exemple de traduction de Chariton et de commentaire d’Euripide publié par le jury",
+    f"{_LECTEUR}/bel_al_grec-oral-textes-antiques-exemple-du-jury-chariton-et-euripide_2026"
+    "?doc=corrige&mode=guide",
+)
+_EXEMPLES_PAR_FASCICULE = {
+    "Grec (oral tronc commun 22 juin)": (_PLUTARQUE,),
+    "Grec (oral tronc commun 23 juin)": (_PLUTARQUE,),
+    "Grec (oral tronc commun 25 juin)": (_PLUTARQUE,),
+    "Grec (oral tronc commun 30 juin)": (_CHARITON_EURIPIDE,),
+}
+
 _RAPPORT_PHILOSOPHIE = "2026_al_rapport_oral_philosophie_tc.pdf"
 _TIRAGES_PHILOSOPHIE = DocumentComplementaire(
     "sujet",
@@ -49,6 +71,33 @@ EPREUVES = [
             "Le rapport de l’ENS reproduit « Vertueuse pauvreté », extrait du Ploutos "
             "d’Aristophane (vers 551 à 570, avec des coupures), aux pages 5 et 6. "
             "Le jury le présente comme exemple de billet, sans préciser la date du passage."
+        ),
+    ),
+    EpreuveExterne(
+        "BEL",
+        "AL",
+        "Grec (oral tronc commun, exemple du jury Les noces de la veuve)",
+        2026,
+        f"{_PSL}/{_RAPPORT_PLUTARQUE}#page=6",
+        f"{_PSL}/{_RAPPORT_PLUTARQUE}",
+        sujet_provenance=(
+            "Le jury reproduit « Les noces de la veuve », tiré du Dialogue sur l’Amour, 10. "
+            "Les feuilles des 22, 23 et 25 juin citent Plutarque. Le rapport laisse la date "
+            "de passage indéterminée."
+        ),
+    ),
+    EpreuveExterne(
+        "BEL",
+        "AL",
+        "Grec (oral Textes antiques, exemple du jury Chariton et Euripide)",
+        2026,
+        f"{_PSL}/{_RAPPORT_CHARITON}#page=6",
+        f"{_PSL}/{_RAPPORT_CHARITON}",
+        sujet_provenance=(
+            "L’exemple de la page 6 associe la traduction de Chairéas et Callirhoé III, "
+            "3–4 et le commentaire d’Hippolyte, vers 439–481. La feuille du 30 juin cite les "
+            "deux auteurs. Les candidats tiraient les exercices indépendamment. Le rapport "
+            "laisse la date de passage indéterminée."
         ),
     ),
 ]
@@ -203,7 +252,7 @@ for rapport, precision, fascicules in (
         ),
     ),
     (
-        "2026_al_rapport_oral_grec_tronc_commun_traduction_commentaire.pdf",
+        _RAPPORT_PLUTARQUE,
         (
             "Le relevé donne des auteurs ou des œuvres. Les textes distribués et leurs bornes "
             "ne sont pas intégralement reproduits."
@@ -268,7 +317,7 @@ for rapport, precision, fascicules in (
         ),
     ),
     (
-        "2026_al_rapport_oral_grec_tronc_commun_textes_antiques.pdf",
+        _RAPPORT_CHARITON,
         (
             "Le relevé donne des auteurs ou des œuvres. Les textes distribués et leurs bornes "
             "ne sont pas intégralement reproduits."
@@ -552,6 +601,9 @@ for rapport, precision, fascicules in (
                 f"{_PSL}/{sujet}",
                 f"{_PSL}/{rapport}" if rapport else None,
                 sujet_provenance=precision,
-                documents_complementaires=_COMPLEMENTS.get(rapport, ()),
+                documents_complementaires=(
+                    *_COMPLEMENTS.get(rapport, ()),
+                    *_EXEMPLES_PAR_FASCICULE.get(matiere, ()),
+                ),
             )
         )

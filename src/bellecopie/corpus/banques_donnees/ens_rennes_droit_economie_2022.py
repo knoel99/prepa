@@ -103,4 +103,48 @@ EPREUVES = [
             "premier tirage associe la preuve des faits juridiques au cas d’Adèle."
         ),
     ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D-E",
+        "Allemand (oral)",
+        2022,
+        "https://www.ens-rennes.fr/medias/fichier/rapport-du-jury-lve-allemand-oral-d-e-2022_1668097981733-pdf#page=4",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-du-jury-lve-allemand-oral-d-e-2022_1668097981733-pdf",
+        sujet_provenance=(
+            "Le jury cite les titres des trois articles page 4. Les textes distribués "
+            "restent à retrouver."
+        ),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D-E",
+        "Allemand",
+        2022,
+        "https://www.ens-rennes.fr/medias/fichier/sujet-allemand-d-e-e-crit-2022_1657700558255-pdf",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-du-jury-lve-allemand-ecrit-d-e-2022_1668097892794-pdf",
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D-E",
+        "Anglais",
+        2022,
+        "https://www.ens-rennes.fr/medias/fichier/sujet-anglais-d-e-e-crit-2022_1657700601752-pdf",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-du-jury-lve-anglais-e-crit-d-e-2022_1681912988606-pdf",
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D-E",
+        "Espagnol",
+        2022,
+        "https://www.ens-rennes.fr/medias/fichier/sujet-espagnol-d-e-e-crit-2022_1657700618259-pdf",
+        None,
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D-E",
+        "Italien",
+        2022,
+        "https://www.ens-rennes.fr/medias/fichier/sujet-italien-d-e-e-crit-2022_1657700630352-pdf",
+        None,
+    ),
 ]
