@@ -1,0 +1,63 @@
+"""Écrits du concours D1 de l’ENS Rennes, session 2017."""
+
+from ..banques import EpreuveExterne
+
+EPREUVES = [
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Composition d’ordre économique",
+        2017,
+        "https://www.ens-rennes.fr/medias/fichier/economie-sujet-d1-2017_1513242479007-pdf",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-e-crit-economie-d1-2017_1515597489541-pdf",
+        sujet_provenance=(
+            "Le cahier R 17 - 81 propose « Dans quelle mesure 10 années de crise financière "
+            "ont-elles affecté la conduite de la politique économique ? »."
+        ),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Droit civil",
+        2017,
+        "https://www.ens-rennes.fr/medias/fichier/droit-civil-sujet-d1-2017_1513242490806-pdf",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-droit-civil-2017_1515597502522-pdf",
+        sujet_provenance=("Le cahier R 17 - 82 propose « Le contenu du contrat »."),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Droit commercial",
+        2017,
+        "https://www.ens-rennes.fr/medias/fichier/sujets-options-d1-2017_1513242503958-pdf#page=2",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-droit-commercial-2017_1515597519479-pdf",
+        sujet_provenance=(
+            "Le cahier R 17 - 83 propose « Les enjeux des opérations sur fonds de commerce "
+            "». Les deux options de droit figurent page 2 du fascicule."
+        ),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Droit public",
+        2017,
+        "https://www.ens-rennes.fr/medias/fichier/sujets-options-d1-2017_1513242503958-pdf#page=2",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-droit-public-2017_1515597534415-pdf",
+        sujet_provenance=(
+            "Le cahier R 17 - 83 propose « Le contrôle des autorités administratives "
+            "indépendantes et des autorités publiques indépendantes ». Les deux options de "
+            "droit figurent page 2 du fascicule."
+        ),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Mathématiques appliquées",
+        2017,
+        "https://www.ens-rennes.fr/medias/fichier/sujets-options-d1-2017_1513242503958-pdf#page=3",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-math-d1-2017_1515597549976-pdf",
+        sujet_provenance=(
+            "Le cahier R 17-83 place les mathématiques appliquées et statistiques aux pages 3 à 10."
+        ),
+    ),
+]
