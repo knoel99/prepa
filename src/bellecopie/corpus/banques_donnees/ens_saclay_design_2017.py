@@ -15,7 +15,8 @@ EPREUVES = [
         "Design de produit",
         "2017_Sujet_1A_Design_Produit.pdf",
         None,
-        "Le PDF réunit la demande et les documents du sujet.",
+        "Bento box. Le cahier contient la demande, le contexte et les attendus. Les deux pages A4 "
+        "annoncées en annexe sur la garde ne figurent pas dans ce PDF de trois pages.",
     ),
     design(
         2017,

@@ -28,4 +28,17 @@ EPREUVES = [
             "groupe I de MP."
         ),
     ),
+    EpreuveExterne(
+        "X",
+        "MP",
+        "Informatique (option)",
+        2009,
+        "https://www.wikiprepa.fr/concours/data/x_option-info_mp_2009.pdf",
+        "https://www.doc-solus.fr/prepa/sci/adc/pdf/rapports.pdf/2009/MP_INFO_X_1_2009.rapport.pdf",
+        sujet_provenance=(
+            "Fac-similé de la composition de quatre heures de l’École polytechnique, filière"
+            " MP. La composition étudie les grands entiers, les nombres dyadiques et la "
+            "positivité d’un polynôme avec la base de Bernstein."
+        ),
+    ),
 ]

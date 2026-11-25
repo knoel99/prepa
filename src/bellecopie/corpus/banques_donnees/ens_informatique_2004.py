@@ -29,4 +29,17 @@ EPREUVES = [
             " Lyon."
         ),
     ),
+    EpreuveExterne(
+        "X",
+        "MP",
+        "Informatique (option)",
+        2004,
+        "https://www.wikiprepa.fr/concours/data/x_option-info_mp_2004.pdf",
+        None,
+        sujet_provenance=(
+            "Fac-similé de la composition de quatre heures de l’École polytechnique, filière"
+            " MP. Les deux problèmes portent sur la recherche d’une médiane et la "
+            "localisation d’un point dans un polygone convexe."
+        ),
+    ),
 ]

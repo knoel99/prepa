@@ -29,4 +29,17 @@ EPREUVES = [
             " Lyon."
         ),
     ),
+    EpreuveExterne(
+        "X",
+        "MP",
+        "Informatique (option)",
+        2006,
+        "https://www.wikiprepa.fr/concours/data/x_option-info_mp_2006.pdf",
+        "https://www.doc-solus.fr/prepa/sci/adc/pdf/rapports.pdf/2006/MP_INFO_X_1_2006.rapport.pdf",
+        sujet_provenance=(
+            "Fac-similé de la composition de quatre heures de l’École polytechnique, filière"
+            " MP. Le problème compare des représentations de dictionnaires et leurs "
+            "applications à la recherche de mots."
+        ),
+    ),
 ]

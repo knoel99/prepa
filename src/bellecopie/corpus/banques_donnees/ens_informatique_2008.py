@@ -29,4 +29,17 @@ EPREUVES = [
             " Lyon."
         ),
     ),
+    EpreuveExterne(
+        "X",
+        "MP",
+        "Informatique (option)",
+        2008,
+        "https://www.wikiprepa.fr/concours/data/x_option-info_mp_2008.pdf",
+        "https://www.doc-solus.fr/prepa/sci/adc/pdf/rapports.pdf/2008/MP_INFO_X_1_2008.rapport.pdf",
+        sujet_provenance=(
+            "Fac-similé de la composition de quatre heures de l’École polytechnique, filière"
+            " MP. Le problème étudie les cordes, une représentation arborescente des chaînes"
+            " de caractères."
+        ),
+    ),
 ]
