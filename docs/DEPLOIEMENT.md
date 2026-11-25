@@ -20,9 +20,11 @@ Visiteur ──► bellecopie-front (Next.js, SSR)  ──► bellecopie-api (AP
 - **`bellecopie-api`** (runtime Python) : l'API Django lecture seule (`/api/catalog/...`).
   Ne sert aucune page HTML au public ; le front l'appelle en server-to-server.
   Gunicorn tourne avec `--worker-class gthread --workers 1 --threads 3`
-  (`render.yaml`, `config/gunicorn_conf.py`). `--max-requests 500` recycle
-  le worker parce que la RSS ne redescendait pas. La sonde `/healthz` ne
-  compte pas dans ce plafond. Un déploiement Git ne réécrit pas le
+  (`render.yaml`, `config/gunicorn_conf.py`). Le worker est recyclé parce que
+  la RSS ne redescendait pas : `gunicorn_conf.py` relève le plafond de la ligne
+  de commande (500) à 3000 (+0 à 500) et précharge Django dans le maître
+  (`preload_app`), pour qu'un worker recyclé reprenne en ~2 s au lieu de 4 à 6 s
+  sans réponse. La sonde `/healthz` ne compte pas dans ce plafond. Un déploiement Git ne réécrit pas le
   `startCommand` déjà enregistré dans le tableau de bord Render. Après
   un changement de cette commande, la reporter à la main dans le tableau
   de bord.

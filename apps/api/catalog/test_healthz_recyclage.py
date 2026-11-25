@@ -104,6 +104,8 @@ class RecyclageSondeTests(SimpleTestCase):
             proc = subprocess.Popen(
                 argv,
                 cwd=repertoire,
+                # Le plafond de 2 de la ligne de commande, pas celui de post_fork.
+                env={**os.environ, "BELLECOPIE_GUNICORN_PLAFOND": "0"},
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,
                 start_new_session=True,
@@ -139,3 +141,20 @@ class RecyclageSondeTests(SimpleTestCase):
             self.assertIn(drapeau, doc)
         if "-c config/gunicorn_conf.py" in commande:
             self.assertIn("gunicorn_conf.py", doc)
+
+
+class ReglagesGunicornTests(SimpleTestCase):
+    def test_prechargement_et_plafond_releve_dans_la_configuration(self):
+        texte = (API / "config" / "gunicorn_conf.py").read_text(encoding="utf-8")
+        self.assertIn("preload_app = True", texte)
+        espace: dict[str, object] = {}
+        exec(compile(texte, "gunicorn_conf.py", "exec"), espace)  # noqa: S102
+        worker = type("Worker", (), {"max_requests": 500})()
+        espace["post_fork"](None, worker)
+        self.assertGreaterEqual(worker.max_requests, 3000)
+        self.assertLessEqual(worker.max_requests, 3500)
+
+    def test_wsgi_ferme_la_connexion_avant_le_fork(self):
+        texte = (API / "config" / "wsgi.py").read_text(encoding="utf-8")
+        garde = texte.index("refuser_superuser_runtime()\n")
+        self.assertGreater(texte.index("connections.close_all()"), garde)
