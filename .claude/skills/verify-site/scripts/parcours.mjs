@@ -578,6 +578,17 @@ const parcours = {
     await panneau.getByRole("button", { name: /^Afficher \d/ }).click();
     await mobile.waitForURL((url) => !url.searchParams.has("famille") && !url.searchParams.has("format_corrige"));
     verifier("catalogue", "Effacer conserve le texte et la vue Sessions", new URL(mobile.url()).searchParams.get("q") === "demo" && new URL(mobile.url()).searchParams.get("affichage") === "sessions");
+    // Épreuves : la page n'envoie que celles choisies (`menusPage`) ; le panneau charge la liste à l'ouverture.
+    const pageCatalogue = await (await fetch(`${WEB}/epreuves`)).text();
+    // L'état de la page porte aussi `"matiere":[]` : on cherche la liste d'options du menu.
+    const sansListe = !pageCatalogue.includes('\\"matiere\\":[{\\"valeur\\"');
+    await rapides.getByRole("button", { name: /^Filtres/ }).click();
+    await panneau.getByRole("button", { name: /^Épreuve/ }).click();
+    await panneau.locator(".panneau-filtres__option").first().waitFor();
+    const epreuves = await panneau.locator(".panneau-filtres__option").count();
+    verifier("catalogue", "la page n'envoie pas la liste des épreuves ; le panneau la charge à l'ouverture",
+      sansListe && epreuves > 1, `${epreuves} épreuve(s) dans le panneau, liste absente de la page : ${sansListe}`);
+    await panneau.getByRole("button", { name: "Fermer les filtres" }).click();
     await tel.close();
     await avecJs.close();
 

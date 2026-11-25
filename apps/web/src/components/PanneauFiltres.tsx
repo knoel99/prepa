@@ -112,7 +112,8 @@ type Mesure = { adresse: string; nombre: number; facettes: Facettes } | { adress
 /**
  * Panneau des filtres : les choix restent en brouillon jusqu'à « Afficher N épreuves ».
  * Le nombre et les effectifs du brouillon viennent de la route serveur `/epreuves/compte`
- * (instantané filtré en mémoire), jamais de l'API Django.
+ * (instantané filtré en mémoire), jamais de l'API Django. Elle est appelée dès
+ * l'ouverture : la page n'envoie pas la liste complète des épreuves.
  */
 export function PanneauFiltres({
   etat,
@@ -139,8 +140,10 @@ export function PanneauFiltres({
   const [mesure, setMesure] = useState<Mesure>();
   const aJour = mesure?.adresse === adresse ? mesure : undefined;
   const total = initiale ? nombre : (aJour?.nombre ?? null);
-  // Effectifs du brouillon dès qu'ils sont arrivés ; d'ici là, ceux de la page.
-  const menus = initiale ? facettes : aJour?.nombre != null ? aJour.facettes : facettes;
+  // Effectifs du brouillon dès qu'ils sont arrivés ; d'ici là, ceux de la page. La page
+  // n'envoie que les épreuves choisies (`menusPage`) : leur liste complète arrive ici.
+  const complets = aJour?.nombre != null ? aJour.facettes : undefined;
+  const menus = complets ?? facettes;
 
   useEffect(() => {
     const element = dialogue.current;
@@ -153,7 +156,6 @@ export function PanneauFiltres({
   }, [rubrique]);
 
   useEffect(() => {
-    if (initiale) return;
     const abandon = new AbortController();
     const attente = window.setTimeout(() => {
       fetch(`/epreuves/compte?${adresse}`, { signal: abandon.signal })
@@ -162,7 +164,7 @@ export function PanneauFiltres({
         .catch(() => {
           if (!abandon.signal.aborted) setMesure({ adresse, nombre: null });
         });
-    }, 150);
+    }, initiale ? 0 : 150);
     return () => {
       window.clearTimeout(attente);
       abandon.abort();
@@ -284,7 +286,12 @@ export function PanneauFiltres({
             )}
           </fieldset>
         )}
-        {rubrique && rubrique !== "famille" && rubrique !== "documents" && (
+        {rubrique === "matiere" && !complets && (
+          <p className="texte-aide" role="status">
+            {aJour ? "Liste des épreuves indisponible pour le moment." : "Chargement des épreuves…"}
+          </p>
+        )}
+        {rubrique && rubrique !== "famille" && rubrique !== "documents" && (rubrique !== "matiere" || complets) && (
           <DetailFiltre rubrique={rubrique} options={menus[rubrique]} etat={brouillon} actualiser={setBrouillon} />
         )}
       </div>

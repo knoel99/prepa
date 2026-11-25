@@ -10,6 +10,7 @@ import {
   documentsFiche,
   effectifsFamilles,
   facettes,
+  menusPage,
   filieresFiche,
   filtrer,
   lignesCarte,
@@ -147,6 +148,20 @@ describe("filtres de l'instantané", () => {
   it("une matière se choisit par son slug ou son libellé", () => {
     assert.equal(filtrer(CATALOGUE, etat({ matiere: ["maths-a"] })).length, 2);
     assert.equal(filtrer(CATALOGUE, etat({ matiere: ["Maths A"] })).length, 2);
+  });
+});
+
+describe("menus envoyés avec la page", () => {
+  it("ne garde des épreuves que celles choisies, par slug ou libellé", () => {
+    const complets = facettes(CATALOGUE, etat());
+    assert.ok(complets.matiere.length > 1);
+    assert.deepEqual(menusPage(complets, etat()).matiere, []);
+    const choisie = complets.matiere[0]!;
+    for (const valeur of [choisie.valeur, choisie.libelle]) {
+      const menus = menusPage(complets, etat({ matiere: [valeur] }));
+      assert.deepEqual(menus.matiere, [choisie]);
+      assert.deepEqual(menus.concours, complets.concours);
+    }
   });
 });
 

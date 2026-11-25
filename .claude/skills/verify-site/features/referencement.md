@@ -14,7 +14,7 @@ Ce que voient Google et les agents IA qui n'exécutent pas JavaScript.
 Un robot lit `/sitemap.xml`, `/llms.txt`, puis les fiches et leur `.md`, sans JavaScript.
 
 ## Driving it with Playwright
-`parcours.mjs referencement` ouvre les vues de la fiche de démo sans JavaScript et relit `canonical`, `robots`, `<title>`, le JSON-LD et le lien Markdown, puis la route `.md` (200 et 404), `/llms.txt`, `/sitemap.xml` et deux pages de catalogue filtré (`concours=Démo&filiere=MP`, avec et sans `q`).
+`parcours.mjs referencement` ouvre les vues de la fiche de démo sans JavaScript et relit `canonical`, `robots`, `<title>`, le JSON-LD et le lien Markdown, puis la route `.md` (200 et 404), `/llms.txt`, `/sitemap.xml` et deux pages de catalogue filtré (`concours=Démo&filiere=MP`, avec et sans `q`). Les règles de `/robots.txt` sont testées dans `apps/web/src/lib/robots.test.ts` (aucune adresse du plan du site bloquée).
 
 ## Gotchas
 - Le plan du site et `llms.txt` sont prérendus au build sans API (liste réduite aux pages fixes) jusqu'à la première régénération (60 s).
