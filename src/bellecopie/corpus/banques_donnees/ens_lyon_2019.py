@@ -10,6 +10,17 @@ EPREUVES = [
     EpreuveExterne(
         "ENS de Lyon",
         "Séries LA/LV/SH (A/L)",
+        "Composition de philosophie (écrit)",
+        2019,
+        "https://www.ens-lyon.fr/sites/default/files/2019-10/"
+        "2019%20composition%20de%20philosophie.pdf",
+        "https://www.ens-lyon.fr/sites/default/files/2019-11/PHILO_TC_SP_2019_0.pdf",
+        lien_seulement=True,
+        sujet_provenance="Peut-il y avoir des expériences métaphysiques ?",
+    ),
+    EpreuveExterne(
+        "ENS de Lyon",
+        "Séries LA/LV/SH (A/L)",
         "Commentaire d'un texte en LVE et traduction (écrit)",
         2019,
         "https://www.ens-lyon.fr/sites/default/files/2019-10/"
