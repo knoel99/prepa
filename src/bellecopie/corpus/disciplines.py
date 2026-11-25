@@ -1124,6 +1124,7 @@ PAR_MATIERE: dict[str, tuple[str, ...]] = {
     "esh-escp-skema": ("economie",),
     "esh-essec-hec": ("economie",),
     "espagnol": ("langues",),
+    **{f"espagnol-lv2-oral-sujet-{n}": ("langues",) for n in range(1, 9)},
     "espagnol-oral-tronc-commun": ("langues",),
     "espagnol-oral-option-calderon-vers-445-a-542": ("langues",),
     "espagnol-oral-option-calderon-vers-782-a-921": ("langues",),
