@@ -407,11 +407,16 @@ X_ENS_PSI_2026 = [
 # sur la page ENS-PSL BCPST). Français et langues vivantes non repris.
 ENS_2026 = [
     EpreuveExterne(
-        "ENS", f, m, 2026, u,
+        "ENS",
+        f,
+        m,
+        2026,
+        u,
         sujet_provenance=(
             "La notice inter-ENS 2026, page 17, attribue la physique C de six heures "
             "à l’ENS de Paris (Ulm)."
-            if (f, m) == ("PC", "Physique C") else None
+            if (f, m) == ("PC", "Physique C")
+            else None
         ),
     )
     for f, m, u in [
