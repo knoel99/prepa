@@ -1264,6 +1264,7 @@ PAR_MATIERE: dict[str, tuple[str, ...]] = {
     "humanites": ("lettres",),
     "humanites-litterature-et-philosophie": ("lettres",),
     "informatique": ("informatique",),
+    "informatique-facultative": ("informatique",),
     "informatique-1": ("informatique",),
     "informatique-2": ("informatique",),
     "informatique-a": ("informatique",),

@@ -33,4 +33,17 @@ EPREUVES = [
             ),
         ),
     ),
+    EpreuveExterne(
+        "X-ENS",
+        "PSI-PT",
+        "Informatique",
+        2015,
+        "https://fichiers.wikiprepa.fr/data/x-ens_info-commune_psi-pt_2015.pdf",
+        None,
+        sujet_provenance=(
+            "La garde porte la mention École polytechnique et Écoles normales supérieures "
+            "(XCR). Le cahier d’informatique pour les filières PSI et PT dure deux heures et "
+            "porte sur le thème « Quand la taille n’est pas un problème »."
+        ),
+    ),
 ]

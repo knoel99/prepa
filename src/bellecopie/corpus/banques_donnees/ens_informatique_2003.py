@@ -42,4 +42,16 @@ EPREUVES = [
             " adresses, les chemins et la recherche d’un ancêtre commun."
         ),
     ),
+    EpreuveExterne(
+        "X",
+        "PSI-PT",
+        "Informatique facultative",
+        2003,
+        "https://fichiers.wikiprepa.fr/data/x-ens_info-commune_psi-pt_2003.pdf",
+        "https://fichiers.wikiprepa.fr/data/x-ens_info-commune_psi-pt_2003.pdf#page=5",
+        sujet_provenance=(
+            "Le cahier de l’École polytechnique porte sur le codage cyclique. Le sujet "
+            "occupe les pages 1 à 4 et le rapport du correcteur, les pages 5 à 8."
+        ),
+    ),
 ]
