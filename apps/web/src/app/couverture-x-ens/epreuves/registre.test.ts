@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { createHash } from "node:crypto";
 
-import { chargerEpreuves, chercherEpreuves, duGroupe, groupeDemande, lireEpreuves } from "./registre.ts";
+import { chargerEpreuves, chercherEpreuves, controleFichiers, duGroupe, groupeDemande, lireEpreuves } from "./registre.ts";
 
 const entete = [
   "identifiant", "session", "modalité", "concours ou banque", "matière", "couverture GitHub", "site",
@@ -22,6 +22,12 @@ test("relit les signatures et les intitulés protégés d’un bilan TSV", () =>
   const [nouveau] = lireEpreuves(entete.join("\t") + "\tépreuve\n" + ligne + '\t"Peindre ""Paris""\t(oral)\nA/L"');
   assert.equal(nouveau.épreuve, 'Peindre "Paris"\t(oral)\nA/L');
   assert.equal(nouveau.vitesse, "Non renseignée");
+  assert.equal(controleFichiers(ancien), null);
+  const controle = { ...nouveau, identifiant: "bel_al_cinema_2017", "dossier GitHub": "https://github.com/knoel99/corriges-concours/", "contrôle des fichiers UTC": "2026-11-25T05:12:42+00:00" };
+  assert.equal(controleFichiers(controle), controle["contrôle des fichiers UTC"]);
+  assert.equal(controleFichiers({ ...controle, identifiant: "../autre" }), null);
+  assert.equal(controleFichiers({ ...controle, "contrôle des fichiers UTC": "" }), null);
+  assert.equal(controleFichiers({ ...controle, "dossier GitHub": "" }), null);
   assert.throws(() => lireEpreuves(entete.join("\t") + "\nchamp unique"));
   assert.throws(() => lireEpreuves(entete.join("\t") + '\n"champ inachevé'));
 });
