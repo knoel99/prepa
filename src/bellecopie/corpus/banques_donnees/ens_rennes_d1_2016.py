@@ -1,0 +1,64 @@
+"""Écrits du concours D1 de l’ENS Rennes, session 2016."""
+
+from ..banques import EpreuveExterne
+
+EPREUVES = [
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Composition d’ordre économique",
+        2016,
+        "https://www.ens-rennes.fr/medias/fichier/sujet-e-conomie-d1-2016_1476109137855-pdf",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-e-conomie-e-crit-d1-2016_1478511522326-pdf",
+        sujet_provenance=(
+            "Le sujet de dissertation du cahier R 16-81 cite Milton Friedman. « La monnaie "
+            "est une chose trop sérieuse pour la confier aux banquiers centraux »."
+        ),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Droit civil",
+        2016,
+        "https://www.ens-rennes.fr/medias/fichier/sujet-droit-civil-d1-2016_1476109220114-pdf",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-droit-civil-e-crit-d1-2016_1478511463550-pdf",
+        sujet_provenance=("Le cahier R 16 - 82 propose « Propriété et responsabilité »."),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Droit commercial",
+        2016,
+        "https://www.ens-rennes.fr/medias/fichier/sujet-e-preuve-a-options-droit-commercial-et-droit-public-d1-2016_1476109233660-pdf#page=2",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-droit-commercial-d1-2016_1478511479859-pdf",
+        sujet_provenance=(
+            "Le cahier R 16 - 83 propose « Le droit des tiers et des associés dans la "
+            "société en participation ». Les deux options de droit figurent page 2 du "
+            "fascicule."
+        ),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Droit public",
+        2016,
+        "https://www.ens-rennes.fr/medias/fichier/sujet-e-preuve-a-options-droit-commercial-et-droit-public-d1-2016_1476109233660-pdf#page=2",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-droit-public-e-crit-d1-2016_1478511500405-pdf",
+        sujet_provenance=(
+            "Le cahier R 16 - 83 propose « La question prioritaire de constitutionnalité ». "
+            "Les deux options de droit figurent page 2 du fascicule."
+        ),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Mathématiques appliquées",
+        2016,
+        "https://www.ens-rennes.fr/medias/fichier/sujet-e-preuve-a-options-math-d1-2016_1476109252936-pdf",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-math-d1-2016_1478511613675-pdf",
+        sujet_provenance=(
+            "Le sujet de mathématiques appliquées et statistiques est publié dans un PDF "
+            "distinct de sept pages."
+        ),
+    ),
+]
