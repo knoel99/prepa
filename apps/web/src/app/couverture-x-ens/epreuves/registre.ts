@@ -8,6 +8,23 @@ const colonnes = [
 
 export type Epreuve = Record<typeof colonnes[number], string> & { épreuve?: string; filière?: string; "sessions IA"?: string };
 
+export type Groupe = { matiere?: string; banque?: string; modalite?: string };
+
+export function groupeDemande(params: Record<string, string | string[] | undefined>): Groupe {
+  const groupe: Groupe = {};
+  for (const cle of ["matiere", "banque", "modalite"] as const) {
+    const valeur = params[cle];
+    if (typeof valeur === "string" && valeur.trim()) groupe[cle] = valeur.trim().slice(0, 160);
+  }
+  return groupe;
+}
+
+export function duGroupe(epreuve: Epreuve, groupe: Groupe): boolean {
+  return (!groupe.matiere || epreuve.matière === groupe.matiere)
+    && (!groupe.banque || epreuve["concours ou banque"] === groupe.banque)
+    && (!groupe.modalite || epreuve.modalité === groupe.modalite);
+}
+
 /** Les guillemets du format TSV protègent les tabulations, les sauts de ligne et les guillemets doubles. */
 export function lireEpreuves(texte: string): Epreuve[] {
   const lignes: string[][] = [];
