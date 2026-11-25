@@ -14,6 +14,11 @@ Vague 2 (lots 18 à 25 et 31 à 35, colonne ``lot`` = lettre du fichier) :
 
     python3 scripts/reintegrer_recup_manuelle.py \
         --dossier docs/couverture-nationale/collecte-masse --vague 2
+
+Vague 3 (lots 26 à 30 : devenirenseignant et sti.eduscol) :
+
+    python3 scripts/reintegrer_recup_manuelle.py \
+        --dossier docs/couverture-nationale/collecte-masse --vague 3
 """
 
 from __future__ import annotations
@@ -46,13 +51,32 @@ LOTS_VAGUE_2 = (
     "34",
     "35",
 )
+# Devenirenseignant (26 à 29) et sti.eduscol (30).
+LOTS_VAGUE_3 = ("26", "27", "28", "29", "30")
 
 
-def lire(chemin: Path) -> tuple[list[str], list[dict[str, str]]]:
+def _dequoter_champ(champ: str) -> str:
+    """Retire les guillemets qui enveloppe un champ et replie les ``""``.
+
+    Les intitulés qui contiennent déjà des barres obliques ne sont pas réécrits
+    ici : ``aligner_url`` reprend l'épreuve du lot, et ``csv`` les couperait.
+    """
+    if len(champ) < 2 or champ[0] != '"' or champ[-1] != '"':
+        return champ
+    return champ[1:-1].replace('""', '"')
+
+
+def lire(chemin: Path, *, dequoter: bool = False) -> tuple[list[str], list[dict[str, str]]]:
     with chemin.open(encoding="utf-8", newline="") as fichier:
         lecteur = csv.DictReader(fichier, delimiter="\t", quoting=csv.QUOTE_NONE)
         colonnes = list(lecteur.fieldnames or [])
-        return colonnes, list(lecteur)
+        lignes = list(lecteur)
+    if dequoter:
+        lignes = [
+            {colonne: _dequoter_champ(valeur) for colonne, valeur in ligne.items()}
+            for ligne in lignes
+        ]
+    return colonnes, lignes
 
 
 def ecrire(chemin: Path, colonnes: list[str], lignes: list[dict[str, str]]) -> None:
@@ -118,10 +142,12 @@ def deja_reintegre(
     lot: list[dict[str, str]], rendus: list[dict[str, str]], colonnes: list[str]
 ) -> bool:
     """Vrai si les lignes rendues sont déjà dans le lot, pièces comprises."""
-    cles = {cle(ligne) for ligne in rendus}
-    presentes = Counter(_empreinte(ligne, colonnes) for ligne in lot if cle(ligne) in cles)
+    # Une identification peut déjà exister en double dans le lot (ligne historique
+    # « trouve » à côté de la ligne encore ouverte). On exige que chaque ligne
+    # rendue soit présente, pas que le lot n'ait rien d'autre sous cette clé.
+    presentes = Counter(_empreinte(ligne, colonnes) for ligne in lot)
     attendues = Counter(_empreinte(ligne, colonnes) for ligne in rendus)
-    return presentes == attendues
+    return all(presentes[empreinte] >= nombre for empreinte, nombre in attendues.items())
 
 
 def reintegrer(
@@ -154,17 +180,23 @@ def reintegrer(
     remplacees = 0
     pieces = 0
     derniere: dict[tuple[str, ...], int] = {}
+    dernier_index: int | None = None
     for ligne in rendus:
         identification = cle(ligne)
         if est_piece(ligne):
-            if identification not in derniere:
+            # Même identification : la pièce suit sa principale (vague 2).
+            # Identification différente (corrigé officiel à côté de son sujet) :
+            # elle suit la principale qui la précède dans le rendu.
+            index = derniere.get(identification, dernier_index)
+            if index is None:
                 raise ValueError(f"pièce sans ligne principale : {identification!r}")
-            slots[derniere[identification]]["pieces"].append(dict(ligne))
+            slots[index]["pieces"].append(dict(ligne))
             pieces += 1
             continue
         index = files[identification].popleft()
         slots[index]["ligne"] = dict(ligne)
         derniere[identification] = index
+        dernier_index = index
         remplacees += 1
 
     sortie: list[dict[str, str]] = []
@@ -185,28 +217,97 @@ def charger_rendus(dossier: Path) -> list[dict[str, str]]:
 
 
 def charger_vague(
-    dossier_rendus: Path, numeros: tuple[str, ...] | list[str]
+    dossier_rendus: Path,
+    numeros: tuple[str, ...] | list[str],
+    *,
+    dequoter: bool = False,
 ) -> dict[str, list[dict[str, str]]]:
     """Lignes rendues, groupées par la lettre de la colonne ``lot``, dans l'ordre des fichiers."""
     par_lettre: dict[str, list[dict[str, str]]] = defaultdict(list)
     for numero in numeros:
         chemin = dossier_rendus / f"lot-{numero}.rendu.tsv"
-        _, lignes = lire(chemin)
+        _, lignes = lire(chemin, dequoter=dequoter)
         for ligne in lignes:
             par_lettre[ligne["lot"]].append(ligne)
     return par_lettre
+
+
+def aligner_guillemet(
+    rendus: list[dict[str, str]],
+    lot: list[dict[str, str]],
+    remplacable: Callable[[dict[str, str]], bool],
+) -> list[dict[str, str]]:
+    """Reprend l'épreuve du lot quand le rendu n'ajoute qu'un guillemet fermant.
+
+    Certains intitulés du lot sont déjà cités (``\\"…``) et n'ont pas de
+    guillemet fermant. Le rendu CSV en ajoute un : sans cet alignement,
+    l'identification ne tombe plus sur la ligne ouverte.
+    """
+    cles = {cle(ligne) for ligne in lot if remplacable(ligne)}
+    alignees = []
+    for ligne in rendus:
+        if cle(ligne) not in cles and (ligne.get("epreuve") or "").endswith('"'):
+            autre = dict(ligne)
+            autre["epreuve"] = ligne["epreuve"][:-1]
+            if cle(autre) in cles:
+                ligne = autre
+        alignees.append(ligne)
+    return alignees
+
+
+def aligner_url(
+    rendus: list[dict[str, str]],
+    lot: list[dict[str, str]],
+    remplacable: Callable[[dict[str, str]], bool],
+) -> list[dict[str, str]]:
+    """Reprend l'identité du lot quand l'URL désigne une seule ligne encore ouverte.
+
+    Sept intitulés d'agrégation citent déjà un guillemet. Le rendu en ajoute un
+    autre au milieu du titre : l'épreuve du lot reste la clé, le reste vient du rendu.
+    """
+    cles = {cle(ligne) for ligne in lot if remplacable(ligne)}
+    # Toutes les lignes, y compris celles déjà réintégrées : au second passage
+    # elles ne sont plus « ouvertes », mais leur URL reste la clé d'identité.
+    par_url: dict[str, list[dict[str, str]]] = {}
+    for ligne in lot:
+        if ligne.get("url"):
+            par_url.setdefault(ligne["url"], []).append(ligne)
+    sortie = []
+    for ligne in rendus:
+        if est_piece(ligne) or cle(ligne) in cles:
+            sortie.append(ligne)
+            continue
+        candidats = [
+            candidat
+            for candidat in par_url.get(ligne.get("url") or "", [])
+            if candidat["type"] == ligne["type"]
+            and candidat["session"] == ligne["session"]
+            and candidat["concours"] == ligne["concours"]
+        ]
+        if len(candidats) != 1:
+            sortie.append(ligne)
+            continue
+        alignee = dict(ligne)
+        for colonne in COLONNES_ID:
+            alignee[colonne] = candidats[0][colonne]
+        sortie.append(alignee)
+    return sortie
 
 
 def reintegrer_vague(
     dossier: Path,
     dossier_rendus: Path,
     numeros: tuple[str, ...] | list[str] = LOTS_VAGUE_2,
+    *,
+    dequoter: bool = False,
 ) -> list[tuple[str, int, int, int]]:
     """Réintègre chaque lettre de lot. Renvoie (lettre, lignes, remplacées, pièces)."""
     bilan: list[tuple[str, int, int, int]] = []
-    for lettre, rendus in sorted(charger_vague(dossier_rendus, numeros).items()):
+    for lettre, rendus in sorted(charger_vague(dossier_rendus, numeros, dequoter=dequoter).items()):
         chemin = dossier / f"lot-{lettre}.tsv"
         colonnes, lot = lire(chemin)
+        rendus = aligner_guillemet(rendus, lot, remplacable_reprise)
+        rendus = aligner_url(rendus, lot, remplacable_reprise)
         if deja_reintegre(lot, rendus, colonnes):
             print(f"déjà réintégré : {chemin.name} ({len(lot)} lignes)")
             bilan.append((lettre, len(lot), 0, 0))
@@ -230,14 +331,15 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         help="dossier des lot-<lettre>.tsv (vague 2, avec --vague 2)",
     )
-    analyseur.add_argument("--vague", choices=("1", "2"))
+    analyseur.add_argument("--vague", choices=("1", "2", "3"))
     args = analyseur.parse_args(argv)
 
-    if args.vague == "2":
+    if args.vague in {"2", "3"}:
         dossier = args.dossier or Path("docs/couverture-nationale/collecte-masse")
         rendus = args.rendus or (dossier / "recup-manuelle")
+        numeros = LOTS_VAGUE_3 if args.vague == "3" else LOTS_VAGUE_2
         try:
-            reintegrer_vague(dossier, rendus)
+            reintegrer_vague(dossier, rendus, numeros, dequoter=args.vague == "3")
         except ValueError as exc:
             print(exc, file=sys.stderr)
             return 1

@@ -1,0 +1,543 @@
+"""Publie au registre les documents vérifiés de la récupération manuelle, vague 3.
+
+Chaque ligne ``sujet`` / ``trouve`` devient une ``EpreuveExterne`` en lien seulement
+(le PDF reste sur le site officiel). Les ``douteux`` et les ``bloque`` n'y entrent pas.
+Une URL déjà au registre n'est pas reprise.
+
+Le registre n'a pas de champ « corrigé » : un corrigé officiel vérifié devient sa
+propre fiche, matière préfixée « Corrigé », pour ne pas le faire passer pour le sujet.
+Un rapport de jury se rattache aux sujets de la même section quand il est le seul ;
+sans sujet, il ne devient pas une fiche (une épreuve du registre a toujours un sujet).
+
+Devenirenseignant (lots 26 à 29) et bac STI2D / STD2A (lot 30).
+
+    python3 scripts/generer_registre_vague3.py
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import re
+import subprocess
+import sys
+from collections import defaultdict
+from dataclasses import dataclass
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+from bellecopie.corpus.banques import BANQUES_EXTERNES
+from bellecopie.corpus.index import slug
+
+_ANNEE = re.compile(r"^\d{4}$")
+_LIEN = re.compile(r"lien « ([^»]+) »")
+_SUJET_DE = re.compile(r"(?i)^sujet de (?:l'|la |le |les )?")
+_SECTION = re.compile(r"(?i)^section\s+")
+
+_CONCOURS_MAX = 64
+_FILIERE_MAX = 128
+_MATIERE_MAX = 128
+_SLUG_MAX = 160
+_MARQUEUR = "generer_registre_vague3.py"
+MARQUEUR_PIECE = "pièce complémentaire"
+
+_VOIES = {
+    "Concours externe de l'agrégation": "Externe",
+    "Concours interne de l'agrégation et Caer - agrégation": "Interne",
+    "Concours externe spécial de l'agrégation": "Externe spécial",
+    "Concours interne du Capes et CAER - Capes": "Interne",
+    "Concours externe du CAPLP et Cafep - CAPLP": "Externe",
+    "Concours interne du CAPLP et CAER - CAPLP": "Interne",
+    "Troisième concours du CAPLP et troisième CAFEP - CAPLP": "Troisième concours",
+}
+_MOIS = {
+    "sept": "septembre",
+    "mars": "mars",
+    "oct": "octobre",
+    "nov": "novembre",
+    "dec": "décembre",
+}
+
+_HOTES = {
+    "agregation": "media.devenirenseignant.gouv.fr",
+    "capes": "media.devenirenseignant.gouv.fr",
+    "caplp": "media.devenirenseignant.gouv.fr",
+    "bac_sti": "sti.eduscol.education.fr",
+}
+_INTRO = {
+    "agregation": "Sujets d'agrégation vérifiés, session {annee}.",
+    "capes": "Sujets du CAPES vérifiés, session {annee}.",
+    "caplp": "Sujets du CAPLP vérifiés, session {annee}.",
+    "bac_sti": "Sujets et corrigés officiels du bac STI vérifiés, session {annee}.",
+}
+
+LOTS_VAGUE_3 = ("26", "27", "28", "29", "30")
+
+
+@dataclass(frozen=True)
+class Fiche:
+    domaine: str
+    concours: str
+    filiere: str
+    matiere: str
+    annee: int
+    url: str
+    rapport_url: str = ""
+
+    def tient(self) -> bool:
+        return (
+            len(self.concours) <= _CONCOURS_MAX
+            and len(self.filiere) <= _FILIERE_MAX
+            and len(self.matiere) <= _MATIERE_MAX
+            and len(slug(self.concours, self.filiere, self.matiere, self.annee)) <= _SLUG_MAX
+            and "." not in slug(self.concours, self.filiere, self.matiere, self.annee)
+        )
+
+
+def _couper(texte: str, plafond: int) -> str:
+    texte = " ".join(texte.split())
+    if len(texte) <= plafond:
+        return texte
+    coupe = texte.rfind(" ", 0, plafond)
+    if coupe < plafond // 2:
+        coupe = plafond
+    return texte[:coupe].rstrip(" —-,/")
+
+
+def _sans_point(texte: str) -> str:
+    """Retire les extensions et les points : un slug Django n'accepte pas « . »."""
+    texte = re.sub(r"(?i)\.(pdf|mp3|zip|docx?|xlsx?)\b", "", texte)
+    return " ".join(texte.replace(".", " ").split())
+
+
+def _dequoter_champ(champ: str) -> str:
+    """Retire les guillemets qui enveloppe un champ et replie les ``""``."""
+    if len(champ) < 2 or champ[0] != '"' or champ[-1] != '"':
+        return champ
+    return champ[1:-1].replace('""', '"')
+
+
+def _nettoyer(texte: str) -> str:
+    texte = texte.replace('\\"', " ").replace("\\", " ").replace('"', " ")
+    return " ".join(texte.split()).strip(" —-")
+
+
+def _annee_mois(session: str) -> tuple[int, str]:
+    annee, _, reste = session.partition("-")
+    if not _ANNEE.fullmatch(annee):
+        raise ValueError(f"session non annuelle : {session!r}")
+    return int(annee), _MOIS.get(reste, reste)
+
+
+def _domaine(ligne: dict[str, str]) -> str:
+    concours = ligne["concours"]
+    if concours == "Agrégation":
+        return "agregation"
+    if concours == "CAPES":
+        return "capes"
+    if concours == "CAPLP":
+        return "caplp"
+    if concours == "Bac technologique" and ligne["voie_filiere"] in {"STI2D", "STD2A"}:
+        return "bac_sti"
+    raise ValueError(f"domaine inconnu : {concours!r} / {ligne['voie_filiere']!r}")
+
+
+def _parties(epreuve: str) -> tuple[str, str]:
+    """(section sans le mot « Section », intitulé du document)."""
+    morceaux = [morceau.strip() for morceau in epreuve.split(" / ") if morceau.strip()]
+    if len(morceaux) >= 2:
+        section, dernier = " / ".join(morceaux[:-1]), morceaux[-1]
+    else:
+        section, dernier = "", morceaux[0] if morceaux else epreuve
+    section = _SECTION.sub("", _nettoyer(section))
+    dernier = _SUJET_DE.sub("", _nettoyer(dernier)).strip()
+    return section, dernier or "épreuve"
+
+
+def _est_piece(ligne: dict[str, str]) -> bool:
+    return MARQUEUR_PIECE in (ligne.get("remarque") or "")
+
+
+def _libelle_lien(ligne: dict[str, str]) -> str:
+    trouve = _LIEN.search(ligne.get("remarque") or "")
+    return " ".join(trouve.group(1).split()) if trouve else ""
+
+
+def _lisible(texte: str) -> str:
+    texte = " ".join(texte.split())
+    texte = re.sub(r"(?i)\s*\(pdf\)\s*$", "", texte)
+    texte = re.sub(r"(?i)\.pdf$", "", texte).strip()
+    if not texte:
+        return ""
+    if " " not in texte:
+        texte = re.sub(r"^\d+-", "", texte)
+        texte = texte.replace("-", " ").replace("_", " ")
+    return " ".join(texte.split())
+
+
+def _nom_fichier(url: str) -> str:
+    return unquote(Path(urlsplit(url).path).name)
+
+
+def est_corrige_officiel(ligne: dict[str, str]) -> bool:
+    """Vrai seulement si la colonne ``type`` du rendu dit ``corrige_officiel``.
+
+    Un PDF dont le nom contient « corrige » mais qui reste ``sujet`` (12012 et
+    11330, Nouvelle-Calédonie et Polynésie 2019) n'est pas reclassé.
+    """
+    return ligne.get("type") == "corrige_officiel"
+
+
+def _jeton(url: str) -> str:
+    nom = re.sub(r"(?i)\.(pdf|mp3|zip)$", "", _nom_fichier(url))
+    nom = re.sub(r"_\d{6,}.*$", "", nom)
+    mots = nom.replace("_", " ").replace("-", " ").split()
+    return " ".join(mots[-3:]) or "fichier"
+
+
+def _avec_mois(texte: str, mois: str) -> str:
+    if mois and mois.lower() not in texte.lower():
+        return f"{texte} ({mois})"
+    return texte
+
+
+def _queue_section(section: str) -> str:
+    """Fin d'option qui sépare deux PDF, sans avaler un « et » orphelin."""
+    if not section:
+        return ""
+    dernier = section.split(" / ")[-1]
+    mots = dernier.split()
+    if len(mots) <= 6:
+        return dernier
+    queue = mots[-4:]
+    while queue and queue[0].lower() in {"et", "de", "du", "des", "la", "le", "les", "d", "l"}:
+        queue = queue[1:]
+    return " ".join(queue) or dernier
+
+
+def _label_enseignement(ligne: dict[str, str]) -> tuple[str, str, str, int]:
+    """(filière, corps, suffixe protégé, année)."""
+    voie = _VOIES.get(ligne["voie_filiere"])
+    if voie is None:
+        raise ValueError(f"voie inconnue : {ligne['voie_filiere']!r}")
+    section, intitule = _parties(ligne["epreuve"])
+    annee, mois = _annee_mois(ligne["session"])
+    return voie, _avec_mois(intitule, mois), _queue_section(section), annee
+
+
+def _label_sti(ligne: dict[str, str]) -> tuple[str, str, str, int]:
+    titre = _lisible(_libelle_lien(ligne)) or _lisible(_nom_fichier(ligne["url"]))
+    titre = re.sub(r"(?i)^sujet\s+", "", titre).strip() or "enseignement de spécialité"
+    annee, mois = _annee_mois(ligne["session"])
+    return ligne["voie_filiere"], _avec_mois(titre, mois), "", annee
+
+
+def _label(ligne: dict[str, str]) -> tuple[str, str, str, int]:
+    if _domaine(ligne) == "bac_sti":
+        return _label_sti(ligne)
+    return _label_enseignement(ligne)
+
+
+def _cle_section(ligne: dict[str, str]) -> tuple[str, str, str, str]:
+    section, _dernier = _parties(ligne["epreuve"])
+    return (ligne["concours"], ligne["voie_filiere"], ligne["session"], section)
+
+
+def _dans_slug(
+    concours: str, filiere: str, annee: int, corps: str, suffixe: str = "", prefixe: str = ""
+) -> str:
+    """Libellé dont le slug tient, sans rogner le préfixe ni le suffixe distinctifs."""
+    corps = _sans_point(corps)
+    suffixe = _sans_point(suffixe)
+    prefixe = _sans_point(prefixe)
+    garde_fin = f" — {suffixe}" if suffixe else ""
+    garde_debut = f"{prefixe} — " if prefixe else ""
+    while True:
+        candidat = _couper(f"{garde_debut}{corps}{garde_fin}".strip(" —"), 120)
+        slug_ok = len(slug(concours, filiere, candidat, annee)) <= _SLUG_MAX
+        debut_ok = not prefixe or candidat.startswith(prefixe)
+        fin_ok = not suffixe or candidat.endswith(suffixe)
+        if slug_ok and debut_ok and fin_ok:
+            return candidat
+        if len(corps) <= 8:
+            return _couper(f"{prefixe} {suffixe}".strip() or corps, 100)
+        corps = _couper(corps, len(corps) - 8)
+
+
+def fiches_depuis(
+    lignes: list[dict[str, str]], urls_deja: set[str], slugs_deja: set[str]
+) -> list[Fiche]:
+    """Sujets et corrigés officiels vérifiés, rapports rattachés quand c'est univoque."""
+    vues: set[str] = set()
+    sujets: list[dict[str, str]] = []
+    corriges: list[tuple[dict[str, str], dict[str, str] | None]] = []
+    rapports: list[dict[str, str]] = []
+    dernier: dict[str, str] | None = None
+    for ligne in lignes:
+        if not _est_piece(ligne):
+            dernier = ligne
+        if ligne.get("statut") != "trouve":
+            continue
+        url = (ligne.get("url") or "").strip()
+        if not url.startswith("https://") or url in urls_deja or url in vues:
+            continue
+        if est_corrige_officiel(ligne):
+            vues.add(url)
+            corriges.append((ligne, dernier if _est_piece(ligne) else None))
+            continue
+        if ligne.get("type") == "sujet":
+            vues.add(url)
+            sujets.append(ligne)
+        elif ligne.get("type") == "rapport_jury":
+            _, intitule = _parties(ligne["epreuve"])
+            if intitule.lower().startswith("rapport"):
+                rapports.append(ligne)
+
+    prepares: list[list] = []
+    for ligne in sujets:
+        filiere, corps, suffixe, annee = _label(ligne)
+        prepares.append([ligne, filiere, corps, suffixe, annee])
+
+    # Un jeton de fichier sépare les libellés encore identiques après raccourci.
+    groupes: dict[tuple, list[int]] = defaultdict(list)
+    provisoires = []
+    for index, (ligne, filiere, corps, suffixe, annee) in enumerate(prepares):
+        matiere = _dans_slug(ligne["concours"], filiere, annee, corps, suffixe)
+        provisoires.append(matiere)
+        groupes[(ligne["concours"], filiere, matiere, annee)].append(index)
+    for indexes in groupes.values():
+        if len(indexes) < 2:
+            continue
+        for index in indexes:
+            ligne, filiere, corps, suffixe, annee = prepares[index]
+            extra = _jeton(ligne["url"])
+            suffixe = f"{suffixe} {extra}".strip()
+            prepares[index][3] = suffixe
+            provisoires[index] = _dans_slug(ligne["concours"], filiere, annee, corps, suffixe)
+
+    occupes = set(slugs_deja)
+    brouillons: list[dict] = []
+    for (ligne, filiere, _corps, _suffixe, annee), matiere in zip(
+        prepares, provisoires, strict=True
+    ):
+        concours = ligne["concours"]
+        numero = 2
+        while slug(concours, filiere, matiere, annee) in occupes:
+            matiere = _dans_slug(concours, filiere, annee, _corps, f"{_suffixe} {numero}".strip())
+            numero += 1
+            if numero > 30:
+                raise ValueError(f"slug saturé : {ligne['url']}")
+        fiche_cle = _cle_section(ligne)
+        occupes.add(slug(concours, filiere, matiere, annee))
+        brouillons.append(
+            {
+                "ligne": ligne,
+                "cle": fiche_cle,
+                "domaine": _domaine(ligne),
+                "concours": concours,
+                "filiere": filiere,
+                "matiere": matiere,
+                "annee": annee,
+                "url": ligne["url"].strip(),
+                "rapport": "",
+            }
+        )
+
+    rapports_par_cle: dict[tuple, list[str]] = defaultdict(list)
+    for rapport in rapports:
+        url = (rapport.get("url") or "").strip()
+        if url.startswith("https://"):
+            rapports_par_cle[_cle_section(rapport)].append(url)
+    for brouillon in brouillons:
+        urls = rapports_par_cle.get(brouillon["cle"], [])
+        if len(urls) == 1 and urls[0] != brouillon["url"]:
+            brouillon["rapport"] = urls[0]
+
+    # Libellé du sujet publié, pour nommer le corrigé qui le suit.
+    matiere_par_url = {brouillon["url"]: brouillon["matiere"] for brouillon in brouillons}
+    for ligne, parent in corriges:
+        filiere, corps, suffixe, annee = _label(ligne)
+        if parent is not None and parent.get("url", "").strip() in matiere_par_url:
+            corps = matiere_par_url[parent["url"].strip()]
+            suffixe = ""
+        corps = re.sub(r"(?i)^corrig(?:é|e)?s?\s*[—:-]?\s*", "", corps).strip() or "officiel"
+        concours = ligne["concours"]
+        matiere = _dans_slug(concours, filiere, annee, corps, suffixe, prefixe="Corrigé")
+        numero = 2
+        while slug(concours, filiere, matiere, annee) in occupes:
+            matiere = _dans_slug(
+                concours, filiere, annee, corps, f"{suffixe} {numero}".strip(), prefixe="Corrigé"
+            )
+            numero += 1
+            if numero > 30:
+                raise ValueError(f"slug saturé : {ligne['url']}")
+        occupes.add(slug(concours, filiere, matiere, annee))
+        brouillons.append(
+            {
+                "ligne": ligne,
+                "cle": _cle_section(ligne),
+                "domaine": _domaine(ligne),
+                "concours": concours,
+                "filiere": filiere,
+                "matiere": matiere,
+                "annee": annee,
+                "url": ligne["url"].strip(),
+                "rapport": "",
+            }
+        )
+
+    sortie = [
+        Fiche(
+            brouillon["domaine"],
+            brouillon["concours"],
+            brouillon["filiere"],
+            brouillon["matiere"],
+            brouillon["annee"],
+            brouillon["url"],
+            brouillon["rapport"],
+        )
+        for brouillon in brouillons
+    ]
+    for fiche in sortie:
+        if not fiche.tient():
+            raise ValueError(f"fiche hors catalogue : {fiche}")
+    return sortie
+
+
+def _morceaux(texte: str, largeur: int = 78) -> list[str]:
+    if len(texte) <= largeur:
+        return [texte]
+    coupe = max(texte.rfind("/", 0, largeur + 1), texte.rfind(" ", 0, largeur + 1))
+    if coupe < 8:
+        coupe = largeur
+    else:
+        coupe += 1
+    return [texte[:coupe], *_morceaux(texte[coupe:], largeur)]
+
+
+def _lignes_chaine(texte: str) -> str:
+    morceaux = _morceaux(texte)
+    return "\n".join(
+        f"        {morceau!r}{',' if i == len(morceaux) - 1 else ''}"
+        for i, morceau in enumerate(morceaux)
+    )
+
+
+def rendre_module(domaine: str, annee: int, fiches: list[Fiche]) -> str:
+    hote = _HOTES[domaine]
+    blocs = []
+    for fiche in sorted(fiches, key=lambda f: (f.concours, f.filiere, f.matiere, f.url)):
+        lignes = [
+            "    EpreuveExterne(",
+            _lignes_chaine(fiche.concours),
+            _lignes_chaine(fiche.filiere),
+            _lignes_chaine(fiche.matiere),
+            f"        {fiche.annee},",
+            _lignes_chaine(fiche.url),
+        ]
+        if fiche.rapport_url:
+            lignes.append(_lignes_chaine(fiche.rapport_url))
+        lignes.append("        lien_seulement=True,")
+        lignes.append("    ),")
+        blocs.append("\n".join(lignes))
+    corps = "\n".join(blocs)
+    intro = _INTRO[domaine].format(annee=annee)
+    return (
+        f'"""{intro}\n'
+        "\n"
+        f"Lien seulement : le fichier reste sur {hote}. Produit par\n"
+        f"``scripts/{_MARQUEUR}``.\n"
+        '"""\n'
+        "\n"
+        "from ..banques import EpreuveExterne\n"
+        "\n"
+        "EPREUVES = [\n"
+        f"{corps}\n"
+        "]\n"
+    )
+
+
+def ecrire_modules(fiches: list[Fiche], dossier: Path) -> list[Path]:
+    par_fichier: dict[tuple[str, int], list[Fiche]] = defaultdict(list)
+    for fiche in fiches:
+        par_fichier[(fiche.domaine, fiche.annee)].append(fiche)
+    ecrits = []
+    for domaine, annee in sorted(par_fichier):
+        chemin = dossier / f"{domaine}_{annee}.py"
+        chemin.write_text(
+            rendre_module(domaine, annee, par_fichier[(domaine, annee)]), encoding="utf-8"
+        )
+        ecrits.append(chemin)
+    attendus = {chemin.name for chemin in ecrits}
+    for chemin in dossier.glob("*.py"):
+        if chemin.name.startswith("_") or chemin.name in attendus:
+            continue
+        if _MARQUEUR in chemin.read_text(encoding="utf-8")[:800]:
+            chemin.unlink()
+    return ecrits
+
+
+def lire_rendus(dossier: Path, numeros: tuple[str, ...] = LOTS_VAGUE_3) -> list[dict[str, str]]:
+    lignes: list[dict[str, str]] = []
+    for numero in numeros:
+        chemin = dossier / f"lot-{numero}.rendu.tsv"
+        with chemin.open(encoding="utf-8", newline="") as fichier:
+            lecteur = csv.DictReader(fichier, delimiter="\t", quoting=csv.QUOTE_NONE)
+            for ligne in lecteur:
+                lignes.append(
+                    {colonne: _dequoter_champ(valeur) for colonne, valeur in ligne.items()}
+                )
+    return lignes
+
+
+def identites_occupees(dossier: Path) -> tuple[set[str], set[str]]:
+    """URL et slugs du registre, hors fichiers que cette commande réécrit."""
+    urls = {e.sujet_url for e in BANQUES_EXTERNES if e.sujet_url}
+    urls.update(e.rapport_url for e in BANQUES_EXTERNES if e.rapport_url)
+    slugs = {slug(e.concours, e.filiere, e.matiere, e.annee) for e in BANQUES_EXTERNES}
+    for chemin in dossier.glob("*.py"):
+        if _MARQUEUR not in chemin.read_text(encoding="utf-8")[:800]:
+            continue
+        nom = f"bellecopie.corpus.banques_donnees.{chemin.stem}"
+        import importlib
+
+        for epreuve in importlib.import_module(nom).EPREUVES:
+            if epreuve.sujet_url:
+                urls.discard(epreuve.sujet_url)
+            if epreuve.rapport_url:
+                urls.discard(epreuve.rapport_url)
+            slugs.discard(slug(epreuve.concours, epreuve.filiere, epreuve.matiere, epreuve.annee))
+    return urls, slugs
+
+
+def main(argv: list[str] | None = None) -> int:
+    analyseur = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    analyseur.add_argument(
+        "--rendus",
+        type=Path,
+        default=Path("docs/couverture-nationale/collecte-masse/recup-manuelle"),
+    )
+    analyseur.add_argument(
+        "--dossier",
+        type=Path,
+        default=Path("src/bellecopie/corpus/banques_donnees"),
+    )
+    args = analyseur.parse_args(argv)
+    urls, slugs = identites_occupees(args.dossier)
+    fiches = fiches_depuis(lire_rendus(args.rendus), urls, slugs)
+    ecrits = ecrire_modules(fiches, args.dossier)
+    if ecrits:
+        subprocess.run([sys.executable, "-m", "ruff", "format", *map(str, ecrits)], check=False)
+    par_domaine: dict[str, int] = defaultdict(int)
+    corriges = 0
+    for fiche in fiches:
+        par_domaine[fiche.domaine] += 1
+        if fiche.matiere.startswith("Corrigé — "):
+            corriges += 1
+    detail = ", ".join(f"{domaine} {nombre}" for domaine, nombre in sorted(par_domaine.items()))
+    print(f"{len(fiches)} fiches dont {corriges} corrigés ({detail}), {len(ecrits)} fichiers")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

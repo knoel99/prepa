@@ -73,6 +73,9 @@ MOTIFS: tuple[tuple[str, str], ...] = (
     # même contrainte de longueur en mots (docs/CORRIGES.md, « Résumé de texte »).
     ("resume de texte", SYNTHESE),
     # Pas de motif « synthese » seul : « synthèse » d'une matière de chimie n'en est pas une.
+    # Agrégation d'économie et gestion : une dissertation dont le sujet est le management,
+    # pas l'étude de cas de la BCE (cherchée avant le motif « management » seul).
+    ("dissertation portant sur le management", DISSERTATION),
     ("management", ETUDE_DE_CAS),
     ("sciences de gestion", ETUDE_DE_CAS),
 )

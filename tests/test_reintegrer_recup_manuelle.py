@@ -124,6 +124,90 @@ def test_piece_complementaire_suit_la_ligne_douteuse():
     ]
 
 
+def test_corrige_insere_apres_son_sujet_malgre_un_type_different():
+    lot = [_ligne(statut="douteux", page_consultee="https://sti.eduscol.education.fr/fiche")]
+    sujet = _ligne(
+        statut="trouve",
+        url="https://sti.eduscol.education.fr/sujet.pdf",
+        remarque="manuel : lien « sujet »",
+    )
+    corrige = _ligne(
+        type="corrige_officiel",
+        statut="trouve",
+        url="https://sti.eduscol.education.fr/corrige.pdf",
+        remarque="manuel : pièce complémentaire de la ligne précédente : lien « corrigé »",
+    )
+    sortie, remplacees, pieces = rm.reintegrer(
+        lot, [sujet, corrige], remplacable=rm.remplacable_reprise
+    )
+    assert (remplacees, pieces) == (1, 1)
+    assert [ligne["type"] for ligne in sortie] == ["sujet", "corrige_officiel"]
+    assert sortie[1]["url"].endswith("corrige.pdf")
+
+
+def test_guillemet_fermant_retombe_sur_lepreuve_du_lot():
+    lot = [_ligne(epreuve='Section \\"titre', statut="douteux", page_consultee="https://x.fr")]
+    rendu = _ligne(
+        epreuve='Section \\"titre"',
+        statut="trouve",
+        url="https://exemple.fr/a.pdf",
+        remarque="manuel : ok",
+    )
+    alignees = rm.aligner_guillemet([rendu], lot, rm.remplacable_reprise)
+    assert alignees[0]["epreuve"] == lot[0]["epreuve"]
+    sortie, remplacees, _ = rm.reintegrer(lot, alignees, remplacable=rm.remplacable_reprise)
+    assert remplacees == 1
+    assert sortie[0]["epreuve"] == 'Section \\"titre'
+    assert sortie[0]["statut"] == "trouve"
+
+
+def _citer(texte: str) -> str:
+    """Cite un champ comme un csv qui double les guillemets."""
+    return '"' + texte.replace('"', '""') + '"'
+
+
+def test_url_unique_reprend_l_identite_du_lot():
+    lot = [
+        _ligne(
+            epreuve='Section \\"titre coupé',
+            statut="bloque",
+            url="https://media.devenirenseignant.gouv.fr/file/a.pdf",
+            page_consultee="https://www.devenirenseignant.gouv.fr/page",
+        )
+    ]
+    rendu = _ligne(
+        epreuve='Section \\"titre coupé et différent',
+        statut="trouve",
+        url="https://media.devenirenseignant.gouv.fr/file/a.pdf",
+        sha256="a" * 64,
+        remarque="manuel : ok",
+    )
+    alignees = rm.aligner_url([rendu], lot, rm.remplacable_reprise)
+    assert alignees[0]["epreuve"] == lot[0]["epreuve"]
+    sortie, remplacees, _ = rm.reintegrer(lot, alignees, remplacable=rm.remplacable_reprise)
+    assert remplacees == 1
+    assert sortie[0]["statut"] == "trouve"
+    assert sortie[0]["epreuve"] == lot[0]["epreuve"]
+    assert sortie[0]["sha256"] == "a" * 64
+
+
+def test_dequoter_un_champ_cite(tmp_path):
+    epreuve = 'Section \\"titre'
+    remarque = 'manuel : lien « "titre" »'
+    assert rm._dequoter_champ(_citer(epreuve)) == epreuve
+    assert rm._dequoter_champ(_citer(remarque)) == remarque
+    chemin = tmp_path / "lot-27.rendu.tsv"
+    chemin.write_text(
+        "lot\tepreuve\tremarque\n" + f"F\t{_citer(epreuve)}\t{_citer(remarque)}\n",
+        encoding="utf-8",
+    )
+    _, lignes = rm.lire(chemin, dequoter=True)
+    assert lignes[0]["epreuve"] == epreuve
+    assert lignes[0]["remarque"] == remarque
+    _, brut = rm.lire(chemin)
+    assert brut[0]["epreuve"].startswith('"')
+
+
 def test_ecrire_brut_preserve_les_barres_obliques(tmp_path):
     colonnes = list(rm.COLONNES_ID) + ["statut", "remarque"]
     ligne = _ligne(remarque=r"manuel : libellé \"sujet\"")
