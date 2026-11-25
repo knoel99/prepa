@@ -63,6 +63,7 @@ def test_genres(matiere, genre):
         "Synthèse organique",  # chimie : pas une synthèse de textes
         "Français-philosophie",  # épreuves littéraires mixtes : gabarit à questions
         "Français",
+        "Français et culture générale",
         "Rédaction",
         "Composition française",
         "Humanités",
