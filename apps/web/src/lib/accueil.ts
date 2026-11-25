@@ -9,6 +9,8 @@ import { hrefModeCorrige, USAGE_MODE_CORRIGE } from "./corriges.ts";
 import { CHEMIN_CATALOGUE } from "./filtres.ts";
 import type { FicheInstantane } from "./recherche.ts";
 
+const collateurFr = new Intl.Collator("fr").compare;
+
 /** Espace insécable (U+00A0). */
 const INSECABLE = " ";
 
@@ -102,7 +104,7 @@ export function epreuveAvecGuide(fiches: readonly FicheInstantane[]): FicheInsta
   const avecRapport = guidees.filter((ep) => ep.rapport);
   return (
     [...(avecRapport.length > 0 ? avecRapport : guidees)].sort(
-      (a, b) => b.annee - a.annee || a.matiere_libelle.localeCompare(b.matiere_libelle, "fr"),
+      (a, b) => b.annee - a.annee || collateurFr(a.matiere_libelle, b.matiere_libelle),
     )[0] ?? null
   );
 }

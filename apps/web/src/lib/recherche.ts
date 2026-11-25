@@ -46,13 +46,24 @@ export const TAILLE_PAGE_SESSIONS = 12;
  * Forme comparable : accents retirés (NFD), casse ignorée, tout ce qui n'est ni
  * lettre ni chiffre (tiret, apostrophe, tiret long) devient une espace.
  */
+// Mémoire bornée de `normaliser` : les mêmes concours, filières et matières reviennent pour
+// chacune des ~4 000 fiches à chaque page ; la décomposition Unicode et les expressions
+// régulières pesaient, avec le ramasse-miettes qu'elles entraînent, une bonne part du temps
+// processeur du front. Vidée au-delà de 50 000 entrées (recherches libres des visiteurs).
+const normalisees = new Map<string, string>();
+
 export function normaliser(valeur: string): string {
-  return valeur
+  const vu = normalisees.get(valeur);
+  if (vu !== undefined) return vu;
+  const resultat = valeur
     .normalize("NFD")
     .replace(/\p{M}/gu, "")
     .toLocaleLowerCase("fr")
     .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
+  if (normalisees.size >= 50_000) normalisees.clear();
+  normalisees.set(valeur, resultat);
+  return resultat;
 }
 
 /** Mots d'une recherche, normalisés. */
@@ -60,11 +71,17 @@ export function motsRecherche(q: string): string[] {
   return normaliser(q).split(" ").filter(Boolean);
 }
 
-/** Texte cherché d'une fiche : concours, filière, matière et année. */
+const textesFiches = new WeakMap<FicheInstantane, string>();
+
+/** Texte cherché d'une fiche : concours, filière, matière et année (gardé par fiche de l'instantané). */
 function texteFiche(f: FicheInstantane): string {
-  return ` ${normaliser(
+  const vu = textesFiches.get(f);
+  if (vu !== undefined) return vu;
+  const texte = ` ${normaliser(
     [libelleBanque(f.concours), f.concours, f.filiere, f.filiere_libelle, f.matiere, f.matiere_libelle, f.annee].join(" "),
   )}`;
+  textesFiches.set(f, texte);
+  return texte;
 }
 
 /** Vrai si chaque mot commence un mot de la fiche (« centrale physique », « phys 2024 »). */
@@ -364,11 +381,14 @@ function parConcours(a: FicheInstantane, b: FicheInstantane): number {
   return comparerBanques(libelleBanque(a.concours), libelleBanque(b.concours));
 }
 
+// Même ordre que `localeCompare` sans argument, sans recréer un collateur ICU à chaque appel.
+const collateurSlug = new Intl.Collator().compare;
+
 function suite(a: FicheInstantane, b: FicheInstantane): number {
   return (
     collateur(a.filiere_libelle, b.filiere_libelle) ||
     collateur(a.matiere_libelle, b.matiere_libelle) ||
-    a.slug.localeCompare(b.slug)
+    collateurSlug(a.slug, b.slug)
   );
 }
 
@@ -555,13 +575,29 @@ export function similaires(fiches: readonly FicheInstantane[], slug: string, nom
 
 export type Effectif<T extends string = string> = { id: T; libelle: string; nombre: number; corrigees: number };
 
+/**
+ * Calcul gardé pour un instantané donné : le menu des catégories et le pied de page
+ * sont rendus à chaque page, alors que leur résultat ne change qu'avec l'instantané
+ * (une seule copie par processus, relue au plus chaque minute). Le résultat est
+ * partagé : les appelants le lisent sans le modifier.
+ */
+function parInstantane<R>(calcul: (fiches: readonly FicheInstantane[]) => R): (fiches: readonly FicheInstantane[]) => R {
+  const memo = new WeakMap<readonly FicheInstantane[], R>();
+  return (fiches) => {
+    if (memo.has(fiches)) return memo.get(fiches) as R;
+    const resultat = calcul(fiches);
+    memo.set(fiches, resultat);
+    return resultat;
+  };
+}
+
 /** Familles présentes et leurs effectifs, dans l'ordre d'affichage. */
-export function effectifsFamilles(fiches: readonly FicheInstantane[]): Effectif<Famille>[] {
-  return FAMILLES.map(({ id, libelle }) => {
+export const effectifsFamilles = parInstantane((fiches): Effectif<Famille>[] =>
+  FAMILLES.map(({ id, libelle }) => {
     const membres = fiches.filter((f) => familleBanque(f.concours) === id);
     return { id, libelle, nombre: membres.length, corrigees: membres.filter(aUnCorrige).length };
-  }).filter((e) => e.nombre > 0);
-}
+  }).filter((e) => e.nombre > 0),
+);
 
 export type TuileConcours = Effectif & { famille?: Famille };
 
@@ -569,7 +605,7 @@ export type TuileConcours = Effectif & { famille?: Famille };
  * Une tuile par banque affichée, classée par nombre d'épreuves puis d'épreuves
  * corrigées. La Démo ne sort que si rien d'autre n'est publié.
  */
-export function tuilesConcours(fiches: readonly FicheInstantane[]): TuileConcours[] {
+export const tuilesConcours = parInstantane((fiches): TuileConcours[] => {
   const parBanque = new Map<string, TuileConcours>();
   for (const f of fiches) {
     const libelle = libelleBanque(f.concours);
@@ -583,7 +619,7 @@ export function tuilesConcours(fiches: readonly FicheInstantane[]): TuileConcour
   return (reelles.length > 0 ? reelles : toutes).sort(
     (a, b) => b.nombre - a.nombre || b.corrigees - a.corrigees || comparerBanques(a.libelle, b.libelle),
   );
-}
+});
 
 /** Épreuves récentes et variées : la plus récente de chaque banque d'abord, Démo en dernier recours. */
 export function recentes(fiches: readonly FicheInstantane[], nombre = 8): FicheInstantane[] {
@@ -605,7 +641,7 @@ export function recentes(fiches: readonly FicheInstantane[], nombre = 8): FicheI
 export type ColonnePied = { id: Famille; libelle: string; concours: string[] };
 
 /** Colonnes du pied de page : une par famille présente, ses banques par ordre d'affichage. */
-export function colonnesPied(fiches: readonly FicheInstantane[]): ColonnePied[] {
+export const colonnesPied = parInstantane((fiches): ColonnePied[] => {
   const tuiles = tuilesConcours(fiches);
   return effectifsFamilles(fiches)
     .map(({ id, libelle }) => ({
@@ -614,4 +650,4 @@ export function colonnesPied(fiches: readonly FicheInstantane[]): ColonnePied[] 
       concours: tuiles.filter((t) => t.famille === id).map((t) => t.libelle).sort(comparerBanques),
     }))
     .filter((colonne) => colonne.concours.length > 0);
-}
+});
