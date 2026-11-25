@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { motsRecherche, normaliser } from "../../../lib/recherche.ts";
+import { slugValide } from "../../../lib/slug.ts";
 
 const colonnes = [
   "identifiant", "session", "modalité", "concours ou banque", "matière", "couverture GitHub",
@@ -7,7 +8,13 @@ const colonnes = [
   "dossier GitHub", "fiche du site",
 ] as const;
 
-export type Epreuve = Record<typeof colonnes[number], string> & { épreuve?: string; filière?: string; "sessions IA"?: string; "historique éditorial"?: string };
+export type Epreuve = Record<typeof colonnes[number], string> & { épreuve?: string; filière?: string; "sessions IA"?: string; "historique éditorial"?: string; "contrôle des fichiers UTC"?: string };
+
+export function controleFichiers(epreuve: Epreuve): string | null {
+  const date = epreuve["contrôle des fichiers UTC"];
+  if (!date || !epreuve["dossier GitHub"] || !slugValide(epreuve.identifiant)) return null;
+  return Number.isFinite(Date.parse(date)) ? date : null;
+}
 
 export type Groupe = { matiere?: string; banque?: string; modalite?: string };
 

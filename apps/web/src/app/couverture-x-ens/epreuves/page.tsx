@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { metaPage } from "@/lib/seo";
+import { hrefDocument } from "@/lib/api";
 import { campagne, lireBilan } from "../bilan";
-import { chargerEpreuves, chercherEpreuves, duGroupe, groupeDemande, type Epreuve } from "./registre";
+import { chargerEpreuves, chercherEpreuves, controleFichiers, duGroupe, groupeDemande, type Epreuve } from "./registre";
 
 const chemin = "/couverture-x-ens/epreuves";
 const taille = 30;
@@ -65,6 +66,7 @@ export default async function Epreuves({ searchParams }: { searchParams: Promise
                 const fiche = lienFiche(e);
                 const titre = e.épreuve || e.identifiant;
                 const git = e["dossier GitHub"], verifie = e["contrôle positif UTC"];
+                const fichiers = controleFichiers(e);
                 return <tr key={e.identifiant} className="border-b align-top">
                   <th scope="row" className="px-2 py-3 text-left font-normal">
                     {fiche ? <a className="lien font-medium" href={fiche}>{titre}</a> : titre}
@@ -86,6 +88,16 @@ export default async function Epreuves({ searchParams }: { searchParams: Promise
                   </> : "—"}</td>
                   <td className="px-2 py-3">{e.site}
                     {verifie && Number.isFinite(Date.parse(verifie)) && <div className="text-gris"><time dateTime={verifie}>{dateParis.format(new Date(verifie))}</time> (Paris)</div>}
+                    {fichiers && <div className="mt-2">
+                      <div>Fichiers vérifiés le <time dateTime={fichiers}>{dateParis.format(new Date(fichiers))}</time> (Paris)</div>
+                      {(["brut", "guide"] as const).map((mode) => {
+                        const base = `corriges/${e.identifiant}/${mode}`;
+                        const edition = mode === "brut" ? "Brut" : "Guidé";
+                        return <div key={mode}>{edition} · <a className="lien" href={hrefDocument(base + ".pdf")} aria-label={`PDF du corrigé ${edition.toLowerCase()}`}>PDF</a>
+                          {" · "}<a className="lien" href={hrefDocument(base + ".md")} aria-label={`Markdown du corrigé ${edition.toLowerCase()}`}>Markdown</a>
+                        </div>;
+                      })}
+                    </div>}
                   </td>
                   <td className="px-2 py-3"><div className="flex flex-col items-start gap-1">
                     {e.sujet.startsWith("https://") && <a className="lien" href={e.sujet}>Sujet</a>}
