@@ -23,7 +23,7 @@ def test_sources_du_manifeste_par_session():
         assert ligne.matiere == MATIERE
         assert ligne.slug == f"x-ens_mp_maths-a_{annee}"
         assert ligne.sujet_url
-        assert bool(ligne.rapport_url) is (annee not in {2010, 2013, 2015})
+        assert bool(ligne.rapport_url) is (annee not in {2010, 2015})
         chemins = chemins_epreuve(MATIERE, annee)
         assert ligne.sujet_local is chemins.sujet.is_file()
         assert ligne.rapport_local is chemins.rapport.is_file()
@@ -46,7 +46,7 @@ def test_un_ancien_rapport_local_de_math_c_ne_sert_plus_pour_math_a(tmp_path, mo
 def test_markdown_couverture_complete():
     texte = markdown_couverture(lignes_maths_a())
     assert "x-ens_mp_maths-a_2026" in texte
-    assert "Rapport de jury connu au manifeste : **14/17**" in texte
+    assert "Rapport de jury connu au manifeste : **15/17**" in texte
     assert "sans URL de rapport" in texte
     assert texte.count("polytechnique.edu") >= 2
 

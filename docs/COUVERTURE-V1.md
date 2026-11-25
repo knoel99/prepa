@@ -8,11 +8,11 @@ Maths A est l'épreuve commune X + ENS, filière MP. Le catalogue la range sous 
 
 - Sessions : **17** (2010–2026).
 - Sujet connu au manifeste : **17/17**.
-- Rapport de jury connu au manifeste : **14/17**.
+- Rapport de jury connu au manifeste : **15/17**.
 - PDF sujet présents sur ce disque : **0/17**.
 - PDF rapport présents sur ce disque : **0/17**.
 - Sessions avec un corrigé généré (`.meta.json`) : **0/17**.
-- Années avec sujet et sans URL de rapport : 2010, 2013, 2015 (rapport non publié au manifeste).
+- Années avec sujet et sans URL de rapport : 2010, 2015 (rapport non publié au manifeste).
 
 Les énoncés et les copies générées ne sont pas versionnés (`.gitignore`, droit d'auteur des banques). Sur un checkout public, les colonnes PDF et corrigés valent donc « — ». Un poste qui a déjà le corpus les voit ici sans nouvelle collecte.
 
@@ -25,7 +25,7 @@ Les runs historiques Maths A 2022 (opus, sonnet, haiku) sont décrits dans `docs
 | 2010 | `x-ens_mp_maths-a_2010` | www.vmaths.fr | — | — | — | — | — |
 | 2011 | `x-ens_mp_maths-a_2011` | banques-ecoles.fr | banques-ecoles.fr | — | — | — | — |
 | 2012 | `x-ens_mp_maths-a_2012` | banques-ecoles.fr | banques-ecoles.fr | — | — | — | — |
-| 2013 | `x-ens_mp_maths-a_2013` | banques-ecoles.fr | — | — | — | — | — |
+| 2013 | `x-ens_mp_maths-a_2013` | banques-ecoles.fr | banques-ecoles.fr | — | — | — | — |
 | 2014 | `x-ens_mp_maths-a_2014` | banques-ecoles.fr | banques-ecoles.fr | — | — | — | — |
 | 2015 | `x-ens_mp_maths-a_2015` | banques-ecoles.fr | — | — | — | — | — |
 | 2016 | `x-ens_mp_maths-a_2016` | banques-ecoles.fr | banques-ecoles.fr | — | — | — | — |
