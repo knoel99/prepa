@@ -29,7 +29,7 @@ export default async function Epreuves({ searchParams }: { searchParams: Promise
   const mots = motsRecherche(recherche);
   const epreuves = lignes ?? [];
   const resultats = mots.length === 0 ? epreuves : epreuves.filter((e) => {
-    const texte = normaliser([e.identifiant, e.épreuve, e.filière, e["concours ou banque"], e.modalité, e.matière, e["couverture GitHub"], e.site, e.intervention, e.modèle, e.effort, e.vitesse].join(" "));
+    const texte = normaliser([e.identifiant, e.épreuve, e.filière, e["concours ou banque"], e.modalité, e.matière, e["couverture GitHub"], e.site, e.intervention, e.modèle, e.effort, e.vitesse, e["sessions IA"]].join(" "));
     return mots.every((mot) => texte.includes(mot));
   });
   const pages = Math.max(1, Math.ceil(resultats.length / taille));
@@ -73,6 +73,8 @@ export default async function Epreuves({ searchParams }: { searchParams: Promise
                   <td className="px-2 py-3">{e.modèle ? <>
                     <span className="font-medium">{e.modèle} {e.effort}</span><br />
                     {e.intervention} · {e.vitesse === "Non renseignée" ? "vitesse non renseignée" : e.vitesse}
+                    {e["sessions IA"] && <div className="mt-1 text-gris">Session IA · {e["sessions IA"]}</div>}
+                    {git.startsWith("https://github.com/knoel99/corriges-concours/tree/") && <a className="lien block" href={git.replace("/tree/", "/blob/") + "/meta.json"}>Journal des interventions</a>}
                   </> : "—"}</td>
                   <td className="px-2 py-3">{e.site}
                     {verifie && Number.isFinite(Date.parse(verifie)) && <div className="text-gris"><time dateTime={verifie}>{dateParis.format(new Date(verifie))}</time> (Paris)</div>}

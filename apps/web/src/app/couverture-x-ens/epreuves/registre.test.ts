@@ -16,6 +16,9 @@ test("relit les signatures et les intitulés protégés d’un bilan TSV", () =>
   const [ancien] = lireEpreuves(entete.join("\t") + "\r\n" + ligne + "\r\n");
   assert.equal(ancien.intervention, "Révision");
   assert.equal(ancien.épreuve, undefined);
+  assert.equal(ancien["sessions IA"], undefined);
+  const [avecSession] = lireEpreuves(entete.join("\t") + "\tsessions IA\n" + ligne + "\tastra_maths");
+  assert.equal(avecSession["sessions IA"], "astra_maths");
   const [nouveau] = lireEpreuves(entete.join("\t") + "\tépreuve\n" + ligne + '\t"Peindre ""Paris""\t(oral)\nA/L"');
   assert.equal(nouveau.épreuve, 'Peindre "Paris"\t(oral)\nA/L');
   assert.equal(nouveau.vitesse, "Non renseignée");
