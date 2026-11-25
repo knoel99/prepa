@@ -4,7 +4,7 @@
  * puis le texte du sujet, du corrigé et du rapport du jury quand le site les sert.
  * Même contenu que la page HTML, sans mise en page ; rien n'est tronqué.
  */
-import { libelleBanque } from "./banques.ts";
+import { libelleConcoursSession } from "./banques.ts";
 import { aDesCorrigesPublies, corrigesPublies, hrefModeCorrige, modeCorrige, type ModeCorrige } from "./corriges.ts";
 import { MARQUE, SITE_URL } from "./marque.ts";
 import type { AdresseTexte } from "./onglets.ts";
@@ -50,7 +50,7 @@ export async function markdownFiche(
     `> ${MARQUE} — fiche : ${fiche}`,
     ...(mode ? ["> Corrigé rédigé par IA à partir du sujet, du rapport du jury et du programme : à relire."] : []),
     "",
-    `- Banque : ${libelleBanque(ep.concours)}`,
+    `- Banque : ${libelleConcoursSession(ep.concours, ep.annee)}`,
     `- Filière : ${ep.filiere_libelle}`,
     `- Épreuve : ${ep.matiere_libelle}`,
     `- Session : ${ep.annee}`,

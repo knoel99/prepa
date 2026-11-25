@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { ApiException, detailEpreuve, lirePrompt, lireTexte } from "@/lib/api";
 import { hrefAliasEpreuve } from "@/lib/adresseEpreuve";
 import { attributionApercuSujet, dateSourceApercu } from "@/lib/apercusSujets";
-import { familleBanque, libelleBanque, libelleFamille } from "@/lib/banques";
+import { familleBanque, libelleBanque, libelleConcoursSession, libelleFamille } from "@/lib/banques";
 import { corrigesPublies, modeCorrige } from "@/lib/corriges";
 import { CHEMIN_CATALOGUE, hrefFiltres, toutSupprimer, type EtatFiltres } from "@/lib/filtres";
 import { lireInstantane } from "@/lib/instantane";
@@ -111,6 +111,7 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
     !ongletPrompt && (ref.actif === "copie" || ref.actif === "corrige") && vue === "lecture";
   // Fil d'Ariane : Annales › Famille › Concours › Filière, chaque niveau vers le catalogue filtré.
   const banque = libelleBanque(ep.concours);
+  const concours = libelleConcoursSession(ep.concours, ep.annee);
   const famille = familleBanque(ep.concours);
   const base: EtatFiltres = { ...toutSupprimer(), ...(famille ? { famille } : {}) };
   const niveaux = [
@@ -152,12 +153,12 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
             <h1 className="titre-page">
               {ep.matiere_libelle}
               {/* Le titre lu par les robots et les lecteurs d'écran nomme toute l'épreuve ; les critères la détaillent à l'écran. */}
-              <span className="sr-only">{` — ${banque} ${ep.filiere_libelle} ${ep.annee}`}</span>
+              <span className="sr-only">{` — ${concours} ${ep.filiere_libelle} ${ep.annee}`}</span>
             </h1>
             <dl className="fiche__criteres">
               <div>
                 <dt>Concours</dt>
-                <dd>{banque}</dd>
+                <dd>{concours}</dd>
               </div>
               <div>
                 <dt>Filière</dt>

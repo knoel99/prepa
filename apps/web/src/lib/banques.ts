@@ -55,6 +55,12 @@ export function libelleBanque(concours: string): string {
   return Object.hasOwn(LIBELLES, cle) ? (LIBELLES[cle] ?? concours) : concours;
 }
 
+/** Pour les écrits antérieurs à la banque commune de 2011, la fiche nomme le concours propre à l’X. */
+export function libelleConcoursSession(concours: string, annee: number): string {
+  if (annee < 2011 && cleBanque(concours) === "x") return "École polytechnique";
+  return libelleBanque(concours);
+}
+
 /** Comparaison des libellés déjà normalisés. */
 export function comparerBanques(a: string, b: string): number {
   const demo = Number(a === "Démo") - Number(b === "Démo");
