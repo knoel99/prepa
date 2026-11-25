@@ -10,9 +10,7 @@ EPREUVES = [
         2013,
         "https://www.ens.psl.eu/IMG/file/concours/2013/PC/13_pc_chi_xeulc.pdf",
         "https://www.ens.psl.eu/IMG/file/concours/2013/PC/13_pc_rap_echi.pdf",
-        sujet_provenance=(
-            "La garde porte le code XEULC et indique une durée de 4 heures."
-        ),
+        sujet_provenance=("La garde porte le code XEULC et indique une durée de 4 heures."),
     ),
     EpreuveExterne(
         "X-ENS",
@@ -21,9 +19,7 @@ EPREUVES = [
         2013,
         "https://www.ens.psl.eu/IMG/file/concours/2013/PC/13_pc_math_xeulc.pdf",
         "https://www.ens.psl.eu/IMG/file/concours/2013/PC/13_pc_rap_emath.pdf",
-        sujet_provenance=(
-            "La garde porte le code XEULC et indique une durée de 4 heures."
-        ),
+        sujet_provenance=("La garde porte le code XEULC et indique une durée de 4 heures."),
     ),
     EpreuveExterne(
         "X",
@@ -32,9 +28,7 @@ EPREUVES = [
         2013,
         "https://banques-ecoles.fr/cms/wp-content/uploads/2013/04/13_pc_phy_a_xe.pdf",
         "https://www.doc-solus.fr/prepa/sci/adc/pdf/rapports.pdf/2013/PC_PHYSIQUE_X_1_2013.rapport.pdf",
-        sujet_provenance=(
-            "La garde porte le code XE et indique une durée de 4 heures."
-        ),
+        sujet_provenance=("La garde porte le code XE et indique une durée de 4 heures."),
     ),
     EpreuveExterne(
         "X-ENS",
@@ -43,9 +37,7 @@ EPREUVES = [
         2013,
         "https://banques-ecoles.fr/cms/wp-content/uploads/2013/04/13_pc_phy_b_xelc.pdf",
         "https://www.doc-solus.fr/prepa/sci/adc/pdf/rapports.pdf/2013/PC_PHYSIQUE_X_2_2013.rapport.pdf",
-        sujet_provenance=(
-            "La garde porte le code XELC et indique une durée de 4 heures."
-        ),
+        sujet_provenance=("La garde porte le code XELC et indique une durée de 4 heures."),
     ),
     EpreuveExterne(
         "ENS-PSL",
@@ -54,9 +46,7 @@ EPREUVES = [
         2013,
         "https://www.ens.psl.eu/IMG/file/concours/2013/PC/13_pc_phy_c_u.pdf",
         "https://www.ens.psl.eu/IMG/file/concours/2013/PC/13_pc_rap_ephyc.pdf",
-        sujet_provenance=(
-            "La garde porte le code U et indique une durée de 6 heures."
-        ),
+        sujet_provenance=("La garde porte le code U et indique une durée de 6 heures."),
     ),
     EpreuveExterne(
         "ENS de Lyon",

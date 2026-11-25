@@ -10,9 +10,7 @@ EPREUVES = [
         2011,
         "https://www.ens.psl.eu/IMG/file/concours/2011/PC/pc2011_sujet_chimie.pdf",
         "https://banques-ecoles.fr/cms/wp-content/data/filiere-pc/rapports-des-jurys-de-la-banque-pc/session-2011/rap_ecrit_chimie_xeulc_pc2011.pdf",
-        sujet_provenance=(
-            "La garde porte le code XEULC et indique une durée de 4 heures."
-        ),
+        sujet_provenance=("La garde porte le code XEULC et indique une durée de 4 heures."),
     ),
     EpreuveExterne(
         "X-ENS",
@@ -46,9 +44,7 @@ EPREUVES = [
         2011,
         "https://banques-ecoles.fr/cms/wp-content/data/filiere-pc/annales-de-la-banque-pc/session-2011/2011%20PC%20SUJET%20ECRIT%20PHYSIQUE%20B%20-XELC.pdf",
         "https://banques-ecoles.fr/cms/wp-content/data/filiere-pc/rapports-des-jurys-de-la-banque-pc/session-2011/rap_ecrit_physique_b_xelc_pc2011.pdf",
-        sujet_provenance=(
-            "La garde porte le code XELC et indique une durée de 4 heures."
-        ),
+        sujet_provenance=("La garde porte le code XELC et indique une durée de 4 heures."),
     ),
     EpreuveExterne(
         "ENS-PSL",
@@ -69,8 +65,6 @@ EPREUVES = [
         2011,
         "https://banques-ecoles.fr/cms/wp-content/data/filiere-pc/annales-de-la-banque-pc/session-2011/2011%20Physique_Chimie_PC.pdf",
         "https://banques-ecoles.fr/cms/wp-content/data/filiere-pc/rapports-des-jurys-de-la-banque-pc/session-2011/rapport_ecrit_pc_lyon_pc2011.pdf",
-        sujet_provenance=(
-            "La garde porte le code L et indique une durée de 5 heures."
-        ),
+        sujet_provenance=("La garde porte le code L et indique une durée de 5 heures."),
     ),
 ]
