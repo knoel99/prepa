@@ -94,4 +94,37 @@ EPREUVES = [
             ),
         ),
     ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Allemand",
+        2016,
+        "https://www.ens-rennes.fr/medias/fichier/sujet-allemand-e-crit-d1-2016_1476109339566-pdf",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-allemand-e-crit-d1-2016_1478511418470-pdf",
+        sujet_provenance=(
+            "Le feuillet d’une page contient la version et la question de rédaction."
+        ),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Anglais",
+        2016,
+        "https://www.ens-rennes.fr/medias/fichier/sujet-anglais-e-crit-d1-2016_1476109326966-pdf",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-anglais-e-crit-d1-2016_1478511444714-pdf",
+        sujet_provenance=(
+            "Le feuillet d’une page contient la version et la question de rédaction."
+        ),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Espagnol",
+        2016,
+        "https://www.ens-rennes.fr/medias/fichier/sujet-espagnol-e-crit-d1-2016_1476109350390-pdf",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-espagnol-e-crit-d1-2016_1478511563650-pdf",
+        sujet_provenance=(
+            "Le feuillet d’une page contient la version et la question de rédaction."
+        ),
+    ),
 ]

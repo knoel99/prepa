@@ -93,4 +93,52 @@ EPREUVES = [
             ),
         ),
     ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Allemand",
+        2017,
+        "https://www.ens-rennes.fr/medias/fichier/sujet-lv-d1-2017_1513242514196-pdf#page=2",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-allemand-e-crit-d1-2017_1515597621635-pdf",
+        sujet_provenance=(
+            "Le cahier commun de langues réunit la version et la question de rédaction de "
+            "cette langue à la page 2."
+        ),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Anglais",
+        2017,
+        "https://www.ens-rennes.fr/medias/fichier/sujet-lv-d1-2017_1513242514196-pdf#page=3",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-anglais-e-crit-d1-2017_1515597563898-pdf",
+        sujet_provenance=(
+            "Le cahier commun de langues réunit la version et la question de rédaction de "
+            "cette langue à la page 3."
+        ),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Espagnol",
+        2017,
+        "https://www.ens-rennes.fr/medias/fichier/sujet-lv-d1-2017_1513242514196-pdf#page=4",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-espagnol-e-crit-d1-2017_1515597587849-pdf",
+        sujet_provenance=(
+            "Le cahier commun de langues réunit la version et la question de rédaction de "
+            "cette langue à la page 4."
+        ),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Italien",
+        2017,
+        "https://www.ens-rennes.fr/medias/fichier/sujet-lv-d1-2017_1513242514196-pdf#page=5",
+        None,
+        sujet_provenance=(
+            "Le cahier commun de langues réunit la version et la question de rédaction de "
+            "cette langue à la page 5."
+        ),
+    ),
 ]

@@ -95,4 +95,52 @@ EPREUVES = [
             ),
         ),
     ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Allemand",
+        2015,
+        "https://www.ens-rennes.fr/medias/fichier/sujets-d1-langues-vivantes-2015_1459930616550-pdf#page=2",
+        "https://www.ens-rennes.fr/medias/fichier/allemand-e-crit-d1-rapport-jury-2015_1448641854309-pdf",
+        sujet_provenance=(
+            "Le cahier commun de langues réunit la version et la question de rédaction de "
+            "cette langue à la page 2."
+        ),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Anglais",
+        2015,
+        "https://www.ens-rennes.fr/medias/fichier/sujets-d1-langues-vivantes-2015_1459930616550-pdf#page=3",
+        "https://www.ens-rennes.fr/medias/fichier/anglais-e-crit-d1-rapport-jury-2015_1448641891115-pdf",
+        sujet_provenance=(
+            "Le cahier commun de langues réunit la version et la question de rédaction de "
+            "cette langue à la page 3."
+        ),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Espagnol",
+        2015,
+        "https://www.ens-rennes.fr/medias/fichier/sujets-d1-langues-vivantes-2015_1459930616550-pdf#page=4",
+        None,
+        sujet_provenance=(
+            "Le cahier commun de langues réunit la version et la question de rédaction de "
+            "cette langue à la page 4."
+        ),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Italien",
+        2015,
+        "https://www.ens-rennes.fr/medias/fichier/sujets-d1-langues-vivantes-2015_1459930616550-pdf#page=5",
+        "https://www.ens-rennes.fr/medias/fichier/italien-d1-rapport-jury-2015_1448641902648-pdf",
+        sujet_provenance=(
+            "Le cahier commun de langues réunit la version et la question de rédaction de "
+            "cette langue à la page 5."
+        ),
+    ),
 ]
