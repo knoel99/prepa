@@ -1,6 +1,6 @@
 """Épreuves du concours Droit-économie de l’ENS Rennes, session 2021."""
 
-from ..banques import EpreuveExterne
+from ..banques import DocumentComplementaire, EpreuveExterne
 
 EPREUVES = [
     EpreuveExterne(
@@ -98,6 +98,14 @@ EPREUVES = [
             "L’ENS Rennes distribue les 23 dossiers de l’entretien sous forme d’une archive "
             "ZIP. Les noms des fichiers vont de 1 à 27, avec quatre numéros absents, 3, 5, "
             "19 et 23."
+        ),
+        documents_complementaires=(
+            DocumentComplementaire(
+                "sujet",
+                "Index des 23 dossiers d’entretien",
+                "https://github.com/knoel99/corriges-concours/blob/master/campagnes/x-ens/"
+                "entretiens-rennes/2021.tsv",
+            ),
         ),
     ),
 ]
