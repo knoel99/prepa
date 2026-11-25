@@ -29,4 +29,17 @@ EPREUVES = [
             " Lyon."
         ),
     ),
+    EpreuveExterne(
+        "X",
+        "MP",
+        "Informatique (option)",
+        2007,
+        "https://www.wikiprepa.fr/concours/data/x_option-info_mp_2007.pdf",
+        "https://www.doc-solus.fr/prepa/sci/adc/pdf/rapports.pdf/2007/MP_INFO_X_1_2007.rapport.pdf",
+        sujet_provenance=(
+            "Fac-similé de la composition de quatre heures de l’École polytechnique, filière"
+            " MP. Le sujet porte sur les codes correcteurs de Reed–Solomon et le calcul "
+            "rapide sur les polynômes."
+        ),
+    ),
 ]

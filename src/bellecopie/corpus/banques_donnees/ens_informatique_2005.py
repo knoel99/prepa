@@ -29,4 +29,17 @@ EPREUVES = [
             " Lyon."
         ),
     ),
+    EpreuveExterne(
+        "X",
+        "MP",
+        "Informatique (option)",
+        2005,
+        "https://www.wikiprepa.fr/concours/data/x_option-info_mp_2005.pdf",
+        None,
+        sujet_provenance=(
+            "Fac-similé de la composition de quatre heures de l’École polytechnique, filière"
+            " MP. Le sujet porte sur les formes normales disjonctives et les circuits "
+            "logiques programmables."
+        ),
+    ),
 ]
