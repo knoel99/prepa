@@ -187,6 +187,27 @@ EPREUVES = [
     EpreuveExterne(
         "Bac technologique",
         "STI2D",
+        "Bac STI2D EE 2024 - Parc photovoltaïque flottant",
+        2024,
+        "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/"
+        "concours-examens/17411/"
+        "17411-sujet-bac-sti2d-ee-2024-parc-photovoltaique-flottant.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "Bac technologique",
+        "STI2D",
+        "Bac STI2D EE 2024 Polynésie - Complexe International Multisports et Escalade CIME",
+        2024,
+        "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/"
+        "concours-examens/17427/"
+        "17427-sujet-bac-sti2d-ee-2024-polynesie-complexe-international-multisports-et-"
+        "escalade-cime.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "Bac technologique",
+        "STI2D",
         "Bac STI2D ITEC 2024 - Parc photovoltaïque flottant",
         2024,
         "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/"
@@ -278,6 +299,28 @@ EPREUVES = [
         2024,
         "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/"
         "concours-examens/17604/17604-24-2d2i2acnc1c.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "Bac technologique",
+        "STI2D",
+        "Corrigé — Bac STI2D EE 2024 - Parc photovoltaïque flottant",
+        2024,
+        "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/"
+        "concours-examens/17411/"
+        "17411-corrige-bac-sti2d-ee-2024-parc-photovoltaique-flottant.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "Bac technologique",
+        "STI2D",
+        "Corrigé — Bac STI2D EE 2024 Polynésie - Complexe International Multisports et "
+        "Escalade CIME",
+        2024,
+        "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/"
+        "concours-examens/17427/"
+        "17427-corrige-bac-sti2d-ee-2024-polynesie-complexe-international-multisports-e"
+        "t-escalade-cime.pdf",
         lien_seulement=True,
     ),
     EpreuveExterne(

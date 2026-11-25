@@ -130,6 +130,20 @@ def test_un_pdf_nomme_corrige_reste_sujet_si_la_colonne_le_dit():
     assert homonyme["url"] in {fiche.url for fiche in fiches}
 
 
+def test_vague4_suit_la_colonne_type():
+    lignes = gv.lire_rendus(_RENDUS, gv.LOTS_VAGUE_4)
+    fiches = gv.fiches_depuis(lignes, set(), set())
+    corriges = [fiche for fiche in fiches if fiche.matiere.startswith("Corrigé — ")]
+    assert len(corriges) == 7
+    piece = next(fiche for fiche in fiches if "14188-21-2accdmame2" in fiche.url)
+    assert not piece.matiere.startswith("Corrigé")
+    sujet = next(
+        fiche for fiche in fiches if fiche.url.endswith("7249-concours-general-sti2d-2015.pdf")
+    )
+    assert sujet.domaine == "concours_general"
+    assert not sujet.matiere.startswith("Corrigé")
+
+
 def test_rendu_en_lien_seulement_et_lignes_courtes():
     fiche = gv.Fiche(
         "bac_sti",

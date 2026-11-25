@@ -49,6 +49,7 @@ _VOIES = {
     "Concours externe du CAPLP et Cafep - CAPLP": "Externe",
     "Concours interne du CAPLP et CAER - CAPLP": "Interne",
     "Troisième concours du CAPLP et troisième CAFEP - CAPLP": "Troisième concours",
+    "Troisième concours du Capet": "Troisième concours",
 }
 _MOIS = {
     "sept": "septembre",
@@ -62,16 +63,23 @@ _HOTES = {
     "agregation": "media.devenirenseignant.gouv.fr",
     "capes": "media.devenirenseignant.gouv.fr",
     "caplp": "media.devenirenseignant.gouv.fr",
+    "capet": "media.devenirenseignant.gouv.fr",
     "bac_sti": "sti.eduscol.education.fr",
+    "concours_general": "sti.eduscol.education.fr",
 }
 _INTRO = {
     "agregation": "Sujets d'agrégation vérifiés, session {annee}.",
     "capes": "Sujets du CAPES vérifiés, session {annee}.",
     "caplp": "Sujets du CAPLP vérifiés, session {annee}.",
+    "capet": "Sujets du CAPET vérifiés, session {annee}.",
     "bac_sti": "Sujets et corrigés officiels du bac STI vérifiés, session {annee}.",
+    "concours_general": "Sujets et corrigés du concours général STI2D vérifiés, session {annee}.",
 }
 
 LOTS_VAGUE_3 = ("26", "27", "28", "29", "30")
+LOTS_VAGUE_4 = ("36", "37")
+# Le registre réécrit les fichiers marqués : il relit les deux vagues ensemble.
+LOTS_REGISTRE = LOTS_VAGUE_3 + LOTS_VAGUE_4
 
 
 @dataclass(frozen=True)
@@ -137,8 +145,12 @@ def _domaine(ligne: dict[str, str]) -> str:
         return "capes"
     if concours == "CAPLP":
         return "caplp"
+    if concours == "CAPET":
+        return "capet"
     if concours == "Bac technologique" and ligne["voie_filiere"] in {"STI2D", "STD2A"}:
         return "bac_sti"
+    if concours.startswith("Concours général"):
+        return "concours_general"
     raise ValueError(f"domaine inconnu : {concours!r} / {ligne['voie_filiere']!r}")
 
 
@@ -233,6 +245,11 @@ def _label_sti(ligne: dict[str, str]) -> tuple[str, str, str, int]:
 
 
 def _label(ligne: dict[str, str]) -> tuple[str, str, str, int]:
+    # Le lien du concours général est générique (« Le sujet complet… ») : l'épreuve
+    # du rendu est le libellé. 14188-…mame2 reste un sujet, la colonne type le dit.
+    if _domaine(ligne) == "concours_general":
+        annee, mois = _annee_mois(ligne["session"])
+        return ligne["voie_filiere"], _avec_mois(ligne["epreuve"], mois), "", annee
     if _domaine(ligne) == "bac_sti":
         return _label_sti(ligne)
     return _label_enseignement(ligne)
@@ -524,7 +541,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = analyseur.parse_args(argv)
     urls, slugs = identites_occupees(args.dossier)
-    fiches = fiches_depuis(lire_rendus(args.rendus), urls, slugs)
+    fiches = fiches_depuis(lire_rendus(args.rendus, LOTS_REGISTRE), urls, slugs)
     ecrits = ecrire_modules(fiches, args.dossier)
     if ecrits:
         subprocess.run([sys.executable, "-m", "ruff", "format", *map(str, ecrits)], check=False)

@@ -19,6 +19,11 @@ Vague 3 (lots 26 à 30 : devenirenseignant et sti.eduscol) :
 
     python3 scripts/reintegrer_recup_manuelle.py \
         --dossier docs/couverture-nationale/collecte-masse --vague 3
+
+Vague 4 (lots 36 et 37, mêmes hôtes) :
+
+    python3 scripts/reintegrer_recup_manuelle.py \
+        --dossier docs/couverture-nationale/collecte-masse --vague 4
 """
 
 from __future__ import annotations
@@ -53,6 +58,7 @@ LOTS_VAGUE_2 = (
 )
 # Devenirenseignant (26 à 29) et sti.eduscol (30).
 LOTS_VAGUE_3 = ("26", "27", "28", "29", "30")
+LOTS_VAGUE_4 = ("36", "37")
 
 
 def _dequoter_champ(champ: str) -> str:
@@ -331,15 +337,15 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         help="dossier des lot-<lettre>.tsv (vague 2, avec --vague 2)",
     )
-    analyseur.add_argument("--vague", choices=("1", "2", "3"))
+    analyseur.add_argument("--vague", choices=("1", "2", "3", "4"))
     args = analyseur.parse_args(argv)
 
-    if args.vague in {"2", "3"}:
+    if args.vague in {"2", "3", "4"}:
         dossier = args.dossier or Path("docs/couverture-nationale/collecte-masse")
         rendus = args.rendus or (dossier / "recup-manuelle")
-        numeros = LOTS_VAGUE_3 if args.vague == "3" else LOTS_VAGUE_2
+        numeros = {"2": LOTS_VAGUE_2, "3": LOTS_VAGUE_3, "4": LOTS_VAGUE_4}[args.vague]
         try:
-            reintegrer_vague(dossier, rendus, numeros, dequoter=args.vague == "3")
+            reintegrer_vague(dossier, rendus, numeros, dequoter=args.vague in {"3", "4"})
         except ValueError as exc:
             print(exc, file=sys.stderr)
             return 1

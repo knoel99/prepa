@@ -1,6 +1,6 @@
 # Synthèse de la collecte de masse 2015–2026
 
-27288 documents attendus recensés, 23386 sujets ou rapports manquants au site, 953 corrigés existants repérés.
+27296 documents attendus recensés, 23387 sujets ou rapports manquants au site, 960 corrigés existants repérés.
 
 Un statut `absent` signifie « cherché sur la page notée, non trouvé », pas « inexistant ». Ces comptes ne valent pas couverture exhaustive.
 
@@ -10,15 +10,15 @@ Un statut `absent` signifie « cherché sur la page notée, non trouvé », pas 
 | A | corrige_officiel | bloque | 2 |
 | A | corrige_officiel | douteux | 2 |
 | A | corrige_officiel | non_applicable | 2 |
-| A | corrige_officiel | trouve | 57 |
+| A | corrige_officiel | trouve | 62 |
 | A | corrige_tiers | absent | 82 |
 | A | corrige_tiers | trouve | 481 |
 | A | sujet | absent | 490 |
 | A | sujet | bloque | 4 |
-| A | sujet | douteux | 17 |
+| A | sujet | douteux | 7 |
 | A | sujet | incomplet | 4 |
 | A | sujet | non_applicable | 3 |
-| A | sujet | trouve | 660 |
+| A | sujet | trouve | 671 |
 | B | corrige_officiel | absent | 6 |
 | B | corrige_officiel | bloque | 5 |
 | B | rapport_jury | absent | 6 |
@@ -31,7 +31,7 @@ Un statut `absent` signifie « cherché sur la page notée, non trouvé », pas 
 | C | corrige_officiel | lien_seulement | 23 |
 | C | corrige_officiel | non_applicable | 1 |
 | C | corrige_officiel | non_publie | 2 |
-| C | corrige_officiel | trouve | 277 |
+| C | corrige_officiel | trouve | 279 |
 | C | corrige_tiers | absent | 4 |
 | C | corrige_tiers | trouve | 8 |
 | C | rapport_jury | absent | 189 |
@@ -41,11 +41,11 @@ Un statut `absent` signifie « cherché sur la page notée, non trouvé », pas 
 | C | rapport_jury | trouve | 65 |
 | C | sujet | absent | 79 |
 | C | sujet | bloque | 21 |
-| C | sujet | douteux | 18 |
+| C | sujet | douteux | 17 |
 | C | sujet | lien_seulement | 282 |
 | C | sujet | non_applicable | 44 |
 | C | sujet | non_publie | 2 |
-| C | sujet | trouve | 704 |
+| C | sujet | trouve | 705 |
 | D | corrige_officiel | absent | 2 |
 | D | corrige_officiel | douteux | 2 |
 | D | corrige_officiel | lien_seulement | 34 |
@@ -79,17 +79,17 @@ Un statut `absent` signifie « cherché sur la page notée, non trouvé », pas 
 | E | sujet | trouve | 1432 |
 | F | corrige_officiel | trouve | 55 |
 | F | rapport_jury | absent | 176 |
-| F | rapport_jury | bloque | 59 |
+| F | rapport_jury | bloque | 44 |
 | F | rapport_jury | lien_seulement | 12 |
 | F | rapport_jury | non_publie | 10 |
-| F | rapport_jury | trouve | 2160 |
+| F | rapport_jury | trouve | 2175 |
 | F | sujet | absent | 574 |
-| F | sujet | bloque | 119 |
+| F | sujet | bloque | 101 |
 | F | sujet | douteux | 84 |
 | F | sujet | lien_seulement | 3 |
 | F | sujet | non_applicable | 2 |
 | F | sujet | non_publie | 5 |
-| F | sujet | trouve | 5572 |
+| F | sujet | trouve | 5590 |
 | F | sujet | trouve_non_verifie | 7 |
 | G | corrige_officiel | absent | 12 |
 | G | corrige_officiel | trouve | 12 |
