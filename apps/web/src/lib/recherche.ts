@@ -338,6 +338,20 @@ export function facettes(fiches: readonly FicheInstantane[], etat: Critere): Fac
   };
 }
 
+/**
+ * Menus envoyés avec la page du catalogue : tous, sauf les épreuves (plus de 1 300
+ * choix, 191 Ko de la page de 383 Ko mesurée le 25 novembre 2026), réduites à celles
+ * déjà choisies, utiles aux puces et au titre. Le panneau Filtres demande la liste
+ * complète à `/epreuves/compte` quand il s'ouvre.
+ */
+export function menusPage(menus: Facettes, etat: Pick<Critere, "matiere">): Facettes {
+  const choisies = new Set(etat.matiere.map(normaliser));
+  return {
+    ...menus,
+    matiere: menus.matiere.filter((o) => choisies.has(normaliser(o.valeur)) || choisies.has(normaliser(o.libelle))),
+  };
+}
+
 /** Libellé d'une valeur d'adresse d'après les menus ; à défaut, la valeur telle quelle. */
 export function libelleOption(options: readonly OptionFacette[], valeur: string): string {
   const cle = normaliser(valeur);

@@ -20,7 +20,7 @@ import {
 import { lireInstantane } from "@/lib/instantane";
 import { MENTION_LOGOS } from "@/lib/logos";
 import { MARQUE } from "@/lib/marque";
-import { facettes, filtrer, numerosPages, paginer, regrouperSessions, TAILLE_PAGE_SESSIONS, trier } from "@/lib/recherche";
+import { facettes, filtrer, menusPage, numerosPages, paginer, regrouperSessions, TAILLE_PAGE_SESSIONS, trier } from "@/lib/recherche";
 import { DESCRIPTION_CATALOGUE, TITRE_CATALOGUE, metaPage, numeroPage, premierParam } from "@/lib/seo";
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
@@ -124,7 +124,7 @@ export default async function Catalogue({ searchParams }: Props) {
           <input key={`${formulaire}-${index}`} type="hidden" form={formulaire} name={nom} value={valeur} />
         )),
       )}
-      <FiltresCatalogue etat={etat} facettes={menus} nombre={total} />
+      <FiltresCatalogue etat={etat} facettes={menusPage(menus, etat)} nombre={total} />
       <div className="resultats-catalogue">
         <h1 className="resultats-catalogue__titre">{titreRecherche(etat, menus)}</h1>
         <p className="resultats-catalogue__nombre">
