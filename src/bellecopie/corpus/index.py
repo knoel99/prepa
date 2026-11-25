@@ -90,7 +90,10 @@ RAPPORTS_MP_REATTRIBUES = frozenset(
     f"{identite}_{annee}"
     for identite in ("x-ens_mp_maths-a", "x_mp_maths-b", "x-ens_mp_maths-b")
     for annee in ANNEES_RAPPORTS_MP_REATTRIBUES
-)
+) | {
+    "x_mp_premiere-composition-de-mathematiques_2010",
+    "x_mp_deuxieme-composition-de-mathematiques_2010",
+}
 
 # Première année couverte par le corpus (pour énumérer les annales antérieures).
 ANNEE_MIN = 2010

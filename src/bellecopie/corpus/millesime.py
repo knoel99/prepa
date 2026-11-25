@@ -22,6 +22,8 @@ _MATIERE_CODE = {
     "maths": "maths",
     "mathematiques": "maths",
     "mathématiques": "maths",
+    "première composition de mathématiques": "maths",
+    "deuxième composition de mathématiques": "maths",
     "maths a": "maths",
     "maths b": "maths",
     "maths c": "maths",
