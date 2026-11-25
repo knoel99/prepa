@@ -32,7 +32,13 @@ ALIAS_IDENTITE: dict[tuple[str, str, str], tuple[str, str, str]] = {
 
 # En 2010, les fichiers historiquement rangés sous « Informatique A X-ENS »
 # sont les deux originaux des trois ENS. L’X proposait une composition distincte.
-ALIAS_PAR_SESSION = {("x-ens", "mp", "informatique-a", 2010): ("ens", "mp", "informatique")}
+# Les deux cahiers de mathématiques de la même session portent uniquement l’X.
+ALIAS_PAR_SESSION = {
+    ("x-ens", "mp", "informatique-a", 2010): ("ens", "mp", "informatique"),
+    ("x-ens", "mp", "maths-a", 2010): ("x", "mp", "premiere-composition-de-mathematiques"),
+    ("x-ens", "mp", "maths-b", 2010): ("x", "mp", "deuxieme-composition-de-mathematiques"),
+    ("x", "mp", "maths-b", 2010): ("x", "mp", "deuxieme-composition-de-mathematiques"),
+}
 
 
 def identite_canonique(

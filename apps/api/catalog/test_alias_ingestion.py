@@ -73,6 +73,28 @@ class LibellesCanoniquesTests(TestCase):
         )
         self.assertEqual(epreuve_par_slug(fiches, "x_mp_informatique-option_2010").concours, "X")
 
+    def test_les_deux_compositions_de_polytechnique_en_2010(self):
+        from bellecopie.corpus.index import slug
+        from catalog.fiches import epreuve_par_slug, url_officielle
+
+        for ordre, lettre in (("Première", "a"), ("Deuxième", "b")):
+            matiere = f"{ordre} composition de mathématiques"
+            fiche = ExamContext.objects.create(
+                concours="X",
+                filiere="MP",
+                matiere=matiere,
+                annee=2010,
+                slug=slug("X", "MP", matiere, 2010),
+                rapport_url="https://example.invalid/ancien-rapport-ens.pdf",
+            )
+            for banque in ("x-ens",) if lettre == "a" else ("x-ens", "x"):
+                alias = f"{banque}_mp_maths-{lettre}_2010"
+                self.assertEqual(epreuve_par_slug(ExamContext.objects.all(), alias), fiche)
+            self.assertIn("doc-solus.fr", url_officielle(fiche, "rapport"))
+        self.assertEqual(
+            libelles_canoniques("X-ENS", "MP", "Maths A", 2011), ("X-ENS", "MP", "Maths A")
+        )
+
     def test_hors_alias_inchange(self):
         self.assertEqual(
             libelles_canoniques("X-ENS", "MP", "Maths A", 2022), ("X-ENS", "MP", "Maths A")
