@@ -95,7 +95,9 @@ class ReecritureTests(TestCase):
             "banque-pt_pt_physique-b---chimie_2026",
         ):
             self.assertTrue(slug_valide(ok), ok)
-        for ko in ("", "A_b", "a..b", "a__b", "-a", "a-", "a/b", "a_", "é", "a" * 121):
+        limite = ExamContext._meta.get_field("slug").max_length
+        self.assertTrue(slug_valide("a" * limite))
+        for ko in ("", "A_b", "a..b", "a__b", "-a", "a-", "a/b", "a_", "é", "a" * (limite + 1)):
             self.assertFalse(slug_valide(ko), ko)
         for ok in ("q12-circuit-rlc", "a", "fig1"):
             self.assertTrue(nom_valide(ok), ok)
