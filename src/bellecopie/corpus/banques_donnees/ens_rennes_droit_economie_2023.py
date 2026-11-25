@@ -50,4 +50,17 @@ EPREUVES = [
             "numéro 460002."
         ),
     ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D-E",
+        "Mathématiques appliquées",
+        2023,
+        "https://www.ens-rennes.fr/medias/fichier/sujet-e-preuve-a-options-math-2023_1682689379085-pdf",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-de-jury-e-crit-mathe-matiques-d-e-2023_1694186030252-pdf",
+        sujet_provenance=(
+            "L’option porte le titre « Mathématiques appliquées et statistiques ». Les trois "
+            "exercices portent sur les statistiques, l’étude de fonctions et les "
+            "probabilités."
+        ),
+    ),
 ]

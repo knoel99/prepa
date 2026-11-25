@@ -50,4 +50,16 @@ EPREUVES = [
             "Air France."
         ),
     ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D-E",
+        "Mathématiques appliquées",
+        2022,
+        "https://www.ens-rennes.fr/medias/fichier/sujet-math-d-e-2022_1657700542172-pdf",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-du-jury-mathematiques-d-e-2022_1668097871100-pdf",
+        sujet_provenance=(
+            "L’option porte le titre « Mathématiques appliquées et statistiques ». Le sujet "
+            "et le rapport présentent trois exercices."
+        ),
+    ),
 ]
