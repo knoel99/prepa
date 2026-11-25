@@ -22,6 +22,12 @@ from .document_store import (
 _DOSSIER = re.compile(r"\d{4}/[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9_-]*")
 
 
+_ROLES_MODIFICATIONS = {
+    "autocontrole": "Autocontrôle avec modifications",
+    "production_figures": "Production de figures",
+}
+
+
 def lire_historique(slug: str) -> dict[str, object] | None:
     """Lit uniquement les champs de provenance publiables de la fiche."""
     cle = f"corriges/{slug}/meta.json"
@@ -71,7 +77,12 @@ def _lire(cle: str) -> dict[str, object] | None:
     if isinstance(journal, list):
         interventions = []
         for entree in journal:
-            if not isinstance(entree, dict) or entree.get("phase") not in (
+            if not isinstance(entree, dict):
+                continue
+            phase = entree.get("phase")
+            if not isinstance(phase, str) or not phase:
+                continue
+            if entree.get("modifications") is not True and phase not in (
                 "redaction",
                 "relecture_corrige",
                 "revision",
@@ -83,7 +94,9 @@ def _lire(cle: str) -> dict[str, object] | None:
                 **entree,
                 **{c: v if isinstance(v := entree.get(c), str) else None for c in champs},
             }
-            libelle = " · ".join(signature_contribution(signature))
+            libelle = " · ".join(
+                signature_contribution(signature, nom_phase=_ROLES_MODIFICATIONS.get(phase))
+            )
             try:
                 jour_intervention = datetime.fromisoformat(entree.get("date")).date().isoformat()
             except (TypeError, ValueError):
