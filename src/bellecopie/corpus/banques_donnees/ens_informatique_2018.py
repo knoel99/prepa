@@ -1,6 +1,6 @@
 """Écrits d’informatique de Polytechnique et des ENS, session 2018."""
 
-from ..banques import EpreuveExterne
+from ..banques import DocumentComplementaire, EpreuveExterne
 
 EPREUVES = [
     EpreuveExterne(
@@ -22,5 +22,12 @@ EPREUVES = [
         "https://banques-ecoles.fr/cms/wp-content/uploads/2018/05/2018_MPPC_sujet_InfoB.pdf",
         "https://banques-ecoles.fr/cms/wp-content/uploads/2018/11/18_PC_rap_eInfoB.pdf",
         sujet_provenance=("Composition commune de deux heures pour les filières MP, PC et PSI."),
+        documents_complementaires=(
+            DocumentComplementaire(
+                "rapport",
+                "Rapport du jury pour la filière MP (9 pages)",
+                "https://banques-ecoles.fr/cms/wp-content/uploads/2018/10/18_MP_rap_eInfoB.pdf",
+            ),
+        ),
     ),
 ]

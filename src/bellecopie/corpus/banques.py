@@ -20,7 +20,7 @@ import re
 from dataclasses import dataclass, replace
 from typing import Literal
 
-from .index import slug
+from .index import slug, slugs_rattaches
 
 
 def est_pdf_rennes(url: str) -> bool:
@@ -46,6 +46,13 @@ def _est_pdf(url: str) -> bool:
 
 
 @dataclass(frozen=True)
+class DocumentComplementaire:
+    onglet: Literal["sujet", "rapport"]
+    libelle: str
+    url: str
+
+
+@dataclass(frozen=True)
 class EpreuveExterne:
     """Une épreuve d'une banque tierce : identité de catalogue + sources officielles."""
 
@@ -65,6 +72,7 @@ class EpreuveExterne:
     sujet_format: Literal["html"] | None = None
     #: Attribution publique d’un fac-similé ou d’un intitulé relevé hors de la banque.
     sujet_provenance: str | None = None
+    documents_complementaires: tuple[DocumentComplementaire, ...] = ()
 
     @property
     def dossier(self) -> str:
@@ -788,6 +796,22 @@ def provenance_sujet(sujet_url: str | None, identifiant: str | None = None) -> s
     if not sujet_url:
         return None
     return _PROVENANCES_PAR_EPREUVE.get((identifiant, sujet_url), PROVENANCES_SUJETS.get(sujet_url))
+
+
+# La fiche peut porter la filière commune ou sa déclinaison. Vérifier aussi le
+# sujet effectivement affiché protège les anciennes fiches dont l’URL a changé.
+_DOCUMENTS_COMPLEMENTAIRES = {
+    (identifiant, ep.sujet_url): ep.documents_complementaires
+    for ep in BANQUES_EXTERNES
+    if ep.documents_complementaires
+    for identifiant in slugs_rattaches(ep)
+}
+
+
+def complements_epreuve(
+    identifiant: str, sujet_url: str | None
+) -> tuple[DocumentComplementaire, ...]:
+    return _DOCUMENTS_COMPLEMENTAIRES.get((identifiant, sujet_url), ())
 
 
 def lien_seulement(concours: str, filiere: str, matiere: str, annee: int) -> bool:

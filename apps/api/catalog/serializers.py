@@ -7,11 +7,11 @@ ces champs. Les listes ne passent plus par ici : elles lisent l'instantané.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 
 from rest_framework import serializers
 
-from bellecopie.corpus.banques import provenance_sujet
+from bellecopie.corpus.banques import complements_epreuve, provenance_sujet
 from bellecopie.corpus.index import RAPPORTS_MP_REATTRIBUES
 
 from .cles import assembler
@@ -84,6 +84,7 @@ class ExamContextDetailSerializer(serializers.ModelSerializer):
     copies_commentees = serializers.SerializerMethodField()
     sujet_url = serializers.CharField(source="lue.sujet_url", read_only=True)
     sujet_provenance = serializers.SerializerMethodField()
+    documents_complementaires = serializers.SerializerMethodField()
     rapport_url = serializers.CharField(source="lue.rapport_url", read_only=True)
     nb_copies = serializers.SerializerMethodField()
     copies = CopieDetailSerializer(source="copies_publiees", many=True, read_only=True)
@@ -120,6 +121,7 @@ class ExamContextDetailSerializer(serializers.ModelSerializer):
             "copies_commentees",
             "sujet_url",
             "sujet_provenance",
+            "documents_complementaires",
             "rapport_url",
             "nb_copies",
             "copies",
@@ -140,6 +142,9 @@ class ExamContextDetailSerializer(serializers.ModelSerializer):
 
     # Drapeau stocké, sinon une URL résolue (stockée ou registre) : une fiche créée par la
     # sync R2 sans URL en base sert quand même l'URL du registre (docs/PIPELINE.md).
+    def get_documents_complementaires(self, obj: ExamContext) -> list[dict]:
+        return [asdict(piece) for piece in complements_epreuve(obj.slug, obj.lue.sujet_url)]
+
     def get_sujet_provenance(self, obj: ExamContext) -> str | None:
         return provenance_sujet(obj.lue.sujet_url, obj.slug)
 

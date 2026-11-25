@@ -209,6 +209,9 @@ export function EpreuveTabs({
               )}
             </>
           )}
+          {ep.documents_complementaires?.filter((piece) => piece.onglet === actif).map((piece) => (
+            <LienDocument key={piece.url} href={piece.url} label={piece.libelle} />
+          ))}
           {sectionCopie && <ListeVariantes ep={ep} demandee={corrige} corps={corps} vue={vue} />}
         </div>
       )}

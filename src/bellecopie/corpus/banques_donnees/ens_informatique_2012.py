@@ -1,6 +1,6 @@
 """Écrits d’informatique de Polytechnique et des ENS, session 2012."""
 
-from ..banques import EpreuveExterne
+from ..banques import DocumentComplementaire, EpreuveExterne
 
 EPREUVES = [
     EpreuveExterne(
@@ -24,6 +24,13 @@ EPREUVES = [
         sujet_provenance=(
             "La garde indique MP hors spécialité informatique et PC. La composition dure "
             "deux heures."
+        ),
+        documents_complementaires=(
+            DocumentComplementaire(
+                "rapport",
+                "Rapport du jury pour la filière MP (9 pages)",
+                "https://banques-ecoles.fr/cms/wp-content/uploads/2013/04/12_mp_rap_ecrit_info_2h_xc.pdf",
+            ),
         ),
     ),
 ]

@@ -54,8 +54,10 @@ export async function markdownFiche(
     `- Filière : ${ep.filiere_libelle}`,
     `- Épreuve : ${ep.matiere_libelle}`,
     `- Session : ${ep.annee}`,
-    ...(ep.sujet_url ? [`- Sujet officiel (PDF de la banque) : ${ep.sujet_url}`] : []),
+    ...(ep.sujet_url ? [`- ${ep.sujet_provenance ? "Sujet" : "Sujet officiel (PDF de la banque)"} : ${ep.sujet_url}`] : []),
+    ...(ep.sujet_provenance ? [`- Source du sujet : ${ep.sujet_provenance}`] : []),
     ...(ep.rapport_url ? [`- Rapport du jury officiel : ${ep.rapport_url}`] : []),
+    ...(ep.documents_complementaires ?? []).map((piece) => `- [${piece.libelle}](${piece.url})`),
     ...(["brut", "guide"] as const)
       .filter((m) => publies[m] && m !== mode)
       .map((m) => `- ${NOM_MODE[m]} : ${SITE_URL}${hrefMarkdown(ep.slug)}?mode=${m} (page : ${SITE_URL}${hrefModeCorrige(ep.slug, m)})`),

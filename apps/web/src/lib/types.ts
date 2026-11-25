@@ -33,6 +33,7 @@ export interface EpreuveList {
   has_sujet_tex: boolean;
   sujet_url: string | null;
   sujet_provenance?: string | null;
+  documents_complementaires?: { onglet: "sujet" | "rapport"; libelle: string; url: string }[];
   rapport_url: string | null;
 }
 
