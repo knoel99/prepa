@@ -1494,6 +1494,8 @@ PAR_MATIERE: dict[str, tuple[str, ...]] = {
     "physique-chimie-specialite-jour-2-2": ("physique", "chimie"),
     "physique-et-si": ("physique", "ingenieur"),
     "physique-mpi": ("physique",),
+    "physique-pc1": ("physique",),
+    "physique-pc2": ("physique",),
     "physique-psi": ("physique",),
     "physique-u": ("physique",),
     "polonais-commentaire-et-traduction": ("langues",),
