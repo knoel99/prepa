@@ -1018,6 +1018,7 @@ PAR_MATIERE: dict[str, tuple[str, ...]] = {
     "composition-de-geographie-ecrit": ("histoire",),
     "composition-de-philosophie-ecrit": ("lettres",),
     "composition-de-physique": ("physique",),
+    "composition-de-physique-et-sciences-de-lingenieur": ("physique", "ingenieur"),
     "composition-dordre-economique": ("economie",),
     "composition-francaise": ("lettres",),
     "composition-francaise-ecrit": ("lettres",),

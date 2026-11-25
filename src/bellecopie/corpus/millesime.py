@@ -29,6 +29,8 @@ _MATIERE_CODE = {
     "maths c": "maths",
     "maths d": "maths",
     "physique": "physique",
+    "composition de physique": "physique",
+    "composition de physique et sciences de l’ingénieur": "physique+si",
     "physique-chimie": "physique",
     "info": "info",
     "informatique": "info",

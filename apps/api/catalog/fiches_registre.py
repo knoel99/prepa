@@ -50,9 +50,12 @@ class BilanRegistre:
 
 def entrees_registre() -> list[tuple[str, str, str, int]]:
     """``(concours, filière, matière, année)`` de chaque épreuve du registre, dans l'ordre."""
-    from bellecopie.corpus.banques import BANQUES_EXTERNES, EPREUVES_X_2026
+    from bellecopie.corpus.banques import BANQUES_EXTERNES, EPREUVES_X_2026, epreuves_x_historiques
 
     entrees = [(e.concours, e.filiere, e.matiere, int(e.annee)) for e in BANQUES_EXTERNES]
+    entrees.extend(
+        (e.concours, e.filiere, e.matiere, e.annee) for e in epreuves_x_historiques(2011, 2025)
+    )
     entrees += [(c, f, m, _ANNEE_X) for c, f, m in EPREUVES_X_2026]
     return entrees
 

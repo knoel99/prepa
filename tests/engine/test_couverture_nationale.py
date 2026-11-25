@@ -125,3 +125,22 @@ def test_les_publications_par_filiere_rejoignent_la_source_commune(tmp_path):
     ligne = lignes_couverture([ep], pubs, tmp_path)[0]
     # Ne pas fabriquer une paire à partir de deux variantes incomplètes.
     assert ligne["etat_corrige"] == "partiel"
+
+
+def test_mp_historique_reprend_le_manifeste_et_respecte_les_intitules_de_2010(monkeypatch):
+    from bellecopie import config
+    from bellecopie.corpus.banques import epreuves_x_historiques
+    from bellecopie.corpus.index import chemins_historiques_x
+    from bellecopie.corpus.manifest import CORPUS
+
+    epreuves = epreuves_x_historiques(2009, 2026)
+    assert len(epreuves) == 60
+    assert all(2011 <= e.annee <= 2025 for e in epreuves)
+    physique = chemins_historiques_x("Physique", 2021)
+    cle = physique.sujet.relative_to(config.SOURCES_DIR).as_posix()
+    assert (
+        next(e.sujet_url for e in epreuves if e.matiere == "Physique" and e.annee == 2021)
+        == CORPUS[cle]
+    )
+    monkeypatch.delitem(CORPUS, cle)
+    assert all(e.matiere != "Physique" for e in epreuves_x_historiques(2021, 2021))
