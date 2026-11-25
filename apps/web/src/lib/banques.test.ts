@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { banquesAffichees, libelleBanque } from "./banques.ts";
+import { banquesAffichees, comparerBanques, familleBanque, libelleBanque } from "./banques.ts";
 
 describe("libellé de banque", () => {
   it("affiche toujours X-ENS, sans tenir compte de la casse stockée", () => {
@@ -77,5 +77,22 @@ describe("banques des écoles de commerce", () => {
     assert.equal(libelleBanque("BCE"), "BCE");
     assert.equal(libelleBanque("ecricome"), "ECRICOME");
     assert.equal(libelleBanque("hec"), "HEC");
+  });
+});
+
+describe("résultats gardés en mémoire", () => {
+  it("un second appel rend la même chose, quelle que soit la graphie", () => {
+    for (const concours of ["X", "x-ens", " CCINP ", "Démo", "__proto__", "inconnu"]) {
+      assert.equal(libelleBanque(concours), libelleBanque(concours));
+      assert.equal(familleBanque(concours), familleBanque(concours));
+    }
+    assert.equal(familleBanque("ccinp"), "ingenieurs");
+    assert.equal(familleBanque("__proto__"), undefined);
+  });
+
+  it("le collateur partagé trie comme localeCompare en français", () => {
+    const noms = ["Écoles", "ecole", "Agro-Véto", "agrégation", "ZZZ", "Œuvre", "oeuvre", "École"];
+    const attendu = [...noms].sort((a, b) => a.localeCompare(b, "fr"));
+    assert.deepEqual([...noms].sort(comparerBanques), attendu);
   });
 });

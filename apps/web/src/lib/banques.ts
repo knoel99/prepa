@@ -48,11 +48,23 @@ function cleBanque(concours: string): string {
   return concours.trim().toLocaleLowerCase("fr");
 }
 
+// Appelées pour chacune des ~4 000 fiches à chaque page (filtres, tri, similaires, pied de
+// page) : `toLocaleLowerCase` et `localeCompare` refaisaient à chaque appel un travail ICU qui
+// pesait le quart du temps processeur du front (profil du banc 0,5 CPU, 25 novembre 2026).
+// Les valeurs de `concours` sont en nombre fini : on garde chaque résultat.
+const libellesVus = new Map<string, string>();
+const famillesVues = new Map<string, Famille | undefined>();
+const collateurFr = new Intl.Collator("fr").compare;
+
 /** Casse affichée. X et X-ENS, quelle que soit la casse du segment, donnent « X-ENS ». */
 export function libelleBanque(concours: string): string {
+  const vu = libellesVus.get(concours);
+  if (vu !== undefined) return vu;
   // `hasOwn` : « __proto__ » ou « constructor » ne sont pas des banques.
   const cle = cleBanque(concours);
-  return Object.hasOwn(LIBELLES, cle) ? (LIBELLES[cle] ?? concours) : concours;
+  const libelle = Object.hasOwn(LIBELLES, cle) ? (LIBELLES[cle] ?? concours) : concours;
+  if (libellesVus.size < 10_000) libellesVus.set(concours, libelle);
+  return libelle;
 }
 
 /** Pour les écrits antérieurs à la banque commune de 2011, la fiche nomme le concours propre à l’X. */
@@ -70,7 +82,7 @@ export function comparerBanques(a: string, b: string): number {
   const ra = ia === -1 ? TETES.length : ia;
   const rb = ib === -1 ? TETES.length : ib;
   if (ra !== rb) return ra - rb;
-  return a.localeCompare(b, "fr");
+  return collateurFr(a, b);
 }
 
 /** Un libellé par banque, dans l'ordre d'affichage. */
@@ -192,8 +204,11 @@ export function libelleFamille(famille: Famille): string {
 
 /** Famille d'une banque stockée, quelle que soit sa graphie. */
 export function familleBanque(concours: string): Famille | undefined {
+  if (famillesVues.has(concours)) return famillesVues.get(concours);
   const libelle = libelleBanque(concours);
-  return Object.hasOwn(FAMILLE_DE_BANQUE, libelle) ? FAMILLE_DE_BANQUE[libelle] : undefined;
+  const famille = Object.hasOwn(FAMILLE_DE_BANQUE, libelle) ? FAMILLE_DE_BANQUE[libelle] : undefined;
+  if (famillesVues.size < 10_000) famillesVues.set(concours, famille);
+  return famille;
 }
 
 /** Libellés des banques d'une famille, dans l'ordre d'affichage. */

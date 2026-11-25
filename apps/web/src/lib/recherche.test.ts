@@ -151,6 +151,26 @@ describe("filtres de l'instantané", () => {
   });
 });
 
+describe("menu et pied de page gardés par instantané", () => {
+  it("un même instantané rend le même résultat sans recalcul ; un nouveau le recalcule", () => {
+    assert.equal(colonnesPied(CATALOGUE), colonnesPied(CATALOGUE));
+    assert.equal(effectifsFamilles(CATALOGUE), effectifsFamilles(CATALOGUE));
+    const copie = [...CATALOGUE];
+    assert.notEqual(effectifsFamilles(copie), effectifsFamilles(CATALOGUE));
+    assert.deepEqual(effectifsFamilles(copie), effectifsFamilles(CATALOGUE));
+  });
+});
+
+describe("normaliser gardé en mémoire", () => {
+  it("rend la même valeur au second appel", () => {
+    for (const v of ["Centrale-Supélec", "  Maths A ", "Œuvre — Été", "MP-MPI"]) {
+      const premier = normaliser(v);
+      assert.equal(normaliser(v), premier);
+    }
+    assert.equal(normaliser("Centrale-Supélec"), "centrale supelec");
+  });
+});
+
 describe("menus envoyés avec la page", () => {
   it("ne garde des épreuves que celles choisies, par slug ou libellé", () => {
     const complets = facettes(CATALOGUE, etat());
