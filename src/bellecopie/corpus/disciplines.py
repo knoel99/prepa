@@ -851,6 +851,7 @@ PAR_MATIERE: dict[str, tuple[str, ...]] = {
     "geographie-oral-option-25-juin": ("histoire",),
     "grec-oral-option-16-et-18-juin": ("langues",),
     "grec-oral-option-24-juin": ("langues",),
+    "grec-oral-option-exemple-du-jury-ploutos": ("langues",),
     "grec-oral-tronc-commun-16-juin": ("langues",),
     "grec-oral-tronc-commun-22-juin": ("langues",),
     "grec-oral-tronc-commun-23-juin": ("langues",),
