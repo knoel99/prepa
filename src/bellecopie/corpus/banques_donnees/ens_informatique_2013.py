@@ -20,7 +20,7 @@ EPREUVES = [
         "Informatique B",
         2013,
         "https://banques-ecoles.fr/cms/wp-content/uploads/2013/04/13_mppc_info_b_xec.pdf",
-        None,
+        "https://www.doc-solus.fr/prepa/sci/adc/pdf/rapports.pdf/2013/MP_INFO_X_2_2013.rapport.pdf",
         sujet_provenance=(
             "La garde indique MP hors spécialité informatique et PC. La composition dure "
             "deux heures."
