@@ -1296,6 +1296,8 @@ PAR_MATIERE: dict[str, tuple[str, ...]] = {
     "management-hec": ("economie",),
     "management-inseec": ("economie",),
     "mathematiques": ("maths",),
+    "mathematiques-1": ("maths",),
+    "mathematiques-2": ("maths",),
     "mathematiques-amerique-du-nord": ("maths",),
     "mathematiques-antilles-guyane": ("maths",),
     "mathematiques-appliquees": ("maths",),
