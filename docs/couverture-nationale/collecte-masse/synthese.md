@@ -1,6 +1,6 @@
 # Synthèse de la collecte de masse 2015–2026
 
-27211 documents attendus recensés, 23355 sujets ou rapports manquants au site, 909 corrigés existants repérés.
+27288 documents attendus recensés, 23386 sujets ou rapports manquants au site, 953 corrigés existants repérés.
 
 Un statut `absent` signifie « cherché sur la page notée, non trouvé », pas « inexistant ». Ces comptes ne valent pas couverture exhaustive.
 
@@ -8,16 +8,17 @@ Un statut `absent` signifie « cherché sur la page notée, non trouvé », pas 
 |---|---|---|---:|
 | A | corrige_officiel | absent | 831 |
 | A | corrige_officiel | bloque | 2 |
+| A | corrige_officiel | douteux | 2 |
 | A | corrige_officiel | non_applicable | 2 |
-| A | corrige_officiel | trouve | 13 |
+| A | corrige_officiel | trouve | 57 |
 | A | corrige_tiers | absent | 82 |
 | A | corrige_tiers | trouve | 481 |
 | A | sujet | absent | 490 |
 | A | sujet | bloque | 4 |
-| A | sujet | douteux | 102 |
+| A | sujet | douteux | 17 |
 | A | sujet | incomplet | 4 |
 | A | sujet | non_applicable | 3 |
-| A | sujet | trouve | 544 |
+| A | sujet | trouve | 660 |
 | B | corrige_officiel | absent | 6 |
 | B | corrige_officiel | bloque | 5 |
 | B | rapport_jury | absent | 6 |
@@ -78,17 +79,17 @@ Un statut `absent` signifie « cherché sur la page notée, non trouvé », pas 
 | E | sujet | trouve | 1432 |
 | F | corrige_officiel | trouve | 55 |
 | F | rapport_jury | absent | 176 |
-| F | rapport_jury | bloque | 162 |
+| F | rapport_jury | bloque | 59 |
 | F | rapport_jury | lien_seulement | 12 |
 | F | rapport_jury | non_publie | 10 |
-| F | rapport_jury | trouve | 2057 |
+| F | rapport_jury | trouve | 2160 |
 | F | sujet | absent | 574 |
-| F | sujet | bloque | 354 |
+| F | sujet | bloque | 119 |
 | F | sujet | douteux | 84 |
 | F | sujet | lien_seulement | 3 |
 | F | sujet | non_applicable | 2 |
 | F | sujet | non_publie | 5 |
-| F | sujet | trouve | 5337 |
+| F | sujet | trouve | 5572 |
 | F | sujet | trouve_non_verifie | 7 |
 | G | corrige_officiel | absent | 12 |
 | G | corrige_officiel | trouve | 12 |
