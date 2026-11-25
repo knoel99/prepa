@@ -71,6 +71,7 @@ export interface EpreuveDetail extends EpreuveList {
 }
 
 export interface HistoriqueCorrige {
+  interventions?: { signature: string; date: string | null; session: string | null }[];
   signature?: string;
   date_signature?: string | null;
   couverture?: "partiel";

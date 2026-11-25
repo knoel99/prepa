@@ -187,7 +187,20 @@ class ApiTests(AvecFront, TestCase):
                     json.dumps(
                         {
                             "historique": historique,
-                            "contributions": [contribution, {"phase": "autocontrole"}],
+                            "contributions": [
+                                {
+                                    "phase": "redaction",
+                                    "modele": "claude-opus-5-5",
+                                    "date": "2026-11-06T13:30:19",
+                                },
+                                {
+                                    **contribution,
+                                    "phase": "revision",
+                                    "tour": 1,
+                                    "session": "session_maths",
+                                },
+                                {"phase": "autocontrole"},
+                            ],
                             "couverture": {"statut": "partiel", "questions_non_traitees": [7]},
                         }
                     )
@@ -199,8 +212,28 @@ class ApiTests(AvecFront, TestCase):
                     derniere,
                     {
                         **historique,
-                        "signature": "Rédaction · GPT-6.2 Astra Ultra · vitesse non renseignée",
+                        "signature": (
+                            "Révision (tour 1) · GPT-6.2 Astra Ultra · vitesse non renseignée"
+                        ),
                         "date_signature": "2026-11-24",
+                        "interventions": [
+                            {
+                                "signature": (
+                                    "Rédaction · Claude Opus 5.5 · effort non renseigné"
+                                    " · vitesse non renseignée"
+                                ),
+                                "date": "2026-11-06",
+                                "session": None,
+                            },
+                            {
+                                "signature": (
+                                    "Révision (tour 1) · GPT-6.2 Astra Ultra"
+                                    " · vitesse non renseignée"
+                                ),
+                                "date": "2026-11-24",
+                                "session": "session_maths",
+                            },
+                        ],
                         "couverture": "partiel",
                     },
                 )
