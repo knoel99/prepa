@@ -9,7 +9,7 @@ EPREUVES = [
         "Informatique-mathématiques",
         2014,
         "https://banques-ecoles.fr/cms/wp-content/uploads/2014/10/14_mp_suj_infomath.pdf",
-        None,
+        "https://www.ens.psl.eu/IMG/file/concours/2014/MPI/14_mpi_rap_ecrit_mathinfo.pdf",
         sujet_provenance=(
             "Composition de quatre heures du concours informatique des ENS, en filière MP."
         ),

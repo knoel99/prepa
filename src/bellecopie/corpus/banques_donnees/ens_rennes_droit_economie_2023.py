@@ -1,4 +1,4 @@
-"""Écrits du concours Droit-économie de l’ENS Rennes, session 2023."""
+"""Épreuves du concours Droit-économie de l’ENS Rennes, session 2023."""
 
 from ..banques import EpreuveExterne
 
@@ -61,6 +61,39 @@ EPREUVES = [
             "L’option porte le titre « Mathématiques appliquées et statistiques ». Les trois "
             "exercices portent sur les statistiques, l’étude de fonctions et les "
             "probabilités."
+        ),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D-E",
+        "Économie (oral)",
+        2023,
+        "https://www.ens-rennes.fr/medias/fichier/annales-oral-eco-d-e-2023_1698767962419-pdf",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-de-jury-oral-e-conomie-d-e-2023_1699435898347-pdf",
+        sujet_provenance=("Le jury publie 23 intitulés de l’oral d’économie sur une page."),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D-E",
+        "Entretien (oral)",
+        2023,
+        "https://www.ens-rennes.fr/medias/fichier/annales-entretien-2023_1713878315473-pdf",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-de-jury-oral-entretien-d-e-2023_1694186071911-pdf",
+        sujet_provenance=(
+            "Le fascicule de 62 pages rassemble 23 sujets numérotés pour l’entretien du "
+            "concours Droit-économie."
+        ),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D-E",
+        "Droit (oral)",
+        2023,
+        "https://www.ens-rennes.fr/medias/fichier/annales-oral-droit-2023_1698744431920-pdf",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-de-jury-oral-droit-d-e-2023_1698421485423-pdf",
+        sujet_provenance=(
+            "Le fascicule réunit 23 tirages de droit. Le dernier porte le numéro 26. Les "
+            "tirages associent une question de droit et un cas pratique."
         ),
     ),
 ]

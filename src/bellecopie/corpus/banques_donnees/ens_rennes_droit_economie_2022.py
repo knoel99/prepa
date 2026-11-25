@@ -1,4 +1,4 @@
-"""Écrits du concours Droit-économie de l’ENS Rennes, session 2022."""
+"""Épreuves du concours Droit-économie de l’ENS Rennes, session 2022."""
 
 from ..banques import EpreuveExterne
 
@@ -60,6 +60,39 @@ EPREUVES = [
         sujet_provenance=(
             "L’option porte le titre « Mathématiques appliquées et statistiques ». Le sujet "
             "et le rapport présentent trois exercices."
+        ),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D-E",
+        "Économie (oral)",
+        2022,
+        "https://www.ens-rennes.fr/medias/fichier/annales-e-preuve-orale-d-e-conomie-d-e-2022_1683016679967-pdf",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-de-jury-economie-oral-d-e-2022_1668097918939-pdf",
+        sujet_provenance=("Le jury publie 24 intitulés de l’oral d’économie sur une page."),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D-E",
+        "Entretien (oral)",
+        2022,
+        "https://www.ens-rennes.fr/medias/fichier/annales-e-preuve-orale-d-entretien-d-e-2022_1683016709342-pdf",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-de-jury-entretien-oral-d-e-2022_1668097934748-pdf",
+        sujet_provenance=(
+            "Le fascicule de 44 pages rassemble 22 sujets numérotés pour l’entretien du "
+            "concours Droit-économie."
+        ),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D-E",
+        "Droit (oral)",
+        2022,
+        "https://www.ens-rennes.fr/medias/fichier/annales-e-preuve-orale-de-droit-d-e-2022_1668101846031-pdf",
+        None,
+        sujet_provenance=(
+            "Le fascicule réunit 24 tirages de droit. Le dernier porte le numéro 27. Le "
+            "premier tirage associe la preuve des faits juridiques au cas d’Adèle."
         ),
     ),
 ]
