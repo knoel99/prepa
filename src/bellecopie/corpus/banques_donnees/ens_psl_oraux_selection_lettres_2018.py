@@ -86,8 +86,9 @@ EPREUVES = [
             "https://www.ens.psl.eu/sites/default/files/SIL-Histoire%20de%20l_Art%20sujet%20ORAL%202018.pdf",
             "https://www.ens.psl.eu/sites/default/files/sil_2018_rapport_ha.pdf",
             "Le feuillet porte un millésime 2014 et comprend cinq reproductions. Le "
-            "rapport de 2018 confirme le thème et décrit les quatre premières, de "
-            "Mantegna, Bontemps, O’Sullivan et Grosz.",
+            "rapport de 2018 annonce quatre documents puis énumère, page 2, cinq œuvres de "
+            "Mantegna, Bontemps, O’Sullivan, Grosz et Jan Fabre. La cinquième œuvre est "
+            "Skull with the Keys of Hell (2013).",
         ),
         (
             "Sélection internationale Lettres",
