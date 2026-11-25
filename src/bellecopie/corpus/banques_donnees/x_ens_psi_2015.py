@@ -1,5 +1,6 @@
 """Écrits des concours X et ENS en PSI, session 2015."""
 
+from ..banques import DocumentComplementaire
 from ._x_ens_psi import SACLAY, ecrit_psi
 
 EPREUVES = [
@@ -29,6 +30,16 @@ EPREUVES = [
         "Sciences industrielles",
         "https://prepahelp.com/docs/annales/x-ens/psi/prepahelp-x-ens-2015-psi-si-sujet.pdf",
         f"{SACLAY}/ANNALES_1C/1C_PSI/2017_RE_1A_PSI_SI.pdf",
-        provenance="Reproduction du sujet et des documents-réponses par Prépa Help",
+        provenance=(
+            "Cahier reproduit par Prépa Help. Les feuilles vierges DR 1, DR 2 et DR 3 "
+            "figurent aux pages PDF 30 à 32."
+        ),
+        complements=(
+            DocumentComplementaire(
+                "sujet",
+                "Feuilles-réponses vierges DR 1 à DR 3 (Sciences industrielles, 3 pages)",
+                "https://sciencesindustrielles.com/Annales/2015%20PSI%20SI%20XENS%20DR.pdf",
+            ),
+        ),
     ),
 ]
