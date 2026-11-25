@@ -6,7 +6,7 @@ const colonnes = [
   "dossier GitHub", "fiche du site",
 ] as const;
 
-export type Epreuve = Record<typeof colonnes[number], string> & { épreuve?: string; filière?: string; "sessions IA"?: string };
+export type Epreuve = Record<typeof colonnes[number], string> & { épreuve?: string; filière?: string; "sessions IA"?: string; "historique éditorial"?: string };
 
 export type Groupe = { matiere?: string; banque?: string; modalite?: string };
 
