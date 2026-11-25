@@ -123,7 +123,7 @@ CORPUS: dict[str, str] = {
     # L’épreuve propre à l’X dispose de son entrée Informatique (option) au registre.
     "annales/x_mp_info/2010_MP_SUJET_INFO_A_X.pdf": "https://www.ens.psl.eu/IMG/file/concours/2010/MPI/mp-sujet-info.pdf",
     "annales/x_mp_info/2010_MP_RAPPORT_INFO_A_X.pdf": "https://www.ens.psl.eu/IMG/file/concours/2010/MPI/mp-ecrit-info.pdf",
-    "annales/x_mp_info/2011_MP_SUJET_INFO_A_X.pdf": "https://www.alloschool.com/assets/documents/course-269/x-ens-informatique-2011-mp-option-info-epreuve.pdf",
+    "annales/x_mp_info/2011_MP_SUJET_INFO_A_X.pdf": "https://banques-ecoles.fr/cms/wp-content/data/filiere-mp/annales-de-la-banque-i/session-2011/2011%20MP%20SUJET%20ECRIT%20INFORMATIQUE%20A%20-4H-%20-XULC-%20.pdf",
     "annales/x_mp_info/2011_MP_RAPPORT_INFO_A_X.pdf": "https://www.ens.psl.eu/IMG/file/concours/2011/MP/ecrit-info-MP-%20XULC.pdf",
     "annales/x_mp_info/2012_MP_SUJET_INFO_A_X.pdf": "https://www.ens.psl.eu/IMG/file/concours/2012/MP%20I/mp2012_sujet_informatique_a%5B1%5D.pdf",
     "annales/x_mp_info/2012_MP_RAPPORT_INFO_A_X.pdf": "https://www.ens.psl.eu/IMG/file/concours/2012/MP%20I/rap_ecrit_info%204%20h%20ULCX_mpi2012.pdf",
