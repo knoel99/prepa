@@ -14,7 +14,13 @@ export const metadata: Metadata = metaPage({
 });
 
 export const revalidate = 300;
-function Tableau({ titre, premiereColonne, lignes }: { titre: string; premiereColonne: string; lignes: Ligne[] }) {
+function Tableau({ titre, premiereColonne, lignes, groupe, ecrits }: {
+  titre: string;
+  premiereColonne: string;
+  lignes: Ligne[];
+  groupe?: "matiere" | "banque";
+  ecrits?: boolean;
+}) {
   return (
     <section className="mt-8">
       <h2 className="titre-section">{titre}</h2>
@@ -25,7 +31,12 @@ function Tableau({ titre, premiereColonne, lignes }: { titre: string; premiereCo
             {colonnes.map(([cle, nom]) => <th scope="col" className="max-w-24 px-2 py-3 text-right align-bottom font-medium" key={cle}>{nom}</th>)}
           </tr></thead>
           <tbody>{lignes.map((l) => <tr key={l.nom} className="border-b">
-            <th scope="row" className="px-2 py-2 text-left font-medium">{l.nom}</th>
+            <th scope="row" className="px-2 py-2 text-left font-medium">
+              {groupe ? <Link className="lien" prefetch={false} href={{
+                pathname: "/couverture-x-ens/epreuves",
+                query: { [groupe]: l.nom, ...(ecrits ? { modalite: "écrit" } : {}) },
+              }}>{l.nom}</Link> : l.nom}
+            </th>
             {colonnes.map(([cle]) => <td className="px-2 py-2 text-right" key={cle}>{l[cle] ?? "—"}</td>)}
           </tr>)}</tbody>
         </table>
@@ -36,8 +47,8 @@ function Tableau({ titre, premiereColonne, lignes }: { titre: string; premiereCo
 
 function TableauxEcrits({ matieres, banques }: { matieres: Ligne[]; banques: Ligne[] }) {
   return <>
-    <Tableau titre="Écrits par matière" premiereColonne="Matière" lignes={matieres} />
-    <Tableau titre="Écrits par concours ou banque" premiereColonne="Concours ou banque" lignes={banques} />
+    <Tableau titre="Écrits par matière" premiereColonne="Matière" lignes={matieres} groupe="matiere" ecrits />
+    <Tableau titre="Écrits par concours ou banque" premiereColonne="Concours ou banque" lignes={banques} groupe="banque" ecrits />
   </>;
 }
 
@@ -57,8 +68,8 @@ export default async function CouvertureXEns() {
         <Tableau titre="Ensemble des épreuves" premiereColonne="Périmètre" lignes={bilan.perimetres} />
         <p className="mt-2 text-sm text-gris">Une épreuve commune compte une fois. Un fascicule oral peut regrouper plusieurs planches.</p>
         {bilan.toutes_modalites ? <>
-          <Tableau titre="Toutes les épreuves par matière" premiereColonne="Matière" lignes={bilan.toutes_modalites.matieres} />
-          <Tableau titre="Toutes les épreuves par concours ou banque" premiereColonne="Concours ou banque" lignes={bilan.toutes_modalites.banques} />
+          <Tableau titre="Toutes les épreuves par matière" premiereColonne="Matière" lignes={bilan.toutes_modalites.matieres} groupe="matiere" />
+          <Tableau titre="Toutes les épreuves par concours ou banque" premiereColonne="Concours ou banque" lignes={bilan.toutes_modalites.banques} groupe="banque" />
           <details className="mt-8">
             <summary className="lien cursor-pointer">Voir le détail des écrits</summary>
             <TableauxEcrits matieres={bilan.matieres} banques={bilan.banques} />

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { createHash } from "node:crypto";
 
-import { chargerEpreuves, lireEpreuves } from "./registre.ts";
+import { chargerEpreuves, duGroupe, groupeDemande, lireEpreuves } from "./registre.ts";
 
 const entete = [
   "identifiant", "session", "modalité", "concours ou banque", "matière", "couverture GitHub", "site",
@@ -48,4 +48,17 @@ test("partage la version Git validée et retente un téléchargement incomplet",
   const c = await chargerEpreuves(fichier, nouveau);
   assert.equal(c?.[0].identifiant, "suivant");
   assert.equal(appel.mock.callCount(), 4);
+});
+
+test("un groupe du bilan retient sa matière, sa banque et la modalité demandées", () => {
+  const valeurs = ["exemple", "2024", "écrit", "ENS", "Mathématiques", "Complet",
+    "Édition vérifiée", "", "Rédaction", "GPT-6.2 Astra", "Ultra", "", "", "", ""];
+  const [maths] = lireEpreuves(entete.join("\t") + "\n" + valeurs.join("\t"));
+  const groupe = groupeDemande({ matiere: " Mathématiques ", banque: "ENS", modalite: "écrit", page: "2" });
+  assert.deepEqual(groupe, { matiere: "Mathématiques", banque: "ENS", modalite: "écrit" });
+  assert.ok(duGroupe(maths, groupe));
+  assert.ok(!duGroupe({ ...maths, matière: "Mathématiques + Informatique" }, groupe));
+  assert.ok(!duGroupe({ ...maths, "concours ou banque": "X-ENS" }, groupe));
+  assert.ok(!duGroupe({ ...maths, modalité: "oral" }, groupe));
+  assert.ok(duGroupe(maths, groupeDemande({ matiere: ["a", "b"], banque: " " })));
 });
