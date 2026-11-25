@@ -25,7 +25,8 @@
 # annales reste vide sauf en modes rapports et annales (lots vérifiés). Aucun accès à
 # Postgres ici : le site
 # lit les nouveaux fichiers au prochain déploiement de bellecopie-api (sync_catalog_from_r2
-# du preDeployCommand), déclenché en fin de run si le secret RENDER_DEPLOY_HOOK_API existe.
+# du preDeployCommand), déclenché 10 min après la dernière publication d'une rafale (redeployer-api.yml)
+# si le secret RENDER_DEPLOY_HOOK_API existe.
 name: Publication R2
 
 on:
@@ -57,10 +58,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: publication-r2
-  cancel-in-progress: false
-
 env:
   DEPOT_CORRIGES: knoel99/corriges-concours
 
@@ -69,6 +66,13 @@ jobs:
     name: Publication ${{ inputs.type || 'corriges' }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    # Au niveau du job, pas du workflow : un run qui attend le redéploiement groupé
+    # ne bloque pas la publication suivante.
+    concurrency:
+      group: publication-r2
+      cancel-in-progress: false
+    outputs:
+      envoye: ${{ steps.envoi.outcome == 'success' }}
     env:
       TYPE: ${{ inputs.type || 'corriges' }}
       BRANCHE: ${{ inputs.branche }}
@@ -267,6 +271,7 @@ jobs:
           cut -f1 "$RUNNER_TEMP/plan.txt" | sed -n '2,$p' | cut -d/ -f3 | sort | uniq -c | sort -rn | head -20
 
       - name: Envoi réel vers R2
+        id: envoi
         if: steps.deja.outputs.cache-hit != 'true' && env.DRY_RUN != 'true'
         working-directory: code/apps/api
         env:
@@ -294,15 +299,11 @@ jobs:
           path: publie.txt
           key: corriges-publie-${{ steps.commit.outputs.sha }}-${{ hashFiles('code/outils/depot-public/vers_publication.py', 'code/apps/api/catalog/publication.py') }}
 
-      # Le site lit R2 au déploiement de l'API (sync_catalog_from_r2). Sans ce secret (URL du
-      # deploy hook Render de bellecopie-api), les fichiers attendent le prochain déploiement.
-      - name: Redéployer l'API pour que le site lise les nouveaux fichiers
-        if: steps.deja.outputs.cache-hit != 'true' && env.DRY_RUN != 'true'
-        env:
-          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_API }}
-        run: |
-          if [ -z "$HOOK" ]; then
-            echo "::notice::RENDER_DEPLOY_HOOK_API absent : le site lira ces fichiers au prochain déploiement de bellecopie-api."
-            exit 0
-          fi
-          curl -fsS -X POST "$HOOK" > /dev/null && echo "Déploiement de bellecopie-api demandé."
+  # Le site lit R2 au déploiement de l'API (sync_catalog_from_r2). Le hook est appelé
+  # 10 min après la dernière publication d'une rafale (redeployer-api.yml), pas à chaque run.
+  redeployer:
+    needs: publier
+    if: needs.publier.outputs.envoye == 'true'
+    uses: ./.github/workflows/redeployer-api.yml
+    secrets:
+      RENDER_DEPLOY_HOOK_API: ${{ secrets.RENDER_DEPLOY_HOOK_API }}

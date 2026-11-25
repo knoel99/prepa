@@ -38,14 +38,11 @@ jobs:
           [[ "$LOT" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]
           python scripts/publier_sujets.py "data/publication-sujets/$LOT.json" \
             --cache "$RUNNER_TEMP/sujets" --publier
-      - name: Synchroniser les nouvelles vignettes en production
-        if: github.event_name == 'workflow_dispatch' && github.ref_name == 'master'
-        env:
-          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_API }}
-        run: |
-          if [ -z "$HOOK" ]; then
-            echo "::notice::Les aperçus seront détectés au prochain déploiement de l’API."
-          else
-            curl -fs -X POST "$HOOK" > /dev/null
-            echo "Déploiement de l’API demandé."
-          fi
+
+  # Les aperçus sont lus au déploiement de l'API : un seul déploiement par rafale de lots.
+  redeployer:
+    needs: publier
+    if: github.event_name == 'workflow_dispatch' && github.ref_name == 'master'
+    uses: ./.github/workflows/redeployer-api.yml
+    secrets:
+      RENDER_DEPLOY_HOOK_API: ${{ secrets.RENDER_DEPLOY_HOOK_API }}

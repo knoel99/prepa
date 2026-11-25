@@ -235,8 +235,10 @@ main : `gh workflow run publication-r2.yml -f type=corriges`. **Sujets LaTeX** :
 depuis une branche de données, `-f type=sujets -f branche=<branche ou tag>`. Le code vient de
 `master`. Les autres familles reçoivent des dossiers vides. À la main, `dry_run` vaut `true` par
 défaut : le journal montre le plan et rien ne part ; relancer avec `-f dry_run=false` pour
-l'envoi réel. En fin d'envoi, le workflow demande un déploiement de `bellecopie-api` (secret
-`RENDER_DEPLOY_HOOK_API`, facultatif) pour que `sync_catalog_from_r2` relise R2. Une étape refuse tout contenu
+l'envoi réel. Après l'envoi, le workflow demande un déploiement de `bellecopie-api` (secret
+`RENDER_DEPLOY_HOOK_API`, facultatif) pour que `sync_catalog_from_r2` relise R2 : le job
+`redeployer-api.yml` attend 10 min et une publication plus récente annule l'attente, donc une
+rafale de publications ne donne qu'un déploiement (les minutes de build Render sont comptées). Une étape refuse tout contenu
 qui porte encore une marque ou un nom de site (`bellecopie.export.sans_marque --verifier`).
 Secrets lus dans `secrets.R2_*` (et `DOCUMENT_STORAGE`) ; s'ils manquent, le job échoue sans rien
 afficher.

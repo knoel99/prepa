@@ -1,0 +1,60 @@
+# Redéploiement groupé de bellecopie-api après une publication sur R2.
+#
+# Le site ne lit les nouveaux fichiers de R2 qu'au déploiement de l'API
+# (sync_catalog_from_r2 du preDeployCommand). Chaque publication appelait le deploy
+# hook aussitôt : 66 des 107 déploiements de l'API de la nuit du 24 au 25 novembre 2026
+# venaient de ces appels. Chacun refait un build complet ; les minutes de build Render
+# du mois se sont épuisées à 03:15 UTC, et toute bascule de l'API ralentit le front.
+#
+# Ce workflow attend `attente_minutes`, puis appelle le hook. Le groupe de concurrence
+# est commun à tous les appelants et annule l'attente en cours : une rafale de
+# publications ne donne qu'un déploiement, lancé après la dernière. Une annulation
+# ici est normale (une publication plus récente a pris le relais).
+name: Redéploiement groupé de l'API
+
+on:
+  workflow_call:
+    inputs:
+      attente_minutes:
+        description: "Délai avant l'appel du hook ; une nouvelle publication le relance"
+        required: false
+        type: number
+        default: 10
+    secrets:
+      RENDER_DEPLOY_HOOK_API:
+        required: false
+  workflow_dispatch:
+    inputs:
+      attente_minutes:
+        description: "Délai avant l'appel du hook"
+        required: false
+        type: number
+        default: 0
+
+permissions:
+  contents: read
+
+jobs:
+  redeployer:
+    name: Redéployer bellecopie-api
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: redeploiement-api
+      cancel-in-progress: true
+    steps:
+      - name: Attendre la fin de la rafale de publications
+        env:
+          ATTENTE: ${{ inputs.attente_minutes }}
+        run: |
+          [[ "$ATTENTE" =~ ^[0-9]+$ ]] && [ "$ATTENTE" -le 25 ] || { echo "::error::attente_minutes entre 0 et 25"; exit 1; }
+          sleep $((ATTENTE * 60))
+      - name: Appeler le deploy hook
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_API }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::notice::RENDER_DEPLOY_HOOK_API absent : le site lira ces fichiers au prochain déploiement de bellecopie-api."
+            exit 0
+          fi
+          curl -fsS -X POST "$HOOK" > /dev/null && echo "Déploiement de bellecopie-api demandé."

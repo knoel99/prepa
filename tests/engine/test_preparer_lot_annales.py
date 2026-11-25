@@ -401,3 +401,19 @@ def test_workflow_lit_manifest_fixe_avec_code_master_et_plan_miroir():
     assert 'if [ "$TYPE" = rapports ] || [ "$TYPE" = annales ]; then' in workflow
     assert 'args=(--dir "$GITHUB_WORKSPACE/publication/annales" --prefix annales)' in workflow
     assert 'code/scripts/preparer_lot_annales.py" \\\n              --manifest ' in workflow
+
+
+def test_redeploiement_api_groupe_apres_publication():
+    """Un seul deploy hook par rafale de publications : attente commune et annulable."""
+    redeployer = (RACINE / ".github/workflows/redeployer-api.yml").read_text()
+    assert "group: redeploiement-api\n      cancel-in-progress: true" in redeployer
+    assert "sleep $((ATTENTE * 60))" in redeployer
+    for nom in ("publication-r2.yml", "publication-sujets.yml"):
+        workflow = (RACINE / ".github/workflows" / nom).read_text()
+        assert "uses: ./.github/workflows/redeployer-api.yml" in workflow
+        assert "curl" not in workflow.split("redeployer:")[1]
+        assert '-X POST "$HOOK"' not in workflow
+    r2 = (RACINE / ".github/workflows/publication-r2.yml").read_text()
+    # Concurrence au niveau du job : l'attente du redéploiement ne bloque pas la suivante.
+    assert "\nconcurrency:" not in r2
+    assert "if: needs.publier.outputs.envoye == 'true'" in r2
