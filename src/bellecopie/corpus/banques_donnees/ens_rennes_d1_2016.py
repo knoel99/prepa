@@ -1,6 +1,6 @@
 """Épreuves du concours D1 de l’ENS Rennes, session 2016."""
 
-from ..banques import EpreuveExterne
+from ..banques import DocumentComplementaire, EpreuveExterne
 
 EPREUVES = [
     EpreuveExterne(
@@ -71,6 +71,27 @@ EPREUVES = [
         sujet_provenance=(
             "Le jury donne 13 exemples de sujets effectivement tirés, page 2 de son "
             "rapport. Le fascicule exhaustif des tirages reste à retrouver."
+        ),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Entretien (oral)",
+        2016,
+        "https://www.ens-rennes.fr/medias/fichier/"
+        "sujet-des-oraux-entretien-d1-2016_1478509368429-pdf",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-entretien-oral-d1-2016_1478511551245-pdf",
+        sujet_provenance=(
+            "Le fascicule contient 27 textes, un par page après la couverture. "
+            "Le rapport du jury accompagne le sujet."
+        ),
+        documents_complementaires=(
+            DocumentComplementaire(
+                "sujet",
+                "Index des 27 textes de l’entretien",
+                "https://github.com/knoel99/corriges-concours/blob/master/campagnes/x-ens/"
+                "entretiens-rennes/2016.tsv",
+            ),
         ),
     ),
 ]

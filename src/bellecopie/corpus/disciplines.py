@@ -814,6 +814,7 @@ PAR_EPREUVE: dict[tuple[str, str, str], tuple[str, ...]] = {
     ("ens-louis-lumiere", "master-photographie", "sciences"): ("physique",),
     ("ensatt", "administration-du-spectacle-vivant", "cas-pratique"): ("arts",),
     ("ens-rennes", "d-e", "entretien-oral"): ("culture",),
+    ("ens-rennes", "d1", "entretien-oral"): ("culture",),
     ("insp", "externe", "cas-pratique"): ("autres",),
 }
 
