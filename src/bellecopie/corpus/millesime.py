@@ -113,6 +113,8 @@ _MATIERE_CODE = {
     "sciences de la terre": "svt",
     "humanités": "",
     "humanites": "",
+    "composition de français": "",
+    "composition de francais": "",
     "composition française": "",
     "composition francaise": "",
     "algorithmique et informatique": "info",
