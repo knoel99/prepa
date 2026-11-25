@@ -203,3 +203,46 @@ def test_rendus_reels_tiennent_et_laissent_les_douteux_dehors():
         not fiche.matiere.startswith("Corrigé") for fiche in fiches if fiche.url in sujets_nommes
     )
     assert any(fiche.rapport_url for fiche in fiches if fiche.domaine == "agregation")
+
+
+def test_vague5_partage_une_url_en_deux_fiches_et_ecarte_les_douteux():
+    from bellecopie.corpus.index import slug
+
+    lignes = gv.lire_rendus(_RENDUS, gv.LOTS_VAGUE_5)
+    fiches = gv.fiches_depuis(lignes, set(), set())
+    assert all(fiche.tient() for fiche in fiches)
+    slugs = [slug(f.concours, f.filiere, f.matiere, f.annee) for f in fiches]
+    assert len(slugs) == len(set(slugs))
+    douteux = {
+        (ligne.get("url") or "").strip()
+        for ligne in lignes
+        if ligne["statut"] == "douteux" and (ligne.get("url") or "").startswith("https://")
+    }
+    assert douteux and douteux.isdisjoint(fiche.url for fiche in fiches)
+    commun = [
+        fiche
+        for fiche in fiches
+        if fiche.url.endswith(
+            "cgm-2022-sujet-commun-cuisine-commercialisation-et-services-en-restaurationpdf-98310.pdf"
+        )
+    ]
+    assert {fiche.matiere.split(" - ", 1)[0] for fiche in commun} == {
+        "Commercialisation et services en restauration",
+        "Cuisine",
+    }
+    annee_2026 = [
+        fiche for fiche in fiches if fiche.url.endswith("26-cgm-cuicsr-e2-sujet-129367.pdf")
+    ]
+    assert len(annee_2026) == 2
+    assert all(fiche.annee == 2026 for fiche in annee_2026)
+    # Déjà au registre (competitions_2026) : les deux spécialités restent deux fiches.
+    deja = {commun[0].url, annee_2026[0].url}
+    encore = [fiche for fiche in gv.fiches_depuis(lignes, deja, set()) if fiche.url in deja]
+    assert len(encore) == 4
+    assert not any(fiche.matiere.startswith("Corrigé — ") for fiche in fiches)
+    assert {fiche.domaine for fiche in fiches} >= {
+        "cgm",
+        "gendarmerie",
+        "police",
+        "securite_civile",
+    }

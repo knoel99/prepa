@@ -66,6 +66,10 @@ _HOTES = {
     "capet": "media.devenirenseignant.gouv.fr",
     "bac_sti": "sti.eduscol.education.fr",
     "concours_general": "sti.eduscol.education.fr",
+    "cgm": "eduscol.education.gouv.fr",
+    "gendarmerie": "www.gendarmerie.interieur.gouv.fr",
+    "police": "www.police-nationale.interieur.gouv.fr",
+    "securite_civile": "www.securite-civile.interieur.gouv.fr",
 }
 _INTRO = {
     "agregation": "Sujets d'agrégation vérifiés, session {annee}.",
@@ -74,12 +78,17 @@ _INTRO = {
     "capet": "Sujets du CAPET vérifiés, session {annee}.",
     "bac_sti": "Sujets et corrigés officiels du bac STI vérifiés, session {annee}.",
     "concours_general": "Sujets et corrigés du concours général STI2D vérifiés, session {annee}.",
+    "cgm": "Sujets du concours général des métiers vérifiés, session {annee}.",
+    "gendarmerie": "Sujets de la gendarmerie vérifiés, session {annee}.",
+    "police": "Sujets de la police nationale vérifiés, session {annee}.",
+    "securite_civile": "Sujets de la sécurité civile vérifiés, session {annee}.",
 }
 
 LOTS_VAGUE_3 = ("26", "27", "28", "29", "30")
 LOTS_VAGUE_4 = ("36", "37")
-# Le registre réécrit les fichiers marqués : il relit les deux vagues ensemble.
-LOTS_REGISTRE = LOTS_VAGUE_3 + LOTS_VAGUE_4
+LOTS_VAGUE_5 = ("38", "39", "40", "41", "42")
+# Le registre réécrit les fichiers marqués : il relit toutes les vagues ensemble.
+LOTS_REGISTRE = LOTS_VAGUE_3 + LOTS_VAGUE_4 + LOTS_VAGUE_5
 
 
 @dataclass(frozen=True)
@@ -149,8 +158,16 @@ def _domaine(ligne: dict[str, str]) -> str:
         return "capet"
     if concours == "Bac technologique" and ligne["voie_filiere"] in {"STI2D", "STD2A"}:
         return "bac_sti"
-    if concours.startswith("Concours général"):
+    if concours.startswith("Concours général des lycées"):
         return "concours_general"
+    if concours == "Concours général des métiers":
+        return "cgm"
+    if concours.startswith("Gendarmerie"):
+        return "gendarmerie"
+    if concours.startswith("Police"):
+        return "police"
+    if concours.startswith("Sapeurs-pompiers"):
+        return "securite_civile"
     raise ValueError(f"domaine inconnu : {concours!r} / {ligne['voie_filiere']!r}")
 
 
@@ -244,15 +261,67 @@ def _label_sti(ligne: dict[str, str]) -> tuple[str, str, str, int]:
     return ligne["voie_filiere"], _avec_mois(titre, mois), "", annee
 
 
+def _titre_lien(ligne: dict[str, str]) -> str:
+    """Intitulé du lien, sans l'invite « Télécharger » ni la mention de poids."""
+    texte = _libelle_lien(ligne) or _lisible(_nom_fichier(ligne.get("url") or ""))
+    texte = texte.replace("_", " ")
+    texte = re.sub(r"(?i)^(?:t[ée]l[ée]charger\s+)+", "", texte)
+    texte = re.sub(r"(?i)^le sujet d[eu]\s+", "", texte)
+    texte = re.sub(r"(?i)^sujet[\s_-]+", "", texte)
+    texte = re.sub(r"(?i)\s*\(pdf[^)]*\)", "", texte)
+    texte = re.sub(r"(?i)\s+pdf$", "", texte)
+    texte = re.sub(r"(?i)^[ée]crit\s+\d{4}\s*\|\s*", "", texte)
+    texte = " ".join(texte.split()).strip(" -")
+    # Le test du registre ne connaît que les libellés exacts, avant la parenthèse.
+    if re.search(r"(?i)culture g[ée]n[ée]rale", texte):
+        reste = re.sub(r"(?i)^.*?culture g[ée]n[ée]rale", "", texte).strip(" -–,")
+        texte = f"Culture générale ({reste})" if reste else "Culture générale"
+    elif re.search(r"(?i)note de synth[èe]se", texte):
+        reste = re.sub(r"(?i)^.*?note de synth[èe]se", "", texte).strip(" -–,")
+        texte = f"Note de synthèse ({reste})" if reste else "Note de synthèse"
+    return texte or "épreuve"
+
+
+def _concours_filiere(ligne: dict[str, str]) -> tuple[str, str] | None:
+    """Libellés courts des pages intérieures. None : le libellé du rendu tient déjà."""
+    domaine = _domaine(ligne)
+    concours = ligne["concours"]
+    if domaine == "cgm":
+        return "Concours général des métiers", "Bac pro"
+    if domaine == "gendarmerie":
+        filiere = "Sous-officier" if "sous-officier" in concours else "Officier"
+        return "Gendarmerie", filiere
+    if domaine == "police":
+        if "commissaire" in concours:
+            filiere = "Commissaire"
+        elif "gardien" in concours:
+            filiere = "Gardien de la paix"
+        else:
+            filiere = "Officier"
+        return "Police", filiere
+    if domaine == "securite_civile":
+        return "Sécurité civile", "Officier"
+    return None
+
+
 def _label(ligne: dict[str, str]) -> tuple[str, str, str, int]:
     # Le lien du concours général est générique (« Le sujet complet… ») : l'épreuve
     # du rendu est le libellé. 14188-…mame2 reste un sujet, la colonne type le dit.
     if _domaine(ligne) == "concours_general":
         annee, mois = _annee_mois(ligne["session"])
         return ligne["voie_filiere"], _avec_mois(ligne["epreuve"], mois), "", annee
+    court = _concours_filiere(ligne)
+    if court is not None:
+        annee, mois = _annee_mois(ligne["session"])
+        return court[1], _avec_mois(_titre_lien(ligne), mois), "", annee
     if _domaine(ligne) == "bac_sti":
         return _label_sti(ligne)
     return _label_enseignement(ligne)
+
+
+def _concours_pub(ligne: dict[str, str]) -> str:
+    court = _concours_filiere(ligne)
+    return court[0] if court is not None else ligne["concours"]
 
 
 def _cle_section(ligne: dict[str, str]) -> tuple[str, str, str, str]:
@@ -286,6 +355,7 @@ def fiches_depuis(
 ) -> list[Fiche]:
     """Sujets et corrigés officiels vérifiés, rapports rattachés quand c'est univoque."""
     vues: set[str] = set()
+    vues_lien: set[tuple[str, str]] = set()
     sujets: list[dict[str, str]] = []
     corriges: list[tuple[dict[str, str], dict[str, str] | None]] = []
     rapports: list[dict[str, str]] = []
@@ -296,14 +366,22 @@ def fiches_depuis(
         if ligne.get("statut") != "trouve":
             continue
         url = (ligne.get("url") or "").strip()
-        if not url.startswith("https://") or url in urls_deja or url in vues:
+        lien = _libelle_lien(ligne)
+        # Cuisine et CSR : deux lignes, deux fiches, une seule URL officielle.
+        partage = ligne.get("concours") == "Concours général des métiers"
+        deja = url in urls_deja or url in vues
+        if not url.startswith("https://") or (
+            deja and not (partage and (url, lien) not in vues_lien)
+        ):
             continue
-        if est_corrige_officiel(ligne):
+        if est_corrige_officiel(ligne) or ligne.get("type") == "sujet":
+            # Un même PDF de rapport couvre plusieurs options : on ne le marque pas vu.
             vues.add(url)
+            vues_lien.add((url, lien))
+        if est_corrige_officiel(ligne):
             corriges.append((ligne, dernier if _est_piece(ligne) else None))
             continue
         if ligne.get("type") == "sujet":
-            vues.add(url)
             sujets.append(ligne)
         elif ligne.get("type") == "rapport_jury":
             _, intitule = _parties(ligne["epreuve"])
@@ -319,9 +397,10 @@ def fiches_depuis(
     groupes: dict[tuple, list[int]] = defaultdict(list)
     provisoires = []
     for index, (ligne, filiere, corps, suffixe, annee) in enumerate(prepares):
-        matiere = _dans_slug(ligne["concours"], filiere, annee, corps, suffixe)
+        concours = _concours_pub(ligne)
+        matiere = _dans_slug(concours, filiere, annee, corps, suffixe)
         provisoires.append(matiere)
-        groupes[(ligne["concours"], filiere, matiere, annee)].append(index)
+        groupes[(concours, filiere, matiere, annee)].append(index)
     for indexes in groupes.values():
         if len(indexes) < 2:
             continue
@@ -330,14 +409,14 @@ def fiches_depuis(
             extra = _jeton(ligne["url"])
             suffixe = f"{suffixe} {extra}".strip()
             prepares[index][3] = suffixe
-            provisoires[index] = _dans_slug(ligne["concours"], filiere, annee, corps, suffixe)
+            provisoires[index] = _dans_slug(_concours_pub(ligne), filiere, annee, corps, suffixe)
 
     occupes = set(slugs_deja)
     brouillons: list[dict] = []
     for (ligne, filiere, _corps, _suffixe, annee), matiere in zip(
         prepares, provisoires, strict=True
     ):
-        concours = ligne["concours"]
+        concours = _concours_pub(ligne)
         numero = 2
         while slug(concours, filiere, matiere, annee) in occupes:
             matiere = _dans_slug(concours, filiere, annee, _corps, f"{_suffixe} {numero}".strip())
@@ -378,7 +457,7 @@ def fiches_depuis(
             corps = matiere_par_url[parent["url"].strip()]
             suffixe = ""
         corps = re.sub(r"(?i)^corrig(?:é|e)?s?\s*[—:-]?\s*", "", corps).strip() or "officiel"
-        concours = ligne["concours"]
+        concours = _concours_pub(ligne)
         matiere = _dans_slug(concours, filiere, annee, corps, suffixe, prefixe="Corrigé")
         numero = 2
         while slug(concours, filiere, matiere, annee) in occupes:

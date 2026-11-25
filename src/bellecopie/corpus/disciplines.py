@@ -1968,6 +1968,800 @@ PAR_EPREUVE: dict[tuple[str, str, str], tuple[str, ...]] = {
         "terminale-sti2d",
         "ingenierie-innovation-et-developpement-durable-sti2d",
     ): ("ingenieur",),
+    # Vague 5 : concours général des métiers, gendarmerie, police, sécurité civile.
+    ("concours-general-des-metiers", "bac-pro", "commerce---sujet-2021"): ("economie",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "commercialisation-et-services-en-restauration---admissibilite-culture-professionnelle-materiel-candidat",
+    ): ("economie",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "commercialisation-et-services-en-restauration---admissibilite-culture-professionnelle-sujet",
+    ): ("economie",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "commercialisation-et-services-en-restauration---admission-phase-pratique-de-csr",
+    ): ("economie",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "commercialisation-et-services-en-restauration---sujet-2022-admissibilite-epreuve-1",
+    ): ("economie",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "commercialisation-et-services-en-restauration---sujet-2022-admissibilite-epreuve-2-sujet-commun-cuisine-et-csr",
+    ): ("economie",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "commercialisation-et-services-en-restauration---sujet-2022-admission-epreuve-pratique",
+    ): ("economie",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "commercialisation-et-services-en-restauration---sujet-admissibilite-epreuve-1",
+    ): ("economie",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "commercialisation-et-services-en-restauration---sujet-admissibilite-epreuve-2",
+    ): ("economie",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "commercialisation-et-services-en-restauration---sujet-admission",
+    ): ("economie",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "cuisine---admissibilite-culture-professionnelle-materiel-candidat",
+    ): ("economie",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "cuisine---admissibilite-culture-professionnelle-sujet",
+    ): ("economie",),
+    ("concours-general-des-metiers", "bac-pro", "cuisine---admission-phase-pratique-de-cuisine"): (
+        "economie",
+    ),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "cuisine---sujet-2022-admissibilite-epreuve-2-sujet-commun-cuisine-et-csr",
+    ): ("economie",),
+    ("concours-general-des-metiers", "bac-pro", "cuisine---sujet-2022-admissibiltie-epreuve-1"): (
+        "economie",
+    ),
+    ("concours-general-des-metiers", "bac-pro", "cuisine---sujet-2022-admission-epreuve-finale"): (
+        "economie",
+    ),
+    ("concours-general-des-metiers", "bac-pro", "cuisine---sujet-admissibilite-epreuve-1"): (
+        "economie",
+    ),
+    ("concours-general-des-metiers", "bac-pro", "cuisine---sujet-admissibilite-epreuve-2"): (
+        "economie",
+    ),
+    ("concours-general-des-metiers", "bac-pro", "cuisine---sujet-admission"): ("economie",),
+    ("concours-general-des-metiers", "bac-pro", "ebeniste---admissibilite-arts-appliques"): (
+        "arts",
+    ),
+    ("concours-general-des-metiers", "bac-pro", "ebeniste---admissibilite-elaboration-technique"): (
+        "arts",
+    ),
+    ("concours-general-des-metiers", "bac-pro", "ebeniste---admission"): ("arts",),
+    ("concours-general-des-metiers", "bac-pro", "ebeniste---admission-arts-appliques"): ("arts",),
+    ("concours-general-des-metiers", "bac-pro", "ebeniste---admission-epreuve-pratique"): ("arts",),
+    ("concours-general-des-metiers", "bac-pro", "ebeniste---sujet-2021-partie-1-arts-appliques"): (
+        "arts",
+    ),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "ebeniste---sujet-2021-partie-2-elaboration-technique",
+    ): ("arts",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "ebeniste---sujet-2022-admissibilite-epreuve-ecrite-1",
+    ): ("arts",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "ebeniste---sujet-2022-admissibilite-epreuve-ecrite-2",
+    ): ("arts",),
+    ("concours-general-des-metiers", "bac-pro", "ebeniste---sujet-admissibilite-epreuve-1"): (
+        "arts",
+    ),
+    ("concours-general-des-metiers", "bac-pro", "ebeniste---sujet-admissibilite-epreuve-2"): (
+        "arts",
+    ),
+    ("concours-general-des-metiers", "bac-pro", "ebeniste---sujet-admission-epreuve-1"): ("arts",),
+    ("concours-general-des-metiers", "bac-pro", "ebeniste---sujet-admission-epreuve-2"): ("arts",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "esthetique-cosmetique-parfumerie---admissibilite-sujet",
+    ): ("autres",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "esthetique-cosmetique-parfumerie---admission-epreuve-orale",
+    ): ("autres",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "esthetique-cosmetique-parfumerie---admission-epreuve-pratique",
+    ): ("autres",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "esthetique-cosmetique-parfumerie---sujet-2023-admissibilite-epreuve-ecrite",
+    ): ("autres",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "esthetique-cosmetique-parfumerie---sujet-2023-admission-epreuve-orale",
+    ): ("autres",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "esthetique-cosmetique-parfumerie---sujet-2023-admission-epreuve-pratique",
+    ): ("autres",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "esthetique-cosmetique-parfumerie---sujet-admission-epreuve-orale",
+    ): ("autres",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "esthetique-cosmetique-parfumerie---sujet-admission-epreuve-pratique",
+    ): ("autres",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "etude-et-definition-de-produits-industriels---sujet-admissibilite",
+    ): ("ingenieur",),
+    ("concours-general-des-metiers", "bac-pro", "fonderie---admissibilite-sujet"): ("ingenieur",),
+    ("concours-general-des-metiers", "bac-pro", "fonderie---admission-epreuve-pratique"): (
+        "ingenieur",
+    ),
+    ("concours-general-des-metiers", "bac-pro", "fonderie---sujet-2021"): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "fonderie---sujet-2023-admissibilite-epreuve-ecrite",
+    ): ("ingenieur",),
+    ("concours-general-des-metiers", "bac-pro", "fonderie---sujet-admission"): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "maintenance-des-materiels---admissibilite-dossier-ressources",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "maintenance-des-materiels---admissibilite-dossier-travail",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "maintenance-des-materiels---sujet-d-admissibilite-toutes-options",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "maintenance-des-vehicules---admissibilite-dossier-reponses",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "maintenance-des-vehicules---admissibilite-dossier-ressources",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "maintenance-des-vehicules---admissibilite-sujet",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "maintenance-des-vehicules---sujet-2021-dossier-ressource",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "maintenance-des-vehicules---sujet-2021-dossier-travail",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "maintenance-des-vehicules---sujet-admissibilite-dossier-ressources",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "maintenance-des-vehicules---sujet-admissibilite-dossier-travail",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "metiers-de-l-electricite-et-de-ses-environnements-connectes---admissibilite-sujet",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "metiers-de-l-electricite-et-de-ses-environnements-connectes---admissibilte-dossier-technique-et-ressources",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "metiers-de-l-electricite-et-de-ses-environnements-connectes---admission-sujet-realisation",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "metiers-de-l-electricite-et-de-ses-environnements-connectes---dossier-sujet-2023-admissibilite",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "metiers-de-l-electricite-et-de-ses-environnements-connectes---dossier-technique-et-ressources---realisation-sujet-a",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "metiers-de-l-electricite-et-de-ses-environnements-connectes---dossier-technique-et-ressources---realisation-sujet-b",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "metiers-de-l-electricite-et-de-ses-environnements-connectes---dossier-technique-et-ressources-2023-admissibilite",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "metiers-de-l-electricite-et-de-ses-environnements-connectes---sujet-2021",
+    ): ("ingenieur",),
+    ("concours-general-des-metiers", "bac-pro", "metiers-de-la-coiffure---admissibilite-sujet"): (
+        "autres",
+    ),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "metiers-de-la-coiffure---admission-epreuve-orale",
+    ): ("autres",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "metiers-de-la-coiffure---admission-epreuve-pratique",
+    ): ("autres",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "metiers-de-la-coiffure---sujet-2024-admissibilite",
+    ): ("autres",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "metiers-de-la-mode---vetements---admissibilite-sujet",
+    ): ("arts",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "metiers-de-la-mode---vetements---admission-epreuve-pratique",
+    ): ("arts",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "metiers-de-la-mode---vetements---sujet-2022-admissibilite-epreuve-ecrite",
+    ): ("arts",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "metiers-de-la-mode---vetements---sujet-2023-admissibilite",
+    ): ("arts",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "metiers-de-la-mode---vetements---sujet-admission",
+    ): ("arts",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "metiers-du-commerce-et-de-la-vente---option-a---admissibilite-sujet",
+    ): ("economie",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "metiers-du-commerce-et-de-la-vente---option-a---admission",
+    ): ("economie",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "metiers-du-commerce-et-de-la-vente---option-a---admission-epreuve-pratique-orale",
+    ): ("economie",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "metiers-du-commerce-et-de-la-vente---option-a---sujet-admissibilite",
+    ): ("economie",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "metiers-du-commerce-et-de-la-vente---option-a---sujet-admission",
+    ): ("economie",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "metiers-du-commerce-et-de-la-vente---option-b---admissibilite-epreuve-pratique-ecrite",
+    ): ("economie",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "metiers-du-commerce-et-de-la-vente---option-b---admission-epreuve-pratique-ecrite",
+    ): ("economie",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "metiers-du-commerce-et-de-la-vente---option-b---admission-epreuve-pratique-orale",
+    ): ("economie",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "metiers-du-commerce-et-de-la-vente---option-b---sujet-2023-admissibilite-epreuve-pratique-ecrite",
+    ): ("economie",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "metiers-du-commerce-et-de-la-vente---option-b---sujet-admissibilite",
+    ): ("economie",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "metiers-du-commerce-et-de-la-vente---option-b---sujet-admission",
+    ): ("economie",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "metiers-du-commerce-et-de-la-vente---sujet-2022-epreuve-ecrite",
+    ): ("economie",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "metiers-et-arts-de-la-pierre---admissibilite-sujet",
+    ): ("arts",),
+    ("concours-general-des-metiers", "bac-pro", "metiers-et-arts-de-la-pierre---admission"): (
+        "arts",
+    ),
+    ("concours-general-des-metiers", "bac-pro", "metiers-et-arts-de-la-pierre---admission-sujet"): (
+        "arts",
+    ),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "metiers-et-arts-de-la-pierre---sujet-2022-admissibilite-epreuve-ecrite",
+    ): ("arts",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "metiers-et-arts-de-la-pierre---sujet-2022-admission-epreuve-pratique",
+    ): ("arts",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "metiers-et-arts-de-la-pierre---sujet-admissibilite",
+    ): ("arts",),
+    ("concours-general-des-metiers", "bac-pro", "metiers-et-arts-de-la-pierre---sujet-admission"): (
+        "arts",
+    ),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "modelisation-et-prototypage-3d---admissibilite-dossier-questions-et-reponses",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "modelisation-et-prototypage-3d---admissibilite-dossier-ressources",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "modelisation-et-prototypage-3d---admissibilite-dossier-technique",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "modelisation-et-prototypage-3d---admissibilite-dossier-technique-et-ressources",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "modelisation-et-prototypage-3d---admissibilite-dossier-travail",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "modelisation-et-prototypage-3d---admissibilite-sujet",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "organisation-de-transports-de-marchandises---admissibilite-sujet",
+    ): ("autres",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "organisation-de-transports-de-marchandises---admission",
+    ): ("autres",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "organisation-de-transports-de-marchandises---admission-epreuve-orale",
+    ): ("autres",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "organisation-de-transports-de-marchandises---sujet-2023-admissibilite-epreuve-ecrite",
+    ): ("autres",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "organisation-de-transports-de-marchandises---sujet-2023-admission-epreuve-orale",
+    ): ("autres",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "organisation-de-transports-de-marchandises---sujet-admission",
+    ): ("autres",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "plastiques-et-composites---admissibilite-dossier-reponses",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "plastiques-et-composites---admissibilite-dossier-ressources",
+    ): ("ingenieur",),
+    ("concours-general-des-metiers", "bac-pro", "plastiques-et-composites---admissibilite-sujet"): (
+        "ingenieur",
+    ),
+    ("concours-general-des-metiers", "bac-pro", "plastiques-et-composites---dossier-ressource"): (
+        "ingenieur",
+    ),
+    ("concours-general-des-metiers", "bac-pro", "plastiques-et-composites---sujet-2021"): (
+        "ingenieur",
+    ),
+    ("concours-general-des-metiers", "bac-pro", "plastiques-et-composites---sujet-admissibilite"): (
+        "ingenieur",
+    ),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "plastiques-et-composites---sujet-admission-epreuve-pratique-t1",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "plastiques-et-composites---sujet-admission-epreuve-pratique-t2",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "plastiques-et-composites---sujet-admission-epreuve-pratique-t3",
+    ): ("ingenieur",),
+    ("concours-general-des-metiers", "bac-pro", "technicien-d-usinage---sujet-1-admission"): (
+        "ingenieur",
+    ),
+    ("concours-general-des-metiers", "bac-pro", "technicien-d-usinage---sujet-2-admission"): (
+        "ingenieur",
+    ),
+    ("concours-general-des-metiers", "bac-pro", "technicien-d-usinage---sujet-3-admission"): (
+        "ingenieur",
+    ),
+    ("concours-general-des-metiers", "bac-pro", "technicien-d-usinage---sujet-4-admission"): (
+        "ingenieur",
+    ),
+    ("concours-general-des-metiers", "bac-pro", "technicien-d-usinage---sujet-admissibilite"): (
+        "ingenieur",
+    ),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "technicien-en-chaudronnerie-industrielle---admissibilite-dossier-reponses",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "technicien-en-chaudronnerie-industrielle---admissibilite-sujet",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "technicien-en-chaudronnerie-industrielle---admission-dossier-technique",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "technicien-en-chaudronnerie-industrielle---admission-sujet",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "technicien-en-chaudronnerie-industrielle---dossier-sujet---technique-et-annexes-2023-admission",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "technicien-en-chaudronnerie-industrielle---dossier-sujet-2023-admissibilite",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "technicien-en-realisation-de-produits-mecaniques---admissibilite-dossier-reponses",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "technicien-en-realisation-de-produits-mecaniques---admissibilite-dossier-ressources",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "technicien-en-realisation-de-produits-mecaniques---admissibilite-dossier-technique",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "technicien-en-realisation-de-produits-mecaniques---admissibilite-sujet",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "technicien-menuisier-agenceur---admissibilite-dossier-reponses",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "technicien-menuisier-agenceur---admissibilite-dossier-sources",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "technicien-menuisier-agenceur---admissibilite-dossier-technique",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "technicien-menuisier-agenceur---admissibilite-sujet",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "technicien-menuisier-agenceur---admission-sujet",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "technicien-menuisier-agenceur---dossier-sujet-2023-admissibilite",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "technicien-menuisier-agenceur---sujet-admission",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "transports---sujet-2022-admissibilite-epreuve-ecrite",
+    ): ("autres",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "travaux-publics---admissibilite-dossier-ressources",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "travaux-publics---admissibilite-dossier-technique",
+    ): ("ingenieur",),
+    ("concours-general-des-metiers", "bac-pro", "travaux-publics---admissibilite-sujet"): (
+        "ingenieur",
+    ),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "travaux-publics---admission-dossier-sujet-reponse",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "travaux-publics---admission-dossier-sujet-sujet-2026-129952",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "travaux-publics---admission-dossier-sujet-tpu-ds-129967",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "travaux-publics---admission-dossier-technique-pratique",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "travaux-publics---admission-dossier-technique-technique-2026-129955",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-metiers",
+        "bac-pro",
+        "travaux-publics---admission-dossier-technique-tpu-dt-129970",
+    ): ("ingenieur",),
+    ("concours-general-des-metiers", "bac-pro", "travaux-publics---admission-epreuve-pratique"): (
+        "ingenieur",
+    ),
+    ("concours-general-des-metiers", "bac-pro", "travaux-publics---sujet-admissibilite"): (
+        "ingenieur",
+    ),
+    ("concours-general-des-metiers", "bac-pro", "travaux-publics---sujet-admission"): (
+        "ingenieur",
+    ),
+    ("concours-general-des-metiers", "bac-pro", "vente---sujet-2021"): ("economie",),
+    ("gendarmerie", "officier", "culture-generale"): ("culture",),
+    ("gendarmerie", "officier", "option-droit-penal"): ("economie",),
+    ("gendarmerie", "officier", "option-droit-public"): ("economie",),
+    ("gendarmerie", "officier", "option-finances-publiques"): ("economie",),
+    ("gendarmerie", "officier", "option-histoire-geographie"): ("histoire",),
+    ("gendarmerie", "officier", "options-sciences-economiques-et-de-gestion"): ("economie",),
+    ("gendarmerie", "officier", "synthese-de-dossier"): ("culture",),
+    ("gendarmerie", "sous-officier", "culture-generale-mars---zone-1"): ("culture",),
+    ("gendarmerie", "sous-officier", "culture-generale-mars---zone-2"): ("culture",),
+    ("gendarmerie", "sous-officier", "culture-generale-mars---zone-3"): ("culture",),
+    ("gendarmerie", "sous-officier", "culture-generale-mars---zone-4"): ("culture",),
+    ("gendarmerie", "sous-officier", "culture-generale-septembre---zone-1"): ("culture",),
+    ("gendarmerie", "sous-officier", "culture-generale-septembre---zone-2"): ("culture",),
+    ("gendarmerie", "sous-officier", "culture-generale-septembre---zone-3"): ("culture",),
+    ("gendarmerie", "sous-officier", "culture-generale-septembre---zone-4"): ("culture",),
+    ("gendarmerie", "sous-officier", "culture-generale-zone-deux---session-de-mars-2025"): (
+        "culture",
+    ),
+    ("gendarmerie", "sous-officier", "culture-generale-zone-quatre---session-de-mars-2025"): (
+        "culture",
+    ),
+    (
+        "gendarmerie",
+        "sous-officier",
+        "culture-generale-zone-session-de-mars-2024-principal-mars-2024",
+    ): ("culture",),
+    (
+        "gendarmerie",
+        "sous-officier",
+        "culture-generale-zone-session-de-mars-2024-principal-mars-2024-2",
+    ): ("culture",),
+    (
+        "gendarmerie",
+        "sous-officier",
+        "culture-generale-zone-session-de-mars-2024-principal-mars-2024-3",
+    ): ("culture",),
+    (
+        "gendarmerie",
+        "sous-officier",
+        "culture-generale-zone-session-de-mars-2024-principal-mars-2024-4",
+    ): ("culture",),
+    (
+        "gendarmerie",
+        "sous-officier",
+        "culture-generale-zone-session-de-septembre-2024-sog1-sept-2024",
+    ): ("culture",),
+    (
+        "gendarmerie",
+        "sous-officier",
+        "culture-generale-zone-session-de-septembre-2024-sog1-sept-2024-2",
+    ): ("culture",),
+    (
+        "gendarmerie",
+        "sous-officier",
+        "culture-generale-zone-session-de-septembre-2024-sog1-sept-2024-3",
+    ): ("culture",),
+    (
+        "gendarmerie",
+        "sous-officier",
+        "culture-generale-zone-session-de-septembre-2024-sog1-sept-2024-4",
+    ): ("culture",),
+    ("gendarmerie", "sous-officier", "culture-generale-zone-trois---session-de-mars-2025"): (
+        "culture",
+    ),
+    ("gendarmerie", "sous-officier", "culture-generale-zone-une---session-de-mars-2025"): (
+        "culture",
+    ),
+    ("police", "commissaire", "culture-generale-sur-un-sujet-d-ordre-general"): ("culture",),
+    ("police", "commissaire", "droit-administratif-general-ou-libertes-publiques"): ("economie",),
+    ("police", "commissaire", "droit-penal-ou-procedure-penale"): ("economie",),
+    ("police", "commissaire", "questions-a-reponses-courtes-de-connaissances-generales"): (
+        "culture",
+    ),
+    ("police", "commissaire", "resolution-de-cas-pratique"): ("autres",),
+    ("police", "gardien-de-la-paix", "cas-pratique"): ("autres",),
+    ("police", "gardien-de-la-paix", "cas-pratique-cas-pratique-gpx"): ("autres",),
+    ("police", "gardien-de-la-paix", "cas-pratique-cas-pratique-gpx-2"): ("autres",),
+    ("police", "gardien-de-la-paix", "cas-pratique-sujet-cas-pratique"): ("autres",),
+    ("police", "gardien-de-la-paix", "cas-pratique-sujet-cas-pratique-2"): ("autres",),
+    ("police", "officier", "culture-generale-sur-un-sujet-d-ordre-general"): ("culture",),
+    ("police", "officier", "droit-penal-general-et-procedure-penale"): ("economie",),
+    ("police", "officier", "le-livret-des-questions-a-reponses-courtes"): ("culture",),
+    ("police", "officier", "questions-a-reponses-courtes-de-connaissances-generales"): ("culture",),
+    (
+        "police",
+        "officier",
+        "questions-a-reponses-courtes-en-droit-administratif-general-et-ou-libertes-publiques",
+    ): ("economie",),
+    (
+        "police",
+        "officier",
+        "questions-a-reponses-courtes-en-droit-administratif-general-ou-libertes-publiques",
+    ): ("economie",),
+    (
+        "police",
+        "officier",
+        "questions-a-reponses-courtes-en-droit-penal-general-et-procedure-penale",
+    ): ("economie",),
+    ("police", "officier", "resolution-de-cas-pratiques"): ("autres",),
+    ("securite-civile", "officier", "1-epcdt-2020-resolution-d-un-cas-pratique"): ("autres",),
+    ("securite-civile", "officier", "2-epcdt2020-resolution-d-un-cas-pratique"): ("autres",),
+    ("securite-civile", "officier", "3-epcdt2020-resolution-d-un-cas-pratique"): ("autres",),
+    ("securite-civile", "officier", "composition-2020"): ("culture",),
+    ("securite-civile", "officier", "composition-2022-2"): ("culture",),
+    ("securite-civile", "officier", "concours-interne-colonel-composition-session-2022-1"): (
+        "culture",
+    ),
+    (
+        "securite-civile",
+        "officier",
+        "concours-interne-colonel-redaction-note-droit-public-session-2022",
+    ): ("economie",),
+    (
+        "securite-civile",
+        "officier",
+        "concours-interne-colonel-redaction-note-economie-session-2022",
+    ): ("economie",),
+    (
+        "securite-civile",
+        "officier",
+        "concours-interne-colonel-redaction-note-questions-sociales-session-2022-1",
+    ): ("sante",),
+    (
+        "securite-civile",
+        "officier",
+        "concours-interne-colonel-redaction-note-union-europeenne-session-2022",
+    ): ("culture",),
+    (
+        "securite-civile",
+        "officier",
+        "concours-interne-colonel-valorisation-experience-professionnelle-session-2022",
+    ): ("autres",),
+    ("securite-civile", "officier", "droit-public-2020"): ("economie",),
+    ("securite-civile", "officier", "droit-public-2022"): ("economie",),
+    ("securite-civile", "officier", "economie-2020"): ("economie",),
+    ("securite-civile", "officier", "economie-2022"): ("economie",),
+    ("securite-civile", "officier", "eplt1-2020-du-19-janvier-2021"): ("ingenieur",),
+    ("securite-civile", "officier", "eplthc-session-2020-du-11-decembre-2019"): ("ingenieur",),
+    ("securite-civile", "officier", "note-administrative-cilt1-2020"): ("culture",),
+    ("securite-civile", "officier", "note-de-synthese-celt1-2020"): ("culture",),
+    ("securite-civile", "officier", "qcm---celt1---2020"): ("autres",),
+    ("securite-civile", "officier", "questions-sociales-2020"): ("sante",),
+    ("securite-civile", "officier", "questions-sociales-2022"): ("sante",),
+    ("securite-civile", "officier", "sujetqcm-cilt1-2020"): ("autres",),
+    ("securite-civile", "officier", "ue-concours-interne-colonel-2020-2"): ("autres",),
+    ("securite-civile", "officier", "union-europeenne-2022"): ("culture",),
+    ("securite-civile", "officier", "valorisation-experience-professionnelle-2022-1"): ("autres",),
+    ("securite-civile", "officier", "vep-concours-interne-colonel-2020-1"): ("autres",),
 }
 
 #: Slug de la matière → disciplines.
