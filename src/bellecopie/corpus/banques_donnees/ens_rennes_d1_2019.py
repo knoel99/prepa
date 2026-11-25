@@ -70,4 +70,64 @@ EPREUVES = [
             "rapport. Le fascicule exhaustif des tirages reste à retrouver."
         ),
     ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Allemand",
+        2019,
+        "https://www.ens-rennes.fr/medias/fichier/sujets-e-preuve-e-crite-langues-vivantes-d1-2019_1574761210232-pdf#page=2",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-de-jury-allemand-e-crit-d1-2019_1571846241605-pdf",
+        sujet_provenance=(
+            "Le cahier commun de langues réunit la version et la question de rédaction de "
+            "cette langue à la page 2."
+        ),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Anglais",
+        2019,
+        "https://www.ens-rennes.fr/medias/fichier/sujets-e-preuve-e-crite-langues-vivantes-d1-2019_1574761210232-pdf#page=3",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-de-jury-anglais-e-crit-d1-2019_1571846267418-pdf",
+        sujet_provenance=(
+            "Le cahier commun de langues réunit la version et la question de rédaction de "
+            "cette langue à la page 3."
+        ),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Espagnol",
+        2019,
+        "https://www.ens-rennes.fr/medias/fichier/sujets-e-preuve-e-crite-langues-vivantes-d1-2019_1574761210232-pdf#page=4",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-de-jury-espagnol-e-crit-d1-2019_1571846360500-pdf",
+        sujet_provenance=(
+            "Le cahier commun de langues réunit la version et la question de rédaction de "
+            "cette langue à la page 4."
+        ),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Italien",
+        2019,
+        "https://www.ens-rennes.fr/medias/fichier/sujets-e-preuve-e-crite-langues-vivantes-d1-2019_1574761210232-pdf#page=5",
+        None,
+        sujet_provenance=(
+            "Le cahier commun de langues réunit la version et la question de rédaction de "
+            "cette langue à la page 5."
+        ),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Russe",
+        2019,
+        "https://www.ens-rennes.fr/medias/fichier/sujets-e-preuve-e-crite-langues-vivantes-d1-2019_1574761210232-pdf#page=6",
+        None,
+        sujet_provenance=(
+            "Le cahier commun de langues réunit la version et la question de rédaction de "
+            "cette langue à la page 6."
+        ),
+    ),
 ]

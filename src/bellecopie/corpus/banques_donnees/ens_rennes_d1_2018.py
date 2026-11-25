@@ -95,4 +95,28 @@ EPREUVES = [
             ),
         ),
     ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Allemand",
+        2018,
+        "https://www.ens-rennes.fr/medias/fichier/rapport-de-jury-d1-allemand-e-crit-et-oral-2018_1563806798604-pdf#page=2",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-de-jury-d1-allemand-e-crit-et-oral-2018_1563806798604-pdf",
+        sujet_provenance=(
+            "La page 2 du rapport reproduit la question de rédaction en allemand. Le texte "
+            "original de la version reste à retrouver."
+        ),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Italien",
+        2018,
+        "https://www.ens-rennes.fr/medias/fichier/rapport-d1-2018-italien-ecrit_1563806943584-pdf",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-d1-2018-italien-ecrit_1563806943584-pdf",
+        sujet_provenance=(
+            "La page 1 du rapport reproduit la question de rédaction en italien. Le texte "
+            "original de la version reste à retrouver."
+        ),
+    ),
 ]
