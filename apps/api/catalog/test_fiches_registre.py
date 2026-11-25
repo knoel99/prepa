@@ -93,6 +93,27 @@ class CreationFichesRegistreTests(AvecFront, TestCase):
         self.assertFalse(ExamContext.objects.filter(presence__isnull=False).exists())
         self.assertFalse(ExamContext.objects.filter(slug=MATHS_1_COMPOSITE).exists())
 
+    def test_documents_complementaires_du_sujet_et_de_sa_filiere(self):
+        for identifiant, filiere, matiere, annee, onglet in (
+            ("x-ens_psi_modelisation_2016", "PSI", "Modélisation", 2016, "sujet"),
+            ("x-ens_mp_informatique-b_2014", "MP", "Informatique B", 2014, "rapport"),
+        ):
+            with self.subTest(identifiant=identifiant):
+                ep = ExamContext.objects.create(
+                    slug=identifiant,
+                    concours="X-ENS",
+                    filiere=filiere,
+                    matiere=matiere,
+                    annee=annee,
+                )
+                adresse = f"/api/catalog/epreuves/{ep.slug}/"
+                (piece,) = self.client.get(adresse).json()["documents_complementaires"]
+                self.assertEqual(piece["onglet"], onglet)
+                self.assertTrue(piece["url"].startswith("https://"))
+                ep.sujet_url = "https://banque.example/autre-sujet.pdf"
+                ep.save(update_fields=["sujet_url"])
+                self.assertEqual(self.client.get(adresse).json()["documents_complementaires"], [])
+
     def test_source_secondaire_attribuee_sur_la_fiche(self):
         url = "https://pe-dm.pages-perso.free.fr/sujets/sujets/maths/2026.pdf"
         ep = ExamContext.objects.create(

@@ -15,7 +15,9 @@ EPREUVES = [
         "Design de produit",
         "2015_Sujet_1A_Design_Produit.pdf",
         None,
-        "Les objets du parc. Épreuve pratique de création industrielle d’une durée de dix heures.",
+        "Les objets du parc. Épreuve pratique de création industrielle d’une durée de dix heures. "
+        "Le sujet mentionne des images indicatives de parcs. Le PDF de deux pages s’achève après "
+        "les attendus, sans les images.",
     ),
     design(
         2015,

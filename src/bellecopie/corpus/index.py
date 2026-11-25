@@ -111,6 +111,18 @@ def slug(concours: str, filiere: str, matiere: str, annee: int) -> str:
     return "_".join(_slugify(p) for p in (concours, filiere, matiere, str(annee)))
 
 
+def slugs_rattaches(epreuve) -> list[str]:
+    """Source commune et publications par filière, sans créer plusieurs sujets."""
+    sigles = {"mp", "mpi", "pc", "psi", "pt", "tsi", "tpc", "tb", "bcpst", "ats", "ecg", "ect"}
+    identifiants = [slug(epreuve.concours, epreuve.filiere, epreuve.matiere, epreuve.annee)]
+    morceaux = epreuve.filiere.lower().split("-")
+    if len(morceaux) > 1 and all(morceau in sigles for morceau in morceaux):
+        identifiants.extend(
+            slug(epreuve.concours, f, epreuve.matiere, epreuve.annee) for f in morceaux
+        )
+    return identifiants
+
+
 def _spec(matiere: str) -> dict:
     cle = matiere.strip().lower()
     if cle not in _EPREUVES:

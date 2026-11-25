@@ -16,7 +16,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from bellecopie import config
-from bellecopie.corpus.index import chemins_epreuve, slug
+from bellecopie.corpus.index import chemins_epreuve, slug, slugs_rattaches
 
 
 def registre_connu(debut: int, fin: int) -> list:
@@ -85,18 +85,6 @@ def publications_locales(depot: Path) -> dict[str, dict]:
 
 def _non_vide(chemin: Path) -> bool:
     return chemin.is_file() and bool(chemin.read_text().strip())
-
-
-def slugs_rattaches(epreuve) -> list[str]:
-    """Source commune et publications par filière, sans créer plusieurs sujets."""
-    sigles = {"mp", "mpi", "pc", "psi", "pt", "tsi", "tpc", "tb", "bcpst", "ats", "ecg", "ect"}
-    identifiants = [slug(epreuve.concours, epreuve.filiere, epreuve.matiere, epreuve.annee)]
-    morceaux = epreuve.filiere.lower().split("-")
-    if len(morceaux) > 1 and all(morceau in sigles for morceau in morceaux):
-        identifiants.extend(
-            slug(epreuve.concours, f, epreuve.matiere, epreuve.annee) for f in morceaux
-        )
-    return identifiants
 
 
 def lignes_couverture(epreuves, publications: dict, sources: Path) -> list[dict]:
