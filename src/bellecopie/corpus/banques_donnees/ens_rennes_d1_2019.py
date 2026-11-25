@@ -1,0 +1,61 @@
+"""Écrits du concours D1 de l’ENS Rennes, session 2019."""
+
+from ..banques import EpreuveExterne
+
+EPREUVES = [
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Composition d’ordre économique",
+        2019,
+        "https://www.ens-rennes.fr/medias/fichier/sujet-e-conomie-d1-2019_1574759844675-pdf",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-de-jury-econonomie-e-crit-d1-2019_1574159523834-pdf",
+        sujet_provenance=("Le sujet du cahier R 19 - 81 est « Équilibre et optimum »."),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Droit civil",
+        2019,
+        "https://www.ens-rennes.fr/medias/fichier/sujet-droit-civil-d1-2019_1574759854165-pdf",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-de-jury-droit-civil-2019_1571846299202-pdf",
+        sujet_provenance=("Le sujet du cahier R 19 - 82 est « L’équilibre contractuel »."),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Droit commercial",
+        2019,
+        "https://www.ens-rennes.fr/medias/fichier/sujets-e-preuve-a-option-d1-2019_1574759864908-pdf#page=2",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-de-jury-droit-commercial-2019_1571846309998-pdf",
+        sujet_provenance=(
+            "Le sujet du cahier R 19 - 83 est « Capital social et formes sociales ». Le "
+            "fascicule commun aux options situe cette épreuve page 2."
+        ),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Droit public",
+        2019,
+        "https://www.ens-rennes.fr/medias/fichier/sujets-e-preuve-a-option-d1-2019_1574759864908-pdf#page=2",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-de-jury-droit-public-d1-2019_1571846320215-pdf",
+        sujet_provenance=(
+            "Le sujet du cahier R 19 - 83 est « Le Président et le Parlement ». Le fascicule "
+            "commun aux options situe cette épreuve page 2."
+        ),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Mathématiques appliquées",
+        2019,
+        "https://www.ens-rennes.fr/medias/fichier/sujets-e-preuve-a-option-d1-2019_1574759864908-pdf#page=3",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-de-jury-math-d1-2019_1571846340864-pdf",
+        sujet_provenance=(
+            "L’option porte le titre « Mathématiques appliquées et statistiques ». Le rapport "
+            "présente trois exercices, dont une étude de fonction. Le fascicule commun aux "
+            "options situe cette épreuve aux pages 3 à 9."
+        ),
+    ),
+]
