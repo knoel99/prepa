@@ -1,4 +1,4 @@
-"""Écrits du concours D1 de l’ENS Rennes, session 2017."""
+"""Épreuves du concours D1 de l’ENS Rennes, session 2017."""
 
 from ..banques import EpreuveExterne
 
@@ -58,6 +58,18 @@ EPREUVES = [
         "https://www.ens-rennes.fr/medias/fichier/rapport-math-d1-2017_1515597549976-pdf",
         sujet_provenance=(
             "Le cahier R 17-83 place les mathématiques appliquées et statistiques aux pages 3 à 10."
+        ),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Économie (oral)",
+        2017,
+        "https://www.ens-rennes.fr/medias/fichier/rapport-oral-e-conomie-d1-2017_1515597631710-pdf#page=2",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-oral-e-conomie-d1-2017_1515597631710-pdf",
+        sujet_provenance=(
+            "Le jury donne 10 exemples de sujets effectivement tirés, page 2 de son "
+            "rapport. Le fascicule exhaustif des tirages reste à retrouver."
         ),
     ),
 ]

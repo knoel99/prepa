@@ -1,4 +1,4 @@
-"""Écrits du concours D1 de l’ENS Rennes, session 2016."""
+"""Épreuves du concours D1 de l’ENS Rennes, session 2016."""
 
 from ..banques import EpreuveExterne
 
@@ -59,6 +59,18 @@ EPREUVES = [
         sujet_provenance=(
             "Le sujet de mathématiques appliquées et statistiques est publié dans un PDF "
             "distinct de sept pages."
+        ),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Économie (oral)",
+        2016,
+        "https://www.ens-rennes.fr/medias/fichier/rapport-e-conomie-oral-d1-2016_1478511511522-pdf#page=2",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-e-conomie-oral-d1-2016_1478511511522-pdf",
+        sujet_provenance=(
+            "Le jury donne 13 exemples de sujets effectivement tirés, page 2 de son "
+            "rapport. Le fascicule exhaustif des tirages reste à retrouver."
         ),
     ),
 ]

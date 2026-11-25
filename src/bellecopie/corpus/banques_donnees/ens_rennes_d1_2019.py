@@ -1,4 +1,4 @@
-"""Écrits du concours D1 de l’ENS Rennes, session 2019."""
+"""Épreuves du concours D1 de l’ENS Rennes, session 2019."""
 
 from ..banques import EpreuveExterne
 
@@ -56,6 +56,18 @@ EPREUVES = [
             "L’option porte le titre « Mathématiques appliquées et statistiques ». Le rapport "
             "présente trois exercices, dont une étude de fonction. Le fascicule commun aux "
             "options situe cette épreuve aux pages 3 à 9."
+        ),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Économie (oral)",
+        2019,
+        "https://www.ens-rennes.fr/medias/fichier/rapport-de-jury-oral-sujet-e-conomique-et-social-d1-2019_1571908242976-pdf#page=3",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-de-jury-oral-sujet-e-conomique-et-social-d1-2019_1571908242976-pdf",
+        sujet_provenance=(
+            "Le jury donne 9 exemples de sujets effectivement tirés, page 3 de son "
+            "rapport. Le fascicule exhaustif des tirages reste à retrouver."
         ),
     ),
 ]
