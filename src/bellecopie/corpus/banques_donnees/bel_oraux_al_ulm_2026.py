@@ -1,10 +1,31 @@
 """Fascicules des épreuves orales A/L de l’ENS-PSL, session 2026."""
 
-from ..banques import EpreuveExterne
+from ..banques import DocumentComplementaire, EpreuveExterne
 
 _PSL = "https://www.ens.psl.eu/sites/default/files"
 
-EPREUVES = []
+_RAPPORT_GREC = "2026_al_rapport_oral_grec_ancien_option.pdf"
+_BILLET_PLOUTOS = DocumentComplementaire(
+    "sujet",
+    "Exemple de billet publié par le jury et son corrigé (Aristophane, Ploutos)",
+    "https://sujet-corriges.ai/epreuves/bel_al_grec-oral-option-exemple-du-jury-ploutos_2026?doc=corrige&mode=guide",
+)
+
+EPREUVES = [
+    EpreuveExterne(
+        "BEL",
+        "AL",
+        "Grec (oral option, exemple du jury Ploutos)",
+        2026,
+        f"{_PSL}/{_RAPPORT_GREC}#page=5",
+        f"{_PSL}/{_RAPPORT_GREC}",
+        sujet_provenance=(
+            "Le rapport de l’ENS reproduit « Vertueuse pauvreté », extrait du Ploutos "
+            "d’Aristophane (vers 551 à 570, avec des coupures), aux pages 5 et 6. "
+            "Le jury le présente comme exemple de billet, sans préciser la date du passage."
+        ),
+    ),
+]
 
 for rapport, precision, fascicules in (
     (
@@ -142,7 +163,7 @@ for rapport, precision, fascicules in (
         ),
     ),
     (
-        "2026_al_rapport_oral_grec_ancien_option.pdf",
+        _RAPPORT_GREC,
         (
             "Le relevé donne des auteurs ou des œuvres. Les textes distribués et leurs bornes "
             "ne sont pas intégralement reproduits. L’index rattache le même PDF aux 16 et 18 "
@@ -187,7 +208,7 @@ for rapport, precision, fascicules in (
         ),
     ),
     (
-        "2026_al_rapport_oral_grec_ancien_option.pdf",
+        _RAPPORT_GREC,
         (
             "Le relevé donne des auteurs ou des œuvres. Les textes distribués et leurs bornes "
             "ne sont pas intégralement reproduits."
@@ -505,5 +526,6 @@ for rapport, precision, fascicules in (
                 f"{_PSL}/{sujet}",
                 f"{_PSL}/{rapport}" if rapport else None,
                 sujet_provenance=precision,
+                documents_complementaires=(_BILLET_PLOUTOS,) if rapport == _RAPPORT_GREC else (),
             )
         )
