@@ -272,3 +272,23 @@ def test_vague6_garde_calameo_l_annee_bts_et_le_type():
     ]
     assert finances
     assert set(finances).isdisjoint(fiche.url for fiche in fiches)
+
+
+def test_vague7_date_le_document_et_ecarte_le_douteux():
+    from bellecopie.corpus.index import slug
+
+    lignes = gv.lire_rendus(_RENDUS, gv.LOTS_VAGUE_7)
+    fiches = gv.fiches_depuis(lignes, set(), set())
+    assert all(fiche.tient() for fiche in fiches)
+    slugs = [slug(f.concours, f.filiere, f.matiere, f.annee) for f in fiches]
+    assert len(slugs) == len(set(slugs))
+    douteux = {ligne["url"] for ligne in lignes if ligne["statut"] == "douteux"}
+    assert douteux and douteux.isdisjoint(fiche.url for fiche in fiches)
+    assert any(fiche.annee == 2025 and "CTL25" in fiche.url for fiche in fiches)
+    cpe = next(fiche for fiche in fiches if "307335" in fiche.url)
+    assert cpe.annee == 2021 and cpe.domaine == "cpe"
+    ensa = next(fiche for fiche in fiches if fiche.domaine == "ensa")
+    assert ensa.annee == 2026 and ensa.concours == "ENSA Bourges"
+    assert any(
+        fiche.matiere.startswith("Corrigé — ") for fiche in fiches if fiche.domaine == "delf"
+    )
