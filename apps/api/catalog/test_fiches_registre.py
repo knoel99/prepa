@@ -297,12 +297,12 @@ class SyncNeSupprimePasLeRegistreTests(TestCase):
 
     def test_hors_registre_toujours_supprimee(self):
         ExamContext.objects.create(
-            slug="x-ens_mp_maths-a_2019",
+            slug="x-ens_mp_maths-a_1989",
             concours="x-ens",
             filiere="mp",
             matiere="maths-a",
-            annee=2019,
+            annee=1989,
         )
-        self.assertNotIn("x-ens_mp_maths-a_2019", slugs_registre())
+        self.assertNotIn("x-ens_mp_maths-a_1989", slugs_registre())
         _commande({"annales/note.txt"}, set())
-        self.assertFalse(ExamContext.objects.filter(slug="x-ens_mp_maths-a_2019").exists())
+        self.assertFalse(ExamContext.objects.filter(slug="x-ens_mp_maths-a_1989").exists())

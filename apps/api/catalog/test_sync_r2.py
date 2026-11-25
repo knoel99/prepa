@@ -169,6 +169,9 @@ class DecoupageTests(TestCase):
             "annales/x-ens/mp/maths-a/2024/sujet.tex",
         ]
         self.assertTrue(all(decouper(cle) is None for cle in ignores))
+        officiel = decouper("annales/ens-psl/lettres/parole-en-democratie/2019/sujet.pdf")
+        self.assertIsNotNone(officiel)
+        self.assertEqual(officiel.matiere, "parole-en-democratie")
 
     def test_pagination_coupee_ou_en_erreur(self):
         client = MagicMock()
@@ -381,7 +384,7 @@ class SyncCatalogTests(TestCase):
         self.assertEqual(epreuve.chemin_copie_md, PLATE)
         self.assertEqual(epreuve.chemin_sujet_md, "")
 
-    def test_supprime_la_ligne_devenue_vide(self):
+    def test_nettoie_la_fiche_du_registre_devenue_vide(self):
         manifeste = ExamContext.objects.create(
             concours="X-ENS",
             filiere="MP",
@@ -400,12 +403,12 @@ class SyncCatalogTests(TestCase):
             cles_copies=[COPIE_OPUS],
         )
         _commande({"annales/note.txt"}, {"copies/x-ens_mp_maths-a_2024.tex"})
-        self.assertFalse(ExamContext.objects.filter(slug=SLUG_MATHS_A).exists())
+        self.assertEqual(ExamContext.objects.get(slug=SLUG_MATHS_A).cles_copies, [])
         manifeste.refresh_from_db()
         self.assertEqual(manifeste.sujet_url, "https://banque.example/2022")
         self.assertTrue(manifeste.has_sujet)
 
-    def test_segment_au_libelle_officiel_part_quand_il_est_vide(self):
+    def test_segment_du_manifeste_conserve_sa_fiche(self):
         ExamContext.objects.create(
             concours="x-ens",
             filiere="mp",
@@ -418,7 +421,7 @@ class SyncCatalogTests(TestCase):
             "X-ENS",
         )
         _commande({"annales/note.txt"}, set())
-        self.assertFalse(ExamContext.objects.filter(slug="x-ens_mp_maths-a_2019").exists())
+        self.assertTrue(ExamContext.objects.filter(slug="x-ens_mp_maths-a_2019").exists())
 
     def test_libelle_affiche_sans_fichier_reste(self):
         ExamContext.objects.create(
@@ -456,9 +459,9 @@ class SyncCatalogTests(TestCase):
 
     def test_sans_ecart_aucune_ecriture(self):
         epreuve = ExamContext.objects.create(
-            concours="x-ens",
-            filiere="mp",
-            matiere="maths-a",
+            concours="X-ENS",
+            filiere="MP",
+            matiere="Maths A",
             annee=2024,
             slug=SLUG_MATHS_A,
             has_sujet=True,
@@ -483,9 +486,9 @@ class SyncCatalogTests(TestCase):
 
     def test_epreuve_commune_une_cle_une_ligne_par_filiere(self):
         voisine = ExamContext.objects.create(
-            concours="x-ens",
-            filiere="mp",
-            matiere="maths-a",
+            concours="X-ENS",
+            filiere="MP",
+            matiere="Maths A",
             annee=2024,
             slug=SLUG_MATHS_A,
             has_sujet=True,
@@ -524,7 +527,7 @@ class SyncCatalogTests(TestCase):
                 self.assertEqual(voisine.updated_at, avant)
                 self.assertEqual(voisine.slug, SLUG_MATHS_A)
                 self.assertEqual(voisine.concours, "X-ENS")
-                self.assertEqual(voisine.filiere, "mp")
+                self.assertEqual(voisine.filiere, "MP")
                 self.assertEqual(voisine.chemin_sujet_md, SUJET_MD)
                 self.assertEqual(list(voisine.cles_copies), [COPIE_OPUS])
                 self.assertEqual(voisine.filieres_liees, [])

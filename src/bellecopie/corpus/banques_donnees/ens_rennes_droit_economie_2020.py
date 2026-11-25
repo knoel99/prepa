@@ -63,4 +63,36 @@ EPREUVES = [
             "options situe cette épreuve aux pages 7 à 13."
         ),
     ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D-E",
+        "Allemand",
+        2020,
+        "https://www.ens-rennes.fr/medias/fichier/sujet-allemand-d-e-2020_1601913599549-pdf",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-de-jury-lv-allemand-d-e-2020_1604400129803-pdf",
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D-E",
+        "Anglais",
+        2020,
+        "https://www.ens-rennes.fr/medias/fichier/sujet-anglais-d-e-2020_1601913614866-pdf",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-de-jury-lv-anglais-d-e-2020_1604400142002-pdf",
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D-E",
+        "Espagnol",
+        2020,
+        "https://www.ens-rennes.fr/medias/fichier/sujet-espagnol-d-e-2020_1601913626913-pdf",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-de-jury-lv-espagnol-d-e-2020_1604400155989-pdf",
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D-E",
+        "Italien",
+        2020,
+        "https://www.ens-rennes.fr/medias/fichier/sujet-italien-d-e-2020_1601913639264-pdf",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-de-jury-lv-italien-d-e-2020_1604400164396-pdf",
+    ),
 ]

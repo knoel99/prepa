@@ -9,6 +9,53 @@ from ..banques import EpreuveExterne
 EPREUVES = [
     EpreuveExterne(
         "ENS de Lyon",
+        "Séries LA/LV/SH (A/L)",
+        "Composition d'histoire (écrit)",
+        2017,
+        "https://www.ens-lyon.fr/sites/default/files/2017-11/"
+        "17-bel-composition-dhistoire_1506586016009_0.pdf",
+        "https://www.ens-lyon.fr/sites/default/files/2018-03/HISTOIRE_2017.pdf",
+        lien_seulement=True,
+        sujet_provenance="Les institutions de la colonisation et l’Afrique, 1871–1962.",
+    ),
+    EpreuveExterne(
+        "ENS de Lyon",
+        "Séries LA/LV/SH (A/L)",
+        "Composition de géographie (écrit)",
+        2017,
+        "https://www.ens-lyon.fr/sites/default/files/2017-11/"
+        "17-bel-composition-de-geographie-lyon_1506586291986_0.pdf",
+        "https://www.ens-lyon.fr/sites/default/files/2018-03/GEO_TC_SPE_2017.pdf",
+        lien_seulement=True,
+        sujet_provenance="Inégalités et migrations dans le monde. Fond de carte à la page 2.",
+    ),
+    EpreuveExterne(
+        "ENS de Lyon",
+        "Séries LA/LV/SH (A/L)",
+        "Composition de philosophie (écrit)",
+        2017,
+        "https://www.ens-lyon.fr/sites/default/files/2017-11/"
+        "17-bel-composition-philo_1506585550581_0.pdf",
+        "https://www.ens-lyon.fr/sites/default/files/2018-03/PHILO_TC_SP_2017.pdf",
+        lien_seulement=True,
+        sujet_provenance="Peut-on délimiter l’humain ?",
+    ),
+    EpreuveExterne(
+        "ENS de Lyon",
+        "Séries LA/LV/SH (A/L)",
+        "Composition française (écrit)",
+        2017,
+        "https://www.ens-lyon.fr/sites/default/files/2017-11/"
+        "17-bel-composition-francaise_1506585817855_0.pdf",
+        "https://www.ens-lyon.fr/sites/default/files/2018-03/FRANCAIS_EXPLIC_TXT_LIT_2017.pdf",
+        lien_seulement=True,
+        sujet_provenance=(
+            "Discuter la conception de la lecture proposée par Julien Gracq dans "
+            "En lisant en écrivant."
+        ),
+    ),
+    EpreuveExterne(
+        "ENS de Lyon",
         "Série SES (B/L)",
         "Épreuves communes (écrit)",
         2017,

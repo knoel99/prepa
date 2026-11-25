@@ -406,7 +406,19 @@ X_ENS_PSI_2026 = [
 # deux sujets hébergés par banques-ecoles.fr, site des banques d'épreuves des ENS, liens vus
 # sur la page ENS-PSL BCPST). Français et langues vivantes non repris.
 ENS_2026 = [
-    EpreuveExterne("ENS", f, m, 2026, u)
+    EpreuveExterne(
+        "ENS",
+        f,
+        m,
+        2026,
+        u,
+        sujet_provenance=(
+            "La notice inter-ENS 2026, page 17, attribue la physique C de six heures "
+            "à l’ENS de Paris (Ulm)."
+            if (f, m) == ("PC", "Physique C")
+            else None
+        ),
+    )
     for f, m, u in [
         ("MP-MPI", "Maths C", f"{_ENS_PSL}/vpubliee_mp_mpi_maths_c_ulsr_26.pdf"),
         ("MP", "Maths D", f"{_ENS_PSL}/vpubliee_mp_maths_d_u_26.pdf"),
@@ -875,6 +887,31 @@ EPREUVES_X_2026 = [
 ]
 
 
+def epreuves_x_historiques(debut: int, fin: int) -> list[EpreuveExterne]:
+    """Écrits MP de 2011 à 2025 attestés dans le manifeste historique de l’X."""
+    from bellecopie import config
+    from bellecopie.corpus.index import chemins_historiques_x
+    from bellecopie.corpus.manifest import CORPUS
+
+    # En 2010, les gardes distinguent les compositions propres à l’X des
+    # compositions inter-ENS. Les fiches de 2010 ont leurs libellés d’archive.
+    series = (
+        ("X-ENS", "Physique"),
+        ("X-ENS", "Maths A"),
+        ("X", "Maths B"),
+        ("X-ENS", "Informatique A"),
+    )
+    epreuves = []
+    for concours, matiere in series:
+        for annee in range(max(debut, 2011), min(fin, 2025) + 1):
+            chemins = chemins_historiques_x(matiere, annee)
+            sujet = CORPUS.get(chemins.sujet.relative_to(config.SOURCES_DIR).as_posix())
+            if sujet:
+                rapport = CORPUS.get(chemins.rapport.relative_to(config.SOURCES_DIR).as_posix())
+                epreuves.append(EpreuveExterne(concours, "MP", matiere, annee, sujet, rapport))
+    return epreuves
+
+
 def epreuves_session(annee: int) -> list[tuple[str, str, str]]:
     """(concours, filière, matière) de toutes les épreuves connues d'une session.
 
@@ -883,5 +920,6 @@ def epreuves_session(annee: int) -> list[tuple[str, str, str]]:
     sautée par le lanceur, pas filtrée ici.
     """
     out = list(EPREUVES_X_2026) if annee == 2026 else []
+    out.extend((e.concours, e.filiere, e.matiere) for e in epreuves_x_historiques(annee, annee))
     out += [(e.concours, e.filiere, e.matiere) for e in BANQUES_EXTERNES if e.annee == annee]
     return out

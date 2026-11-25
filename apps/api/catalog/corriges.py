@@ -32,7 +32,7 @@ MOTIF_SLUG = r"[a-z0-9]+(?:(?:[._]|-+)[a-z0-9]+)*"
 # Nom de figure : kebab-case ASCII (`q12-circuit-rlc`).
 MOTIF_NOM = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 
-SLUG_MAX = 120
+SLUG_MAX = 160  # Longueur du champ ExamContext.slug et des identifiants du lecteur.
 NOM_MAX = 80
 
 _SLUG = re.compile(rf"{MOTIF_SLUG}\Z")
