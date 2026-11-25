@@ -39,9 +39,16 @@ def _sans_page_pdf(url: str) -> str:
 
 
 def _est_pdf(url: str) -> bool:
-    """Les PDF directs et les adresses documentaires des banques de Rennes et du ministère."""
+    """Les PDF directs et les liens documentaires de Rennes, du ministère et de l’UPS."""
     return (
-        url.endswith(".pdf") or est_pdf_rennes(url) or bool(re.search(r"/media/\d+/download$", url))
+        url.endswith(".pdf")
+        or est_pdf_rennes(url)
+        or bool(re.search(r"/media/\d+/download$", url))
+        or bool(
+            re.fullmatch(
+                r"https://prepas\.org/index\.php\?module=Sujets&voir=get&file=doc-[0-9a-f]{20}", url
+            )
+        )
     )
 
 
