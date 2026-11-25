@@ -1,6 +1,6 @@
 # Synthèse de la collecte de masse 2015–2026
 
-27604 documents attendus recensés, 23695 sujets ou rapports manquants au site, 960 corrigés existants repérés.
+27697 documents attendus recensés, 23788 sujets ou rapports manquants au site, 960 corrigés existants repérés.
 
 Un statut `absent` signifie « cherché sur la page notée, non trouvé », pas « inexistant ». Ces comptes ne valent pas couverture exhaustive.
 
@@ -23,9 +23,9 @@ Un statut `absent` signifie « cherché sur la page notée, non trouvé », pas 
 | B | corrige_officiel | bloque | 5 |
 | B | rapport_jury | absent | 6 |
 | B | rapport_jury | bloque | 5 |
-| B | sujet | bloque | 5 |
+| B | sujet | absent | 4 |
 | B | sujet | douteux | 1 |
-| B | sujet | trouve | 4439 |
+| B | sujet | trouve | 4494 |
 | C | corrige_officiel | absent | 38 |
 | C | corrige_officiel | douteux | 11 |
 | C | corrige_officiel | lien_seulement | 23 |
@@ -44,23 +44,21 @@ Un statut `absent` signifie « cherché sur la page notée, non trouvé », pas 
 | C | sujet | lien_seulement | 282 |
 | C | sujet | non_applicable | 44 |
 | C | sujet | non_publie | 2 |
-| C | sujet | trouve | 900 |
+| C | sujet | trouve | 910 |
 | D | corrige_officiel | absent | 2 |
 | D | corrige_officiel | douteux | 2 |
 | D | corrige_officiel | lien_seulement | 34 |
 | D | corrige_officiel | non_publie | 1 |
 | D | corrige_officiel | trouve | 41 |
 | D | rapport_jury | absent | 93 |
-| D | rapport_jury | bloque | 2 |
 | D | rapport_jury | douteux | 1 |
-| D | rapport_jury | trouve | 1782 |
-| D | sujet | absent | 91 |
-| D | sujet | bloque | 41 |
+| D | rapport_jury | trouve | 1784 |
+| D | sujet | absent | 93 |
 | D | sujet | douteux | 6 |
 | D | sujet | lien_seulement | 6 |
 | D | sujet | non_applicable | 5 |
 | D | sujet | oral_seulement | 2 |
-| D | sujet | trouve | 2125 |
+| D | sujet | trouve | 2164 |
 | E | corrige_officiel | absent | 18 |
 | E | corrige_officiel | lien_seulement | 89 |
 | E | corrige_officiel | non_applicable | 2 |
@@ -76,18 +74,18 @@ Un statut `absent` signifie « cherché sur la page notée, non trouvé », pas 
 | E | sujet | oral_seulement | 11 |
 | E | sujet | trouve | 1432 |
 | F | corrige_officiel | trouve | 55 |
-| F | rapport_jury | absent | 180 |
-| F | rapport_jury | bloque | 35 |
+| F | rapport_jury | absent | 191 |
+| F | rapport_jury | bloque | 13 |
 | F | rapport_jury | lien_seulement | 12 |
 | F | rapport_jury | non_publie | 10 |
-| F | rapport_jury | trouve | 2207 |
-| F | sujet | absent | 579 |
-| F | sujet | bloque | 77 |
+| F | rapport_jury | trouve | 2220 |
+| F | sujet | absent | 584 |
+| F | sujet | bloque | 65 |
 | F | sujet | douteux | 84 |
 | F | sujet | lien_seulement | 3 |
 | F | sujet | non_applicable | 2 |
 | F | sujet | non_publie | 5 |
-| F | sujet | trouve | 5684 |
+| F | sujet | trouve | 5718 |
 | F | sujet | trouve_non_verifie | 7 |
 | G | corrige_officiel | absent | 12 |
 | G | corrige_officiel | trouve | 12 |

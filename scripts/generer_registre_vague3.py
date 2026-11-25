@@ -70,6 +70,11 @@ _HOTES = {
     "gendarmerie": "www.gendarmerie.interieur.gouv.fr",
     "police": "www.police-nationale.interieur.gouv.fr",
     "securite_civile": "www.securite-civile.interieur.gouv.fr",
+    "enac": "calameo.com",
+    "inspection": "travail-emploi.gouv.fr",
+    "douanes": "www.economie.gouv.fr",
+    "dgccrf": "www.economie.gouv.fr",
+    "bts": "sti.eduscol.education.fr",
 }
 _INTRO = {
     "agregation": "Sujets d'agrégation vérifiés, session {annee}.",
@@ -82,13 +87,19 @@ _INTRO = {
     "gendarmerie": "Sujets de la gendarmerie vérifiés, session {annee}.",
     "police": "Sujets de la police nationale vérifiés, session {annee}.",
     "securite_civile": "Sujets de la sécurité civile vérifiés, session {annee}.",
+    "enac": "Sujets de l'ENAC vérifiés, session {annee}. Le lien ouvre le lecteur Calameo.",
+    "inspection": "Sujets de l'inspection du travail vérifiés, session {annee}.",
+    "douanes": "Sujets des douanes vérifiés, session {annee}.",
+    "dgccrf": "Sujets de la DGCCRF vérifiés, session {annee}.",
+    "bts": "Sujets de BTS STI vérifiés, session {annee}.",
 }
 
 LOTS_VAGUE_3 = ("26", "27", "28", "29", "30")
 LOTS_VAGUE_4 = ("36", "37")
 LOTS_VAGUE_5 = ("38", "39", "40", "41", "42")
+LOTS_VAGUE_6 = ("43", "44", "45", "46", "47", "48")
 # Le registre réécrit les fichiers marqués : il relit toutes les vagues ensemble.
-LOTS_REGISTRE = LOTS_VAGUE_3 + LOTS_VAGUE_4 + LOTS_VAGUE_5
+LOTS_REGISTRE = LOTS_VAGUE_3 + LOTS_VAGUE_4 + LOTS_VAGUE_5 + LOTS_VAGUE_6
 
 
 @dataclass(frozen=True)
@@ -168,6 +179,16 @@ def _domaine(ligne: dict[str, str]) -> str:
         return "police"
     if concours.startswith("Sapeurs-pompiers"):
         return "securite_civile"
+    if concours.startswith("ENAC"):
+        return "enac"
+    if concours.startswith("Ministere du Travail"):
+        return "inspection"
+    if concours.startswith("DGDDI"):
+        return "douanes"
+    if concours.startswith("DGCCRF"):
+        return "dgccrf"
+    if concours == "BTS":
+        return "bts"
     raise ValueError(f"domaine inconnu : {concours!r} / {ligne['voie_filiere']!r}")
 
 
@@ -263,7 +284,11 @@ def _label_sti(ligne: dict[str, str]) -> tuple[str, str, str, int]:
 
 def _titre_lien(ligne: dict[str, str]) -> str:
     """Intitulé du lien, sans l'invite « Télécharger » ni la mention de poids."""
-    texte = _libelle_lien(ligne) or _lisible(_nom_fichier(ligne.get("url") or ""))
+    texte = _libelle_lien(ligne)
+    if not texte:
+        guillemet = re.search(r"« ([^»]+) »", ligne.get("remarque") or "")
+        texte = " ".join(guillemet.group(1).split()) if guillemet else ""
+    texte = texte or _lisible(_nom_fichier(ligne.get("url") or ""))
     texte = texte.replace("_", " ")
     texte = re.sub(r"(?i)^(?:t[ée]l[ée]charger\s+)+", "", texte)
     texte = re.sub(r"(?i)^le sujet d[eu]\s+", "", texte)
@@ -301,19 +326,81 @@ def _concours_filiere(ligne: dict[str, str]) -> tuple[str, str] | None:
         return "Police", filiere
     if domaine == "securite_civile":
         return "Sécurité civile", "Officier"
+    if domaine == "enac":
+        return concours, ligne["voie_filiere"]
+    if domaine == "inspection":
+        return "Inspection du travail", "Inspecteur"
+    if domaine == "douanes":
+        if "surveillance" in concours:
+            filiere = "Contrôleur — surveillance"
+        elif "operations commerciales" in concours:
+            filiere = "Contrôleur — opérations commerciales"
+        else:
+            filiere = "Inspecteur"
+        return "Douanes", filiere
+    if domaine == "dgccrf":
+        return "DGCCRF", "Inspecteur"
     return None
+
+
+def _fiche_bts(ligne: dict[str, str]) -> str:
+    """Slug de la fiche sti.eduscol citée dans la remarque."""
+    trouve = re.search(r"concours_examens/([^\s)]+)", ligne.get("remarque") or "")
+    if not trouve:
+        raise ValueError(f"fiche BTS absente : {ligne.get('url')}")
+    return trouve.group(1).rstrip(".,")
+
+
+def _label_bts(ligne: dict[str, str]) -> tuple[str, str, str, int]:
+    """L'année est celle de la fiche, pas la plage 2015-2026 de la ligne d'origine."""
+    fiche = _fiche_bts(ligne)
+    annees = re.findall(r"20\d\d", fiche)
+    if not annees:
+        raise ValueError(f"année BTS absente : {fiche}")
+    texte = fiche.replace("-", " ")
+    texte = re.sub(r"\b20\d\d\b", " ", texte)
+    for mot in ("toutes academies", "metropole", "session", "epreuve", "sous epreuve"):
+        texte = texte.replace(mot, " ")
+    brut = fiche.lower()
+    if "nucleaire" in brut:
+        filiere = "Environnement nucléaire"
+    elif "cim" in brut:
+        filiere = "CIM"
+    elif "crsa" in brut:
+        filiere = "CRSA"
+    elif any(mot in brut for mot in ("mav", "audiovisuel", "litteraire")):
+        filiere = "Audiovisuel"
+    else:
+        filiere = "STI"
+    return filiere, " ".join(texte.split()) or "épreuve", "", int(annees[-1])
 
 
 def _label(ligne: dict[str, str]) -> tuple[str, str, str, int]:
     # Le lien du concours général est générique (« Le sujet complet… ») : l'épreuve
     # du rendu est le libellé. 14188-…mame2 reste un sujet, la colonne type le dit.
-    if _domaine(ligne) == "concours_general":
+    domaine = _domaine(ligne)
+    if domaine == "concours_general":
         annee, mois = _annee_mois(ligne["session"])
         return ligne["voie_filiere"], _avec_mois(ligne["epreuve"], mois), "", annee
+    if domaine == "enac":
+        annee, mois = _annee_mois(ligne["session"])
+        return ligne["voie_filiere"], _avec_mois(ligne["epreuve"], mois), "", annee
+    if domaine == "inspection":
+        annee, mois = _annee_mois(ligne["session"])
+        texte = _titre_lien(ligne)
+        if "|" in texte:
+            texte = texte.split("|")[-1].strip()
+        texte = re.sub(r"\s*\[.*$", "", texte).strip()
+        return "Inspecteur", _avec_mois(texte, mois), "", annee
+    if domaine == "bts":
+        return _label_bts(ligne)
     court = _concours_filiere(ligne)
     if court is not None:
         annee, mois = _annee_mois(ligne["session"])
-        return court[1], _avec_mois(_titre_lien(ligne), mois), "", annee
+        corps = _titre_lien(ligne)
+        if (ligne.get("url") or "").lower().split("?", 1)[0].endswith(".zip"):
+            corps = f"{corps} (archive)"
+        return court[1], _avec_mois(corps, mois), "", annee
     if _domaine(ligne) == "bac_sti":
         return _label_sti(ligne)
     return _label_enseignement(ligne)
