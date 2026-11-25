@@ -1,6 +1,6 @@
 """Épreuves du concours D1 de l’ENS Rennes, session 2015."""
 
-from ..banques import EpreuveExterne
+from ..banques import DocumentComplementaire, EpreuveExterne
 
 EPREUVES = [
     EpreuveExterne(
@@ -67,6 +67,32 @@ EPREUVES = [
         sujet_provenance=(
             "La liste officielle donne 29 intitulés. « Les anticipations » figure aux "
             "rangs 13 et 26. Le rapport cite 12 exemples de tirages."
+        ),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Entretien (oral)",
+        2015,
+        "https://www.ens-rennes.fr/medias/fichier/"
+        "entretien-e-preuve-orale-admission-d1-2015-partie-1_1456757479708-pdf",
+        sujet_provenance=(
+            "Les deux fascicules contiennent respectivement 13 et 14 textes, "
+            "un par page après la couverture."
+        ),
+        documents_complementaires=(
+            DocumentComplementaire(
+                "sujet",
+                "Deuxième fascicule de l’entretien (14 textes)",
+                "https://www.ens-rennes.fr/medias/fichier/"
+                "sujets-d1-entretien-oral-2015-partie-2_1461836161465-pdf",
+            ),
+            DocumentComplementaire(
+                "sujet",
+                "Index des 27 textes de l’entretien",
+                "https://github.com/knoel99/corriges-concours/blob/master/campagnes/x-ens/"
+                "entretiens-rennes/2015.tsv",
+            ),
         ),
     ),
 ]

@@ -1,6 +1,6 @@
 """Épreuves du concours D1 de l’ENS Rennes, session 2018."""
 
-from ..banques import EpreuveExterne
+from ..banques import DocumentComplementaire, EpreuveExterne
 
 EPREUVES = [
     EpreuveExterne(
@@ -76,6 +76,23 @@ EPREUVES = [
             "La feuille officielle porte le titre « Sujets des oraux d’admission "
             "d’économie » et réunit 26 questions numérotées. Le rapport cite 11 exemples "
             "de tirages."
+        ),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Entretien (oral)",
+        2018,
+        "https://www.ens-rennes.fr/medias/fichier/"
+        "textes-e-preuve-entretien-d1-2018_1563804999901-pdf",
+        sujet_provenance=("Le fascicule contient 28 textes, un par page après la couverture."),
+        documents_complementaires=(
+            DocumentComplementaire(
+                "sujet",
+                "Index des 28 textes de l’entretien",
+                "https://github.com/knoel99/corriges-concours/blob/master/campagnes/x-ens/"
+                "entretiens-rennes/2018.tsv",
+            ),
         ),
     ),
 ]
