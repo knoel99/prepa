@@ -34,15 +34,33 @@ export class ApiException extends Error {
 // suite au lieu d'attendre deux délais de 3 s chacune (`lib/disjoncteur.ts`).
 const disjoncteur = creerDisjoncteur({ noter: (message) => console.warn(`[disjoncteur] ${message}`) });
 
-/** Appel GET de `/api/catalog/<chemin>`, secret front posé, données en cache 60 s. */
-function appeler(chemin: string, accept?: string, delaiMs = DELAI_API_MS): Promise<Response> {
+/**
+ * `fetch` d'origine, hors du cache de données de Next (que Next garde sur sa version
+ * patchée). Pour une réponse de plus de 2 Mo : Next refuse de l'écrire dans son cache,
+ * mais continue de servir l'entrée plus ancienne et plus petite qu'il y a gardée
+ * (conservée d'un build Render à l'autre). L'instantané est resté bloqué ainsi à
+ * 4 018 fiches alors que l'API en servait 4 942 (25 novembre 2026).
+ */
+function fetchHorsCache(entree: string, init?: RequestInit): Promise<Response> {
+  const patche = globalThis.fetch as typeof fetch & { _nextOriginalFetch?: typeof fetch };
+  return (patche._nextOriginalFetch ?? patche)(entree, init);
+}
+
+/**
+ * Appel GET de `/api/catalog/<chemin>`, secret front posé, données en cache 60 s ;
+ * `horsCache` : sans le cache de données de Next (réponses de plus de 2 Mo).
+ */
+function appeler(chemin: string, accept?: string, delaiMs = DELAI_API_MS, horsCache = false): Promise<Response> {
   const entetes = new Headers();
   poserSecretFront(entetes);
   if (accept) entetes.set("Accept", accept);
   const url = `${origineApi()}/api/catalog/${chemin}`;
-  const init = { headers: entetes, next: { revalidate: 60 } };
+  const init = horsCache ? { headers: entetes } : { headers: entetes, next: { revalidate: 60 } };
+  const faire = horsCache ? fetchHorsCache : fetch;
   return disjoncteur.appeler((coupe) =>
-    coupe ? fetch(url, { ...init, signal: coupe }) : fetchAvecReprise(url, init, { delaiMs, tentatives: TENTATIVES_API }),
+    coupe
+      ? faire(url, { ...init, signal: coupe })
+      : fetchAvecReprise(url, init, { delaiMs, tentatives: TENTATIVES_API, fetchImpl: faire }),
   );
 }
 
@@ -56,9 +74,9 @@ async function echec(r: Response): Promise<never> {
   throw new ApiException(r.status, body);
 }
 
-/** JSON de `/api/catalog/<chemin>` (secret front posé, cache 60 s). */
-export async function lireJson<T>(chemin: string, delaiMs?: number): Promise<T> {
-  const r = await appeler(chemin, undefined, delaiMs);
+/** JSON de `/api/catalog/<chemin>` (secret front posé, cache 60 s sauf `horsCache`). */
+export async function lireJson<T>(chemin: string, delaiMs?: number, horsCache = false): Promise<T> {
+  const r = await appeler(chemin, undefined, delaiMs, horsCache);
   if (!r.ok) await echec(r);
   return r.json() as Promise<T>;
 }

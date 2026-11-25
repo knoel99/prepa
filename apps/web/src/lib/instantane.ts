@@ -13,7 +13,9 @@ const DUREE_MS = 60_000;
 
 async function lire(): Promise<FicheInstantane[] | null> {
   // 10 s : le catalogue entier est long à produire, et `memoPartage` n'en lance qu'un à la fois.
-  const brut = await lireJson<Instantane>("instantane/", 10_000);
+  // Hors du cache de données de Next : l'instantané dépasse 2 Mo (`lib/api.ts`, `fetchHorsCache`) ;
+  // `memoPartage` en garde déjà une copie par processus.
+  const brut = await lireJson<Instantane>("instantane/", 10_000, true);
   return brut.version === 1 && Array.isArray(brut.fiches) ? brut.fiches : null;
 }
 
