@@ -6,7 +6,7 @@ const colonnes = [
   "dossier GitHub", "fiche du site",
 ] as const;
 
-export type Epreuve = Record<typeof colonnes[number], string> & { épreuve?: string; filière?: string };
+export type Epreuve = Record<typeof colonnes[number], string> & { épreuve?: string; filière?: string; "sessions IA"?: string };
 
 /** Les guillemets du format TSV protègent les tabulations, les sauts de ligne et les guillemets doubles. */
 export function lireEpreuves(texte: string): Epreuve[] {
