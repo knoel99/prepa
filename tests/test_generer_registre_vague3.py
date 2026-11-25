@@ -118,8 +118,7 @@ def test_un_pdf_nomme_corrige_reste_sujet_si_la_colonne_le_dit():
         epreuve="Enseignement de spécialité (écrit)",
         session="2019",
         url=(
-            "https://sti.eduscol.education.fr/"
-            "12012-corrige-sujet-sti2d-nouvelle-caledonie-2019.pdf"
+            "https://sti.eduscol.education.fr/12012-corrige-sujet-sti2d-nouvelle-caledonie-2019.pdf"
         ),
         remarque=(
             "manuel : pièce complémentaire de la ligne précédente : "

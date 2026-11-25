@@ -86,6 +86,12 @@ def test_gabarit_corrige():
     assert gabarit_corrige("Synthèse de textes") == "synthese"
     # Étude de cas : dossiers numérotés, gabarit à questions.
     assert gabarit_corrige("Management") == "questions"
+    # Agrégation d'économie et gestion : le management est le sujet d'une dissertation.
+    matiere = (
+        "dissertation portant sur le management — Option A administration et ressources humaines"
+    )
+    assert genre_epreuve(matiere) == "dissertation"
+    assert gabarit_corrige(matiere) == "dissertation"
 
 
 def test_matieres_du_registre():
@@ -111,6 +117,9 @@ def test_matieres_du_registre():
         "Synthèse de documents",  # DALF
         "Résumé de texte",
         "Management",
+        # Agrégation d'économie et gestion, option A (externe, puis interne avec la virgule).
+        "dissertation portant sur le management — Option A administration et ressources humaines",
+        "dissertation portant sur le management — Option A, administration et ressources humaines",
         "Question contemporaine",  # INSP (note de réflexion)
         "Questions contemporaines",  # IEP
         "Note de synthèse",  # ENM
