@@ -95,6 +95,15 @@ EPREUVES = [
     EpreuveExterne(
         "Concours général des métiers",
         "Bac pro",
+        "Maintenance des matériels - Admission, sujets (archive)",
+        2026,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/"
+        "cgm-mam-admission-sujets-129919.zip",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "Concours général des métiers",
+        "Bac pro",
         "Maintenance des véhicules - Admissibilité, dossier ressources",
         2026,
         "https://eduscol.education.gouv.fr/sites/default/files/document/26-cgm-mv-drv1-129424.pdf",
@@ -137,11 +146,29 @@ EPREUVES = [
     EpreuveExterne(
         "Concours général des métiers",
         "Bac pro",
+        "Modélisation et prototypage 3D - Admission, épreuve pratique (archive)",
+        2026,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/26-cgm-mp3d-p-129940.zip",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "Concours général des métiers",
+        "Bac pro",
         "Métiers de l'électricité et de ses environnements connectés - Admissibilté, "
         "dossier technique et ressources",
         2026,
         "https://eduscol.education.gouv.fr/sites/default/files/document/"
         "26-cgm-melec-e-dtrv1-129394.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "Concours général des métiers",
+        "Bac pro",
+        "Métiers de l'électricité et de ses environnements connectés - Admissibilté, "
+        "dossier technique et ressources (archive)",
+        2026,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/"
+        "26-cgm-melec-admission-129934.zip",
         lien_seulement=True,
     ),
     EpreuveExterne(

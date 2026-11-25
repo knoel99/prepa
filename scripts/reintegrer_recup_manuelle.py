@@ -30,6 +30,12 @@ sécurité civile, pages sans annale) :
 
     python3 scripts/reintegrer_recup_manuelle.py \
         --dossier docs/couverture-nationale/collecte-masse --vague 5
+
+Vague 6 (lots 43 à 48 : ENAC, finances, inspection, douanes, ZIP du
+concours général des métiers, BTS STI) :
+
+    python3 scripts/reintegrer_recup_manuelle.py \
+        --dossier docs/couverture-nationale/collecte-masse --vague 6
 """
 
 from __future__ import annotations
@@ -66,6 +72,7 @@ LOTS_VAGUE_2 = (
 LOTS_VAGUE_3 = ("26", "27", "28", "29", "30")
 LOTS_VAGUE_4 = ("36", "37")
 LOTS_VAGUE_5 = ("38", "39", "40", "41", "42")
+LOTS_VAGUE_6 = ("43", "44", "45", "46", "47", "48")
 
 
 def _dequoter_champ(champ: str) -> str:
@@ -307,6 +314,34 @@ def aligner_url(
     return sortie
 
 
+def inserer_pieces_apres(
+    lot: list[dict[str, str]], pieces: list[dict[str, str]]
+) -> tuple[list[dict[str, str]], int]:
+    """Ajoute des pièces après le groupe déjà écrit de la même identification.
+
+    Le lot 47 ne remplace rien : ses archives complètent les sessions 2025 et
+    2026 du concours général des métiers, réintégrées avec le lot 38.
+    """
+    groupes: dict[tuple[str, ...], list[dict[str, str]]] = defaultdict(list)
+    for piece in pieces:
+        groupes[cle(piece)].append(dict(piece))
+    dernier: dict[tuple[str, ...], int] = {}
+    for index, ligne in enumerate(lot):
+        identification = cle(ligne)
+        if identification in groupes:
+            dernier[identification] = index
+    manquantes = [identification for identification in groupes if identification not in dernier]
+    if manquantes:
+        raise ValueError(f"pièce sans groupe déjà écrit : {manquantes[0]!r}")
+    sortie = list(lot)
+    for identification in sorted(
+        groupes, key=lambda identification: dernier[identification], reverse=True
+    ):
+        index = dernier[identification]
+        sortie[index + 1 : index + 1] = groupes[identification]
+    return sortie, len(pieces)
+
+
 def reintegrer_vague(
     dossier: Path,
     dossier_rendus: Path,
@@ -324,6 +359,15 @@ def reintegrer_vague(
         if deja_reintegre(lot, rendus, colonnes):
             print(f"déjà réintégré : {chemin.name} ({len(lot)} lignes)")
             bilan.append((lettre, len(lot), 0, 0))
+            continue
+        if rendus and all(est_piece(ligne) for ligne in rendus):
+            sortie, pieces = inserer_pieces_apres(lot, rendus)
+            ecrire_brut(chemin, colonnes, sortie)
+            print(
+                f"0 lignes remplacées, {pieces} pièces insérées, "
+                f"{len(sortie)} lignes dans {chemin.name}"
+            )
+            bilan.append((lettre, len(sortie), 0, pieces))
             continue
         sortie, remplacees, pieces = reintegrer(lot, rendus, remplacable=remplacable_reprise)
         ecrire_brut(chemin, colonnes, sortie)
@@ -344,10 +388,10 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         help="dossier des lot-<lettre>.tsv (vague 2, avec --vague 2)",
     )
-    analyseur.add_argument("--vague", choices=("1", "2", "3", "4", "5"))
+    analyseur.add_argument("--vague", choices=("1", "2", "3", "4", "5", "6"))
     args = analyseur.parse_args(argv)
 
-    if args.vague in {"2", "3", "4", "5"}:
+    if args.vague in {"2", "3", "4", "5", "6"}:
         dossier = args.dossier or Path("docs/couverture-nationale/collecte-masse")
         rendus = args.rendus or (dossier / "recup-manuelle")
         numeros = {
@@ -355,9 +399,10 @@ def main(argv: list[str] | None = None) -> int:
             "3": LOTS_VAGUE_3,
             "4": LOTS_VAGUE_4,
             "5": LOTS_VAGUE_5,
+            "6": LOTS_VAGUE_6,
         }[args.vague]
         try:
-            reintegrer_vague(dossier, rendus, numeros, dequoter=args.vague in {"3", "4", "5"})
+            reintegrer_vague(dossier, rendus, numeros, dequoter=args.vague in {"3", "4", "5", "6"})
         except ValueError as exc:
             print(exc, file=sys.stderr)
             return 1

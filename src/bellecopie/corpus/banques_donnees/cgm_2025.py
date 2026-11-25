@@ -75,6 +75,15 @@ EPREUVES = [
     EpreuveExterne(
         "Concours général des métiers",
         "Bac pro",
+        "Fonderie - Admissibilité, fichier numérique (archive)",
+        2025,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/"
+        "25-cgm-fon-e-dossier-candidatv1-0zip-116505.zip",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "Concours général des métiers",
+        "Bac pro",
         "Fonderie - Admissibilité, sujet",
         2025,
         "https://eduscol.education.gouv.fr/sites/default/files/document/"
@@ -165,6 +174,24 @@ EPREUVES = [
     EpreuveExterne(
         "Concours général des métiers",
         "Bac pro",
+        "Modélisation et prototypage 3D - Admission, données numériques (archive)",
+        2025,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/"
+        "cgm-mp3d-2025-admission-donnes-numriqueszip-116583.zip",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "Concours général des métiers",
+        "Bac pro",
+        "Modélisation et prototypage 3D - Admission, sujet (archive)",
+        2025,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/"
+        "cgm-mp3d-2025-admission-sujetzip-116586.zip",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "Concours général des métiers",
+        "Bac pro",
         "Métiers de l'électricité et de ses environnements connectés - Admissibilité, sujet",
         2025,
         "https://eduscol.education.gouv.fr/sites/default/files/document/"
@@ -206,6 +233,24 @@ EPREUVES = [
         2025,
         "https://eduscol.education.gouv.fr/sites/default/files/document/"
         "25-cgm-coif-p-pratiquev1pdf-116517.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "Concours général des métiers",
+        "Bac pro",
+        "Métiers de la mode - vêtements - Admissibilité, dossier CAO (archive)",
+        2025,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/"
+        "25-cgm-mmv-e-dossiercaov1-0zip-116529.zip",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "Concours général des métiers",
+        "Bac pro",
+        "Métiers de la mode - vêtements - Admissibilité, dossier candidat (archive)",
+        2025,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/"
+        "25-cgm-mmv-e-dossiercandidatv2v1-0zip-116532.zip",
         lien_seulement=True,
     ),
     EpreuveExterne(
@@ -391,6 +436,15 @@ EPREUVES = [
     EpreuveExterne(
         "Concours général des métiers",
         "Bac pro",
+        "Technicien menuisier agenceur - Admissibilité, fichier numérique (archive)",
+        2025,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/"
+        "25-cgm-tma-e-fichiernumeriquezip-116643.zip",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "Concours général des métiers",
+        "Bac pro",
         "Technicien menuisier agenceur - Admissibilité, sujet",
         2025,
         "https://eduscol.education.gouv.fr/sites/default/files/document/"
@@ -413,6 +467,15 @@ EPREUVES = [
         2025,
         "https://eduscol.education.gouv.fr/sites/default/files/document/"
         "25-cgm-tpu-e-dossier-techniquev1-0pdf-116655.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "Concours général des métiers",
+        "Bac pro",
+        "Travaux publics - Admissibilité, dossiers numériques (archive)",
+        2025,
+        "https://eduscol.education.gouv.fr/sites/default/files/document/"
+        "25-cgm-tpu-e-dossiers-numeriqueszip-116652.zip",
         lien_seulement=True,
     ),
     EpreuveExterne(

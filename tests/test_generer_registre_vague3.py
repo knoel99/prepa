@@ -246,3 +246,29 @@ def test_vague5_partage_une_url_en_deux_fiches_et_ecarte_les_douteux():
         "police",
         "securite_civile",
     }
+
+
+def test_vague6_garde_calameo_l_annee_bts_et_le_type():
+    from bellecopie.corpus.index import slug
+
+    lignes = gv.lire_rendus(_RENDUS, gv.LOTS_VAGUE_6)
+    fiches = gv.fiches_depuis(lignes, set(), set())
+    assert all(fiche.tient() for fiche in fiches)
+    slugs = [slug(f.concours, f.filiere, f.matiere, f.annee) for f in fiches]
+    assert len(slugs) == len(set(slugs))
+    enac = [fiche for fiche in fiches if fiche.domaine == "enac"]
+    assert enac
+    assert all("calameo.com/read/" in fiche.url for fiche in enac)
+    bts = [fiche for fiche in fiches if fiche.domaine == "bts"]
+    assert {fiche.annee for fiche in bts} - {2015}
+    corrections = [fiche for fiche in bts if "correction" in fiche.url]
+    assert corrections
+    assert all(not fiche.matiere.startswith("Corrigé") for fiche in corrections)
+    assert any("(archive)" in fiche.matiere and fiche.url.endswith(".zip") for fiche in fiches)
+    finances = [
+        ligne["url"]
+        for ligne in lignes
+        if ligne["concours"].startswith("DGFiP") and ligne["statut"] == "trouve"
+    ]
+    assert finances
+    assert set(finances).isdisjoint(fiche.url for fiche in fiches)

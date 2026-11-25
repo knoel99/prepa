@@ -208,6 +208,27 @@ def test_dequoter_un_champ_cite(tmp_path):
     assert brut[0]["epreuve"].startswith('"')
 
 
+def test_pieces_seules_suivent_le_groupe_deja_ecrit():
+    lot = [
+        _ligne(session="2024", url="https://eduscol.education.gouv.fr/ancien.pdf"),
+        _ligne(session="2025", url="https://eduscol.education.gouv.fr/sujet.pdf", statut="trouve"),
+        _ligne(session="2026", url="https://eduscol.education.gouv.fr/suivant.pdf"),
+    ]
+    piece = _ligne(
+        session="2025",
+        url="https://eduscol.education.gouv.fr/archive.zip",
+        remarque="manuel : pièce complémentaire de la ligne déjà traitée",
+    )
+    sortie, nombre = rm.inserer_pieces_apres(lot, [piece])
+    assert nombre == 1
+    assert [ligne["url"].rsplit("/", 1)[-1] for ligne in sortie] == [
+        "ancien.pdf",
+        "sujet.pdf",
+        "archive.zip",
+        "suivant.pdf",
+    ]
+
+
 def test_ecrire_brut_preserve_les_barres_obliques(tmp_path):
     colonnes = list(rm.COLONNES_ID) + ["statut", "remarque"]
     ligne = _ligne(remarque=r"manuel : libellé \"sujet\"")
