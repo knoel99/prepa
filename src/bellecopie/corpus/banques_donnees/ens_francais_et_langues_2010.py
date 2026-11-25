@@ -29,7 +29,7 @@ for langue, option, page, rapport in (
     ("Arabe", "LE2", 4, None),
     ("Chinois", "LE2", 5, "MPI/mp-ecrit-chinois-le2.pdf"),
     ("Espagnol", "LE2", 6, None),
-    ("Italien", "LE2", 7, "PC/pc-ecrit-italien-le2.pdf"),
+    ("Italien", "LE2", 7, None),
     ("Japonais", "LE2", 8, None),
     ("Portugais", "LE2", 9, "PC/pc-ecrit-portugais-le2.pdf"),
     ("Russe", "LE2", 10, None),
@@ -37,6 +37,12 @@ for langue, option, page, rapport in (
     ("Latin", "LE2", 12, "MPI/mp-ecrit-latin-le2.pdf"),
 ):
     ecoles = "Paris, Lyon et Cachan" if option == "LV1" else "Paris et Cachan"
+    divergence = (
+        " Le rapport placé sous « Italien LE2 » dans l’index PC porte sur la télévision "
+        "interactive. Le texte de la page 7 traite des produits agroalimentaires de terroir."
+        if (langue, option) == ("Italien", "LE2")
+        else ""
+    )
     EPREUVES.append(
         EpreuveExterne(
             "ENS",
@@ -47,7 +53,7 @@ for langue, option, page, rapport in (
             _ARCHIVE + rapport if rapport else None,
             sujet_provenance=(
                 f"La garde du fascicule attribue cette épreuve de deux heures aux ENS de {ecoles}. "
-                f"Le sujet de {langue.lower()} figure page {page}."
+                f"Le sujet de {langue.lower()} figure page {page}.{divergence}"
             ),
         )
     )
