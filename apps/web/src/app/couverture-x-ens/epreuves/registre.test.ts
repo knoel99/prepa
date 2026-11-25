@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { createHash } from "node:crypto";
 
-import { chargerEpreuves, duGroupe, groupeDemande, lireEpreuves } from "./registre.ts";
+import { chargerEpreuves, chercherEpreuves, duGroupe, groupeDemande, lireEpreuves } from "./registre.ts";
 
 const entete = [
   "identifiant", "session", "modalité", "concours ou banque", "matière", "couverture GitHub", "site",
@@ -61,4 +61,18 @@ test("un groupe du bilan retient sa matière, sa banque et la modalité demandé
   assert.ok(!duGroupe({ ...maths, "concours ou banque": "X-ENS" }, groupe));
   assert.ok(!duGroupe({ ...maths, modalité: "oral" }, groupe));
   assert.ok(duGroupe(maths, groupeDemande({ matiere: ["a", "b"], banque: " " })));
+});
+
+
+test("une année désigne la session du concours, y compris quand la révision a eu lieu plus tard", () => {
+  const valeurs = ["ens_mp_maths-a_2025", "2025", "écrit", "ENS", "Mathématiques", "Partiel",
+    "Édition vérifiée", "", "Révision", "GPT-6.2 Astra", "Ultra", "", "", "", ""];
+  const [ancienne] = lireEpreuves(entete.join("\t") + "\n" + valeurs.join("\t"));
+  const copie = { ...ancienne, "historique éditorial": "Rédaction · Claude Opus 5.5 · 2026-11-25" };
+  const recente = { ...copie, identifiant: "ens_mp_maths-a_2026", session: "2026" };
+  const voisine = { ...recente, identifiant: "x-ens_mp_maths-a_2026" };
+  const lignes = [copie, recente, voisine];
+  assert.deepEqual(chercherEpreuves(lignes, "partiel écrit 2026"), [recente, voisine]);
+  assert.deepEqual(chercherEpreuves(lignes, "ENS_MP_MATHS-A_2026"), [recente]);
+  assert.deepEqual(chercherEpreuves(lignes, "Claude 2025"), [copie]);
 });

@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { motsRecherche, normaliser } from "../../../lib/recherche.ts";
 
 const colonnes = [
   "identifiant", "session", "modalité", "concours ou banque", "matière", "couverture GitHub",
@@ -23,6 +24,26 @@ export function duGroupe(epreuve: Epreuve, groupe: Groupe): boolean {
   return (!groupe.matiere || epreuve.matière === groupe.matiere)
     && (!groupe.banque || epreuve["concours ou banque"] === groupe.banque)
     && (!groupe.modalite || epreuve.modalité === groupe.modalite);
+}
+
+export function chercherEpreuves(epreuves: Epreuve[], recherche: string): Epreuve[] {
+  const identifiant = recherche.trim().toLowerCase();
+  if (!identifiant) return epreuves;
+  const exacte = epreuves.find((e) => e.identifiant === identifiant);
+  if (exacte) return [exacte];
+
+  const mots = motsRecherche(recherche);
+  const sessions = mots.filter((mot) => /^\d{4}$/.test(mot));
+  const termes = mots.filter((mot) => !/^\d{4}$/.test(mot));
+  return epreuves.filter((e) => {
+    if (!sessions.every((annee) => annee === e.session)) return false;
+    const texte = normaliser([
+      e.identifiant, e.épreuve, e.filière, e["concours ou banque"], e.modalité, e.matière,
+      e["couverture GitHub"], e.site, e.intervention, e.modèle, e.effort, e.vitesse,
+      e["sessions IA"], e["historique éditorial"],
+    ].join(" "));
+    return termes.every((terme) => texte.includes(terme));
+  });
 }
 
 /** Les guillemets du format TSV protègent les tabulations, les sauts de ligne et les guillemets doubles. */
