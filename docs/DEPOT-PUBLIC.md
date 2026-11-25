@@ -30,7 +30,8 @@ repository_dispatch « corriges-publies » (ou le run de la nuit)
         ▼
 prepa / publication-r2.yml : checkout du dépôt public → scripts/exporter --pdf (incrémental)
         → vers_publication.py (format plat) → contrôle sans marque → sync_docs_to_r2 → R2
-        → deploy hook Render de bellecopie-api (facultatif) → sync_catalog_from_r2 → site
+        → deploy hook Render de bellecopie-api (facultatif, 10 min après la dernière publication)
+        → sync_catalog_from_r2 → site
 ```
 
 Deux secrets facultatifs rendent le circuit automatique de bout en bout :
