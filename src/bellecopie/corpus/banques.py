@@ -406,7 +406,14 @@ X_ENS_PSI_2026 = [
 # deux sujets hébergés par banques-ecoles.fr, site des banques d'épreuves des ENS, liens vus
 # sur la page ENS-PSL BCPST). Français et langues vivantes non repris.
 ENS_2026 = [
-    EpreuveExterne("ENS", f, m, 2026, u)
+    EpreuveExterne(
+        "ENS", f, m, 2026, u,
+        sujet_provenance=(
+            "La notice inter-ENS 2026, page 17, attribue la physique C de six heures "
+            "à l’ENS de Paris (Ulm)."
+            if (f, m) == ("PC", "Physique C") else None
+        ),
+    )
     for f, m, u in [
         ("MP-MPI", "Maths C", f"{_ENS_PSL}/vpubliee_mp_mpi_maths_c_ulsr_26.pdf"),
         ("MP", "Maths D", f"{_ENS_PSL}/vpubliee_mp_maths_d_u_26.pdf"),
