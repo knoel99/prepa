@@ -39,11 +39,12 @@ ETUDE_DE_CAS = "etude_de_cas"
 GABARITS_REDACTIONNELS = (DISSERTATION, SYNTHESE)
 
 #: Code ou libellé exact (normalisé) → genre.
-CODES: dict[str, str] = {
+CODES: dict[str, str | None] = {
     "esh": DISSERTATION,
     "hggmc": DISSERTATION,
     "hgg": DISSERTATION,
     "culture generale": DISSERTATION,
+    "francais et culture generale": None,  # Concours cycle master : résumé puis commentaire.
     "cg": DISSERTATION,
     "synthese": SYNTHESE,
     "note de synthese": SYNTHESE,
