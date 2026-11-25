@@ -11,7 +11,33 @@ _BILLET_PLOUTOS = DocumentComplementaire(
     "https://sujet-corriges.ai/epreuves/bel_al_grec-oral-option-exemple-du-jury-ploutos_2026?doc=corrige&mode=guide",
 )
 
+_RAPPORT_PHILOSOPHIE = "2026_al_rapport_oral_philosophie_tc.pdf"
+_TIRAGES_PHILOSOPHIE = DocumentComplementaire(
+    "sujet",
+    "Index des 182 tirages de philosophie et des sujets choisis",
+    "https://github.com/knoel99/corriges-concours/blob/master/campagnes/x-ens/"
+    "philosophie-al-2026-tirages.tsv",
+)
+_COMPLEMENTS = {
+    _RAPPORT_GREC: (_BILLET_PLOUTOS,),
+    _RAPPORT_PHILOSOPHIE: (_TIRAGES_PHILOSOPHIE,),
+}
+
 EPREUVES = [
+    EpreuveExterne(
+        "BEL",
+        "AL",
+        "Philosophie (oral tronc commun, autres tirages du jury)",
+        2026,
+        f"{_PSL}/{_RAPPORT_PHILOSOPHIE}#page=8",
+        f"{_PSL}/{_RAPPORT_PHILOSOPHIE}",
+        sujet_provenance=(
+            "Les pages 8 et 9 donnent les 47 paires absentes des douze feuilles datées. "
+            "Elles occupent les positions 112 à 123, 136 à 147 et 160 à 182 dans la liste "
+            "du jury. Le sujet choisi pour chaque paire est imprimé en gras."
+        ),
+        documents_complementaires=(_TIRAGES_PHILOSOPHIE,),
+    ),
     EpreuveExterne(
         "BEL",
         "AL",
@@ -439,7 +465,7 @@ for rapport, precision, fascicules in (
         ),
     ),
     (
-        "2026_al_rapport_oral_philosophie_tc.pdf",
+        _RAPPORT_PHILOSOPHIE,
         ("Le fascicule donne les formulations des sujets proposés au choix."),
         (
             (
@@ -485,7 +511,7 @@ for rapport, precision, fascicules in (
         ),
     ),
     (
-        "2026_al_rapport_oral_philosophie_tc.pdf",
+        _RAPPORT_PHILOSOPHIE,
         (
             "Le fascicule donne les formulations des sujets proposés au choix. Le PDF porte le "
             "26 juin. Le 29 juin, l’index renvoie au même document pour cette commission."
@@ -526,6 +552,6 @@ for rapport, precision, fascicules in (
                 f"{_PSL}/{sujet}",
                 f"{_PSL}/{rapport}" if rapport else None,
                 sujet_provenance=precision,
-                documents_complementaires=(_BILLET_PLOUTOS,) if rapport == _RAPPORT_GREC else (),
+                documents_complementaires=_COMPLEMENTS.get(rapport, ()),
             )
         )
