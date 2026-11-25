@@ -200,6 +200,19 @@ class ApiTests(AvecFront, TestCase):
                                     "session": "session_maths",
                                 },
                                 {"phase": "autocontrole"},
+                                {
+                                    **contribution,
+                                    "phase": "autocontrole",
+                                    "modifications": True,
+                                    "session": "session_lettres",
+                                },
+                                {
+                                    **contribution,
+                                    "phase": "production_figures",
+                                    "modifications": True,
+                                    "vitesse": "ultrafast",
+                                    "agent": "session_schemas",
+                                },
                             ],
                             "couverture": {"statut": "partiel", "questions_non_traitees": [7]},
                         }
@@ -212,9 +225,7 @@ class ApiTests(AvecFront, TestCase):
                     derniere,
                     {
                         **historique,
-                        "signature": (
-                            "Révision (tour 1) · GPT-6.2 Astra Ultra · vitesse non renseignée"
-                        ),
+                        "signature": "Production de figures · GPT-6.2 Astra Ultra ultrafast",
                         "date_signature": "2026-11-24",
                         "interventions": [
                             {
@@ -232,6 +243,21 @@ class ApiTests(AvecFront, TestCase):
                                 ),
                                 "date": "2026-11-24",
                                 "session": "session_maths",
+                            },
+                            {
+                                "signature": (
+                                    "Autocontrôle avec modifications · GPT-6.2 Astra Ultra"
+                                    " · vitesse non renseignée"
+                                ),
+                                "date": "2026-11-24",
+                                "session": "session_lettres",
+                            },
+                            {
+                                "signature": (
+                                    "Production de figures · GPT-6.2 Astra Ultra ultrafast"
+                                ),
+                                "date": "2026-11-24",
+                                "session": "session_schemas",
                             },
                         ],
                         "couverture": "partiel",

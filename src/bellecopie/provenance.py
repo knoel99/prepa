@@ -160,10 +160,10 @@ def _libelle_modele(identifiant: str) -> str:
     return identifiant
 
 
-def signature_contribution(entree: dict) -> tuple[str, str]:
+def signature_contribution(entree: dict, *, nom_phase: str | None = None) -> tuple[str, str]:
     """Libellé du rôle et réglages attestés pour les différentes éditions publiques."""
     phase = str(entree.get("phase") or "non renseignée")
-    nom = PHASES.get(phase) or f"Contribution ({phase.replace('_', ' ')})"
+    nom = nom_phase or PHASES.get(phase) or f"Contribution ({phase.replace('_', ' ')})"
     if entree.get("tour") is not None:
         nom += f" (tour {entree['tour']})"
     modele = entree.get("modele")
