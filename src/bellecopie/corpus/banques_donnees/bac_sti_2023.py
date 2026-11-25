@@ -182,6 +182,17 @@ EPREUVES = [
     EpreuveExterne(
         "Bac technologique",
         "STI2D",
+        "Bac STI2D EE 2023 - Métropole - Vélodrome Raymond Poulidor",
+        2023,
+        "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/"
+        "concours-examens/16817/"
+        "16817-baccalaur-at-technologique-2023-sti2d-nergies-et-environnement-133979.pd"
+        "f",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "Bac technologique",
+        "STI2D",
         "Bac STI2D ITEC 2023 - Métropole",
         2023,
         "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/"
@@ -263,6 +274,15 @@ EPREUVES = [
         2023,
         "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/"
         "concours-examens/16846/16846-corrige-sti2d-2023-reunion-ac-trambus.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "Bac technologique",
+        "STI2D",
+        "Corrigé — Bac STI2D EE 2023 - Métropole - Vélodrome Raymond Poulidor",
+        2023,
+        "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/"
+        "concours-examens/16817/16817-corrige-sti2d-2023-metropole-ee-velodrome.pdf",
         lien_seulement=True,
     ),
     EpreuveExterne(

@@ -34,4 +34,13 @@ EPREUVES = [
         "concours-examens/6390/6390-sti2d-2015-sujet-chauffe-eau-21-01-2015.pdf",
         lien_seulement=True,
     ),
+    EpreuveExterne(
+        "Bac technologique",
+        "STI2D",
+        "Le sujet de Nouvelle Calédonie STI2D au format Pdf pour une lecture rapide",
+        2015,
+        "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/"
+        "concours-examens/7034/7034-sujet-et-sti2d-vf-20jan15.pdf",
+        lien_seulement=True,
+    ),
 ]

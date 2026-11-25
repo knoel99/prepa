@@ -43,4 +43,13 @@ EPREUVES = [
         "capes_interne_emcc_2020_Extrait_4_1424060.mp3",
         lien_seulement=True,
     ),
+    EpreuveExterne(
+        "CAPES",
+        "Interne",
+        "Fichier audio du troisième extrait — éducation musicale et chant choral",
+        2020,
+        "https://media.devenirenseignant.gouv.fr/file/fichiers_audios_emcc/05/8/"
+        "capes_interne_emcc_2020_Extrait_3_1424058.mp3",
+        lien_seulement=True,
+    ),
 ]

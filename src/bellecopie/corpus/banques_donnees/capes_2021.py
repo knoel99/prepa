@@ -28,6 +28,15 @@ EPREUVES = [
     EpreuveExterne(
         "CAPES",
         "Interne",
+        "Fichier audio du premier extrait — éducation musicale et chant choral",
+        2021,
+        "https://media.devenirenseignant.gouv.fr/file/fichiers_audios_emcc/04/4/"
+        "capes_interne_emcc_2021_Extrait_1_1424044.mp3",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "CAPES",
+        "Interne",
         "Fichier audio du quatrième extrait — éducation musicale et chant choral",
         2021,
         "https://media.devenirenseignant.gouv.fr/file/fichiers_audios_emcc/05/0/"

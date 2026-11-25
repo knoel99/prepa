@@ -46,6 +46,15 @@ EPREUVES = [
     EpreuveExterne(
         "Bac technologique",
         "STI2D",
+        "Bac STI2D 2I2D ITEC 2025 - Station de traitement des eaux usées",
+        2025,
+        "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/"
+        "concours-examens/18390/18390-btn-sujet-2i2d-itec-me3-v1-0.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "Bac technologique",
+        "STI2D",
         "Bac STI2D 2I2D SIN 2025 - Station de traitement des eaux usées",
         2025,
         "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/"
@@ -77,6 +86,15 @@ EPREUVES = [
         2025,
         "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/"
         "concours-examens/18916/18916-25-2d2idsinnc1c.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "Bac technologique",
+        "STI2D",
+        "Corrigé — Bac STI2D 2I2D ITEC 2025 - Station de traitement des eaux usées",
+        2025,
+        "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/"
+        "concours-examens/18390/18390-cor-me3-itec-sti2d-corrige.pdf",
         lien_seulement=True,
     ),
     EpreuveExterne(

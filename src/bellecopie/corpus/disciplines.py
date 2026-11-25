@@ -1858,6 +1858,116 @@ PAR_EPREUVE: dict[tuple[str, str, str], tuple[str, ...]] = {
     ("caplp", "externe", "seconde-partie-du-sujet-option-electrotechnique-et-energie"): (
         "ingenieur",
     ),
+    (
+        "caplp",
+        "externe",
+        "seconde-partie-du-sujet-option-electrotechnique-et-energie-electrotech-1-2",
+    ): ("ingenieur",),
+    (
+        "caplp",
+        "externe",
+        "seconde-partie-du-sujet-option-electrotechnique-et-energie-electrotech-2-2",
+    ): ("ingenieur",),
+    ("agregation", "externe", "seconde-partie-ingenierie-des-constructions"): ("ingenieur",),
+    ("agregation", "externe", "sujet-du-commentaire-de-texte-en-anglais-anglais"): ("langues",),
+    ("agregation", "externe", "sujet-du-theme-grec-lettres-classiques"): (
+        "lettres",
+        "langues",
+    ),
+    ("agregation", "externe", "composition-en-francais-allemand"): ("langues",),
+    ("agregation", "externe", "composition-en-italien-italien"): ("langues",),
+    ("agregation", "externe", "version-latin-grammaire"): (
+        "lettres",
+        "langues",
+    ),
+    ("agregation", "externe", "epreuve-de-traduction-theme-et-version-anglais"): ("langues",),
+    ("agregation", "externe", "epreuve-de-traduction-theme-et-version-option-breton"): ("langues",),
+    ("agregation", "externe", "epreuve-de-traduction-theme-et-version-option-corse"): ("langues",),
+    ("agregation", "interne", "composition-a-partir-d-un-ou-plusieurs-textes-lettres-modernes"): (
+        "lettres",
+    ),
+    ("agregation", "interne", "deuxieme-epreuve-ecrite-biochimie---genie-biologique"): (
+        "biologie",
+    ),
+    ("agregation", "interne", "explication-de-texte-philosophie"): ("lettres",),
+    (
+        "agregation",
+        "interne",
+        "exploitation-pedagogique-d-un-dossier-scientifique-et-technique-sciences-medico---sociales",
+    ): ("sante",),
+    ("agregation", "interne", "premiere-epreuve-ecrite-biochimie---genie-biologique"): (
+        "biologie",
+    ),
+    (
+        "caplp",
+        "externe",
+        "exploitation-pedagogique-d-un-dossier-technique-agricoles-engins-de-chantier",
+    ): ("ingenieur",),
+    (
+        "bac-technologique",
+        "sti2d",
+        "le-sujet-de-nouvelle-caledonie-sti2d-au-format-pdf-pour-une-lecture-rapide",
+    ): ("ingenieur",),
+    ("bac-technologique", "std2a", "ccdma-2021-session-juin"): ("arts",),
+    ("bac-technologique", "std2a", "ccdma-2021-session-mars"): ("arts",),
+    ("bac-technologique", "sti2d", "eds-2i2d-et-ee-2021-mars"): ("ingenieur",),
+    ("bac-technologique", "sti2d", "boiseo-2022-sti2d-ee"): ("ingenieur",),
+    ("bac-technologique", "sti2d", "corrige-boiseo-2022-sti2d-ee"): ("ingenieur",),
+    ("bac-technologique", "sti2d", "sti2d---2i2d-ac---polynesie-2022-mobypost-hydrogene-pdf"): (
+        "ingenieur",
+    ),
+    ("bac-technologique", "sti2d", "sti2d-2i2d-sin-polynesie-2022-mobypost-hydrogene-pdf"): (
+        "ingenieur",
+    ),
+    ("bac-technologique", "sti2d", "bac-sti2d-ee-2023---metropole---velodrome-raymond-poulidor"): (
+        "ingenieur",
+    ),
+    (
+        "bac-technologique",
+        "sti2d",
+        "corrige-bac-sti2d-ee-2023---metropole---velodrome-raymond-poulidor",
+    ): ("ingenieur",),
+    ("bac-technologique", "sti2d", "bac-sti2d-ee-2024---parc-photovoltaique-flottant"): (
+        "ingenieur",
+    ),
+    (
+        "bac-technologique",
+        "sti2d",
+        "bac-sti2d-ee-2024-polynesie---complexe-international-multisports-et-escalade-cime",
+    ): ("ingenieur",),
+    ("bac-technologique", "sti2d", "corrige-bac-sti2d-ee-2024---parc-photovoltaique-flottant"): (
+        "ingenieur",
+    ),
+    (
+        "bac-technologique",
+        "sti2d",
+        "corrige-bac-sti2d-ee-2024-polynesie---complexe-international-multisports-et-escalade-cime",
+    ): ("ingenieur",),
+    (
+        "bac-technologique",
+        "sti2d",
+        "bac-sti2d-2i2d-itec-2025---station-de-traitement-des-eaux-usees",
+    ): ("ingenieur",),
+    (
+        "bac-technologique",
+        "sti2d",
+        "corrige-bac-sti2d-2i2d-itec-2025---station-de-traitement-des-eaux-usees",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-lycees",
+        "terminale-sti2d",
+        "corrige-ingenierie-innovation-et-developpement-durable-sti2d",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-lycees",
+        "terminale-sti2d",
+        "corrige-ingenierie-innovation-et-developpement-durable-sti2d-2",
+    ): ("ingenieur",),
+    (
+        "concours-general-des-lycees",
+        "terminale-sti2d",
+        "ingenierie-innovation-et-developpement-durable-sti2d",
+    ): ("ingenieur",),
 }
 
 #: Slug de la matière → disciplines.

@@ -56,7 +56,19 @@ EPREUVES = [
     EpreuveExterne(
         "CAPLP",
         "Externe",
-        "Seconde partie du sujet — Option électrotechnique et énergie",
+        "Seconde partie du sujet — Option électrotechnique et énergie electrotech 1 2",
+        2018,
+        "https://media.devenirenseignant.gouv.fr/file/caplp_externe/79/1/"
+        "s2018_caplp_externe_genie_electrique_electrotech_1_2_933791.pdf",
+        "https://media.devenirenseignant.gouv.fr/file/externe/80/1/"
+        "rj2018-plp-externe-section_genie_electrique-option_elecrotechnique_et_energie_"
+        "1042801.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "CAPLP",
+        "Externe",
+        "Seconde partie du sujet — Option électrotechnique et énergie electrotech 2 2",
         2018,
         "https://media.devenirenseignant.gouv.fr/file/caplp_externe/79/9/"
         "s2018_caplp_externe_genie_electrique_electrotech_2_2_933799.pdf",
@@ -286,6 +298,17 @@ EPREUVES = [
     EpreuveExterne(
         "CAPLP",
         "Externe",
+        "exploitation pédagogique d'un dossier technique — agricoles, engins de chantier",
+        2018,
+        "https://media.devenirenseignant.gouv.fr/file/caplp_externe/04/3/"
+        "s2018_caplp_externe_genie_meca_maint_vehicules_2_934043.pdf",
+        "https://media.devenirenseignant.gouv.fr/file/externe/76/4/"
+        "Rapport_CAPLP_GM_MV-MA-EC_externe_2018_983764.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "CAPLP",
+        "Externe",
         "exploitation pédagogique d'un dossier technique — bâtiment option peinture - revêtements",
         2018,
         "https://media.devenirenseignant.gouv.fr/file/caplp_externe/64/6/"
@@ -301,6 +324,8 @@ EPREUVES = [
         2018,
         "https://media.devenirenseignant.gouv.fr/file/caplp_externe/67/7/"
         "s2018_caplp_externe_coiffure_933677.pdf",
+        "https://media.devenirenseignant.gouv.fr/file/externe/75/8/"
+        "Rj-2018-cafep-caplp-externe-coiffure_983758.pdf",
         lien_seulement=True,
     ),
     EpreuveExterne(
@@ -540,6 +565,9 @@ EPREUVES = [
         2018,
         "https://media.devenirenseignant.gouv.fr/file/caplp_externe/05/7/"
         "s2018_caplp_externe_hotellerie_restau_sc_1_934057.pdf",
+        "https://media.devenirenseignant.gouv.fr/file/externe/35/2/"
+        "rj-2018-CAPLP-externe-hotellerie-restauration-service_et_commercialisation_101"
+        "6352.pdf",
         lien_seulement=True,
     ),
     EpreuveExterne(

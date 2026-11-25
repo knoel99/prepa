@@ -25,6 +25,9 @@ EPREUVES = [
         2018,
         "https://media.devenirenseignant.gouv.fr/file/agregation_externe/24/3/"
         "s2018_agreg_externe_sii_construction_3_1_917243.pdf",
+        "https://media.devenirenseignant.gouv.fr/file/externe/94/9/"
+        "rj-2018-agregation-externe-section-sciences-industrielles-de-l-ingenieur-optio"
+        "n-ingenierie-des-constructions_986949.pdf",
         lien_seulement=True,
     ),
     EpreuveExterne(
@@ -34,6 +37,9 @@ EPREUVES = [
         2018,
         "https://media.devenirenseignant.gouv.fr/file/agregation_externe/25/3/"
         "s2018_agreg_externe_sii_construction_3_4_917253.pdf",
+        "https://media.devenirenseignant.gouv.fr/file/externe/94/9/"
+        "rj-2018-agregation-externe-section-sciences-industrielles-de-l-ingenieur-optio"
+        "n-ingenierie-des-constructions_986949.pdf",
         lien_seulement=True,
     ),
     EpreuveExterne(
@@ -45,6 +51,29 @@ EPREUVES = [
         "s2018_agreg_externe_geographie_3_2_920957.pdf",
         "https://media.devenirenseignant.gouv.fr/file/externe/62/7/"
         "Rj-2018-agregation-externe-geographie_1017627.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "Agrégation",
+        "Externe",
+        "Seconde partie — ingénierie des constructions",
+        2018,
+        "https://media.devenirenseignant.gouv.fr/file/agregation_externe/24/5/"
+        "s2018_agreg_externe_sii_construction_3_2_917245.pdf",
+        "https://media.devenirenseignant.gouv.fr/file/externe/94/9/"
+        "rj-2018-agregation-externe-section-sciences-industrielles-de-l-ingenieur-optio"
+        "n-ingenierie-des-constructions_986949.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "Agrégation",
+        "Externe",
+        "Sujet du commentaire de texte en anglais — Anglais",
+        2018,
+        "https://media.devenirenseignant.gouv.fr/file/agregation_externe/50/5/"
+        "s2018_agreg_externe_lve_anglais_2_911505.pdf",
+        "https://media.devenirenseignant.gouv.fr/file/externe/55/5/"
+        "rj-2018-agregation-externe-anglais_1027555.pdf",
         lien_seulement=True,
     ),
     EpreuveExterne(
@@ -130,6 +159,17 @@ EPREUVES = [
     EpreuveExterne(
         "Agrégation",
         "Externe",
+        "Sujet du thème grec — lettres classiques",
+        2018,
+        "https://media.devenirenseignant.gouv.fr/file/agregation_externe/49/2/"
+        "s2018_agreg_externe_lettres_classiques_3_911492.pdf",
+        "https://media.devenirenseignant.gouv.fr/file/externe/94/1/"
+        "rj-2018-agregation-externe-lettres_classiques_1000941.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "Agrégation",
+        "Externe",
         "Sujet du thème latin — grammaire",
         2018,
         "https://media.devenirenseignant.gouv.fr/file/agregation_externe/81/2/"
@@ -156,6 +196,9 @@ EPREUVES = [
         2018,
         "https://media.devenirenseignant.gouv.fr/file/agregation_externe/25/0/"
         "s2018_agreg_externe_sii_construction_3_3_917250.pdf",
+        "https://media.devenirenseignant.gouv.fr/file/externe/94/9/"
+        "rj-2018-agregation-externe-section-sciences-industrielles-de-l-ingenieur-optio"
+        "n-ingenierie-des-constructions_986949.pdf",
         lien_seulement=True,
     ),
     EpreuveExterne(
@@ -370,6 +413,17 @@ EPREUVES = [
     EpreuveExterne(
         "Agrégation",
         "Externe",
+        "composition en français — Allemand",
+        2018,
+        "https://media.devenirenseignant.gouv.fr/file/agregation_externe/50/3/"
+        "s2018_agreg_externe_lve_allemand_3_911503.pdf",
+        "https://media.devenirenseignant.gouv.fr/file/externe/09/7/"
+        "RJ_-_2018-agregation-externe-allemand_1051097.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "Agrégation",
+        "Externe",
         "composition en français — Espagnol",
         2018,
         "https://media.devenirenseignant.gouv.fr/file/agregation_externe/51/4/"
@@ -398,6 +452,17 @@ EPREUVES = [
         "s2018_agreg_externe_lve_russe_3_911520.pdf",
         "https://media.devenirenseignant.gouv.fr/file/externe/96/4/"
         "rj-2018-agregation-externe-russe_1000964.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "Agrégation",
+        "Externe",
+        "composition en italien — Italien",
+        2018,
+        "https://media.devenirenseignant.gouv.fr/file/agregation_externe/51/5/"
+        "s2018_agreg_externe_lve_italien_1_911515.pdf",
+        "https://media.devenirenseignant.gouv.fr/file/externe/56/4/"
+        "rj-2018-agregation-externe-italien_1027564.pdf",
         lien_seulement=True,
     ),
     EpreuveExterne(
@@ -568,6 +633,17 @@ EPREUVES = [
     EpreuveExterne(
         "Agrégation",
         "Externe",
+        "version latin — grammaire",
+        2018,
+        "https://media.devenirenseignant.gouv.fr/file/agregation_externe/48/2/"
+        "s2018_agreg_externe_grammaire_6_911482.pdf",
+        "https://media.devenirenseignant.gouv.fr/file/externe/75/4/"
+        "rj_2018_agregation_externe_grammaire_1042754.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "Agrégation",
+        "Externe",
         "version latine — lettres classiques",
         2018,
         "https://media.devenirenseignant.gouv.fr/file/agregation_externe/49/4/"
@@ -722,6 +798,9 @@ EPREUVES = [
         2018,
         "https://media.devenirenseignant.gouv.fr/file/agregation_externe/23/9/"
         "s2018_agreg_externe_sii_construction_2_917239.pdf",
+        "https://media.devenirenseignant.gouv.fr/file/externe/94/9/"
+        "rj-2018-agregation-externe-section-sciences-industrielles-de-l-ingenieur-optio"
+        "n-ingenierie-des-constructions_986949.pdf",
         lien_seulement=True,
     ),
     EpreuveExterne(
@@ -779,6 +858,9 @@ EPREUVES = [
         2018,
         "https://media.devenirenseignant.gouv.fr/file/agregation_externe/23/7/"
         "s2018_agreg_externe_sii_1_917237.pdf",
+        "https://media.devenirenseignant.gouv.fr/file/externe/94/9/"
+        "rj-2018-agregation-externe-section-sciences-industrielles-de-l-ingenieur-optio"
+        "n-ingenierie-des-constructions_986949.pdf",
         lien_seulement=True,
     ),
     EpreuveExterne(
@@ -790,6 +872,17 @@ EPREUVES = [
         "s2018_agreg_externe_lve_allemand_2_911502.pdf",
         "https://media.devenirenseignant.gouv.fr/file/externe/09/7/"
         "RJ_-_2018-agregation-externe-allemand_1051097.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "Agrégation",
+        "Externe",
+        "épreuve de traduction (thème et version) — Anglais",
+        2018,
+        "https://media.devenirenseignant.gouv.fr/file/agregation_externe/50/7/"
+        "s2018_agreg_externe_lve_anglais_4_911507.pdf",
+        "https://media.devenirenseignant.gouv.fr/file/externe/55/5/"
+        "rj-2018-agregation-externe-anglais_1027555.pdf",
         lien_seulement=True,
     ),
     EpreuveExterne(
@@ -823,6 +916,28 @@ EPREUVES = [
         "s2018_agreg_externe_lve_italien_2_911516.pdf",
         "https://media.devenirenseignant.gouv.fr/file/externe/56/4/"
         "rj-2018-agregation-externe-italien_1027564.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "Agrégation",
+        "Externe",
+        "épreuve de traduction (thème et version) — Option breton",
+        2018,
+        "https://media.devenirenseignant.gouv.fr/file/agregation_externe/48/5/"
+        "s2018_agreg_externe_ldf_breton_3_911485.pdf",
+        "https://media.devenirenseignant.gouv.fr/file/externe/57/0/"
+        "rj-2018-agregation-externe-ldf-breton_1004570.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "Agrégation",
+        "Externe",
+        "épreuve de traduction (thème et version) — Option corse",
+        2018,
+        "https://media.devenirenseignant.gouv.fr/file/agregation_externe/48/7/"
+        "s2018_agreg_externe_ldf_corse_3_911487.pdf",
+        "https://media.devenirenseignant.gouv.fr/file/externe/57/7/"
+        "rj-2018-agregation-externe-ldf-corse_1004577.pdf",
         lien_seulement=True,
     ),
     EpreuveExterne(
@@ -1280,6 +1395,8 @@ EPREUVES = [
         2018,
         "https://media.devenirenseignant.gouv.fr/file/agregation_interne/31/0/"
         "s2018_agreg_interne_sms_2_887310.pdf",
+        "https://media.devenirenseignant.gouv.fr/file/interne/80/9/"
+        "Rj-2018-agregation-interne_CAER-sciences_et_medico-sociales_1008809.pdf",
         lien_seulement=True,
     ),
     EpreuveExterne(
@@ -1355,12 +1472,34 @@ EPREUVES = [
     EpreuveExterne(
         "Agrégation",
         "Interne",
+        "composition à partir d'un ou plusieurs textes — lettres modernes",
+        2018,
+        "https://media.devenirenseignant.gouv.fr/file/agregation_interne/19/7/"
+        "s2018_agreg_interne_lettres_modernes_1_887197.pdf",
+        "https://media.devenirenseignant.gouv.fr/file/interne/78/3/"
+        "Rj-2018-agregation-interne-lettres-modernes_984783.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "Agrégation",
+        "Interne",
         "deuxième épreuve de mathématiques — mathématiques",
         2018,
         "https://media.devenirenseignant.gouv.fr/file/agregation_interne/22/4/"
         "s2018_agreg_interne_math_2_887224.pdf",
         "https://media.devenirenseignant.gouv.fr/file/interne/08/3/"
         "RJ_2018_Agreg_Interne_Mathematiques_978083.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "Agrégation",
+        "Interne",
+        "deuxième épreuve écrite — biochimie - génie biologique",
+        2018,
+        "https://media.devenirenseignant.gouv.fr/file/agregation_interne/82/4/"
+        "s2018_agreg_interne_biochimie_2_886824.pdf",
+        "https://media.devenirenseignant.gouv.fr/file/interne/87/3/"
+        "Rj-2018-Agregation_interne-biochimie_genie_biologique_992873.pdf",
         lien_seulement=True,
     ),
     EpreuveExterne(
@@ -1432,6 +1571,29 @@ EPREUVES = [
     EpreuveExterne(
         "Agrégation",
         "Interne",
+        "explication de texte — philosophie",
+        2018,
+        "https://media.devenirenseignant.gouv.fr/file/agregation_interne/25/2/"
+        "s2018_agreg_interne_philo_1_887252.pdf",
+        "https://media.devenirenseignant.gouv.fr/file/interne/32/6/"
+        "Rj-2018-agregation-interne-philosophie_1001055_1005326.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "Agrégation",
+        "Interne",
+        "exploitation pédagogique d'un dossier scientifique et technique — sciences "
+        "médico - sociales",
+        2018,
+        "https://media.devenirenseignant.gouv.fr/file/agregation_interne/30/3/"
+        "s2018_agreg_interne_sms_1_887303.pdf",
+        "https://media.devenirenseignant.gouv.fr/file/interne/80/9/"
+        "Rj-2018-agregation-interne_CAER-sciences_et_medico-sociales_1008809.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "Agrégation",
+        "Interne",
         "exploitation pédagogique d'un thème dans la spécialité — Option A, "
         "administration et ressources humaines",
         2018,
@@ -1494,6 +1656,17 @@ EPREUVES = [
         "s2018_agreg_interne_math_1_887213.pdf",
         "https://media.devenirenseignant.gouv.fr/file/interne/08/3/"
         "RJ_2018_Agreg_Interne_Mathematiques_978083.pdf",
+        lien_seulement=True,
+    ),
+    EpreuveExterne(
+        "Agrégation",
+        "Interne",
+        "première épreuve écrite — biochimie - génie biologique",
+        2018,
+        "https://media.devenirenseignant.gouv.fr/file/agregation_interne/82/2/"
+        "s2018_agreg_interne_biochimie_1_886822.pdf",
+        "https://media.devenirenseignant.gouv.fr/file/interne/87/3/"
+        "Rj-2018-Agregation_interne-biochimie_genie_biologique_992873.pdf",
         lien_seulement=True,
     ),
     EpreuveExterne(
@@ -1605,6 +1778,9 @@ EPREUVES = [
         2018,
         "https://media.devenirenseignant.gouv.fr/file/agregation_interne/30/0/"
         "s2018_agreg_interne_sii_mecanique_2_887300.pdf",
+        "https://media.devenirenseignant.gouv.fr/file/interne/71/0/"
+        "rj-2018-agregation-interne-sciences_industrielles_ingenieur-ingenierie_mecaniq"
+        "ue_1000710.pdf",
         lien_seulement=True,
     ),
     EpreuveExterne(
