@@ -10,7 +10,7 @@ export const colonnes = [
 ] as const;
 type Colonne = typeof colonnes[number][0];
 export type Ligne = { nom: string; partiels_production?: number } & Record<Exclude<Colonne, "partiels_production">, number>;
-type Bilan = { blob_tableau?: string; date: string; fichier: string; perimetres: Ligne[]; matieres: Ligne[]; banques: Ligne[]; toutes_modalites?: { matieres: Ligne[]; banques: Ligne[] } };
+type Bilan = { sha256_classeur?: string; blob_tableau?: string; date: string; fichier: string; perimetres: Ligne[]; matieres: Ligne[]; banques: Ligne[]; toutes_modalites?: { matieres: Ligne[]; banques: Ligne[] } };
 
 function lignesValides(lignes: unknown): lignes is Ligne[] {
   return Array.isArray(lignes) && lignes.length > 0 && lignes.every((l) =>

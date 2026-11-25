@@ -61,6 +61,9 @@ export default async function CouvertureXEns() {
         <p className="mt-4 max-w-3xl text-sm leading-relaxed">Relevé du <time dateTime={bilan.date}>{new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Paris" }).format(new Date(bilan.date))}</time> (Paris).
           {" "}La signature GPT-6.2 Astra Ultra atteste la rédaction ou la révision du corrigé brut et du corrigé guidé. La vérification sur le site porte sur les deux textes et leurs deux PDF.</p>
         <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          {typeof bilan.sha256_classeur === "string" && /^[a-f0-9]{64}$/.test(bilan.sha256_classeur) && (
+            <a className="lien" href={`${DEPOT_CORRIGES_URL}/raw/refs/heads/master/campagnes/x-ens/bilans/classeurs/bilan-${bilan.sha256_classeur}.xlsx`}>Télécharger le tableau Excel</a>
+          )}
           <Link className="lien" href="/couverture-x-ens/epreuves" prefetch={false}>Rechercher une épreuve et sa signature</Link>
           <a className="lien" href={`${DEPOT_CORRIGES_URL}/blob/master/campagnes/x-ens/bilans/${bilan.fichier}`}>Tableau sur GitHub</a>
           <a className="lien" href={`${DEPOT_CORRIGES_URL}/blob/master/campagnes/x-ens/documents-manquants.tsv`}>Documents à retrouver</a>
