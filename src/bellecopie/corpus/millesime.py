@@ -82,6 +82,8 @@ _MATIERE_CODE = {
     "redaction": "",
     "rédaction": "",
     "langue vivante": "",
+    "grec ancien (le2)": "",
+    "latin (le2)": "",
     "lv1": "",
     "lv2": "",
     "anglais": "",
