@@ -169,6 +169,9 @@ class DecoupageTests(TestCase):
             "annales/x-ens/mp/maths-a/2024/sujet.tex",
         ]
         self.assertTrue(all(decouper(cle) is None for cle in ignores))
+        officiel = decouper("annales/ens-psl/lettres/parole-en-democratie/2019/sujet.pdf")
+        self.assertIsNotNone(officiel)
+        self.assertEqual(officiel.matiere, "parole-en-democratie")
 
     def test_pagination_coupee_ou_en_erreur(self):
         client = MagicMock()
