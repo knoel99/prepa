@@ -1,4 +1,4 @@
-"""Écrits du concours D1 de l’ENS Rennes, session 2018."""
+"""Épreuves du concours D1 de l’ENS Rennes, session 2018."""
 
 from ..banques import EpreuveExterne
 
@@ -63,6 +63,19 @@ EPREUVES = [
             "L’option porte le titre « Mathématiques appliquées et statistiques ». Le rapport "
             "commente trois exercices de statistique, de probabilités et d’analyse. Le "
             "fascicule commun aux options situe cette épreuve aux pages 3 à 10."
+        ),
+    ),
+    EpreuveExterne(
+        "ENS Rennes",
+        "D1",
+        "Économie (oral)",
+        2018,
+        "https://www.ens-rennes.fr/medias/fichier/sujets-oraux-e-conomie-d1-2018_1563804978786-pdf",
+        "https://www.ens-rennes.fr/medias/fichier/rapport-de-jury-d1-eco-oral-2018_1563807652814-pdf",
+        sujet_provenance=(
+            "La feuille officielle porte le titre « Sujets des oraux d’admission "
+            "d’économie » et réunit 26 questions numérotées. Le rapport cite 11 exemples "
+            "de tirages."
         ),
     ),
 ]
