@@ -1,6 +1,6 @@
 """Épreuves du concours Droit-économie de l’ENS Rennes, session 2022."""
 
-from ..banques import EpreuveExterne
+from ..banques import DocumentComplementaire, EpreuveExterne
 
 EPREUVES = [
     EpreuveExterne(
@@ -81,6 +81,14 @@ EPREUVES = [
         sujet_provenance=(
             "Le fascicule de 44 pages rassemble 22 sujets numérotés pour l’entretien du "
             "concours Droit-économie."
+        ),
+        documents_complementaires=(
+            DocumentComplementaire(
+                "sujet",
+                "Index des 22 dossiers d’entretien",
+                "https://github.com/knoel99/corriges-concours/blob/master/campagnes/x-ens/"
+                "entretiens-rennes/2022.tsv",
+            ),
         ),
     ),
     EpreuveExterne(

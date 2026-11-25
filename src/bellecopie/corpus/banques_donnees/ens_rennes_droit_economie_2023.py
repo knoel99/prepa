@@ -1,6 +1,6 @@
 """Épreuves du concours Droit-économie de l’ENS Rennes, session 2023."""
 
-from ..banques import EpreuveExterne
+from ..banques import DocumentComplementaire, EpreuveExterne
 
 EPREUVES = [
     EpreuveExterne(
@@ -82,6 +82,14 @@ EPREUVES = [
         sujet_provenance=(
             "Le fascicule de 62 pages rassemble 23 sujets numérotés pour l’entretien du "
             "concours Droit-économie."
+        ),
+        documents_complementaires=(
+            DocumentComplementaire(
+                "sujet",
+                "Index des 23 dossiers d’entretien",
+                "https://github.com/knoel99/corriges-concours/blob/master/campagnes/x-ens/"
+                "entretiens-rennes/2023.tsv",
+            ),
         ),
     ),
     EpreuveExterne(
