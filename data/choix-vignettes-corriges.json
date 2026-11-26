@@ -1,0 +1,508 @@
+{
+  "agregation_chimie_probleme-de-chimie_2025": {
+    "bloc": "diamine A (linéaire",
+    "fichier": "guide.md"
+  },
+  "agregation_maths_mathematiques-generales_2026": {
+    "fichier": "figures/q21-graphes.svg"
+  },
+  "agro-veto_bcpst_biologie_2026": {
+    "fichier": "figures/partie1-courbes-saturation-o2.svg"
+  },
+  "agro-veto_bcpst_chimie_2026": {
+    "fichier": "figures/q35-mecanisme-acetylation.svg"
+  },
+  "agro-veto_bcpst_maths_2026": {
+    "fichier": "figures/q7c-bornes-markov-chernoff.svg"
+  },
+  "agro-veto_bcpst_modelisation-mathematique-et-informatique_2026": {
+    "fichier": "figures/q22-3-parcours-largeur-profondeur.svg"
+  },
+  "agro-veto_bcpst_physique_2026": {
+    "fichier": "figures/q33-trajectoire-flanc.svg"
+  },
+  "agro-veto_bcpst_svt_2026": {
+    "fichier": "figures/q13-carte-mentale.svg"
+  },
+  "agro-veto_tb_algorithmique-et-informatique_2026": {
+    "fichier": "figures/q10-chemins-matrice.svg"
+  },
+  "agro-veto_tb_biotechnologies_2026": {
+    "fichier": "figures/q15-chromatographie-affinite.svg"
+  },
+  "agro-veto_tb_methodes-de-calcul-et-raisonnement_2026": {
+    "fichier": "figures/p1-q3-arbre-pondere.svg"
+  },
+  "agro-veto_tb_physique-chimie_2026": {
+    "fichier": "figures/a2-3-colonne-glace-ocean.svg"
+  },
+  "agro-veto_tb_svt_2026": {
+    "fichier": "figures/q40-schema-bilan.svg"
+  },
+  "ats_ats_genie-civil_2026": {
+    "fichier": "figures/q32-epures-poutre-continue.svg"
+  },
+  "ats_ats_maths_2026": {
+    "fichier": "figures/ex3-q12-orbite-periodique.svg"
+  },
+  "ats_ats_physique_2026": {
+    "fichier": "figures/q08-rails-tige-induction.svg"
+  },
+  "ats_ats_sciences-industrielles_2026": {
+    "fichier": "figures/q19-graphe-structure.svg"
+  },
+  "banque-pt_pt_informatique-et-modelisation_2026": {
+    "fichier": "figures/q08-q10-dioptres-successifs.svg"
+  },
+  "banque-pt_pt_maths-b_2026": {
+    "fichier": "figures/ex2-q12b-sections-circulaires-coupe.svg"
+  },
+  "banque-pt_pt_physique-a_2026": {
+    "fichier": "figures/q25-cycle-hysteresis.svg"
+  },
+  "banque-pt_pt_physique-b---chimie_2026": {
+    "fichier": "figures/q16-maille-nio.svg"
+  },
+  "banque-pt_pt_physique-b---thermodynamique_2026": {
+    "fichier": "figures/q07-cycle-clapeyron.svg"
+  },
+  "banque-pt_pt_sciences-industrielles-a_2026": {
+    "fichier": "figures/q11-schemas-liaisons.svg"
+  },
+  "banque-pt_pt_sciences-industrielles-b_2026": {
+    "fichier": "figures/q21-q22-montages-o-et-x.svg"
+  },
+  "banque-pt_pt_sciences-industrielles-c_2026": {
+    "fichier": "figures/q1-8-graphe-liaisons.svg"
+  },
+  "bel_al_composition-francaise_2026": {
+    "fichier": "figures/voyage-pelerinage.svg"
+  },
+  "bel_al_histoire-contemporaine_2026": {
+    "fichier": "figures/sevres-lausanne.svg"
+  },
+  "bel_al_philosophie_2026": {
+    "fichier": "figures/confiance-et-controle.svg"
+  },
+  "bel_bl_mathematiques_2022": {
+    "fichier": "figures/q22-reflexion.svg"
+  },
+  "bel_bl_sciences-sociales_2024": {
+    "fichier": "figures/doc6-donation-logement.svg"
+  },
+  "capes_maths_epreuve-disciplinaire-bac-5_2025": {
+    "fichier": "figures/p2-q2-parabole-tangentes.svg"
+  },
+  "capes_maths_epreuve-disciplinaire-bac-5_2026": {
+    "fichier": "figures/p2-q6-triangle.svg"
+  },
+  "capes_physique_epreuve-d-admissibilite-1-bac-3_2026": {
+    "bloc": "H — S — H",
+    "fichier": "guide.md"
+  },
+  "capes_physique_epreuve-disciplinaire-bac-5_2025": {
+    "bloc": "B━━━━━━━C",
+    "fichier": "guide.md"
+  },
+  "ccinp_mp_informatique_2026": {
+    "fichier": "figures/q26-automate-trie.svg"
+  },
+  "ccinp_mp_maths-1_2026": {
+    "fichier": "figures/exo1-schema-tables.svg"
+  },
+  "ccinp_mp_maths-2_2026": {
+    "fichier": "figures/q10-projection-orthogonale.svg"
+  },
+  "ccinp_mp_physique-chimie_2024": {
+    "fichier": "figures/q06-circuit.svg"
+  },
+  "ccinp_mp_physique-chimie_2025": {
+    "fichier": "figures/q27-michelson.svg"
+  },
+  "ccinp_mp_physique-chimie_2026": {
+    "fichier": "figures/q10-trajets-mach-zehnder.svg"
+  },
+  "ccinp_mp_physique_2024": {
+    "fichier": "figures/montage-fentes.svg"
+  },
+  "ccinp_mp_physique_2025": {
+    "fichier": "figures/q16-echos.svg"
+  },
+  "ccinp_mp_physique_2026": {
+    "fichier": "figures/q49-difference-de-marche.svg"
+  },
+  "ccinp_mp_sciences-industrielles_2026": {
+    "fichier": "figures/q21-schema-bloc-moteur.svg"
+  },
+  "ccinp_mpi_informatique_2024": {
+    "bloc": "Insertion de 5      Insertion de 1",
+    "fichier": "guide.md"
+  },
+  "ccinp_mpi_informatique_2026": {
+    "fichier": "figures/q16-arbre-cycle-h.svg"
+  },
+  "ccinp_mpi_maths-1_2026": {
+    "fichier": "figures/q7-antidiagonale-cauchy.svg"
+  },
+  "ccinp_mpi_maths-2_2026": {
+    "fichier": "figures/q10-projection-orthogonale.svg"
+  },
+  "ccinp_mpi_physique-chimie_2024": {
+    "fichier": "figures/q04-circuit.svg"
+  },
+  "ccinp_mpi_physique-chimie_2025": {
+    "fichier": "figures/q26-michelson.svg"
+  },
+  "ccinp_mpi_physique-chimie_2026": {
+    "fichier": "figures/q10-trajets-mach-zehnder.svg"
+  },
+  "ccinp_pc_chimie_2026": {
+    "fichier": "figures/q11-cellule-electrolyse.svg"
+  },
+  "ccinp_pc_informatique_2026": {
+    "fichier": "figures/q06-iteration-k-moyennes.svg"
+  },
+  "ccinp_pc_maths_2026": {
+    "fichier": "figures/q23-comparaison-serie-integrale.svg"
+  },
+  "ccinp_pc_modelisation-de-systemes-physiques-ou-chimiques_2026": {
+    "fichier": "figures/q03-potentiel-morse.svg"
+  },
+  "ccinp_pc_physique_2024": {
+    "fichier": "figures/gyration.svg"
+  },
+  "ccinp_pc_physique_2025": {
+    "fichier": "figures/assistance.svg"
+  },
+  "ccinp_pc_physique_2026": {
+    "fichier": "figures/q39-profil-poiseuille.svg"
+  },
+  "ccinp_psi_informatique_2026": {
+    "fichier": "figures/q23-arbre-couvrant-minimal.svg"
+  },
+  "ccinp_psi_maths_2026": {
+    "fichier": "figures/q17-cordes-lemme-des-pentes.svg"
+  },
+  "ccinp_psi_modelisation-et-ingenierie-numerique_2026": {
+    "fichier": "figures/q03-course-piston.svg"
+  },
+  "ccinp_psi_physique-chimie_2024": {
+    "fichier": "figures/q25-flottaison.svg"
+  },
+  "ccinp_psi_physique-chimie_2025": {
+    "fichier": "figures/q05-vitrage.svg"
+  },
+  "ccinp_psi_physique-chimie_2026": {
+    "fichier": "figures/q18-hacheur-deux-phases.svg"
+  },
+  "ccinp_psi_sciences-industrielles_2024": {
+    "fichier": "figures/q34-avance.svg"
+  },
+  "ccinp_psi_sciences-industrielles_2025": {
+    "fichier": "figures/q3-liaisons.svg"
+  },
+  "ccinp_psi_sciences-industrielles_2026": {
+    "fichier": "figures/q15-schema-bloc.svg"
+  },
+  "ccinp_tpc_chimie_2026": {
+    "fichier": "figures/q11-cellule-electrolyse.svg"
+  },
+  "ccinp_tpc_informatique_2026": {
+    "fichier": "figures/q22-arbre-retour-sur-trace.svg"
+  },
+  "ccinp_tpc_maths_2026": {
+    "fichier": "figures/q13-graphe-signal-triangulaire.svg"
+  },
+  "ccinp_tpc_modelisation-de-systemes-physiques-ou-chimiques_2026": {
+    "fichier": "figures/q07-forces-liaison.svg"
+  },
+  "ccinp_tpc_physique_2026": {
+    "fichier": "figures/q29-q30-surface-gauss.svg"
+  },
+  "ccinp_tsi_informatique_2026": {
+    "fichier": "figures/q1-configuration-perdante.svg"
+  },
+  "ccinp_tsi_maths_2026": {
+    "fichier": "figures/q24-projection-orthogonale.svg"
+  },
+  "ccinp_tsi_modelisation_2026": {
+    "fichier": "figures/q8-flotteur-gite-bras-redressement.svg"
+  },
+  "ccinp_tsi_physique-chimie_2026": {
+    "fichier": "figures/q30-cycle-beau-de-rochas.svg"
+  },
+  "ccinp_tsi_sciences-industrielles_2026": {
+    "fichier": "figures/q38-schema-bloc-mcc.svg"
+  },
+  "centrale-supelec_mp-mpi_maths-1_2026": {
+    "fichier": "figures/q8-groupe-diedral-hexagone.svg"
+  },
+  "centrale-supelec_mp-mpi_maths-2_2026": {
+    "fichier": "figures/q14-disques-delta-d.svg"
+  },
+  "centrale-supelec_mp_informatique_2026": {
+    "fichier": "figures/q39-exemples-4-sommets.svg"
+  },
+  "centrale-supelec_mp_physique-chimie-1_2024": {
+    "fichier": "figures/q20-locomotive.svg"
+  },
+  "centrale-supelec_mp_physique-chimie-1_2025": {
+    "fichier": "figures/q19-filtre-rlc.svg"
+  },
+  "centrale-supelec_mp_physique-chimie-1_2026": {
+    "fichier": "figures/q46-spectres-cavite-courte-longue.svg"
+  },
+  "centrale-supelec_mp_physique-chimie-2_2024": {
+    "fichier": "figures/q40-interferences.svg"
+  },
+  "centrale-supelec_mp_physique-chimie-2_2025": {
+    "fichier": "figures/q17-foyers.svg"
+  },
+  "centrale-supelec_mp_physique-chimie-2_2026": {
+    "fichier": "figures/q09-montage-electrolyse.svg"
+  },
+  "centrale-supelec_mp_sciences-industrielles_2025": {
+    "fichier": "figures/q17-boucle.svg"
+  },
+  "centrale-supelec_mp_sciences-industrielles_2026": {
+    "fichier": "figures/q03-mecanisme-cables.svg"
+  },
+  "centrale-supelec_mpi_informatique_2026": {
+    "fichier": "figures/q31-univers-arborescent.svg"
+  },
+  "centrale-supelec_mpi_physique-chimie-1_2024": {
+    "fichier": "figures/q17-champ.svg"
+  },
+  "centrale-supelec_mpi_physique-chimie-1_2025": {
+    "fichier": "figures/q11-cochlee.svg"
+  },
+  "centrale-supelec_mpi_physique-chimie-1_2026": {
+    "fichier": "figures/q27-geometrie-sphere-plan.svg"
+  },
+  "centrale-supelec_mpi_physique-chimie-2_2024": {
+    "fichier": "figures/q46-horloge.svg"
+  },
+  "centrale-supelec_mpi_physique-chimie-2_2025": {
+    "fichier": "figures/q12-diode.svg"
+  },
+  "centrale-supelec_mpi_physique-chimie-2_2026": {
+    "fichier": "figures/q19-prisme-division-faisceau.svg"
+  },
+  "centrale-supelec_pc_chimie_2024": {
+    "fichier": "figures/q3-darzens.svg"
+  },
+  "centrale-supelec_pc_chimie_2025": {
+    "fichier": "figures/q3-mecanisme.svg"
+  },
+  "centrale-supelec_pc_chimie_2026": {
+    "fichier": "figures/q32-evaporation-triple-effet.svg"
+  },
+  "centrale-supelec_pc_maths-1_2026": {
+    "fichier": "figures/q8-ellipse-foyers.svg"
+  },
+  "centrale-supelec_pc_maths-2_2026": {
+    "fichier": "figures/partie-e-strategie.svg"
+  },
+  "centrale-supelec_pc_physique-1_2025": {
+    "fichier": "figures/q5-romer.svg"
+  },
+  "centrale-supelec_pc_physique-1_2026": {
+    "fichier": "figures/q40-montage-collimation.svg"
+  },
+  "centrale-supelec_pc_physique-2_2024": {
+    "fichier": "figures/q35-hohmann.svg"
+  },
+  "centrale-supelec_pc_physique-2_2025": {
+    "fichier": "figures/q21-corde.svg"
+  },
+  "centrale-supelec_pc_physique-2_2026": {
+    "fichier": "figures/q14-echelette-marche.svg"
+  },
+  "centrale-supelec_psi_maths-1_2026": {
+    "fichier": "figures/q6-arbre-systeme-complet.svg"
+  },
+  "centrale-supelec_psi_maths-2_2026": {
+    "fichier": "figures/q30-polynomes-legendre.svg"
+  },
+  "centrale-supelec_psi_physique-chimie-1_2024": {
+    "fichier": "figures/q18-hirn.svg"
+  },
+  "centrale-supelec_psi_physique-chimie-1_2025": {
+    "fichier": "figures/q11-mollier.svg"
+  },
+  "centrale-supelec_psi_physique-chimie-1_2026": {
+    "fichier": "figures/q30-integrateur-ali.svg"
+  },
+  "centrale-supelec_psi_physique-chimie-2_2024": {
+    "fichier": "figures/q11-dispersion.svg"
+  },
+  "centrale-supelec_psi_physique-chimie-2_2025": {
+    "fichier": "figures/q29-champ-rotorique.svg"
+  },
+  "centrale-supelec_psi_physique-chimie-2_2026": {
+    "fichier": "figures/q15-cycle-hysteresis.svg"
+  },
+  "centrale-supelec_psi_sciences-industrielles_2024": {
+    "fichier": "figures/q12-graphe.svg"
+  },
+  "centrale-supelec_psi_sciences-industrielles_2026": {
+    "fichier": "figures/q8-pendule-inverse.svg"
+  },
+  "centrale-supelec_tsi_maths-1_2026": {
+    "fichier": "figures/q42-quatre-sous-espaces.svg"
+  },
+  "centrale-supelec_tsi_maths-2_2026": {
+    "fichier": "figures/q14-graphe-chemins.svg"
+  },
+  "centrale-supelec_tsi_physique-chimie-1_2026": {
+    "fichier": "figures/q43-profils-mur-isole.svg"
+  },
+  "centrale-supelec_tsi_physique-chimie-2_2026": {
+    "fichier": "figures/q42-cycle-diagramme-ph.svg"
+  },
+  "centrale-supelec_tsi_sciences-industrielles_2026": {
+    "fichier": "figures/q03-chaines-fonctionnelles.svg"
+  },
+  "cfg_candidats-individuels_mathematiques_2023": {
+    "fichier": "figures/lancer.svg"
+  },
+  "e3a-polytech_mp_physique-chimie_2026": {
+    "fichier": "figures/q21-q26-trajectoire-ion.svg"
+  },
+  "e3a-polytech_mpi_physique-chimie_2026": {
+    "fichier": "figures/q20-q26-trajectoires-spectrometre.svg"
+  },
+  "e3a-polytech_pc_maths_2026": {
+    "fichier": "figures/q4-1-triangle-t.svg"
+  },
+  "e3a-polytech_pc_physique-chimie_2026": {
+    "fichier": "figures/q6-lignes-dipole-terrestre.svg"
+  },
+  "e3a-polytech_psi_maths_2026": {
+    "fichier": "figures/q1-6-toile-vn.svg"
+  },
+  "e3a-polytech_psi_physique-chimie_2026": {
+    "fichier": "figures/q34-diagramme-e-ph-fer.svg"
+  },
+  "ens_bcpst_maths_2026": {
+    "fichier": "figures/v02-partitions.svg"
+  },
+  "ens_bcpst_physique_2026": {
+    "fichier": "figures/q19-morphologie-gouttes.svg"
+  },
+  "ens_bcpst_sciences-de-la-terre_2026": {
+    "fichier": "figures/coupe-de-subduction.svg"
+  },
+  "ens_mp-mpi_informatique-fondamentale_2026": {
+    "fichier": "figures/ii01-colorations.svg"
+  },
+  "ens_mp-mpi_maths-c_2026": {
+    "fichier": "figures/q10-minimax.svg"
+  },
+  "ens_mp_maths-d_2026": {
+    "fichier": "figures/q07-sommes-centrees.svg"
+  },
+  "g2e_bcpst_biologie_2026": {
+    "fichier": "figures/q17c-stomate-fonctionnel.svg"
+  },
+  "g2e_bcpst_chimie_2026": {
+    "fichier": "figures/q11-pile-aluminium-air.svg"
+  },
+  "g2e_bcpst_geologie_2026": {
+    "fichier": "figures/q2-14-coupe-ab.svg"
+  },
+  "g2e_bcpst_maths_2026": {
+    "fichier": "figures/p2-q6-chaine-base.svg"
+  },
+  "g2e_bcpst_physique_2026": {
+    "fichier": "figures/q47-refractometre-pulfrich.svg"
+  },
+  "olympiades-internationales-de-mathematiques_lycee_mathematiques_2025": {
+    "fichier": "figures/pavage-k3.svg"
+  },
+  "olympiades-nationales-de-mathematiques_premiere-hors-specialite-mathematiques_epreuve-nationale_2025": {
+    "bloc": "8                 3",
+    "fichier": "guide.md"
+  },
+  "olympiades-nationales-de-mathematiques_premiere-specialite-mathematiques_epreuve-nationale_2025": {
+    "bloc": "8                 3",
+    "fichier": "guide.md"
+  },
+  "x-ens_mp-mpi-pc-psi_allemand_2026": {
+    "fichier": "figures/de-la-mesure-au-jugement.svg"
+  },
+  "x-ens_mp-mpi-pc-psi_anglais_2026": {
+    "fichier": "figures/two-energy-sites.svg"
+  },
+  "x-ens_mp-mpi-pc-psi_arabe_2026": {
+    "fichier": "figures/examen-dossier.svg"
+  },
+  "x-ens_mp-mpi-pc-psi_espagnol_2026": {
+    "fichier": "figures/nommer-la-fete.svg"
+  },
+  "x-ens_mp-mpi-pc-psi_francais_2026": {
+    "fichier": "figures/partage-de-lair.svg"
+  },
+  "x-ens_mp-pc-psi_informatique-b_2026": {
+    "fichier": "figures/q10-famille-etages.svg"
+  },
+  "x-ens_mp_informatique-a_2024": {
+    "bloc": "Trois éléments",
+    "fichier": "guide.md"
+  },
+  "x-ens_mp_informatique-a_2025": {
+    "bloc": "oui (1/5) → a",
+    "fichier": "guide.md"
+  },
+  "x-ens_mp_informatique-a_2026": {
+    "fichier": "figures/ii4-chemin-inverse-skip-list.svg"
+  },
+  "x-ens_mp_maths-a_2026": {
+    "fichier": "figures/q10-principe-maximum.svg"
+  },
+  "x-ens_mp_physique_2024": {
+    "fichier": "figures/q27-photocourant.svg"
+  },
+  "x-ens_mp_physique_2025": {
+    "fichier": "figures/q34-stabilite.svg"
+  },
+  "x-ens_mp_physique_2026": {
+    "fichier": "figures/q23-anneau-premier-mode.svg"
+  },
+  "x-ens_mpi_informatique-c_2026": {
+    "fichier": "figures/q22a-systeme-transitions.svg"
+  },
+  "x-ens_mpi_physique-mpi_2026": {
+    "fichier": "figures/q25-moteur-ionique.svg"
+  },
+  "x-ens_pc_chimie-a_2026": {
+    "fichier": "figures/q07-q11-dimerisation-chrome.svg"
+  },
+  "x-ens_pc_maths-pc_2026": {
+    "fichier": "figures/q18-convergence-derivees.svg"
+  },
+  "x-ens_pc_physique-b_2026": {
+    "fichier": "figures/q21-mode-de-bord.svg"
+  },
+  "x-ens_psi_maths-psi_2026": {
+    "fichier": "figures/q15-trajectoires.svg"
+  },
+  "x-ens_psi_modelisation_2026": {
+    "cadre": [
+      0.02,
+      0.26,
+      0.97,
+      0.86
+    ],
+    "fichier": "figures/q33-pas-electromecanique.svg"
+  },
+  "x_mp_maths-b_2026": {
+    "fichier": "figures/q10b-pn-vers-echelon.svg"
+  },
+  "x_mp_physique-et-si_2026": {
+    "fichier": "figures/q34-schema-bloc-correcteur.svg"
+  },
+  "x_pc_physique-a_2026": {
+    "fichier": "figures/q39-q41-electrodes-detection.svg"
+  }
+}

@@ -42,7 +42,7 @@ _EXT_PUBLIEE = r"(?:pdf|md|markdown)"
 _ROLE_ANNALE = r"(?:sujet|rapport)"
 _ANNEE = r"\d{4}"
 _META_CORRIGE = re.compile(rf"corriges/{_SEGMENT}/meta\.json\Z")
-_APERCU_SUJET = re.compile(rf"apercus/sujets/{_SEGMENT}\.webp\Z")
+_APERCU = re.compile(rf"apercus/(?:sujets|corriges)/{_SEGMENT}\.webp\Z")
 _CLE_PUBLIEE = re.compile(
     rf"(?:annales/{_SEGMENT}/{_ROLE_ANNALE}\.{_EXT_PUBLIEE}"
     rf"|annales/{_SEGMENT}/{_SEGMENT}/{_SEGMENT}/{_ANNEE}/{_ROLE_ANNALE}\.{_EXT_PUBLIEE}"
@@ -94,7 +94,7 @@ def normaliser_cle(cle: str) -> str:
     if (
         extension not in _EXTENSIONS
         or (extension == ".json" and not _META_CORRIGE.fullmatch(cle))
-        or (extension == ".webp" and not _APERCU_SUJET.fullmatch(cle))
+        or (extension == ".webp" and not _APERCU.fullmatch(cle))
     ):
         raise CleInvalide("extension refusée")
     return "/".join(morceaux)
@@ -124,7 +124,7 @@ def exiger_cle_publiee(cle: str) -> str:
     vue HTTP répond alors 404, sans ouvrir le stockage.
     """
     cle_ok = normaliser_cle(cle)
-    if _CLE_PUBLIEE.fullmatch(cle_ok) is None and _APERCU_SUJET.fullmatch(cle_ok) is None:
+    if _CLE_PUBLIEE.fullmatch(cle_ok) is None and _APERCU.fullmatch(cle_ok) is None:
         raise CleInvalide("clé hors arbre publié")
     return cle_ok
 

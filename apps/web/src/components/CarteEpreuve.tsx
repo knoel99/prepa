@@ -20,9 +20,13 @@ type OptionsCarte = {
  */
 export function CarteEpreuve({ fiche, sansBanque, compacte }: { fiche: FicheInstantane } & OptionsCarte) {
   const carte = lignesCarte(fiche, { sansBanque });
-  const ficheSujet = !compacte && fiche.sujet && !fiche.apercu_sujet;
+  const typeApercu = fiche.apercu_sujet ? "sujets" : fiche.apercu_corrige ? "corriges" : null;
+  const ficheSujet = !compacte && fiche.sujet && !typeApercu;
   const attribution = fiche.apercu_sujet ? attributionApercuSujet(fiche.concours, fiche.slug) : null;
-  const href = `/epreuves/${fiche.slug}${ficheSujet ? "?doc=sujet" : ""}`;
+  const ouvrirCorrige = !compacte && typeApercu === "corriges"
+    && (fiche.corrige_brut || fiche.corrige_guide);
+  const document = ficheSujet ? "?doc=sujet" : ouvrirCorrige ? "?doc=corrige" : "";
+  const href = `/epreuves/${fiche.slug}${document}`;
 
   return (
     <Link className="carte-epreuve" href={href} prefetch={false} data-slug={fiche.slug}>
@@ -38,17 +42,19 @@ export function CarteEpreuve({ fiche, sansBanque, compacte }: { fiche: FicheInst
         {ficheSujet ? <span className="carte-epreuve__ouvrir-sujet">Consulter le sujet</span> : null}
       </div>
       {carte.note ? <p className="carte-epreuve__details">{carte.note}</p> : null}
-      {fiche.apercu_sujet && !compacte ? (
+      {typeApercu && !compacte ? (
         <figure className="carte-epreuve__apercu">
           <Image
-            src={`/api/catalog/documents/apercus/sujets/${encodeURIComponent(fiche.slug)}.webp`}
+            src={`/api/catalog/documents/apercus/${typeApercu}/${encodeURIComponent(fiche.slug)}.webp`}
             width={640}
             height={360}
             alt=""
             unoptimized
           />
           <figcaption>
-            Aperçu du sujet officiel{attribution ? ` · ${attribution.organisme}` : ""}
+            {typeApercu === "sujets"
+              ? `Aperçu du sujet officiel${attribution ? ` · ${attribution.organisme}` : ""}`
+              : "Schéma du corrigé IA · Corrigés de concours, sujet-corriges.ai"}
           </figcaption>
         </figure>
       ) : null}

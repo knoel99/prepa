@@ -9,6 +9,7 @@ from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
 
+from apercus_corriges import produire_corriges
 from collecter_manifeste import Collecteur
 from publier_sujets import (
     empreinte,
@@ -30,7 +31,10 @@ CHAMPS = (
     "sujet_url",
     "sujet_pdf",
     "apercu_sujet",
+    "apercu_corrige",
     "statut",
+    "statut_corrige",
+    "figures_corrige",
     "detail",
 )
 
@@ -146,7 +150,11 @@ def produire_images(
 
 
 def ecrire_resultats(
-    sortie: Path, fiches: dict[str, dict], absents: list[str], prets: list[dict]
+    sortie: Path,
+    fiches: dict[str, dict],
+    absents: list[str],
+    prets: list[dict],
+    corrige: list[dict],
 ) -> dict:
     sortie.mkdir(parents=True, exist_ok=True)
     with (sortie / "inventaire.tsv").open("w", encoding="utf-8", newline="") as flux:
@@ -158,8 +166,19 @@ def ecrire_resultats(
         "total": len(fiches),
         "statuts": dict(sorted(statuts.items())),
         "slugs_approuves_absents_du_catalogue": absents,
+        "statuts_corriges": dict(
+            sorted(
+                Counter(
+                    f["statut_corrige"] for f in fiches.values() if "statut_corrige" in f
+                ).items()
+            )
+        ),
     }
-    for nom, donnees in (("bilan.json", bilan), ("lot-a-publier.json", prets)):
+    for nom, donnees in (
+        ("bilan.json", bilan),
+        ("lot-a-publier.json", prets),
+        ("lot-corriges.json", corrige),
+    ):
         (sortie / nom).write_text(json.dumps(donnees, ensure_ascii=False, indent=2) + "\n")
     return bilan
 
@@ -171,10 +190,14 @@ def main() -> int:
     options.add_argument("--lots", type=Path, default=RACINE / "data/publication-sujets")
     options.add_argument("--cache", type=Path, help="active la génération locale et le cache PDF")
     options.add_argument("--decisions", type=Path, help="nouvelles autorisations par sujet en JSON")
+    options.add_argument("--corriges", type=Path, help="répertoire du dépôt des corrigés")
+    options.add_argument("--choix-corriges", type=Path, help="choix manuels des schémas, en JSON")
     options.add_argument(
         "--reconstruire", action="store_true", help="inclut les images déjà publiées"
     )
     args = options.parse_args()
+    if args.choix_corriges and not args.corriges:
+        options.error("--choix-corriges nécessite --corriges")
 
     fiches = lire_catalogue(args.catalogue)
     documents = decisions_de_lots(args.lots)
@@ -187,9 +210,19 @@ def main() -> int:
     prets = []
     if args.cache:
         prets = produire_images(documents, fiches, Collecteur(args.cache, 1, 30, 2), args.sortie)
-    bilan = ecrire_resultats(args.sortie, fiches, sorted(slugs - fiches.keys()), prets)
+    corrige = []
+    if args.corriges:
+        corrige = produire_corriges(
+            fiches,
+            args.corriges,
+            lire_json(args.choix_corriges) if args.choix_corriges else {},
+            args.sortie,
+            generer=bool(args.cache),
+            reconstruire=args.reconstruire,
+        )
+    bilan = ecrire_resultats(args.sortie, fiches, sorted(slugs - fiches.keys()), prets, corrige)
     print(json.dumps(bilan, ensure_ascii=False))
-    return int(bool(bilan["statuts"].get("erreur")))
+    return int(any("erreur" in bilan[cle] for cle in ("statuts", "statuts_corriges")))
 
 
 if __name__ == "__main__":

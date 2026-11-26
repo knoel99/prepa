@@ -62,6 +62,51 @@ Le script relève l’empreinte et le nombre de pages des nouvelles sources.
 Le lot obtenu reste local jusqu’à sa relecture et au lancement du workflow de
 publication. Il prépare les vignettes seules (`archiver: false`).
 
+Lorsque aucun aperçu du sujet n’est prêt, ajouter le dépôt des corrigés et
+les choix de figures validés. Le script sélectionne automatiquement un SVG
+déclaré et cité quand il est le seul candidat. Pour une épreuve commune, il
+réutilise le corrigé sur les fiches de chaque filière et privilégie un corrigé
+propre à la fiche s’il existe.
+
+```sh
+.venv/bin/python scripts/preparer_vignettes.py --catalogue /tmp/vignettes/catalogue.json \
+  --sortie /tmp/vignettes/sortie --cache /tmp/vignettes/cache \
+  --corriges ../corriges-concours --choix-corriges data/choix-vignettes-corriges.json
+.venv/bin/python scripts/injecter_vignettes_corriges.py /tmp/vignettes/sortie \
+  --documents /tmp/vignettes/documents
+```
+
+Le fichier des choix permet de désigner une figure existante, un bloc de
+diagramme en texte dans le corrigé ou un cadre sur un PDF du corrigé. Les quatre
+coordonnées de `cadre` sont des fractions entre 0 et 1. Par exemple :
+
+```json
+{
+  "x-ens_psi_modelisation_2026": {
+    "fichier": "figures/q33-pas-electromecanique.svg",
+    "cadre": [0.02, 0.26, 0.97, 0.86]
+  },
+  "ccinp_mpi_informatique_2024": {
+    "fichier": "guide.md",
+    "bloc": "Insertion de 5      Insertion de 1"
+  }
+}
+```
+
+Pour un PDF, placer `guide.pdf` ou `brut.pdf` à côté du Markdown et indiquer
+`page` (à partir de 1) et `cadre`. Les blocs texte utilisent la police système
+DejaVu Sans Mono. Le TSV liste les figures candidates et les
+fiches sans schéma ou sans corrigé dans le dépôt. Le lot de schémas enregistre la
+provenance et les empreintes des sources et des WebP. L’injection vérifie toutes
+les empreintes avant de copier les images.
+
+En production, `injecter_vignettes_corriges.py --publier` utilise les variables
+`R2_DIFFUSION_*` du workflow de publication des sujets. Puis réexécuter
+`sync_catalog_from_r2` et vérifier les cartes. Les WebP sont servis sous
+`apercus/corriges/<slug>.webp`. Une carte avec un aperçu du sujet continue
+d’afficher ce dernier en priorité. Les schémas du corrigé sont attribués au
+dépôt des corrigés sous CC BY 4.0.
+
 ## Variables d'environnement
 
 | Variable | Défaut | Rôle |

@@ -8,6 +8,7 @@ import { familleBanque, libelleBanque, libelleConcoursSession, libelleFamille } 
 import { corrigesPublies, modeCorrige } from "@/lib/corriges";
 import { CHEMIN_CATALOGUE, hrefFiltres, toutSupprimer, type EtatFiltres } from "@/lib/filtres";
 import { lireInstantane } from "@/lib/instantane";
+import { DEPOT_CORRIGES_URL } from "@/lib/marque";
 import { hrefMarkdown } from "@/lib/markdownFiche";
 import { documentsFiche, similaires } from "@/lib/recherche";
 import { BoutonPartager } from "@/components/BoutonPartager";
@@ -101,7 +102,8 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
     lireInstantane(),
   ]);
   const proches = fiches ? similaires(fiches, ep.slug) : [];
-  const attribution = fiches?.some((fiche) => fiche.slug === ep.slug && fiche.apercu_sujet)
+  const ficheApercu = fiches?.find((fiche) => fiche.slug === ep.slug);
+  const attribution = ficheApercu?.apercu_sujet
     ? attributionApercuSujet(ep.concours, ep.slug)
     : null;
   const dateSource = attribution ? dateSourceApercu(ep.slug) : undefined;
@@ -202,6 +204,13 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
               {dateSource ? ` PDF mis à jour le ${dateSource}.` : ""}
               {ep.sujet_url ? <>{" "}<a className="underline" href={ep.sujet_url}>Source officielle</a>.</> : null}
               {" "}<a className="underline" href={attribution.urlLicence}>{attribution.libelleLicence}</a>.
+            </p>
+          ) : null}
+          {ficheApercu?.apercu_corrige && !ficheApercu.apercu_sujet ? (
+            <p className="text-gris text-sm">
+              Schéma du corrigé adapté en vignette.{" "}
+              <a className="underline" href={DEPOT_CORRIGES_URL}>Corrigés de concours, sujet-corriges.ai</a>{" · "}
+              <a className="underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
             </p>
           ) : null}
           {proches.length > 0 && (

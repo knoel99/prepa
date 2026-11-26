@@ -44,6 +44,7 @@ class Command(BaseCommand):
                     "sujet_url": url_officielle(epreuve, "sujet"),
                     "sujet_pdf": presence.sujet_pdf,
                     "apercu_sujet": presence.apercu_sujet,
+                    "apercu_corrige": presence.apercu_corrige,
                 }
             )
         self.stdout.write(json.dumps({"version": 1, "fiches": fiches}, ensure_ascii=False))

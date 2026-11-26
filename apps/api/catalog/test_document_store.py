@@ -71,6 +71,7 @@ class NormalisationTests(SimpleTestCase):
             "copies/x-ens/mp/maths-a/2022/opus-high.pdf",
             "programmes/programme_mp_maths_2021.markdown",
             "apercus/sujets/x-ens_mp_maths-a_2022.webp",
+            "apercus/corriges/x-ens_mp_maths-a_2022.webp",
         ):
             with self.subTest(cle=cle):
                 self.assertEqual(exiger_cle_publiee(cle), cle)
@@ -84,7 +85,8 @@ class NormalisationTests(SimpleTestCase):
             "programmes/sous/nom.pdf",
             "backup/note.md",
             "archives/2026/sujet.pdf",
-            "apercus/corriges/sujet.webp",
+            "apercus/autres/sujet.webp",
+            "apercus/corriges/dossier/sujet.webp",
             "apercus/sujets/sujet.pdf",
         ):
             with self.subTest(cle=cle), self.assertRaises(CleInvalide):
