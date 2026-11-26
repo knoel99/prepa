@@ -31,6 +31,37 @@ l’instantané. Le front charge l’image à la demande via
 `/api/catalog/documents/apercus/sujets/<slug>.webp`. Réexécuter la
 synchronisation du catalogue après la publication du lot.
 
+### Préparer les vignettes du catalogue en série
+
+Exporter depuis une base contenant les fiches à traiter, puis lancer le script
+depuis la racine du dépôt. En développement, `manage.py ingest_annales` met
+la base locale au niveau du registre. Le rendu requiert `PyMuPDF` et `Pillow`.
+
+```sh
+mkdir -p /tmp/vignettes
+DJANGO_DEBUG=true .venv/bin/python apps/api/manage.py exporter_inventaire_vignettes \
+  > /tmp/vignettes/catalogue.json
+.venv/bin/python scripts/preparer_vignettes.py --catalogue /tmp/vignettes/catalogue.json \
+  --sortie /tmp/vignettes/sortie --cache /tmp/vignettes/cache
+```
+
+Le script rapproche chaque fiche des lots approuvés. Il vérifie l’empreinte du
+PDF, produit les WebP localement, puis écrit `inventaire.tsv`, `bilan.json` et
+`lot-a-publier.json`. Le TSV indique les sources ou autorisations à vérifier,
+les fiches sans sujet et les erreurs par fiche. Les lots approuvés visant des
+slugs absents de la base sont signalés dans le bilan. Passer `--reconstruire`
+pour recréer les images déjà référencées par la base, ou retirer `--cache`
+pour établir un inventaire sans lancer de téléchargement.
+
+Pour traiter une nouvelle décision approuvée, passer `--decisions` avec un
+fichier JSON contenant une liste de notices. Chaque notice indique `slugs`,
+`attribution`, `page_apercu` et `licence` (URL HTTPS) ou `autorisation`
+(référence de l’accord). Ajouter `source` si l’URL du PDF n’est pas directement
+référencée sur la fiche, et `cadre` si l’accord permet de cadrer l’image.
+Le script relève l’empreinte et le nombre de pages des nouvelles sources.
+Le lot obtenu reste local jusqu’à sa relecture et au lancement du workflow de
+publication. Il prépare les vignettes seules (`archiver: false`).
+
 ## Variables d'environnement
 
 | Variable | Défaut | Rôle |
