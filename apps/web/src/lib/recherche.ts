@@ -23,6 +23,7 @@ export type FicheInstantane = {
   annee: number;
   sujet: boolean;
   apercu_sujet?: boolean;
+  apercu_corrige?: boolean;
   rapport: boolean;
   corrige_brut: boolean;
   corrige_guide: boolean;

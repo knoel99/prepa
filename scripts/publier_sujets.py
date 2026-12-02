@@ -8,9 +8,12 @@ import json
 import os
 import re
 import sys
+import zlib
 from io import BytesIO
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from urllib.parse import urldefrag, urlsplit
+from zipfile import BadZipFile
 
 from collecter_manifeste import TAILLE_MAX, Collecteur
 
@@ -24,6 +27,11 @@ def empreinte(contenu: bytes) -> str:
 
 def lire_lot(chemin: Path) -> list[dict]:
     lot = json.loads(chemin.read_text(encoding="utf-8"))
+    valider_lot(lot)
+    return lot
+
+
+def valider_lot(lot: list[dict], *, verifier_empreinte: bool = True) -> None:
     slugs = set()
     for document in lot:
         url = urlsplit(document["source"])
@@ -36,7 +44,10 @@ def lire_lot(chemin: Path) -> list[dict]:
             raise ValueError("lien de licence HTTPS requis")
         if not document["attribution"] or not (lien_licence or autorisation):
             raise ValueError("attribution et licence ou autorisation requises")
-        if not MOTIF_SHA.fullmatch(document["sha256"]):
+        empreinte_attendue = document.get("sha256")
+        if (verifier_empreinte or empreinte_attendue is not None) and (
+            not isinstance(empreinte_attendue, str) or not MOTIF_SHA.fullmatch(empreinte_attendue)
+        ):
             raise ValueError("empreinte SHA-256 attendue")
         page = document.get("page_apercu")
         if type(document["archiver"]) is not bool or (
@@ -53,31 +64,46 @@ def lire_lot(chemin: Path) -> list[dict]:
             if not MOTIF_SLUG.fullmatch(slug) or ".." in slug or slug in slugs:
                 raise ValueError(f"slug invalide ou en double : {slug}")
             slugs.add(slug)
-    return lot
+
+
+def telecharger_pdf(source: str, collecteur: Collecteur) -> bytes:
+    url, membre = urldefrag(source)
+    if membre:
+        from bellecopie.corpus.download import _telecharger
+
+        if not collecteur.autorise(url):
+            raise ValueError("l’accès à l’archive est bloqué")
+        with TemporaryDirectory(dir=collecteur.cache) as dossier:
+            chemin = Path(dossier) / "sujet.pdf"
+            try:
+                _telecharger(source, chemin)
+            except (BadZipFile, KeyError, zlib.error) as erreur:
+                raise ValueError("PDF introuvable ou illisible dans l’archive") from erreur
+            with chemin.open("rb") as flux:
+                contenu = flux.read(TAILLE_MAX + 1)
+    else:
+        resultat = collecteur.recuperer(url)
+        if resultat.statut != "trouve":
+            raise ValueError(resultat.remarque or resultat.statut)
+        contenu = resultat.contenu
+    if len(contenu) > TAILLE_MAX or not contenu.startswith(b"%PDF"):
+        raise ValueError("PDF trop grand ou invalide")
+    return contenu
 
 
 def lire_pdf(document: dict, collecteur: Collecteur) -> bytes:
     sha = document["sha256"]
     chemin = collecteur.cache / f"{sha}.pdf"
-    if chemin.is_file():
-        contenu = chemin.read_bytes()
+    existe = chemin.is_file()
+    if existe:
+        with chemin.open("rb") as flux:
+            contenu = flux.read(TAILLE_MAX + 1)
     else:
-        url, membre = urldefrag(document["source"])
-        if membre:
-            from bellecopie.corpus.download import _telecharger
-
-            if not collecteur.autorise(url):
-                raise ValueError("l’accès à l’archive est bloqué")
-            _telecharger(document["source"], chemin)
-            contenu = chemin.read_bytes()
-        else:
-            resultat = collecteur.recuperer(url)
-            if resultat.statut != "trouve":
-                raise ValueError(resultat.remarque or resultat.statut)
-            contenu = resultat.contenu
+        contenu = telecharger_pdf(document["source"], collecteur)
     if len(contenu) > TAILLE_MAX or not contenu.startswith(b"%PDF") or empreinte(contenu) != sha:
         raise ValueError("PDF trop grand, invalide ou différent du fichier approuvé")
-    chemin.write_bytes(contenu)
+    if not existe:
+        chemin.write_bytes(contenu)
     return contenu
 
 
@@ -146,8 +172,22 @@ def deposer(destination, cle: str, contenu: bytes, type_contenu: str, *, immutab
         raise ValueError(f"empreinte inattendue après relecture de {cle}")
 
 
-def main() -> int:
+def fabriquer_apercu(contenu: bytes, document: dict) -> bytes | None:
     import pymupdf
+
+    with pymupdf.open(stream=contenu, filetype="pdf") as pdf:
+        numero = document.get("page_apercu")
+        if pdf.page_count != document["pages"]:
+            raise ValueError("nombre de pages inattendu")
+        if numero and not 1 <= numero <= pdf.page_count:
+            raise ValueError("page d’aperçu hors du document")
+        webp = vignette(pdf, numero, document.get("cadre")) if numero else None
+    if webp and len(webp) > 512 * 1024:
+        raise ValueError("aperçu trop lourd pour le catalogue")
+    return webp
+
+
+def main() -> int:
     from botocore.exceptions import BotoCoreError, ClientError
 
     options = argparse.ArgumentParser(description=__doc__)
@@ -168,15 +208,7 @@ def main() -> int:
     for document in lot:
         try:
             contenu = lire_pdf(document, collecteur)
-            with pymupdf.open(stream=contenu, filetype="pdf") as pdf:
-                numero = document.get("page_apercu")
-                if pdf.page_count != document["pages"]:
-                    raise ValueError("nombre de pages inattendu")
-                if numero and not 1 <= numero <= pdf.page_count:
-                    raise ValueError("page d’aperçu hors du document")
-                webp = vignette(pdf, numero, document.get("cadre")) if numero else None
-            if webp and len(webp) > 512 * 1024:
-                raise ValueError("aperçu trop lourd pour le catalogue")
+            webp = fabriquer_apercu(contenu, document)
             bilan["sources_validees"] += 1
             sha = document["sha256"]
             if archives and document["archiver"]:

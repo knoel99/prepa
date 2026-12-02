@@ -23,7 +23,7 @@ logger = logging.getLogger(__name__)
 
 _CACHE_SUCCES = 60
 _CACHE_ECHEC = 15
-PREFIXES_PUBLIES = ("annales", "copies", "corriges", "apercus/sujets")
+PREFIXES_PUBLIES = ("annales", "copies", "corriges", "apercus/sujets", "apercus/corriges")
 
 
 @dataclass(frozen=True)
@@ -44,6 +44,7 @@ class PresenceDocuments:
     # Sujet transcrit en LaTeX : `annales/<slug>/sujet.tex` (le PDF officiel reste affiché).
     sujet_tex: bool = False
     apercu_sujet: bool = False
+    apercu_corrige: bool = False
 
 
 def cle_apercu_sujet(slug: str) -> str:
@@ -207,6 +208,7 @@ def presence_pour(
         corrige_guide_tex=f"corriges/{slug}/guide.tex" in cles,
         sujet_tex=f"annales/{slug}/sujet.tex" in cles,
         apercu_sujet=cle_apercu_sujet(slug) in cles,
+        apercu_corrige=f"apercus/corriges/{slug}.webp" in cles,
     )
 
 

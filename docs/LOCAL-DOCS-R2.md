@@ -31,6 +31,88 @@ l’instantané. Le front charge l’image à la demande via
 `/api/catalog/documents/apercus/sujets/<slug>.webp`. Réexécuter la
 synchronisation du catalogue après la publication du lot.
 
+### Préparer les vignettes du catalogue en série
+
+Exporter depuis une base contenant les fiches à traiter, puis lancer le script
+depuis la racine du dépôt. En développement, `manage.py ingest_annales` met
+la base locale au niveau du registre. Le rendu requiert `PyMuPDF` et `Pillow`.
+
+```sh
+mkdir -p /tmp/vignettes
+DJANGO_DEBUG=true .venv/bin/python apps/api/manage.py exporter_inventaire_vignettes \
+  > /tmp/vignettes/catalogue.json
+.venv/bin/python scripts/preparer_vignettes.py --catalogue /tmp/vignettes/catalogue.json \
+  --sortie /tmp/vignettes/sortie --cache /tmp/vignettes/cache
+```
+
+Le script rapproche chaque fiche des lots approuvés. Il vérifie l’empreinte du
+PDF, produit les WebP localement, puis écrit `inventaire.tsv`, `bilan.json` et
+`lot-a-publier.json`. Le TSV indique les sources ou autorisations à vérifier,
+les fiches sans sujet et les erreurs par fiche. Les lots approuvés visant des
+slugs absents de la base sont signalés dans le bilan. Passer `--reconstruire`
+pour recréer les images déjà référencées par la base, ou retirer `--cache`
+pour établir un inventaire sans lancer de téléchargement.
+
+Pour traiter une nouvelle décision approuvée, passer `--decisions` avec un
+fichier JSON contenant une liste de notices. Chaque notice indique `slugs`,
+`attribution`, `page_apercu` et `licence` (URL HTTPS) ou `autorisation`
+(référence de l’accord). Ajouter `source` si l’URL du PDF n’est pas directement
+référencée sur la fiche, et `cadre` si l’accord permet de cadrer l’image.
+Le script relève l’empreinte et le nombre de pages des nouvelles sources.
+Le lot obtenu reste local jusqu’à sa relecture et au lancement du workflow de
+publication. Il prépare les vignettes seules (`archiver: false`).
+
+Lorsque aucun aperçu du sujet n’est prêt, ajouter le dépôt des corrigés et
+les choix de figures validés. Le script sélectionne automatiquement un SVG
+déclaré et cité quand il est le seul candidat. Pour une épreuve commune, il
+réutilise le corrigé sur les fiches de chaque filière et privilégie un corrigé
+propre à la fiche s’il existe.
+
+```sh
+.venv/bin/python scripts/preparer_vignettes.py --catalogue /tmp/vignettes/catalogue.json \
+  --sortie /tmp/vignettes/sortie --cache /tmp/vignettes/cache \
+  --corriges ../corriges-concours --choix-corriges data/choix-vignettes-corriges.json
+.venv/bin/python scripts/injecter_vignettes_corriges.py /tmp/vignettes/sortie \
+  --documents /tmp/vignettes/documents
+```
+
+Le fichier des choix permet de désigner une figure existante, un bloc de
+diagramme en texte dans le corrigé ou un cadre sur un PDF du corrigé. Les quatre
+coordonnées de `cadre` sont des fractions entre 0 et 1. Par exemple :
+
+```json
+{
+  "x-ens_psi_modelisation_2026": {
+    "fichier": "figures/q33-pas-electromecanique.svg",
+    "cadre": [0.02, 0.26, 0.97, 0.86]
+  },
+  "ccinp_mpi_informatique_2024": {
+    "fichier": "guide.md",
+    "bloc": "Insertion de 5      Insertion de 1"
+  }
+}
+```
+
+Ajouter `--choisir-schemas` pour traiter en série les corrigés qui citent
+plusieurs figures. Le choix privilégie les schémas de synthèse et les figures
+communes au brut et au guidé. Les choix explicites restent prioritaires. Le
+lot indique quand la sélection a été automatique. Inkscape sert de repli
+pour les SVG dont le premier rendu est vide, notamment certaines partitions.
+
+Pour un PDF, placer `guide.pdf` ou `brut.pdf` à côté du Markdown et indiquer
+`page` (à partir de 1) et `cadre`. Les blocs texte utilisent la police système
+DejaVu Sans Mono. Le TSV liste les figures candidates et les
+fiches sans schéma ou sans corrigé dans le dépôt. Le lot de schémas enregistre la
+provenance et les empreintes des sources et des WebP. L’injection vérifie toutes
+les empreintes avant de copier les images.
+
+En production, `injecter_vignettes_corriges.py --publier` utilise les variables
+`R2_DIFFUSION_*` du workflow de publication des sujets. Puis réexécuter
+`sync_catalog_from_r2` et vérifier les cartes. Les WebP sont servis sous
+`apercus/corriges/<slug>.webp`. Une carte avec un aperçu du sujet continue
+d’afficher ce dernier en priorité. Les schémas du corrigé sont attribués au
+dépôt des corrigés sous CC BY 4.0.
+
 ## Variables d'environnement
 
 | Variable | Défaut | Rôle |

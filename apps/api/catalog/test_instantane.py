@@ -25,6 +25,7 @@ _CLES_FICHE = {
     "annee",
     "sujet",
     "apercu_sujet",
+    "apercu_corrige",
     "rapport",
     "corrige_brut",
     "corrige_guide",
@@ -99,6 +100,14 @@ class FicheInstantaneTests(SimpleTestCase):
         self.assertTrue(fiche_instantane(_ligne(presence={"apercu_sujet": True}))["apercu_sujet"])
         cles = frozenset({"apercus/sujets/ccinp_mp_chimie-a_2025.webp"})
         self.assertTrue(fiche_instantane(_ligne(presence=None), cles)["apercu_sujet"])
+
+    def test_apercu_corrige_independant_de_la_vignette_sujet(self):
+        cles = frozenset({"apercus/corriges/ccinp_mp_chimie-a_2025.webp"})
+        fiche = fiche_instantane(_ligne(presence=None), cles)
+        self.assertTrue(fiche["apercu_corrige"])
+        self.assertFalse(fiche["apercu_sujet"])
+        ancienne = fiche_instantane(_ligne(presence={"apercu_sujet": True}))
+        self.assertFalse(ancienne["apercu_corrige"])
 
     def test_ordre_et_horodatage(self):
         lignes = [
