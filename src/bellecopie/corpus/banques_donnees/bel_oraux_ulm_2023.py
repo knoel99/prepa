@@ -17,4 +17,21 @@ EPREUVES = [
             "identifient la planche unique du 16 juin."
         ),
     ),
+    EpreuveExterne(
+        "BEL",
+        "BL",
+        "Mathématiques (oral, tronc commun) — 17 juin, planche 1",
+        2023,
+        f"{_PSL}/2023_bl_sujets_mathematiques_1_oral_17_juin.pdf",
+        f"{_PSL}/2023_bl_rapport_oral_mathematiques.pdf",
+        sujet_provenance="Première des deux planches du 17 juin, identifiée par le rapport page 6.",
+    ),
+    EpreuveExterne(
+        "BEL",
+        "BL",
+        "Mathématiques (oral, tronc commun) — 17 juin, planche 2",
+        2023,
+        f"{_PSL}/2023_bl_sujets_mathematiques_2_oral_17_juin.pdf",
+        f"{_PSL}/2023_bl_rapport_oral_mathematiques.pdf",
+    ),
 ]
