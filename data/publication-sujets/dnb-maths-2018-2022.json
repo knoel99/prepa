@@ -1,0 +1,582 @@
+[
+  {
+    "slugs": [
+      "dnb_generale_mathematiques-amerique-du-nord_2018"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/18genmatan1pdf-80373.pdf",
+    "sha256": "06161485c3e2c658d6a75ded2479462987adf9158512100f8c62ad6071b1f512",
+    "pages": 8,
+    "recupere_le": "2026-12-02T13:01:31+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 3,
+    "cadre": [
+      0.1058,
+      0.0356,
+      0.9627,
+      0.386
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_mathematiques-metropole-la-reunion-antilles-guyane-maroc_2018"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/18genmatmeag1pdf-80277.pdf",
+    "sha256": "4335bbf08c00243dc4410f0d03e8c76b9d70a46f36b08303d2e529b9294ac9b8",
+    "pages": 6,
+    "recupere_le": "2026-12-02T13:01:41+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.0723,
+      0.5938,
+      0.6706,
+      0.8931
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_mathematiques-pondichery_2018"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/18genmatin1pdf-80349.pdf",
+    "sha256": "5c1e3aed77676f89f8b3b9fbe971229f10c0d106db056953923a599c938e02c1",
+    "pages": 6,
+    "recupere_le": "2026-12-02T13:01:51+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 3,
+    "cadre": [
+      0.055,
+      0.0606,
+      0.95,
+      0.4938
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_professionnelle_mathematiques_2018"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/18promatmeag1pdf-80280.pdf",
+    "sha256": "795b99c35e3c6d63586bfeaa18d679457f6fb774142f57e90b3db7236bcd12e5",
+    "pages": 8,
+    "recupere_le": "2026-12-02T13:02:01+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.055,
+      0.1338,
+      0.95,
+      0.5521
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_mathematiques-amerique-du-nord_2019"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/19genmatan1pdf-97950.pdf",
+    "sha256": "0e1dd487f01e138739179affee38a1f5f30421fc7520a886cc052bbe11a12959",
+    "pages": 7,
+    "recupere_le": "2026-12-02T13:00:40+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.0823,
+      0.4644,
+      0.8652,
+      0.6591
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_mathematiques-antilles-guyane_2019"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/19genmatmeag1pdf-80235.pdf",
+    "sha256": "99a998ea23c2e2d8494c70dd11f3fa2631ba67abf6620fc3f2a338cfd5b6f4ea",
+    "pages": 6,
+    "recupere_le": "2026-12-02T13:00:50+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.055,
+      0.063,
+      0.95,
+      0.4104
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_mathematiques-centres-etrangers_2019"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/19genmatg11pdf-97911.pdf",
+    "sha256": "d9635b25d47ac314dd76528f675ded68afe4200f3278e7615f8cc7331784216d",
+    "pages": 8,
+    "recupere_le": "2026-12-02T13:01:00+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.055,
+      0.2032,
+      0.95,
+      0.4732
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_professionnelle_mathematiques_2019"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/19promatmeag1pdf-80238.pdf",
+    "sha256": "d93a82afc3467cbaa6e92d962c45cfb0e8a6e1320b0dd0d46d505ebf24701de9",
+    "pages": 8,
+    "recupere_le": "2026-12-02T13:01:10+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.055,
+      0.2194,
+      0.95,
+      0.6273
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_mathematiques-septembre-amerique-du-nord_2020"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/20genmatan1pdf-97995.pdf",
+    "sha256": "1bc1fb1ba09b436cdccd4a48fdd9a651950ff4207bbfdf2182e3f0ba30997974",
+    "pages": 6,
+    "recupere_le": "2026-12-02T12:59:30+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 4,
+    "cadre": [
+      0.055,
+      0.0601,
+      0.95,
+      0.4626
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_mathematiques-septembre-centres-etrangers_2020"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/20genmatg11pdf-98016.pdf",
+    "sha256": "34402fdf650ae9f2fe1d3a4705948874a2f5fd4bec19ec679e5f816e42363ffe",
+    "pages": 6,
+    "recupere_le": "2026-12-02T12:59:39+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.055,
+      0.1541,
+      0.95,
+      0.5767
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_mathematiques-septembre-metropole-la-reunion_2020"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/20genmatmeag1pdf-94161.pdf",
+    "sha256": "b3e5994c9204147d9eb638cae842aae4f595a95c5e1ed7a0399d1edee4b10325",
+    "pages": 7,
+    "recupere_le": "2026-12-02T12:59:50+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.055,
+      0.2056,
+      0.95,
+      0.6219
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_mathematiques_2020"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/20genmatnc1pdf-94269.pdf",
+    "sha256": "e241504a59a1ff3bf4b04e63f961aa080fd80c1a8d615cd4225bde0bdfbcfbf4",
+    "pages": 8,
+    "recupere_le": "2026-12-02T12:59:59+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 3,
+    "cadre": [
+      0.0706,
+      0.057,
+      0.9194,
+      0.475
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_professionnelle_mathematiques-decembre_2020"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/20promatnc1pdf-94290.pdf",
+    "sha256": "2c1c390244a259426b13e3350ce6095a15f76a43e24fee199097bbd31bc50312",
+    "pages": 14,
+    "recupere_le": "2026-12-02T13:00:09+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.0773,
+      0.4597,
+      0.9608,
+      0.6806
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_professionnelle_mathematiques-septembre_2020"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/20promatmeag1pdf-94164.pdf",
+    "sha256": "afe231de49c82c32917e1b1596a049d86bedf5efac3768493453802ba20b087d",
+    "pages": 5,
+    "recupere_le": "2026-12-02T13:00:19+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 3,
+    "cadre": [
+      0.055,
+      0.2231,
+      0.95,
+      0.6317
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_mathematiques-amerique-du-nord_2021"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/21genmatan1pdf-98055.pdf",
+    "sha256": "93f403cdc3f7e6c88a20a6328ed39247bf5eb3d8501445579cbec01fa69f74f4",
+    "pages": 6,
+    "recupere_le": "2026-12-02T12:58:29+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.055,
+      0.0433,
+      0.95,
+      0.4635
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_mathematiques-centres-etrangers_2021"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/21genmatg11pdf-98073.pdf",
+    "sha256": "dfb3d3431544db1db0ceb50fa473da08f29e1e26cc63188d07329b7ba7a69d3e",
+    "pages": 10,
+    "recupere_le": "2026-12-02T12:58:39+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 3,
+    "cadre": [
+      0.055,
+      0.0797,
+      0.95,
+      0.4997
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_mathematiques-decembre_2021"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/21genmatnc3pdf-94245.pdf",
+    "sha256": "de118df347c3d2a2ba826fe31b589d777587743b71c465552c0b5e3c8eba0e17",
+    "pages": 10,
+    "recupere_le": "2026-12-02T12:58:49+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.055,
+      0.0574,
+      0.95,
+      0.3399
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_mathematiques-metropole-la-reunion-antilles-guyane_2021"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/21genmatmeag1pdf-94179.pdf",
+    "sha256": "1ce3a41df1a9abfbafc87ec21fa002e1aa67e5ec50fa1e95b1efd57a07e50caf",
+    "pages": 8,
+    "recupere_le": "2026-12-02T12:58:59+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 3,
+    "cadre": [
+      0.055,
+      0.0605,
+      0.95,
+      0.4951
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_professionnelle_mathematiques_2021"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/21promatmeag1pdf-94182.pdf",
+    "sha256": "3a449ffd55d89a0e3d3a44a8e7ac870a4c16b29441239c85ed9c8489870a2dbd",
+    "pages": 7,
+    "recupere_le": "2026-12-02T12:59:09+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 4,
+    "cadre": [
+      0.055,
+      0.0581,
+      0.95,
+      0.2236
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_mathematiques-amerique-du-nord_2022"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/22genmatan1pdf-98091.pdf",
+    "sha256": "08c1f96ffb3f805f6741df7987b765011ddecb2e2957f8a8d2b0a3ae4da87134",
+    "pages": 6,
+    "recupere_le": "2026-12-02T12:56:38+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 3,
+    "cadre": [
+      0.055,
+      0.0433,
+      0.95,
+      0.4792
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_mathematiques-asie_2022"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/22genmataa1pdf-98133.pdf",
+    "sha256": "2bf7f3047e80d91848d5957d0e80c8c62f505eced18716be7f23a49ca1d48f29",
+    "pages": 8,
+    "recupere_le": "2026-12-02T12:56:48+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 5,
+    "cadre": [
+      0.055,
+      0.06,
+      0.95,
+      0.423
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_mathematiques-centres-etrangers_2022"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/22genmatg113pdf-98196.pdf",
+    "sha256": "8f2fb43153b4635d5bcb2142e029b8120590227ccf56558b268583eb4f169233",
+    "pages": 7,
+    "recupere_le": "2026-12-02T12:56:58+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.055,
+      0.0462,
+      0.95,
+      0.287
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_mathematiques-metropole-la-reunion-antilles-guyane_2022"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/dnb22genmatmeagpdf-96468.pdf",
+    "sha256": "bb8ea2d382cac9baac55904ac8870e6ceb850ef1516dc8c850e5dfaa50b9523b",
+    "pages": 7,
+    "recupere_le": "2026-12-02T12:57:08+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.0588,
+      0.1841,
+      0.9793,
+      0.7542
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_mathematiques-nouvelle-caledonie-fevrier_2022"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/22gennc1-mathpdf-98163.pdf",
+    "sha256": "89b6f0ed8137e44de47a732d8336ecc3d02ee1af86f9556166247f2aee375ccf",
+    "pages": 8,
+    "recupere_le": "2026-12-02T12:57:19+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.055,
+      0.0574,
+      0.95,
+      0.4819
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_mathematiques-novembre_2022"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/22genmatas1pdf-100167.pdf",
+    "sha256": "30374c661429432498cb80dbd5172d95ed71eeee214c5bfeb360c5f3aa93fc39",
+    "pages": 7,
+    "recupere_le": "2026-12-02T12:57:28+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.055,
+      0.0433,
+      0.95,
+      0.4123
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_mathematiques-polynesie_2022"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/22genmatpo1pdf-98247.pdf",
+    "sha256": "eae5ae7000eaec1d21e6e9860cf9cbcd2456646e66cb8dc188c5ef551fee3309",
+    "pages": 7,
+    "recupere_le": "2026-12-02T12:57:38+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.055,
+      0.0463,
+      0.95,
+      0.3106
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_professionnelle_mathematiques-decembre_2022"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/22pronc1-mathspdf-98184.pdf",
+    "sha256": "85cd8f2bca10b52d45ca1356a61589bb6648c9182c26a899b404601e3b811685",
+    "pages": 13,
+    "recupere_le": "2026-12-02T12:57:48+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.055,
+      0.2297,
+      0.95,
+      0.5152
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_professionnelle_mathematiques-metropole-antilles-guyane-serie-professionnelle_2022"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/dnb22promatmeagpdf-96471.pdf",
+    "sha256": "170f057261fe6d16d9b81f74115feb4a7259876bf752947c1e94dcf0874a7bdc",
+    "pages": 9,
+    "recupere_le": "2026-12-02T12:57:58+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 3,
+    "cadre": [
+      0.055,
+      0.0417,
+      0.95,
+      0.4467
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_professionnelle_mathematiques-polynesie-serie-professionnelle-juin_2022"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/2022promatpo1pdf-98226.pdf",
+    "sha256": "872bf129900b711e8d6c58c5d45c4ed3fdcb88bd8aae2ac97923a156c78a34ca",
+    "pages": 10,
+    "recupere_le": "2026-12-02T12:58:08+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.055,
+      0.0614,
+      0.95,
+      0.4949
+    ]
+  }
+]
