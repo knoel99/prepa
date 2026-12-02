@@ -1,0 +1,302 @@
+[
+  {
+    "slugs": [
+      "bac-general_terminale_hggsp-specialite-jour-1_2025"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/25-hggspj1me1v1pdf-112623.pdf",
+    "sha256": "937cb4c2984ca2333a7c658c54cd5af7c0297a6a8eb9b384b52dc7dcb21fe3d6",
+    "pages": 4,
+    "recupere_le": "2026-12-02T14:35:17+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.10235,
+      0.1419,
+      0.83289,
+      0.23747
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_hggsp-specialite-jour-2_2025"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/25-hggspj2me1v1pdf-112626.pdf",
+    "sha256": "7c0e9dbe51b671e7e37e716cddd953544b2ad0398b837cde92a4d42cfa617d27",
+    "pages": 4,
+    "recupere_le": "2026-12-02T14:35:28+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.10235,
+      0.14475,
+      0.58536,
+      0.25023
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_philosophie-25-phgeme1_2025"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/25-phgeme1v1pdf-112464.pdf",
+    "sha256": "10fbd20224519b029c17813b268389708a065a81245ed306530a3e6b1988acba",
+    "pages": 2,
+    "recupere_le": "2026-12-02T14:35:37+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.10217,
+      0.14329,
+      0.51331,
+      0.27178
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_philosophie-25-phgeme2_2025"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/25-phgeme2v1pdf-112461.pdf",
+    "sha256": "db08010eddee35589a1950e834c8e9ab552ffa67dfc50e6fc983709175b8524e",
+    "pages": 2,
+    "recupere_le": "2026-12-02T14:35:48+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.10217,
+      0.14329,
+      0.5583,
+      0.27421
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_hggsp-specialite-jour-1_2024"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/24-hggspj1me1v1-0pdf-106215.pdf",
+    "sha256": "ba4a1e5254b59ff5a0fb68846b954053a1b14a64ff524cbc1104e21ca9a6481b",
+    "pages": 4,
+    "recupere_le": "2026-12-02T14:35:57+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.10235,
+      0.14475,
+      0.7893,
+      0.25023
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_hggsp-specialite-jour-2_2024"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/24-hggspj2me1v1-0pdf-106242.pdf",
+    "sha256": "ea2b6326c8bf2df3738b328b07ff61f557117d51e57137ddcf250e8e8795c56f",
+    "pages": 4,
+    "recupere_le": "2026-12-02T14:36:07+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.10235,
+      0.14475,
+      0.81526,
+      0.25023
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_philosophie_2024"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/24-phgeme1v1-0pdf-106296.pdf",
+    "sha256": "fd9aa5794f79c429cb66f9225ac1bff6ea74d380a569e5383f9dbcdc4104ecf0",
+    "pages": 2,
+    "recupere_le": "2026-12-02T14:36:17+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.10217,
+      0.15968,
+      0.59881,
+      0.30457
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_hggsp-specialite_2023"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-histoire-g-ographie-g-opolitique-et-sciences-politiques-1338440pdf-98598.pdf",
+    "sha256": "244a10bd9bc1af819a12c3f83b29b7125472943461d79ae188ca764cea84077a",
+    "pages": 4,
+    "recupere_le": "2026-12-02T14:36:27+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.10235,
+      0.14475,
+      0.89352,
+      0.25978
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_philosophie_2023"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/23-phgeme1pdf-103488.pdf",
+    "sha256": "5222c76ba14d55e4274ec2561d89dc7ace4831ba4fa28c6a6b1cecf98585a871",
+    "pages": 2,
+    "recupere_le": "2026-12-02T14:36:37+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.10225,
+      0.07627,
+      0.50578,
+      0.2151
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_hggsp-specialite-jour-1_2022"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-histoire-g-ographie-g-opolitique-et-sciences-politiques-1142300pdf-96333.pdf",
+    "sha256": "be0f6c2acf8730ce73bdb8f4d0aeaccf606c13b0d6049cde2d415c8746fb17b6",
+    "pages": 4,
+    "recupere_le": "2026-12-02T14:36:48+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.10235,
+      0.14475,
+      0.77154,
+      0.25985
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_hggsp-specialite-jour-2_2022"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-histoire-g-ographie-g-opolitique-et-sciences-politiques-preuve-du-12-mai-2022-114311pdf-96336.pdf",
+    "sha256": "2f5eab351b20a08b7727ea2b25cd6a392966f34c695c8b99b90206d62e02c023",
+    "pages": 4,
+    "recupere_le": "2026-12-02T14:36:58+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.10213,
+      0.14226,
+      0.67892,
+      0.26813
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_philosophie_2022"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/22-phgeme1pdf-96432.pdf",
+    "sha256": "2c79ff7e6f2985084a0d9c4c3fdb360512476c488a85354832729a975982e96e",
+    "pages": 2,
+    "recupere_le": "2026-12-02T14:37:07+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.10237,
+      0.07628,
+      0.63792,
+      0.22931
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_hggsp-specialite-jour-1_2021"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/21-hggspj1mepdf-91197.pdf",
+    "sha256": "99de82af2b0fcfb6bd99b7c8ab513f1ed35d0972d247690be00342980d7654b3",
+    "pages": 6,
+    "recupere_le": "2026-12-02T14:37:18+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.10235,
+      0.28385,
+      0.68513,
+      0.42894
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_hggsp-specialite-jour-2_2021"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/21-hggspj2mepdf-91200.pdf",
+    "sha256": "ad2abf32d9e5107f0749cd09984c9221beb053dac47757203d921047acf9b968",
+    "pages": 6,
+    "recupere_le": "2026-12-02T14:37:27+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.10235,
+      0.25321,
+      0.78914,
+      0.39802
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_philosophie_2021"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/21-phgeme1pdf-93909.pdf",
+    "sha256": "5a3a42c6862eac5411bb9e9fa712dfdcd2f0c6d41e8d3fb6478b4424fb7c74fc",
+    "pages": 2,
+    "recupere_le": "2026-12-02T14:37:37+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.10219,
+      0.14081,
+      0.67288,
+      0.28861
+    ]
+  }
+]
