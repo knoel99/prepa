@@ -1,0 +1,222 @@
+[
+  {
+    "slugs": [
+      "capes_maths_epreuve-d-admissibilite-1-bac-3_2026"
+    ],
+    "source": "https://www.devenirenseignant.gouv.fr/media/19731/download",
+    "sha256": "b2bf21704c3cbf34a91c791a14c7212a64d8fb6ffcfd3cd5843e16ddb5bb98cc",
+    "pages": 8,
+    "recupere_le": "2026-12-02T16:56:58+00:00",
+    "attribution": "Ministère de l’Éducation nationale · Devenir enseignant",
+    "licence": "https://www.devenirenseignant.gouv.fr/mentions-legales-1044",
+    "conditions": "https://www.devenirenseignant.gouv.fr/mentions-legales-1044",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.07392,
+      0.10334,
+      0.9273,
+      0.34565
+    ]
+  },
+  {
+    "slugs": [
+      "capes_maths_epreuve-disciplinaire-appliquee-bac-5_2026"
+    ],
+    "source": "https://www.devenirenseignant.gouv.fr/media/19856/download",
+    "sha256": "e1e566da151e5fa45a5cd9943dcd26c048ac3fcec0daa80c3c5dc9c6e0031cf3",
+    "pages": 23,
+    "recupere_le": "2026-12-02T16:57:09+00:00",
+    "attribution": "Ministère de l’Éducation nationale · Devenir enseignant",
+    "licence": "https://www.devenirenseignant.gouv.fr/mentions-legales-1044",
+    "conditions": "https://www.devenirenseignant.gouv.fr/mentions-legales-1044",
+    "archiver": false,
+    "page_apercu": 5,
+    "cadre": [
+      0.04,
+      0.11102,
+      0.967,
+      0.57535
+    ]
+  },
+  {
+    "slugs": [
+      "crpe_groupement-1_mathematiques_2026"
+    ],
+    "source": "https://www.devenirenseignant.gouv.fr/media/20154/download",
+    "sha256": "1cbc19c145fcd2eaf95048bcb0aa57d91b624c123edeb306ff8ac21271aa5ae5",
+    "pages": 8,
+    "recupere_le": "2026-12-02T16:57:18+00:00",
+    "attribution": "Ministère de l’Éducation nationale · Devenir enseignant",
+    "licence": "https://www.devenirenseignant.gouv.fr/mentions-legales-1044",
+    "conditions": "https://www.devenirenseignant.gouv.fr/mentions-legales-1044",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.04,
+      0.57044,
+      0.967,
+      0.76496
+    ]
+  },
+  {
+    "slugs": [
+      "agregation_maths_mathematiques-generales_2025"
+    ],
+    "source": "https://www.devenirenseignant.gouv.fr/media/15404/download",
+    "sha256": "2d71d0cc18a9e9fc40a175e16ac7587b534f206b3f4cc59b785ed6c5e062fd2d",
+    "pages": 16,
+    "recupere_le": "2026-12-02T16:57:38+00:00",
+    "attribution": "Ministère de l’Éducation nationale · Devenir enseignant",
+    "licence": "https://www.devenirenseignant.gouv.fr/mentions-legales-1044",
+    "conditions": "https://www.devenirenseignant.gouv.fr/mentions-legales-1044",
+    "archiver": false,
+    "page_apercu": 4,
+    "cadre": [
+      0.08063,
+      0.0677,
+      0.91722,
+      0.31477
+    ]
+  },
+  {
+    "slugs": [
+      "capes_maths_epreuve-d-admissibilite-2-bac-3_2026"
+    ],
+    "source": "https://www.devenirenseignant.gouv.fr/media/19734/download",
+    "sha256": "054578fe9bbc04fcf8a516004b7b712cff9b6c6289002d74771c8a4d23d1ebf9",
+    "pages": 16,
+    "recupere_le": "2026-12-02T16:57:58+00:00",
+    "attribution": "Ministère de l’Éducation nationale · Devenir enseignant",
+    "licence": "https://www.devenirenseignant.gouv.fr/mentions-legales-1044",
+    "conditions": "https://www.devenirenseignant.gouv.fr/mentions-legales-1044",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.10751,
+      0.16629,
+      0.92562,
+      0.56896
+    ]
+  },
+  {
+    "slugs": [
+      "capes_maths_epreuve-disciplinaire-bac-5_2026"
+    ],
+    "source": "https://www.devenirenseignant.gouv.fr/media/19853/download",
+    "sha256": "13566821306e2c02f22283b49ae70cdffecf5188f6809c7c734cc727e717df31",
+    "pages": 12,
+    "recupere_le": "2026-12-02T16:58:08+00:00",
+    "attribution": "Ministère de l’Éducation nationale · Devenir enseignant",
+    "licence": "https://www.devenirenseignant.gouv.fr/mentions-legales-1044",
+    "conditions": "https://www.devenirenseignant.gouv.fr/mentions-legales-1044",
+    "archiver": false,
+    "page_apercu": 5,
+    "cadre": [
+      0.07224,
+      0.22449,
+      0.93066,
+      0.57133
+    ]
+  },
+  {
+    "slugs": [
+      "capes_maths_epreuve-disciplinaire-appliquee-bac-5_2025"
+    ],
+    "source": "https://www.devenirenseignant.gouv.fr/media/16315/download",
+    "sha256": "054645b2c5c19f52373d2df46b0d8b69794ea757fc43db6ae6d970be302d7574",
+    "pages": 22,
+    "recupere_le": "2026-12-02T16:58:19+00:00",
+    "attribution": "Ministère de l’Éducation nationale · Devenir enseignant",
+    "licence": "https://www.devenirenseignant.gouv.fr/mentions-legales-1044",
+    "conditions": "https://www.devenirenseignant.gouv.fr/mentions-legales-1044",
+    "archiver": false,
+    "page_apercu": 5,
+    "cadre": [
+      0.04,
+      0.11102,
+      0.967,
+      0.57744
+    ]
+  },
+  {
+    "slugs": [
+      "capes_maths_epreuve-disciplinaire-bac-5_2025"
+    ],
+    "source": "https://www.devenirenseignant.gouv.fr/media/16306/download",
+    "sha256": "7473e4ad2f3c2f4859a5c2af16ce94d731673a2f1244db40dd95786b4e1bcd50",
+    "pages": 12,
+    "recupere_le": "2026-12-02T16:58:28+00:00",
+    "attribution": "Ministère de l’Éducation nationale · Devenir enseignant",
+    "licence": "https://www.devenirenseignant.gouv.fr/mentions-legales-1044",
+    "conditions": "https://www.devenirenseignant.gouv.fr/mentions-legales-1044",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.08735,
+      0.24825,
+      0.90378,
+      0.49531
+    ]
+  },
+  {
+    "slugs": [
+      "agregation_maths_analyse-et-probabilites_2025"
+    ],
+    "source": "https://www.devenirenseignant.gouv.fr/media/15407/download",
+    "sha256": "ec96508b6edf9b9e3755688f3b37dfc3bcce1536295e950c37de0faf014a93fa",
+    "pages": 12,
+    "recupere_le": "2026-12-02T16:57:28+00:00",
+    "attribution": "Ministère de l’Éducation nationale · Devenir enseignant",
+    "licence": "https://www.devenirenseignant.gouv.fr/mentions-legales-1044",
+    "conditions": "https://www.devenirenseignant.gouv.fr/mentions-legales-1044",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.09239,
+      0.2827,
+      0.91386,
+      0.54164
+    ]
+  },
+  {
+    "slugs": [
+      "agregation_maths_analyse-et-probabilites_2026"
+    ],
+    "source": "https://www.devenirenseignant.gouv.fr/media/19228/download",
+    "sha256": "3e60d70591cd68ca80a9e9cb043f3b8baf69904cc33e89a3d6e5fed343f4b064",
+    "pages": 16,
+    "recupere_le": "2026-12-02T16:56:48+00:00",
+    "attribution": "Ministère de l’Éducation nationale · Devenir enseignant",
+    "licence": "https://www.devenirenseignant.gouv.fr/mentions-legales-1044",
+    "conditions": "https://www.devenirenseignant.gouv.fr/mentions-legales-1044",
+    "archiver": false,
+    "page_apercu": 3,
+    "cadre": [
+      0.09071,
+      0.07127,
+      0.91554,
+      0.30645
+    ]
+  },
+  {
+    "slugs": [
+      "agregation_maths_mathematiques-generales_2026"
+    ],
+    "source": "https://www.devenirenseignant.gouv.fr/media/19225/download",
+    "sha256": "da310f294615bc62716c62db58f61baaab92d42b7fafc50b9a37498fe0639f68",
+    "pages": 16,
+    "recupere_le": "2026-12-02T16:57:48+00:00",
+    "attribution": "Ministère de l’Éducation nationale · Devenir enseignant",
+    "licence": "https://www.devenirenseignant.gouv.fr/mentions-legales-1044",
+    "conditions": "https://www.devenirenseignant.gouv.fr/mentions-legales-1044",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.09071,
+      0.72456,
+      0.91554,
+      0.91342
+    ]
+  }
+]
