@@ -1,0 +1,282 @@
+[
+  {
+    "slugs": [
+      "dnb_generale_sciences_2025"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/25genscmeag1pdf-116934.pdf",
+    "sha256": "748c2492d680e4bb8770d0c6974776be01fcf88af34cd545c98c78ebb4d6690b",
+    "pages": 8,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T17:01:39+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 4,
+    "cadre": [
+      0.10885,
+      0.72858,
+      0.89824,
+      0.85065
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_professionnelle_sciences_2025"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/25proscmeag1v1pdf-116928.pdf",
+    "sha256": "b4eb4dc45c357be54d09cc5d95f504df95dc5a7ffd2cc7662355e82e21789dcb",
+    "pages": 9,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T17:01:49+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 5,
+    "cadre": [
+      0.06139,
+      0.54881,
+      0.7345,
+      0.62355
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_sciences_2024"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/24genscmeag1pdf-110355.pdf",
+    "sha256": "07281404ba2999bdb19822ee78701a00aec04b776c0cda2bf39328195452bbfa",
+    "pages": 12,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T17:01:58+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.10932,
+      0.80798,
+      0.9108,
+      0.93197
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_professionnelle_sciences_2024"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/24proscmeag1pdf-110352.pdf",
+    "sha256": "19d337c365ca779e3006fd62496722683fd7243d234a9ca275c57bf60bbaac1f",
+    "pages": 8,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T17:02:08+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 4,
+    "cadre": [
+      0.05039,
+      0.80055,
+      0.93173,
+      0.89559
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_sciences_2023"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/23genscmeag1pdf-102558.pdf",
+    "sha256": "10599e057bb73f4516fe3c76a7cdaca6708644771ec6103e69147020e34be73b",
+    "pages": 8,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T17:02:18+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 4,
+    "cadre": [
+      0.08063,
+      0.76121,
+      0.92479,
+      0.8827
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_professionnelle_sciences_2023"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/23proscmeag1pdf-102561.pdf",
+    "sha256": "b41b4a89a21ef17c545aa265c7863764036d0fb9233256bc914a42be359c2a25",
+    "pages": 6,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T17:02:28+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 6,
+    "cadre": [
+      0.10891,
+      0.67347,
+      0.83944,
+      0.77258
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_sciences_2022"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/dnb22genscmeagpdf-96474.pdf",
+    "sha256": "6c374e7603835194be2b0f0ca1a9d93deebc27d408dcfc3b481d593cd8b0dccc",
+    "pages": 8,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T17:02:38+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 3,
+    "cadre": [
+      0.10889,
+      0.05343,
+      0.89784,
+      0.12227
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_professionnelle_sciences_2022"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/dnb22proscmeagpdf-96477.pdf",
+    "sha256": "1eba6b872a4c9d88a6ccf8155deda7e45c94a0512e7f5bbae5f3e3dff9cc24d9",
+    "pages": 8,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T17:02:48+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 6,
+    "cadre": [
+      0.10889,
+      0.68164,
+      0.82595,
+      0.77498
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_sciences_2021"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/21genscmeag1pdf-94191.pdf",
+    "sha256": "2525e41b8648528a7224cce0fccbd90285b4046d3f21e6ac628d585dfa8bea02",
+    "pages": 7,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T17:02:58+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 4,
+    "cadre": [
+      0.10889,
+      0.80825,
+      0.89344,
+      0.88092
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_professionnelle_sciences_2021"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/21proscmeag1pdf-94194.pdf",
+    "sha256": "410553871802168f4c05140e6dbf08f21717b5b1494c73cd48479c2e61f1055d",
+    "pages": 8,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T17:03:08+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.10889,
+      0.53954,
+      0.89618,
+      0.62361
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_sciences_2019"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/19genscmeag1pdf-80271.pdf",
+    "sha256": "4d9c66654e41b24ed4f23de7163923b23965cac69c697029dba75fb32dbb0666",
+    "pages": 8,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T17:03:18+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 6,
+    "cadre": [
+      0.08063,
+      0.74821,
+      0.92682,
+      0.87963
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_professionnelle_sciences_2019"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/19proscmeag2pdf-80274.pdf",
+    "sha256": "0833acfa2dd3b9a4d82671a27b14e9163420a604b159223459de5a3babf2279e",
+    "pages": 6,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T17:03:28+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 3,
+    "cadre": [
+      0.08506,
+      0.87338,
+      0.90988,
+      0.93393
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_sciences_2018"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/18genscmeag1pdf-80313.pdf",
+    "sha256": "efc82e8dc361d87e3606351814a0e64cbc00fbc928cc1efbb7fba2ff620fa977",
+    "pages": 8,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T17:03:38+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.10916,
+      0.78034,
+      0.89753,
+      0.85728
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_professionnelle_sciences_2018"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/18proscmeag1pdf-80316.pdf",
+    "sha256": "28590fff05c62432ed7543a0f453b3203ee19bc587c6bea7b349bd53d3961dd5",
+    "pages": 7,
+    "recupere_le": "2026-12-02T17:03:48+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 5,
+    "cadre": [
+      0.10416,
+      0.05819,
+      0.95259,
+      0.22328
+    ]
+  }
+]
