@@ -4,10 +4,14 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 import sys
+from base64 import b64decode
 from collections import defaultdict
 from io import BytesIO
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from unicodedata import normalize
 
 from publier_sujets import MOTIF_SLUG, empreinte, vignette
 
@@ -31,7 +35,13 @@ SVG_INTERDIT = re.compile(
     rb"|url\(\s*['\"]?\s*(?![#'\"])",
     re.IGNORECASE,
 )
+PNG_INTERNE = re.compile(
+    rb"""(<image\b[^>]*?\bhref\s*=\s*['"])data:image/png;base64,([A-Za-z0-9+/=\s]+)(?=['"])"""
+)
 STATUTS_SUJET_PRIORITAIRES = {"deja_publiee", "a_generer", "generee"}
+MOTIF_VUE_ENSEMBLE = re.compile(
+    r"\b(?:bilan|schema|synthese|principe|mecanisme|architecture|strategie|modelisation)\b"
+)
 
 
 def dossiers_corriges(racine: Path) -> dict[str, Path]:
@@ -57,19 +67,47 @@ def figures_citees(dossier: Path) -> list[dict]:
     meta = json.loads((dossier / "meta.json").read_text(encoding="utf-8"))
     if meta.get("slug") != dossier.name:
         raise ValueError("le slug du corrigé ne correspond pas à son dossier")
-    cites = set()
+    cites = defaultdict(set)
     for nom in ("guide.md", "brut.md"):
         chemin = dossier / nom
         if chemin.is_file():
             texte = re.sub(r"```.*?```", "", chemin.read_text(encoding="utf-8"), flags=re.S)
-            cites.update(IMAGE_MD.findall(texte))
+            for fichier in IMAGE_MD.findall(texte):
+                cites[fichier].add(nom)
     return [
-        figure
+        {**figure, "corriges": cites[figure["fichier"]]}
         for figure in meta.get("figures", [])
         if FICHIER.fullmatch(figure["fichier"])
         and figure["fichier"] in cites
         and (dossier / figure["fichier"]).is_file()
     ]
+
+
+def classer_figures(figures: list[dict]) -> list[dict]:
+    """Privilégie une vue d'ensemble, puis une figure utilisée dans les deux corrigés."""
+
+    def priorite(figure: dict) -> tuple:
+        mots = f"{Path(figure['fichier']).stem} {figure.get('legende', '')}"
+        mots = normalize("NFKD", mots.lower()).encode("ascii", "ignore").decode()
+        corriges = figure["corriges"]
+        return (
+            bool(MOTIF_VUE_ENSEMBLE.search(mots)),
+            len(corriges),
+            "guide.md" in corriges,
+        )
+
+    return sorted(figures, key=priorite, reverse=True)
+
+
+def rendre_premiere_figure(dossier: Path, candidats: list[dict]):
+    noms = {figure["fichier"] for figure in candidats}
+    rejets = []
+    for choix in candidats:
+        try:
+            return preparer_image(dossier, choix, noms)
+        except (OSError, ValueError, RuntimeError) as erreur:
+            rejets.append(f"{choix['fichier']} : {erreur}")
+    raise ValueError(" | ".join(rejets))
 
 
 def du_bloc_au_png(contenu: bytes, repere: str) -> bytes:
@@ -95,6 +133,52 @@ def du_bloc_au_png(contenu: bytes, repere: str) -> bytes:
     sortie = BytesIO()
     image.save(sortie, "PNG")
     return sortie.getvalue()
+
+
+def verifier_svg(contenu: bytes, *, png_interne: bool) -> bytes:
+    """Accepte un PNG Matplotlib incorporé uniquement après choix manuel."""
+    from PIL import Image
+
+    def neutraliser(match: re.Match) -> bytes:
+        png = b64decode(re.sub(rb"\s+", b"", match[2]), validate=True)
+        with Image.open(BytesIO(png), formats=["PNG"]) as image:
+            if image.width * image.height > 4_000_000:
+                raise ValueError("PNG incorporé trop grand")
+            image.verify()
+        return match[1].replace(b"<image", b"<g", 1) + b"#"
+
+    a_rendre = DTD_MATPLOTLIB.sub(b"", contenu)
+    a_verifier = PNG_INTERNE.sub(neutraliser, a_rendre) if png_interne else a_rendre
+    if b"\x00" in a_verifier or SVG_INTERDIT.search(a_verifier):
+        raise ValueError("SVG avec élément actif, image intégrée ou lien externe")
+    return a_rendre
+
+
+def image_lisible(webp: bytes) -> bool:
+    from PIL import Image, ImageChops
+
+    with Image.open(BytesIO(webp)) as fichier:
+        image = fichier.convert("RGB")
+        cadre = ImageChops.difference(image, Image.new("RGB", image.size, "white")).getbbox()
+    return bool(cadre and min(cadre[2] - cadre[0], cadre[3] - cadre[1]) >= 10)
+
+
+def rendre_svg_inkscape(contenu: bytes, largeur: float, hauteur: float) -> bytes:
+    with TemporaryDirectory() as temporaire:
+        source = Path(temporaire) / "figure.svg"
+        image = Path(temporaire) / "figure.png"
+        source.write_bytes(contenu)
+        taille = "--export-width=800" if largeur >= hauteur else "--export-height=800"
+        try:
+            subprocess.run(
+                ["inkscape", str(source), taille, f"--export-filename={image}"],
+                check=True,
+                timeout=15,
+                capture_output=True,
+            )
+        except (OSError, subprocess.SubprocessError) as erreur:
+            raise ValueError("SVG vide après rendu et repli Inkscape indisponible") from erreur
+        return image.read_bytes()
 
 
 def preparer_image(dossier: Path, choix: dict, figures: set[str]) -> tuple[bytes, dict]:
@@ -125,13 +209,18 @@ def preparer_image(dossier: Path, choix: dict, figures: set[str]) -> tuple[bytes
     if type_document == "texte":
         a_rendre, type_document = du_bloc_au_png(contenu, bloc), "png"
     if type_document == "svg":
-        a_rendre = DTD_MATPLOTLIB.sub(b"", a_rendre)
-        if b"\x00" in a_rendre or SVG_INTERDIT.search(a_rendre):
-            raise ValueError("SVG avec élément actif, image intégrée ou lien externe")
+        a_rendre = verifier_svg(a_rendre, png_interne=choix.get("png_interne") is True)
     with pymupdf.open(stream=a_rendre, filetype=type_document) as document:
         if type(page) is not int or not 1 <= page <= len(document):
             raise ValueError("numéro de page hors du document")
         webp = vignette(document, page, cadre)
+        largeur, hauteur = document[page - 1].rect.br
+    if not image_lisible(webp) and type_document == "svg":
+        png = rendre_svg_inkscape(a_rendre, largeur, hauteur)
+        with pymupdf.open(stream=png, filetype="png") as document:
+            webp = vignette(document, 1, cadre)
+    if not image_lisible(webp):
+        raise ValueError("vignette vide ou illisible")
     if len(webp) > 512 * 1024:
         raise ValueError("aperçu trop lourd pour le catalogue")
     return webp, {
@@ -151,6 +240,7 @@ def produire_corriges(
     *,
     generer: bool,
     reconstruire: bool,
+    choix_automatique: bool = False,
 ) -> list[dict]:
     dossiers = dossiers_corriges(racine)
     sources = {chemin.name for chemin in dossiers.values()}
@@ -181,13 +271,21 @@ def produire_corriges(
                 or choix_manuels.get(dossier.name)
                 or (figures[0] if len(figures) == 1 else None)
             )
-            if choix is None:
+            candidats = [choix] if choix is not None else []
+            if not candidats and choix_automatique:
+                candidats = classer_figures(figures)
+            if not candidats:
                 fiche["statut_corrige"] = "schema_a_choisir" if figures else "corrige_sans_schema"
                 continue
             fiche["statut_corrige"] = "schema_a_generer"
             if not generer:
                 continue
-            webp, notice = preparer_image(dossier, choix, {figure["fichier"] for figure in figures})
+            if choix is not None:
+                webp, notice = preparer_image(
+                    dossier, choix, {figure["fichier"] for figure in figures}
+                )
+            else:
+                webp, notice = rendre_premiere_figure(dossier, candidats)
             (dossier_webp / f"{slug}.webp").write_bytes(webp)
             fiche["statut_corrige"] = fiche["statut"] = "schema_corrige_genere"
             lot.append(
@@ -198,6 +296,7 @@ def produire_corriges(
                     "licence": LICENCE,
                     "depot": DEPOT,
                     "sha256": empreinte(webp),
+                    "selection": "automatique" if choix is None else "explicite_ou_unique",
                     **notice,
                 }
             )

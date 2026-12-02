@@ -1,3 +1,9 @@
+const attributionEduscol = {
+  organisme: "Ministère de l’Éducation nationale · éduscol",
+  libelleLicence: "Licence ouverte Etalab 2.0",
+  urlLicence: "https://eduscol.education.gouv.fr/4656/mentions-legales",
+};
+
 const attributions = {
   "Mines-Ponts": {
     organisme: "GIP Concours commun Mines-Ponts",
@@ -14,11 +20,10 @@ const attributions = {
     libelleLicence: "Licence ouverte Etalab 2.0",
     urlLicence: "https://www.enm.justice.fr/mentions-legales",
   },
-  DNB: {
-    organisme: "Ministère de l’Éducation nationale · éduscol",
-    libelleLicence: "Licence ouverte Etalab 2.0",
-    urlLicence: "https://eduscol.education.gouv.fr/4656/mentions-legales",
-  },
+  DNB: attributionEduscol,
+  "Bac général": attributionEduscol,
+  "Bac technologique": attributionEduscol,
+  "Concours général": attributionEduscol,
   Douanes: {
     organisme: "Ministère de l’Économie et des Finances · Douanes",
     libelleLicence: "Licence ouverte Etalab 2.0",

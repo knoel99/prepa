@@ -1,0 +1,222 @@
+[
+  {
+    "slugs": [
+      "bac-general_terminale_mathematiques-specialite-amerique-du-nord-jour-1-jour-1_2026"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/26-matj1an1-127694.pdf",
+    "sha256": "562dc6203f324ea8168156afaf5671291dacaa97b6227fc1071596d1cd88a527",
+    "pages": 9,
+    "recupere_le": "2026-12-02T08:38:09+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.055,
+      0.0606,
+      0.95,
+      0.4959
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_mathematiques-specialite-amerique-du-nord-jour-2-jour-2_2026"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/26-matj2an1-127697.pdf",
+    "sha256": "9e1c3d5f3de79de632587599762135e7da55448aa0f4655e2707a030d5104670",
+    "pages": 7,
+    "recupere_le": "2026-12-02T08:38:18+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.055,
+      0.1013,
+      0.95,
+      0.5237
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_mathematiques-specialite-polynesie-jour-1-jour-1_2026"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/26-matj1po1-127898.pdf",
+    "sha256": "29db196527a3cd1d976e523d3ca7401ecfe572ed63215132612bb7d2282093f8",
+    "pages": 7,
+    "recupere_le": "2026-12-02T08:38:29+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.055,
+      0.0505,
+      0.95,
+      0.4792
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_mathematiques-specialite-polynesie-jour-2-jour-2_2026"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/26-matj2po1-127901.pdf",
+    "sha256": "f52ddabbc3d4aa74d31b44e856c50b99bfce225f06805e51b620b78ba449149a",
+    "pages": 7,
+    "recupere_le": "2026-12-02T08:38:38+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.055,
+      0.0504,
+      0.95,
+      0.4339
+    ]
+  },
+  {
+    "slugs": [
+      "bac-technologique_sti2d_mathematiques-antilles-guyane_2026"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/26-2dpcmaag1-128262.pdf",
+    "sha256": "01d3d2a8a726ce2c215d6689004a8fd41ae170bc8320a1a8adebe83286db0a1d",
+    "pages": 14,
+    "recupere_le": "2026-12-02T08:39:49+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 9,
+    "cadre": [
+      0.055,
+      0.0522,
+      0.95,
+      0.4764
+    ]
+  },
+  {
+    "slugs": [
+      "bac-technologique_sti2d_mathematiques-metropole-la-reunion_2026"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/26-2dpcmame1-128043.pdf",
+    "sha256": "4865dfa407f433311b4f677b4305201fd6c9606e73818592b1a0afef0dd4a08a",
+    "pages": 13,
+    "recupere_le": "2026-12-02T08:39:59+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 8,
+    "cadre": [
+      0.055,
+      0.0775,
+      0.95,
+      0.3267
+    ]
+  },
+  {
+    "slugs": [
+      "bac-technologique_sti2d_mathematiques-polynesie_2026"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/26-2dpcmapo1-127826.pdf",
+    "sha256": "7804f070ec4bf9d469edb479a535e046711811bbe617cada6a83e231f978dce2",
+    "pages": 16,
+    "recupere_le": "2026-12-02T08:40:09+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 10,
+    "cadre": [
+      0.055,
+      0.0964,
+      0.95,
+      0.5256
+    ]
+  },
+  {
+    "slugs": [
+      "bac-technologique_stl_mathematiques-antilles-guyane_2026"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/26-tlpcmaag1-128433.pdf",
+    "sha256": "7e63691615f1bb522b26f0f127a4080d7dde2047d240f03b43afde5e3006f3c9",
+    "pages": 14,
+    "recupere_le": "2026-12-02T08:40:39+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 9,
+    "cadre": [
+      0.055,
+      0.5796,
+      0.95,
+      0.9074
+    ]
+  },
+  {
+    "slugs": [
+      "bac-technologique_stl_mathematiques-metropole_2026"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/26-tlpcmame1-128238.pdf",
+    "sha256": "93c6d5b15aef4c8d5ff05ed10a1eb58840bead15fbb369a31bb1608af09e0d9e",
+    "pages": 14,
+    "recupere_le": "2026-12-02T08:40:48+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 8,
+    "cadre": [
+      0.055,
+      0.0775,
+      0.95,
+      0.4878
+    ]
+  },
+  {
+    "slugs": [
+      "bac-technologique_stl_mathematiques-polynesie_2026"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/26-tlpcmapo1-127949.pdf",
+    "sha256": "ffa8ed6f2559876120a324ed9a4c47caf76d5b376b10bbd7fbdecd627ca37354",
+    "pages": 12,
+    "recupere_le": "2026-12-02T08:40:59+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 6,
+    "cadre": [
+      0.055,
+      0.5416,
+      0.95,
+      0.8861
+    ]
+  },
+  {
+    "slugs": [
+      "concours-general_lycee_maths_2026"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/26cglmathpdf-126959.pdf",
+    "sha256": "b09eb34573e5b974a3d9cc574fb6e05e2ed431b4e9ea9e54c8b7a12a11002085",
+    "pages": 8,
+    "recupere_le": "2026-12-02T08:41:29+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.055,
+      0.0589,
+      0.95,
+      0.4843
+    ]
+  }
+]

@@ -193,11 +193,14 @@ def main() -> int:
     options.add_argument("--corriges", type=Path, help="répertoire du dépôt des corrigés")
     options.add_argument("--choix-corriges", type=Path, help="choix manuels des schémas, en JSON")
     options.add_argument(
+        "--choisir-schemas", action="store_true", help="choisit une figure parmi plusieurs"
+    )
+    options.add_argument(
         "--reconstruire", action="store_true", help="inclut les images déjà publiées"
     )
     args = options.parse_args()
-    if args.choix_corriges and not args.corriges:
-        options.error("--choix-corriges nécessite --corriges")
+    if (args.choix_corriges or args.choisir_schemas) and not args.corriges:
+        options.error("la sélection de schémas nécessite --corriges")
 
     fiches = lire_catalogue(args.catalogue)
     documents = decisions_de_lots(args.lots)
@@ -219,6 +222,7 @@ def main() -> int:
             args.sortie,
             generer=bool(args.cache),
             reconstruire=args.reconstruire,
+            choix_automatique=args.choisir_schemas,
         )
     bilan = ecrire_resultats(args.sortie, fiches, sorted(slugs - fiches.keys()), prets, corrige)
     print(json.dumps(bilan, ensure_ascii=False))

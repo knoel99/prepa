@@ -22,7 +22,7 @@
     "fichier": "figures/q33-trajectoire-flanc.svg"
   },
   "agro-veto_bcpst_svt_2026": {
-    "fichier": "figures/q13-carte-mentale.svg"
+    "fichier": "figures/q6a-solidus-geotherme.svg"
   },
   "agro-veto_tb_algorithmique-et-informatique_2026": {
     "fichier": "figures/q10-chemins-matrice.svg"
@@ -442,6 +442,10 @@
   },
   "x-ens_mp-mpi-pc-psi_francais_2026": {
     "fichier": "figures/partage-de-lair.svg"
+  },
+  "x-ens_mp-pc-psi_informatique-b_2024": {
+    "fichier": "figures/q06-logimage.svg",
+    "png_interne": true
   },
   "x-ens_mp-pc-psi_informatique-b_2026": {
     "fichier": "figures/q10-famille-etages.svg"

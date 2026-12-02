@@ -93,6 +93,12 @@ coordonnées de `cadre` sont des fractions entre 0 et 1. Par exemple :
 }
 ```
 
+Ajouter `--choisir-schemas` pour traiter en série les corrigés qui citent
+plusieurs figures. Le choix privilégie les schémas de synthèse et les figures
+communes au brut et au guidé. Les choix explicites restent prioritaires. Le
+lot indique quand la sélection a été automatique. Inkscape sert de repli
+pour les SVG dont le premier rendu est vide, notamment certaines partitions.
+
 Pour un PDF, placer `guide.pdf` ou `brut.pdf` à côté du Markdown et indiquer
 `page` (à partir de 1) et `cadre`. Les blocs texte utilisent la police système
 DejaVu Sans Mono. Le TSV liste les figures candidates et les
