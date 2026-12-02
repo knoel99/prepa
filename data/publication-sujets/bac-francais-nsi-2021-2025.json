@@ -1,0 +1,342 @@
+[
+  {
+    "slugs": [
+      "bac-general_premiere_francais-epreuve-anticipee-ecrite-25-frgeme1_2025"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/25-frgeme1v1pdf-112473.pdf",
+    "sha256": "53c8d68212dcfe2136a25ed102386de9187f2e7cd96d825ccfc8948d780d2821",
+    "pages": 3,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:57:16+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 3,
+    "cadre": [
+      0.10571,
+      0.18028,
+      0.90261,
+      0.31177
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_premiere_francais-epreuve-anticipee-ecrite-25-frgeme2_2025"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/25-frgeme2v1pdf-112470.pdf",
+    "sha256": "98c0e6733ddfbb696e3c0594531d3f3944cfdb85c8d8464cb234570136dda4d8",
+    "pages": 4,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:57:26+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 4,
+    "cadre": [
+      0.10571,
+      0.42071,
+      0.90175,
+      0.55106
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_nsi-specialite-jour-1_2025"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/25-nsij1me1v1-1pdf-112647.pdf",
+    "sha256": "2ed89f2a593b14f75ab7c7949b6986b6bf286eacee4792cd352af404804b1054",
+    "pages": 17,
+    "recupere_le": "2026-12-02T16:57:35+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 6,
+    "cadre": [
+      0.09071,
+      0.07245,
+      0.91547,
+      0.48104
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_nsi-specialite-jour-2_2025"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/25-nsij2me1v1pdf-112650.pdf",
+    "sha256": "9f0e6e0aca2bd8e05fee0c6e290410cdb1d7e4da57e293eebf3b680bc8380fd5",
+    "pages": 15,
+    "recupere_le": "2026-12-02T16:57:46+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 7,
+    "cadre": [
+      0.09071,
+      0.07245,
+      0.92051,
+      0.32663
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_nsi-specialite-jour-1_2024"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/24-nsij1me1v2-0pdf-106224.pdf",
+    "sha256": "54d37bc32fc8b65430c98cb37229863b5c785b9cef945b6aa8add7d9aa594f81",
+    "pages": 15,
+    "recupere_le": "2026-12-02T16:58:06+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 9,
+    "cadre": [
+      0.09239,
+      0.07245,
+      0.91211,
+      0.49292
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_nsi-specialite-jour-2_2024"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/24-nsij2me1v1-0pdf-106260.pdf",
+    "sha256": "6ee0d05fee6390482593969597a69883c19ca5ce87f075eb0a5d0f758eb18052",
+    "pages": 15,
+    "recupere_le": "2026-12-02T16:58:16+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 5,
+    "cadre": [
+      0.09071,
+      0.07127,
+      0.91715,
+      0.48817
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_premiere_francais-epreuve-anticipee-ecrite_2023"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/23-frgeme1pdf-103482.pdf",
+    "sha256": "0827f6f1d0f6db786dce9dcf292569264416816cd62ce1f2645879370c1baa2f",
+    "pages": 3,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:58:26+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 3,
+    "cadre": [
+      0.10549,
+      0.20573,
+      0.90159,
+      0.33247
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_premiere_francais-epreuve-anticipee-ecrite_2022"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/22-frgeme2pdf-96429.pdf",
+    "sha256": "d4a030f11f2d31e508414a97ac3ce3bdecbef0c99dabfb637c1162bf9a99a6fb",
+    "pages": 3,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:58:56+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 3,
+    "cadre": [
+      0.10559,
+      0.21343,
+      0.79319,
+      0.30917
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_nsi-specialite-jour-1_2022"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-num-rique-et-sciences-informatiques-1142420pdf-96396.pdf",
+    "sha256": "75b3ac119fdb37312a4f357c5e850d8f024ac4b4cf2c77dd8c450d937e427210",
+    "pages": 14,
+    "recupere_le": "2026-12-02T16:59:06+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 5,
+    "cadre": [
+      0.09071,
+      0.04989,
+      0.91211,
+      0.36108
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_premiere_francais-epreuve-anticipee-ecrite-jour-1_2021"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/21-frgeme1pdf-93933.pdf",
+    "sha256": "22a64a9d6ffff20171f8ddd3ffdc62422dc78440f938404cc78e4fb7fb8b6c43",
+    "pages": 4,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:59:26+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 4,
+    "cadre": [
+      0.10559,
+      0.21343,
+      0.9019,
+      0.35833
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_premiere_francais-epreuve-anticipee-ecrite-jour-2_2021"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/21-frgeme1bispdf-93930.pdf",
+    "sha256": "2643aa0774e4aa679acb974633d70586a120cad377b674c42bf80d6afd440e5d",
+    "pages": 3,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:59:36+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 3,
+    "cadre": [
+      0.10559,
+      0.21343,
+      0.84745,
+      0.30917
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_nsi-specialite-jour-1_2021"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/21-nsij1mepdf-91140.pdf",
+    "sha256": "775541c779bbaa2672d499ee352292f326661c94e192cb534d787570025bce3c",
+    "pages": 13,
+    "recupere_le": "2026-12-02T16:59:46+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 11,
+    "cadre": [
+      0.09912,
+      0.06888,
+      0.90723,
+      0.53563
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_nsi-specialite-jour-2_2021"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/21-nsij2mepdf-91143.pdf",
+    "sha256": "254d56892a7ce6e897371f40509fbdf981fe9674d596c604069e9820626a1004",
+    "pages": 14,
+    "recupere_le": "2026-12-02T16:59:56+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 4,
+    "cadre": [
+      0.07896,
+      0.09264,
+      0.93075,
+      0.26366
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_nsi-specialite-jour-2_2022"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-num-rique-et-sciences-informatiques-preuve-du-12-mai-2022-114344pdf-96399.pdf",
+    "sha256": "a1186b886d142c2ea74788d80dcc4ca108df40ca880d1d00e00878f920cc18dc",
+    "pages": 14,
+    "recupere_le": "2026-12-02T16:59:16+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 4,
+    "cadre": [
+      0.09407,
+      0.0487,
+      0.91379,
+      0.43353
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_nsi-specialite-jour-1_2023"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-num-rique-et-sciences-informatiques-1338320pdf-98589.pdf",
+    "sha256": "61e20744fdfcdcba4c60e01a9f96fb91d2ee8312ef34691a847b7366ff49ff3d",
+    "pages": 10,
+    "recupere_le": "2026-12-02T16:58:36+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.09071,
+      0.07364,
+      0.91715,
+      0.4466
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_nsi-specialite-jour-2_2023"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-num-rique-et-sciences-informatiques-133955pdf-98742.pdf",
+    "sha256": "55b374a8bf937dd88bbbd44745cd7ae47b4e05ca53ab376ed9970be0dd973b2d",
+    "pages": 10,
+    "recupere_le": "2026-12-02T16:58:46+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 4,
+    "cadre": [
+      0.09071,
+      0.07364,
+      0.92051,
+      0.22686
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_premiere_francais-epreuve-anticipee-ecrite_2024"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/24-frgeme1v1-0pdf-106293.pdf",
+    "sha256": "a59b200e81c7466ad81962907785c58898d9ca08707d8d12455dc890b24b660c",
+    "pages": 4,
+    "recupere_le": "2026-12-02T16:57:56+00:00",
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 4,
+    "cadre": [
+      0.10752,
+      0.20784,
+      0.90219,
+      0.35273
+    ]
+  }
+]

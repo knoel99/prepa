@@ -36,7 +36,24 @@ const attributions = {
   },
 };
 
+const attributionDevenirEnseignant = {
+  organisme: "Ministère de l’Éducation nationale · Devenir enseignant",
+  libelleLicence: "Mentions légales de la source",
+  urlLicence: "https://www.devenirenseignant.gouv.fr/mentions-legales-1044",
+};
+
 const attributionsParEpreuve: Readonly<Record<string, (typeof attributions)[keyof typeof attributions]>> = {
+  "agregation_maths_analyse-et-probabilites_2025": attributionDevenirEnseignant,
+  "agregation_maths_analyse-et-probabilites_2026": attributionDevenirEnseignant,
+  "agregation_maths_mathematiques-generales_2025": attributionDevenirEnseignant,
+  "agregation_maths_mathematiques-generales_2026": attributionDevenirEnseignant,
+  "capes_maths_epreuve-d-admissibilite-1-bac-3_2026": attributionDevenirEnseignant,
+  "capes_maths_epreuve-d-admissibilite-2-bac-3_2026": attributionDevenirEnseignant,
+  "capes_maths_epreuve-disciplinaire-appliquee-bac-5_2025": attributionDevenirEnseignant,
+  "capes_maths_epreuve-disciplinaire-appliquee-bac-5_2026": attributionDevenirEnseignant,
+  "capes_maths_epreuve-disciplinaire-bac-5_2025": attributionDevenirEnseignant,
+  "capes_maths_epreuve-disciplinaire-bac-5_2026": attributionDevenirEnseignant,
+  "crpe_groupement-1_mathematiques_2026": attributionDevenirEnseignant,
   "x-ens_mp_allemand_2026": {
     organisme: "École polytechnique, ESPCI et ENS",
     libelleLicence: "Mentions légales de la source",
