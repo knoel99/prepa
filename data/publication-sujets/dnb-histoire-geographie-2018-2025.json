@@ -1,0 +1,282 @@
+[
+  {
+    "slugs": [
+      "dnb_generale_histoire-geographie-emc_2025"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/25genhgemcme1v3pdf-116931.pdf",
+    "sha256": "968f457bd1ef899245ae90d65a99dcccbea30392fad4d081f122aadc3892a8cc",
+    "pages": 7,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:54:55+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 4,
+    "cadre": [
+      0.10549,
+      0.23332,
+      0.9016,
+      0.29981
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_professionnelle_histoire-geographie-emc_2025"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/25prohgemcme1pdf-116925.pdf",
+    "sha256": "03d9855fa0f3b1f1ad226d29ab8c2e010888e54bdaa4e2e24e29241af260193e",
+    "pages": 9,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:55:05+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 5,
+    "cadre": [
+      0.05812,
+      0.18311,
+      0.9019,
+      0.3116
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_histoire-geographie-emc_2024"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/24genhgemcme1pdf-110313.pdf",
+    "sha256": "fbfd4d3ce9ef90a61fda6f09ea192a1d6ef65aeb5e9094765b1e7d1c9c6ec376",
+    "pages": 7,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:55:14+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 4,
+    "cadre": [
+      0.10549,
+      0.19347,
+      0.93727,
+      0.29297
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_professionnelle_histoire-geographie-emc_2024"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/24prohgemcme1v1pdf-110310.pdf",
+    "sha256": "9a39c958a4d8bef6f2df2ba5b950c23d957ae21078ba021417891f21b775447c",
+    "pages": 8,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:55:24+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 4,
+    "cadre": [
+      0.10559,
+      0.53808,
+      0.90174,
+      0.6666
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_histoire-geographie-emc_2023"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/23genhgemcme1pdf-102522.pdf",
+    "sha256": "f75b5c2a20b02467af4f1d43f94958265e46562100c3e4fed9ad480affb48a05",
+    "pages": 9,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:55:35+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 4,
+    "cadre": [
+      0.10553,
+      0.19408,
+      0.90157,
+      0.29472
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_professionnelle_histoire-geographie-emc_2023"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/23prohgemcme1pdf-102525.pdf",
+    "sha256": "9f032cd63ddd5f699e066aaa985fa63fb6f380cabafbc11ba97576b0be05fdfd",
+    "pages": 7,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:55:44+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 4,
+    "cadre": [
+      0.08826,
+      0.23969,
+      0.88309,
+      0.37417
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_histoire-geographie-emc_2022"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/dnb22genhgemcme2pdf-96012.pdf",
+    "sha256": "8dbc774f99dc7724ecdfddc1ef3df638b97c76265e73e29f17ebfa426c68f1de",
+    "pages": 7,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:55:55+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 4,
+    "cadre": [
+      0.0817,
+      0.15018,
+      0.92555,
+      0.25623
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_professionnelle_histoire-geographie-emc_2022"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/dnb22prohgemcme1pdf-96000.pdf",
+    "sha256": "153da385ea7c4186a7fac4b81e797ce139af12f23d78dd0859faed75dcbe41b7",
+    "pages": 9,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:56:05+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 5,
+    "cadre": [
+      0.10569,
+      0.21959,
+      0.90724,
+      0.34809
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_histoire-geographie-emc_2021"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/21genhgemcme4pdf-94185.pdf",
+    "sha256": "210a7742d4661c8ccb813765743c7c8abc23f35671f735bc9b3822ee16d3a26f",
+    "pages": 8,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:56:15+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 4,
+    "cadre": [
+      0.04703,
+      0.10571,
+      0.96019,
+      0.2419
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_professionnelle_histoire-geographie-emc_2021"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/21prohgemcme1pdf-94188.pdf",
+    "sha256": "ada0c13c368a4963a7943037931eadc3b5a8a6cc6eea8cb5257b75fa2e211422",
+    "pages": 9,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:56:25+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 5,
+    "cadre": [
+      0.07727,
+      0.1251,
+      0.95471,
+      0.24261
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_histoire-geographie-emc_2019"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/19genhgemcme1pdf-80265.pdf",
+    "sha256": "5a58a04d8e3633d685aa8425369aa6b58d38e62bb72848db1fcd6701e700d344",
+    "pages": 7,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:56:35+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 4,
+    "cadre": [
+      0.10559,
+      0.10484,
+      0.9141,
+      0.23331
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_professionnelle_histoire-geographie-emc_2019"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/19prohgemcme1pdf-80268.pdf",
+    "sha256": "502fb8f91d0c724769a09cdeda68acb4f9dc94de5320098b07efeab279de20b6",
+    "pages": 9,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:56:44+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 5,
+    "cadre": [
+      0.10553,
+      0.17384,
+      0.87663,
+      0.23933
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_generale_histoire-geographie-emc_2018"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/18genhgemcme2pdf-80307.pdf",
+    "sha256": "e99af0482ffc2e38d3ddae01602e0accb0b87fd237e1a653ce914ecbbafbf09f",
+    "pages": 7,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:56:54+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 3,
+    "cadre": [
+      0.10555,
+      0.45086,
+      0.90207,
+      0.53397
+    ]
+  },
+  {
+    "slugs": [
+      "dnb_professionnelle_histoire-geographie-emc_2018"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/18prohgemcme1pdf-80310.pdf",
+    "sha256": "355468158f8df1fe9eac355a35c28ee8a9c3251e4ec68134bd4270e2f42efb4f",
+    "pages": 8,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:57:04+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 4,
+    "cadre": [
+      0.08836,
+      0.53405,
+      0.87671,
+      0.66257
+    ]
+  }
+]
