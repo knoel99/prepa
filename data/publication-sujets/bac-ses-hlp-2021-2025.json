@@ -1,0 +1,422 @@
+[
+  {
+    "slugs": [
+      "bac-general_terminale_hlp-specialite-jour-1_2025"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/25-hlpj1me1v1pdf-112629.pdf",
+    "sha256": "0a6e55e8e1ca0e53d35d958d03a93f132e7ab9cff5df085210acbd0315cde05e",
+    "pages": 2,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:51:23+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.10584,
+      0.58762,
+      0.77873,
+      0.72428
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_hlp-specialite-jour-2_2025"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/25-hlpj2me1v1pdf-112632.pdf",
+    "sha256": "ca87bc58c1e24338a9c33a9eeab216cb8db83284bfa9356118a22ec52d2b7685",
+    "pages": 2,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:51:33+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.10907,
+      0.73043,
+      0.90004,
+      0.86161
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_ses-specialite-jour-1-2_2025"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/25-sesj1me2v1pdf-112671.pdf",
+    "sha256": "c17a17e5e08c2d917b9f39131967ef8862d3b6491e1a5e3f1c46795e415ff3a3",
+    "pages": 11,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:51:43+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.11691,
+      0.30532,
+      0.8919,
+      0.4185
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_ses-specialite-jour-1_2025"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/25-sesj1me1v1pdf-112668.pdf",
+    "sha256": "7341a1a39ce6ab2783ccd7eb1a0a7ae2d8facb6d0a36775087298721675da88c",
+    "pages": 8,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:51:53+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.0895,
+      0.30532,
+      0.91961,
+      0.4185
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_ses-specialite-jour-2_2025"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/25-sesj2me1v1pdf-112674.pdf",
+    "sha256": "d68787e908e62613b264a6b4a398bb35b53f6f1a4efbc4e01bc8c1adc7755e41",
+    "pages": 11,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:52:03+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.12125,
+      0.29106,
+      0.88762,
+      0.40901
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_hlp-specialite-jour-1_2024"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/24-hlpj1me1v1-0pdf-106218.pdf",
+    "sha256": "35f5ec9fbb145aa6472b5cf94a4d0a7f6734ecbe0fe6c846593e5e859da224e7",
+    "pages": 3,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:52:13+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 3,
+    "cadre": [
+      0.10907,
+      0.63237,
+      0.52364,
+      0.74624
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_hlp-specialite-jour-2_2024"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/24-hlpj2me1v1-0pdf-106245.pdf",
+    "sha256": "2fc10ab33b8dcf15434d0a45034189a27a3cf150546a97ecfb3414e1a922ed16",
+    "pages": 4,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:52:22+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 4,
+    "cadre": [
+      0.10897,
+      0.26226,
+      0.82616,
+      0.37612
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_ses-specialite-jour-1_2024"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/24-sesj1me1sujv1-0pdf-106233.pdf",
+    "sha256": "79a660066ca8950611006a9c5b43562702a24dc06c8d8e9b0f23163959f6b793",
+    "pages": 10,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:52:33+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.17062,
+      0.3097,
+      0.83888,
+      0.42134
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_ses-specialite-jour-2_2024"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/24-sesj2me1sujv1-0pdf-106269.pdf",
+    "sha256": "dcac3b405469412366dab1ace71d8f64e7676ec46e16bccc9d0764d66815ffa3",
+    "pages": 9,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:52:43+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.14097,
+      0.3097,
+      0.86833,
+      0.42134
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_hlp-specialite-jour-1_2023"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-humanit-s-litt-rature-et-philosophie-1338470pdf-98595.pdf",
+    "sha256": "4b828d440b6d91acc1348d07b5fed08185551bf309e648a795c20f735082d56d",
+    "pages": 2,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:52:53+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.10907,
+      0.80368,
+      0.90003,
+      0.9169
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_hlp-specialite-jour-2_2023"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-humanit-s-litt-rature-et-philosophie-133904pdf-98646.pdf",
+    "sha256": "aa10ade587bb10e729cc7ca7063e2c76c229ee82e52fc9314bcea5a4a08ca0fc",
+    "pages": 2,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:53:03+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.10907,
+      0.63002,
+      0.89999,
+      0.7932
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_ses-specialite-jour-1_2023"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-sciences-conomiques-et-sociales-1338500pdf-98592.pdf",
+    "sha256": "a054c6ea671b675c8c5adc715a15d1d3d6d84fbabadf1ad258b24d1480839374",
+    "pages": 9,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:53:13+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.16311,
+      0.2901,
+      0.84531,
+      0.40342
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_ses-specialite-jour-2_2023"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-sciences-conomiques-et-sociales-133961pdf-98736.pdf",
+    "sha256": "651fdc8e36014d0bbdb2e6fd8df99584702f140b743a872784854cd968d82873",
+    "pages": 11,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:53:23+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.11675,
+      0.33389,
+      0.89185,
+      0.44718
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_hlp-specialite-jour-1_2022"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-humanit-s-litt-rature-et-philosophie-1142330pdf-96339.pdf",
+    "sha256": "19df504eccf14543843859e4a2bd186ae443ee8dedabac8e79a4a918be3bfd30",
+    "pages": 3,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:53:33+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.08518,
+      0.76363,
+      0.8191,
+      0.89866
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_hlp-specialite-jour-2_2022"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-humanit-s-litt-rature-et-philosophie-preuve-du-12-mai-2022-114314pdf-96342.pdf",
+    "sha256": "8660968e207a3e059047c068de2b2af93816a86f711b2bc2a84f345b95e8c7de",
+    "pages": 4,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:53:42+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.08511,
+      0.69461,
+      0.67395,
+      0.83348
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_ses-specialite-jour-1_2022"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-sciences-conomiques-et-sociales-1142510pdf-96408.pdf",
+    "sha256": "f6b7a8c93ac2b69cdf7a1b8717f647b5de7b56ee0133df97bac8e2207eb7f8b5",
+    "pages": 14,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:53:53+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.15571,
+      0.26052,
+      0.85326,
+      0.3947
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_ses-specialite-jour-2_2022"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-sciences-conomiques-et-sociales-preuve-du-12-mai-2022-114353pdf-96411.pdf",
+    "sha256": "ba299b71148986d60a959db17a14d016131d6b56a10589544fad19a97b9948c9",
+    "pages": 14,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:54:02+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.21904,
+      0.28788,
+      0.79517,
+      0.38928
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_hlp-specialite-jour-1_2021"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/21-hlpj1mepdf-91194.pdf",
+    "sha256": "21570b89fff9acebda7a00efb63a32d979dd747c7c37c8637997d388a1241fd1",
+    "pages": 4,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:54:13+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.10897,
+      0.49014,
+      0.69305,
+      0.61334
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_hlp-specialite-jour-2_2021"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/21-hlpj2mepdf-91191.pdf",
+    "sha256": "12b95876a269982885daf0b4f06cdc05f53b8db8b3367bccb316880c5872a40b",
+    "pages": 4,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:54:23+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.08518,
+      0.73199,
+      0.86067,
+      0.87928
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_ses-specialite-jour-1_2021"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/21-sesj1mepdf-91098.pdf",
+    "sha256": "4a8d798f9b96a073c1fcec30d3a32b4de9ed0d7429f237c1d981fe618d72643c",
+    "pages": 13,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:54:33+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.15646,
+      0.30193,
+      0.85245,
+      0.40471
+    ]
+  },
+  {
+    "slugs": [
+      "bac-general_terminale_ses-specialite-jour-2_2021"
+    ],
+    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/21-sesj2mepdf-91101.pdf",
+    "sha256": "a8fa16be2e83b2a5f3009a7055eeff67254aa6b93d53012771a3bd63c541146f",
+    "pages": 13,
+    "attribution": "Ministère de l’Éducation nationale · éduscol",
+    "recupere_le": "2026-12-02T16:54:42+00:00",
+    "licence": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "conditions": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+    "archiver": false,
+    "page_apercu": 2,
+    "cadre": [
+      0.2135,
+      0.29423,
+      0.79365,
+      0.3953
+    ]
+  }
+]
