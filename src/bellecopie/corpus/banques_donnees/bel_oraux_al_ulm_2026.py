@@ -33,6 +33,7 @@ _EXEMPLES_PAR_FASCICULE = {
     "Grec (oral tronc commun 30 juin)": (_CHARITON_EURIPIDE,),
 }
 
+_RAPPORT_HISTOIRE = "2026_al_rappport_oral_histoire_contemporaine_tc.pdf"
 _RAPPORT_PHILOSOPHIE = "2026_al_rapport_oral_philosophie_tc.pdf"
 _TIRAGES_PHILOSOPHIE = DocumentComplementaire(
     "sujet",
@@ -46,6 +47,19 @@ _COMPLEMENTS = {
 }
 
 EPREUVES = [
+    EpreuveExterne(
+        "BEL",
+        "AL",
+        "Histoire contemporaine (oral tronc commun, billets complémentaires du rapport)",
+        2026,
+        f"{_PSL}/{_RAPPORT_HISTOIRE}#page=5",
+        f"{_PSL}/{_RAPPORT_HISTOIRE}",
+        sujet_provenance=(
+            "Le rapport reproduit les 35 billets complémentaires. La commission 1 en donne "
+            "11 aux pages 5 et 6, et la commission 3 en donne 24 aux pages 11 à 13. "
+            "Le sujet choisi par le candidat figure en gras."
+        ),
+    ),
     EpreuveExterne(
         "BEL",
         "AL",

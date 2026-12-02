@@ -3305,6 +3305,8 @@ PAR_MATIERE: dict[str, tuple[str, ...]] = {
     "histoire-contemporaine-oral-tronc-commun-25-juin": ("histoire",),
     "histoire-contemporaine-oral-tronc-commun-26-et-29-juin": ("histoire",),
     "histoire-contemporaine-oral-tronc-commun-30-juin": ("histoire",),
+    "histoire-contemporaine-oral-tronc-commun-billets-complementaires-du-rapport": ("histoire",),
+    "mathematiques-oral-tronc-commun-16-juin": ("maths",),
     "latin-oral-option-18-juin": ("langues",),
     "latin-oral-option-19-juin": ("langues",),
     "latin-oral-option-30-juin": ("langues",),
