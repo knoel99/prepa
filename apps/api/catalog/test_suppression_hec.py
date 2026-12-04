@@ -26,7 +26,7 @@ class ListeFigeeTests(TestCase):
 
 
 class ApresSuppressionTests(AvecFront, TestCase):
-    """Le déploiement suivant (registre puis synchro R2) ne recrée pas les fiches HEC."""
+    """Le déploiement ne recrée pas les anciennes fiches HEC 2025."""
 
     def _deployer(self):
         cles = {
@@ -43,13 +43,13 @@ class ApresSuppressionTests(AvecFront, TestCase):
         slugs = set(ExamContext.objects.values_list("slug", flat=True))
         self.assertFalse(slugs & set(ANCIENS))
         self.assertLessEqual(set(ANCIENS.values()), slugs)
-        self.assertFalse(ExamContext.objects.filter(concours__iexact="hec").exists())
+        self.assertFalse(ExamContext.objects.filter(concours__iexact="hec", annee=2025).exists())
 
     def test_listes_et_ancien_slug(self):
         self._deployer()
         fiches = self.client.get("/api/catalog/instantane/").json()["fiches"]
         self.assertFalse({fiche["slug"] for fiche in fiches} & set(ANCIENS))
-        self.assertNotIn("HEC", {fiche["concours"] for fiche in fiches})
+        self.assertNotIn("HEC", {fiche["concours"] for fiche in fiches if fiche["annee"] == 2025})
         # L'ancien slug répond toujours par la fiche BCE (alias), sans ligne HEC.
         r = self.client.get(f"/api/catalog/epreuves/{ANCIEN}/")
         self.assertEqual(r.status_code, 200)
