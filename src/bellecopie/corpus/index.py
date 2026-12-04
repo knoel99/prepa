@@ -119,6 +119,11 @@ def slugs_rattaches(epreuve) -> list[str]:
     sigles = {"mp", "mpi", "pc", "psi", "pt", "tsi", "tpc", "tb", "bcpst", "ats", "ecg", "ect"}
     identifiants = [slug(epreuve.concours, epreuve.filiere, epreuve.matiere, epreuve.annee)]
     morceaux = epreuve.filiere.lower().split("-")
+    if morceaux == ["m prime", "p prime"]:
+        return [
+            *identifiants,
+            *(slug(epreuve.concours, f, epreuve.matiere, epreuve.annee) for f in morceaux),
+        ]
     if len(morceaux) > 1 and all(morceau in sigles for morceau in morceaux):
         identifiants.extend(
             slug(epreuve.concours, f, epreuve.matiere, epreuve.annee) for f in morceaux
@@ -170,7 +175,7 @@ def chemins_epreuve(
                 ep.annee == annee
                 and ep.concours == concours.upper()
                 and _slugify(ep.matiere) == _slugify(matiere)
-                and filiere.upper() in (ep.filiere, *ep.filiere.split("-"))
+                and filiere.upper() in (ep.filiere.upper(), *ep.filiere.upper().split("-"))
             ):
                 base = config.ANNALES_DIR / slug(ep.concours, ep.filiere, ep.matiere, annee)
                 extension = "txt" if ep.sujet_format == "html" else "pdf"

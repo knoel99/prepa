@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { createHash } from "node:crypto";
 
-import { chargerEpreuves, chercherEpreuves, controleFichiers, duGroupe, groupeDemande, lireEpreuves } from "./registre.ts";
+import { chargerEpreuves, chercherEpreuves, controleFichiers, duGroupe, groupeDemande, lireEpreuves, sourcesEpreuve } from "./registre.ts";
 
 const entete = [
   "identifiant", "session", "modalité", "concours ou banque", "matière", "couverture GitHub", "site",
@@ -15,6 +15,7 @@ test("relit les signatures et les intitulés protégés d’un bilan TSV", () =>
   const ligne = valeurs.join("\t");
   const [ancien] = lireEpreuves(entete.join("\t") + "\r\n" + ligne + "\r\n");
   assert.equal(ancien.intervention, "Révision");
+  assert.deepEqual(sourcesEpreuve(ancien), [{ url: ancien.sujet, libelle: "Sujet" }]);
   assert.equal(ancien.épreuve, undefined);
   assert.equal(ancien["sessions IA"], undefined);
   const [avecSession] = lireEpreuves(entete.join("\t") + "\tsessions IA\n" + ligne + "\tastra_maths");
@@ -54,6 +55,45 @@ test("partage la version Git validée et retente un téléchargement incomplet",
   const c = await chargerEpreuves(fichier, nouveau);
   assert.equal(c?.[0].identifiant, "suivant");
   assert.equal(appel.mock.callCount(), 4);
+});
+
+test("présente les sources disponibles sur les fiches avec feuillet, enregistrement ou extrait du jury", () => {
+  const sujet = "https://banque.example/feuillet.pdf";
+  const enregistrement = "https://banque.example/entretien.MP3?session=2024";
+  const rapport = "https://banque.example/rapport.pdf#page=3";
+  const jury = { url: rapport, libelle: "Rapport du jury" };
+  const son = { url: enregistrement, libelle: "Enregistrement (MP3)" };
+  const sujetAudio = { url: enregistrement, libelle: "Sujet audio (MP3)" };
+
+  const champs = entete.map((colonne) => colonne === "sujet" ? sujet : "");
+  const tableau = [
+    [...entete, "enregistrement", "rapport"].join("\t"),
+    [...champs, enregistrement, rapport].join("\t"),
+  ].join("\n");
+  const [ligne] = lireEpreuves(tableau);
+  assert.deepEqual(sourcesEpreuve(ligne), [{ url: sujet, libelle: "Sujet" }, son, jury]);
+  assert.deepEqual(sourcesEpreuve({ sujet: "", enregistrement, rapport }), [son, jury]);
+  assert.deepEqual(sourcesEpreuve({ sujet: enregistrement, enregistrement }), [sujetAudio]);
+  assert.deepEqual(sourcesEpreuve({ sujet: enregistrement }), [sujetAudio]);
+  assert.deepEqual(sourcesEpreuve({ sujet: "", rapport }), [jury]);
+  assert.deepEqual(sourcesEpreuve({ sujet: "", enregistrement: "http://banque.example/audio.mp3" }), []);
+});
+
+test("la notice d’admission peut être la seule source ou accompagner le sujet et le rapport", () => {
+  const notice = "https://banque.example/notice.pdf#page=10";
+  const sujet = "https://banque.example/sujet.pdf";
+  const rapport = "https://banque.example/rapport.pdf";
+  const tableau = [
+    [...entete, "notice"].join("\t"),
+    [...entete.map(() => ""), notice].join("\t"),
+  ].join("\n");
+  const [ligne] = lireEpreuves(tableau);
+  const lien = { url: notice, libelle: "Notice d’admission" };
+  assert.deepEqual(sourcesEpreuve(ligne), [lien]);
+  assert.deepEqual(sourcesEpreuve({ sujet, rapport, notice }), [
+    { url: sujet, libelle: "Sujet" }, { url: rapport, libelle: "Rapport du jury" }, lien,
+  ]);
+  assert.deepEqual(sourcesEpreuve({ sujet: "", notice: "http://banque.example/notice.pdf" }), []);
 });
 
 test("un groupe du bilan retient sa matière, sa banque et la modalité demandées", () => {

@@ -80,6 +80,8 @@ class EpreuveExterne:
     #: Attribution publique d’un fac-similé ou d’un intitulé relevé hors de la banque.
     sujet_provenance: str | None = None
     documents_complementaires: tuple[DocumentComplementaire, ...] = ()
+    #: Modalité de l’épreuve, quand elle a été relevée sur le sujet.
+    modalite: Literal["écrit", "oral", "pratique"] | None = None
 
     @property
     def dossier(self) -> str:

@@ -1,6 +1,6 @@
 """Écrits de concours propres aux ENS, session 2023."""
 
-from ..banques import EpreuveExterne
+from ..banques import DocumentComplementaire, EpreuveExterne
 
 EPREUVES = [
     EpreuveExterne(
@@ -10,6 +10,28 @@ EPREUVES = [
         2023,
         "https://ens-paris-saclay.fr/sites/default/files/CONCOURS/ANNALES_1C/1C_Design/2023_Sujet_ecrit_HistDeLart_Design.pdf",
         "https://ens-paris-saclay.fr/sites/default/files/CONCOURS/ANNALES_1C/1C_Design/2023_Design_rapport_ecrit_Dissertation_Histoire.pdf",
+    ),
+    EpreuveExterne(
+        "ENS Paris-Saclay",
+        "Design",
+        "Philosophie de l’art",
+        2023,
+        "https://ens-paris-saclay.fr/sites/default/files/CONCOURS/ANNALES_1C/1C_Design/2023_Sujet_ecrit_Philo_Design.pdf",
+        "https://ens-paris-saclay.fr/sites/default/files/CONCOURS/ANNALES_1C/1C_Design/2023_Design_rapport_ecrit_Dissertation_Philo.pdf",
+        lien_seulement=True,
+        sujet_provenance=(
+            "Feuillet original de philosophie sur Gilbert Simondon et la genèse de "
+            "l’objet de design. La rubrique de philosophie des annales de l’école "
+            "renvoie par erreur au sujet de techno-design."
+        ),
+        documents_complementaires=(
+            DocumentComplementaire(
+                "sujet",
+                "Calendrier et coefficient de l’écrit de philosophie",
+                "https://ens-paris-saclay.fr/sites/default/files/CONCOURS/CONCOURS_2023/2023_Notice_interENS.pdf#page=38",
+            ),
+        ),
+        modalite="écrit",
     ),
     EpreuveExterne(
         "ENS Paris-Saclay",

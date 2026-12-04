@@ -7,6 +7,7 @@ EPREUVES = [
         2020,
         "Maths PSI",
         f"{SACLAY}/ANNALES_1C/1C_PSI/2020/2020_Sujet_1A_PSI_Maths.pdf",
+        f"{SACLAY}/ANNALES_1C/1C_PSI/2020/2020_Rapport_Ecrit_PSI_Maths.pdf",
     ),
     ecrit_psi(
         2020,

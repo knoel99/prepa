@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { hrefDocument } from "@/lib/api";
-import { hoteDocument } from "@/lib/affichageFiche";
+import { estMp3, hoteDocument } from "@/lib/affichageFiche";
 import { corrigeOuvert, hrefCorrige, libelleCorrige } from "@/lib/copiesAffichage";
 import {
   USAGE_MODE_CORRIGE,
@@ -88,6 +88,7 @@ export function EpreuveTabs({
 }) {
   const { slug } = ep;
   const dispo = ongletDisponible(ep);
+  const sujetAudio = ep.sujet_url && estMp3(ep.sujet_url);
   // Corrigés brut / guidé publiés : un seul onglet « Corrigé IA » à deux modes
   // (la copie d'origine fait doublon). Sinon, les anciennes copies sous le même libellé.
   const publies = aDesCorrigesPublies(ep.copies);
@@ -185,10 +186,11 @@ export function EpreuveTabs({
                 baseHref={href("sujet")}
                 vue={vue}
               />
+              {sujetAudio && ep.sujet_provenance && <p>{ep.sujet_provenance}</p>}
               {ep.sujet_url && (
                 <LienDocument
                   href={ep.sujet_url}
-                  label={ep.sujet_provenance ?? `Ouvrir le sujet (${hoteDocument(ep.sujet_url)})`}
+                  label={sujetAudio ? "Écouter le sujet audio (MP3)" : ep.sujet_provenance ?? `Ouvrir le sujet (${hoteDocument(ep.sujet_url)})`}
                 />
               )}
             </>

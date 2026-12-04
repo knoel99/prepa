@@ -44,7 +44,12 @@ def test_annee_et_urls_de_chaque_fichier(nom):
             if url:
                 assert urlsplit(url).scheme == "https", (nom, url)
                 assert " " not in url, (nom, url)
-        assert e.sujet_url, (nom, e)  # une épreuve sans sujet n'a rien à faire au registre
+        # Les titres peuvent aussi être publiés dans une annexe du rapport du jury.
+        if not e.sujet_url:
+            assert e.rapport_url and any(
+                piece.onglet == "rapport" and piece.url.startswith(e.rapport_url + "#page=")
+                for piece in e.documents_complementaires
+            ), (nom, e)
 
 
 def test_agregation_complete_et_unique():
@@ -146,3 +151,36 @@ def test_options_de_rennes_conservent_la_page_et_telechargent_le_fascicule():
     assert banques.est_pdf_rennes(maths.sujet_url)
     assert droit.telechargements()[f"{droit.dossier}/sujet.pdf"] == document
     assert maths.telechargements()[f"{maths.dossier}/sujet.pdf"] == document
+
+
+def test_x_1985_1989_gardes_et_options_historiques():
+    from bellecopie.corpus.disciplines import disciplines
+    from bellecopie.corpus.index import slugs_rattaches
+
+    sujets = {
+        ep.dossier.removeprefix("annales/"): ep
+        for ep in BANQUES_EXTERNES
+        if ep.concours == "X" and 1985 <= ep.annee <= 1989
+    }
+    assert len(sujets) == 30
+    assert sum(ep.modalite == "écrit" for ep in sujets.values()) == 26
+    assert sum(ep.modalite == "pratique" for ep in sujets.values()) == 4
+    for ep in sujets.values():
+        assert disciplines(ep.concours, ep.filiere, ep.matiere) == ("maths",)
+        assert ep.telechargements() == {f"{ep.dossier}/sujet.pdf": ep.sujet_url}
+        assert ep.rapport_url is None
+        assert ep.documents_complementaires[-1].url.startswith("https://www.legifrance.gouv.fr/")
+    ta = [ep for ep in sujets.values() if ep.filiere == "TA"]
+    assert len(ta) == 13
+    assert all("Mines-Ponts (X, option T.A.)" in ep.sujet_provenance for ep in ta)
+    assert {ep.annee for ep in ta if ep.modalite == "pratique"} == set(range(1985, 1989))
+    assert "x_ta_premiere-epreuve-de-mathematiques_1989" not in sujets
+    assert "x_p-prime_premiere-composition-de-mathematiques_1985" not in sujets
+    for rang, annee in [("deuxieme", 1987), ("premiere", 1989)]:
+        suffixe = f"{rang}-composition-de-mathematiques_{annee}"
+        commun = f"x_m-prime-p-prime_{suffixe}"
+        assert slugs_rattaches(sujets[commun]) == [
+            commun,
+            f"x_m-prime_{suffixe}",
+            f"x_p-prime_{suffixe}",
+        ]

@@ -36,7 +36,7 @@ EPREUVES = [
         (
             "Sciences humaines (SHSAPS 1)",
             "sujet-shsaps-1-sciences-humaines-2sep-2026_1791303304026-pdf",
-            None,
+            "rapport-de-jury-2sep-shsaps-1-sh-2026_1795712438197-pdf",
         ),
         (
             "Sciences sociales (SHSAPS 2)",

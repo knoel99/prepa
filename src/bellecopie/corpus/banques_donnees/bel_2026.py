@@ -1,6 +1,6 @@
 """BEL, session 2026 : sujets et rapports des concours A/L et B/L."""
 
-from ..banques import EpreuveExterne
+from ..banques import DocumentComplementaire, EpreuveExterne
 
 _PSL = "https://www.ens.psl.eu/sites/default/files"
 _LYON = "https://www.ens-lyon.fr/sites/default/files"
@@ -227,6 +227,17 @@ for matiere, fichier, jury in (
             f"{_annales_bl}/sujets/{fichier}/2026.pdf",
             _psl(jury),
             sujet_provenance=f"Fac-similé du sujet publié par {_enseignant}",
+            documents_complementaires=(
+                (
+                    DocumentComplementaire(
+                        "sujet",
+                        "Fascicule imprimé UHCE 654 — exemplaire conservé par l’APML",
+                        "https://apml-maths.com/wp-content/uploads/2026/05/Sujet-ecrit-ENS-2026.pdf",
+                    ),
+                )
+                if matiere == "Mathématiques"
+                else ()
+            ),
         )
     )
 

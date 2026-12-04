@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { estMp3 } from "../../../lib/affichageFiche.ts";
 import { motsRecherche, normaliser } from "../../../lib/recherche.ts";
 import { slugValide } from "../../../lib/slug.ts";
 
@@ -8,7 +9,21 @@ const colonnes = [
   "dossier GitHub", "fiche du site",
 ] as const;
 
-export type Epreuve = Record<typeof colonnes[number], string> & { épreuve?: string; filière?: string; "sessions IA"?: string; "historique éditorial"?: string; "contrôle des fichiers UTC"?: string };
+export type Epreuve = Record<typeof colonnes[number], string> & { épreuve?: string; filière?: string; rapport?: string; enregistrement?: string; notice?: string; "sessions IA"?: string; "historique éditorial"?: string; "contrôle des fichiers UTC"?: string };
+
+export function sourcesEpreuve({ sujet, enregistrement, rapport, notice }: Pick<Epreuve, "sujet" | "enregistrement" | "rapport" | "notice">) {
+  const liens: { url: string; libelle: string }[] = [];
+  if (sujet.startsWith("https://")) {
+    const audio = sujet === enregistrement || estMp3(sujet);
+    liens.push({ url: sujet, libelle: audio ? "Sujet audio (MP3)" : "Sujet" });
+  }
+  if (enregistrement?.startsWith("https://") && enregistrement !== sujet) {
+    liens.push({ url: enregistrement, libelle: "Enregistrement (MP3)" });
+  }
+  if (rapport?.startsWith("https://")) liens.push({ url: rapport, libelle: "Rapport du jury" });
+  if (notice?.startsWith("https://")) liens.push({ url: notice, libelle: "Notice d’admission" });
+  return liens;
+}
 
 export function controleFichiers(epreuve: Epreuve): string | null {
   const date = epreuve["contrôle des fichiers UTC"];

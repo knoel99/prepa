@@ -1,6 +1,8 @@
 """BEL (Banque d'épreuves littéraires des ENS), session 2025 : voies B/L et A/L."""
 
 from ..banques import EpreuveExterne
+from ._bel_langues_al import ecrits_de_langues
+from ._bel_specialites_al import ecrits_de_specialite
 
 _PSL = "https://www.ens.psl.eu/sites/default/files"
 _LYON = "https://www.ens-lyon.fr/sites/default/files/2025-11"
@@ -139,3 +141,62 @@ EPREUVES += [
         "https://apml-maths.com/wp-content/uploads/2025/11/2025_bl_rapport_ecrit_mathematiques.pdf",
     ),
 ]
+
+EPREUVES.extend(
+    ecrits_de_langues(
+        2025,
+        "2025-07/Commentaire%20et%20traduction.pdf",
+        "2025-09/251113.pdf",
+        [
+            ("Allemand", 2, "2025-11/Allemand%202025%20OK%20Lyon%20RELU.pdf", 10, 17),
+            ("Anglais", 4, "2025-11/Anglais%202025%20RELU.pdf", 11, 23),
+            ("Arabe", 6, "2025-11/Arabe%202025%20OK%20Lyon%20RELU.pdf", 12, 4),
+            ("Chinois", 8, "2025-11/Chinois%202025%20OK%20Lyon%20RELU.pdf", 13, 5),
+            ("Espagnol", 10, "2025-11/Espagnol%202025%20OK%20Lyon%20RELU.pdf", 14, 12),
+            ("Italien", 12, "2025-11/Italien%202025%20OK%20Lyon%20RELU%20CMCM%20FIN.pdf", 15, 7),
+            ("Japonais", 14, "2025-11/Japonais%202025%20OK%20Lyon%20RELU.pdf", None, None),
+            ("Polonais", 16, "2025-11/Polonais%202025%20OK%20Lyon%20RELU.pdf", 16, 13),
+            ("Portugais", 18, "2025-11/Portugais%202025%20OK%20Lyon%20RELU.pdf", None, None),
+            ("Russe", 20, "2025-11/Russe%202025%20OK%20Lyon%20RELU.pdf", 17, 13),
+        ],
+    )
+)
+
+EPREUVES.extend(
+    ecrits_de_specialite(
+        2025,
+        "2025-09/251113.pdf",
+        [
+            (
+                "Deuxième composition de philosophie (Lyon)",
+                3,
+                "2025-11/Philosophie%202025%20OK%20Lyon%20RELU.pdf#page=11",
+                "Épreuve de spécialité de l’ENS de Lyon, série Sciences humaines.",
+            ),
+            (
+                "Version grecque (Lyon)",
+                5,
+                "2025-11/Grec%202025%20relu%20IM.pdf#page=2",
+                "Épreuve de spécialité de l’ENS de Lyon, série Lettres et arts.",
+            ),
+            (
+                "Version latine (Lyon)",
+                4,
+                "2025-11/Latin%202025%20relu%20IM.pdf#page=2",
+                "Épreuve de spécialité de l’ENS de Lyon, série Lettres et arts.",
+            ),
+            (
+                "Étude de texte français (Lyon)",
+                6,
+                "2025-11/Lettres%20Modernes%202025%20relu%20IM.pdf#page=2",
+                "Épreuve de spécialité de l’ENS de Lyon, série Lettres et arts.",
+            ),
+            (
+                "Explication de documents historiques (Lyon)",
+                8,
+                "2025-11/Histoire%202025%20OK%20Lyon%20RELU.pdf#page=7",
+                "Épreuve de spécialité de l’ENS de Lyon, série Sciences humaines.",
+            ),
+        ],
+    )
+)
