@@ -130,14 +130,6 @@ EPREUVES = [
             "retenue par le jury commun. L’école publie le sujet préparé.",
         ),
         (
-            "Géographie — présentation du projet de recherche (oral)",
-            "rapport-geographie-sil2022.pdf",
-            "rapport-geographie-sil2022.pdf",
-            "Le rapport reproduit la consigne à la page 2. Dix minutes pour présenter le "
-            "projet scientifique, académique et professionnel, puis dix minutes "
-            "d’entretien.",
-        ),
-        (
             "Économie — à quoi sert l’éducation (oral)",
             "eco-oraux-sil2022.pdf",
             "rapport_sil_economie_2022.pdf",
@@ -194,3 +186,20 @@ EPREUVES = [
         ),
     )
 ]
+
+EPREUVES.append(
+    EpreuveExterne(
+        "ENS-PSL",
+        "Sélection internationale Lettres",
+        "Géographie — présentation du projet de recherche (oral)",
+        2022,
+        "https://web.archive.org/web/20240712023654id_/https://www.ens.psl.eu/sites/default/files/consignes_oral_sil_22.pdf",
+        "https://www.ens.psl.eu/sites/default/files/rapport-geographie-sil2022.pdf",
+        sujet_provenance=(
+            "Le feuillet demande dix minutes sur le rôle de l’urbaniste face aux enjeux "
+            "environnementaux et sociaux. Le rapport décrit dix minutes de présentation du "
+            "projet suivies de dix minutes d’entretien et compte une seule candidate "
+            "admissible. L’ENS publie le feuillet et le rapport pour le même oral."
+        ),
+    )
+)

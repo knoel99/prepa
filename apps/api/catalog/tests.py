@@ -272,6 +272,17 @@ class ApiTests(AvecFront, TestCase):
                     404,
                 )
 
+                for couverture in (
+                    "partielle",
+                    {"statut": "complet", "questions_non_traitees": [7]},
+                ):
+                    with self.subTest(couverture=couverture):
+                        fichier.write_text(
+                            json.dumps({"historique": historique, "couverture": couverture})
+                        )
+                        detail = self.client.get(f"/api/catalog/epreuves/{slug}/").json()
+                        self.assertEqual(detail["historique_corrige"]["couverture"], "partiel")
+
     def test_detail_ne_publie_pas_la_meta_de_generation(self):
         copie = GeneratedCopy.objects.get(epreuve=self.ep_a, provider="opus")
         copie.meta = {

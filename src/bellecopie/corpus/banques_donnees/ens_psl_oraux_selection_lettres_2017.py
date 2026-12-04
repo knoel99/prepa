@@ -1,19 +1,10 @@
 """Archives des concours de l’ENS-PSL, session 2017."""
 
-from ..banques import EpreuveExterne
+from ..banques import DocumentComplementaire, EpreuveExterne
 
 EPREUVES = [
     EpreuveExterne("ENS-PSL", voie, matiere, 2017, sujet, rapport, sujet_provenance=precision)
     for voie, matiere, sujet, rapport, precision in (
-        (
-            "Sélection internationale Lettres",
-            "Études cognitives — Fodor et le problème corps-esprit (oral)",
-            "https://www.ens.psl.eu/sites/default/files/etudes-cognitives-oral.pdf",
-            None,
-            "Le questionnaire bilingue demande de lire The Mind-Body Problem jusqu’à la "
-            "page 122. Le texte de Jerry A. Fodor paru en janvier 1981 est identifié par "
-            "son DOI 10.1038/scientificamerican0181-114.",
-        ),
         (
             "Sélection internationale Lettres",
             "Études politiques — Brabant et la recherche en ONG (oral)",
@@ -96,3 +87,25 @@ EPREUVES = [
         ),
     )
 ]
+
+EPREUVES.append(
+    EpreuveExterne(
+        "ENS-PSL",
+        "Sélection internationale Lettres",
+        "Études cognitives — Fodor et le problème corps-esprit (oral)",
+        2017,
+        "https://www.ens.psl.eu/sites/default/files/etudes-cognitives-oral.pdf",
+        sujet_provenance=(
+            "Le questionnaire bilingue demande de lire The Mind-Body Problem de Jerry A. "
+            "Fodor jusqu’à la page 122. L’archive conserve les huit pages du document "
+            "distribué. DOI 10.1038/scientificamerican0181-114."
+        ),
+        documents_complementaires=(
+            DocumentComplementaire(
+                "sujet",
+                "Article de Fodor distribué par l’ENS",
+                "https://web.archive.org/web/20201230063149id_/https://www.ens.psl.eu/sites/default/files/fodor-1981-mind-body_sil_2017.pdf",
+            ),
+        ),
+    )
+)

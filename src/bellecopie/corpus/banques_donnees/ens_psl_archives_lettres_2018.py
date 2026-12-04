@@ -104,13 +104,21 @@ EPREUVES = [
             "À partir de Durkheim, mettre en relation le droit, les inégalités et la "
             "justice sociale.",
         ),
-        (
-            "Sélection internationale Lettres",
-            "Littérature — Todorov et le pouvoir de la littérature",
-            "https://www.ens.psl.eu/sites/default/files/rapport_sil_litterature_ecrit_2018.pdf",
-            "https://www.ens.psl.eu/sites/default/files/rapport_sil_litterature_ecrit_2018.pdf",
-            "Le rapport reproduit la citation de La Littérature en péril et demande de la "
-            "commenter en mobilisant œuvres, textes critiques et expériences de lecture.",
-        ),
     )
 ]
+
+EPREUVES.append(
+    EpreuveExterne(
+        "ENS-PSL",
+        "Sélection internationale Lettres",
+        "Littérature — Todorov et le pouvoir de la littérature",
+        2018,
+        "https://web.archive.org/web/20201230063138id_/https://www.ens.psl.eu/sites/default/files/SIL%202018%20Sujet%20ecrit%20litt.pdf",
+        "https://www.ens.psl.eu/sites/default/files/rapport_sil_litterature_ecrit_2018.pdf",
+        sujet_provenance=(
+            "Le feuillet de la session reproduit l’extrait de La littérature en péril et "
+            "demande de le commenter à partir des œuvres, des textes critiques et des "
+            "expériences de lecture. Le rapport commente le même écrit."
+        ),
+    )
+)

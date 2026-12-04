@@ -1,6 +1,6 @@
 """Archives des concours de l’ENS-PSL, session 2019."""
 
-from ..banques import EpreuveExterne
+from ..banques import DocumentComplementaire, EpreuveExterne
 
 EPREUVES = [
     EpreuveExterne("ENS-PSL", voie, matiere, 2019, sujet, rapport, sujet_provenance=precision)
@@ -60,15 +60,6 @@ EPREUVES = [
         ),
         (
             "Sélection internationale Lettres",
-            "Linguistique",
-            "https://www.ens.psl.eu/sites/default/files/sil_linguistique_2019_ecrit_eng.pdf",
-            None,
-            "Version anglaise comprenant deux parties et les documents distribués. La "
-            "première partie part de deux interprétations de la phrase « The towel dried "
-            "again ».",
-        ),
-        (
-            "Sélection internationale Lettres",
             "Littérature — Beauvoir et la liberté du lecteur",
             "https://www.ens.psl.eu/sites/default/files/litterature-ecrit-sil2019.pdf",
             None,
@@ -109,3 +100,24 @@ EPREUVES = [
         ),
     )
 ]
+
+EPREUVES.append(
+    EpreuveExterne(
+        "ENS-PSL",
+        "Sélection internationale Lettres",
+        "Linguistique",
+        2019,
+        "https://www.ens.psl.eu/sites/default/files/sil_linguistique_2019_ecrit_eng.pdf",
+        sujet_provenance=(
+            "Versions française et anglaise des deux parties du même sujet. La première "
+            "partie étudie notamment les deux lectures de « The towel dried again »."
+        ),
+        documents_complementaires=(
+            DocumentComplementaire(
+                "sujet",
+                "Version française du sujet écrit",
+                "https://web.archive.org/web/20240804223531id_/https://www.ens.psl.eu/sites/default/files/sil_linguistique_2019_ecrit_fr.pdf",
+            ),
+        ),
+    )
+)

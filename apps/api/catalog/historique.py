@@ -71,7 +71,12 @@ def _lire(cle: str) -> dict[str, object] | None:
         "modele": modele if isinstance(modele, str) else None,
     }
     couverture = meta.get("couverture")
-    if isinstance(couverture, dict) and couverture.get("statut") == "partiel":
+    if isinstance(couverture, dict):
+        omissions = couverture.get("questions_non_traitees") or couverture.get(
+            "questions_partiellement_traitees"
+        )
+        couverture = "partiel" if omissions else couverture.get("statut")
+    if isinstance(couverture, str) and couverture.strip().casefold() in {"partiel", "partielle"}:
         valeur["couverture"] = "partiel"
     journal = meta.get("contributions")
     if isinstance(journal, list):

@@ -135,6 +135,33 @@ PAR_CODE_ITRF: dict[str, tuple[str, ...]] = {
 
 #: (concours, filière, matière) en slugs → disciplines, quand le contexte décide.
 PAR_EPREUVE: dict[tuple[str, str, str], tuple[str, ...]] = {
+    ("ens-psl", "medecine-humanites", "autisme"): ("sante", "lettres"),
+    ("ens-psl", "medecine-humanites", "contraindre-pour-soigner"): ("sante", "lettres"),
+    ("ens-psl", "medecine-humanites", "guerre-et-humanite"): ("sante", "lettres"),
+    ("ens-psl", "medecine-humanites", "intersexuation"): ("sante", "lettres"),
+    ("ens-psl", "medecine-humanites", "la-cecite-oral"): ("sante", "lettres"),
+    ("ens-psl", "medecine-humanites", "la-difformite-physique-oral"): ("sante", "lettres"),
+    ("ens-psl", "medecine-humanites", "la-peau-oral"): ("sante", "lettres"),
+    ("ens-psl", "medecine-humanites", "la-prothese-oral"): ("sante", "lettres"),
+    ("ens-psl", "medecine-humanites", "la-sobriete-en-medecine"): ("sante", "lettres"),
+    ("ens-psl", "medecine-humanites", "la-surdite-oral"): ("sante", "lettres"),
+    ("ens-psl", "medecine-humanites", "la-valeur-de-la-vie-oral-dossier-1"): ("sante", "lettres"),
+    ("ens-psl", "medecine-humanites", "la-valeur-de-la-vie-oral-dossier-7"): ("sante", "lettres"),
+    ("ens-psl", "medecine-humanites", "laccouchement-oral"): ("sante", "lettres"),
+    ("ens-psl", "medecine-humanites", "lambivalence-des-sciences-biomedicales"): (
+        "sante",
+        "lettres",
+    ),
+    ("ens-psl", "medecine-humanites", "le-cur-oral"): ("sante", "lettres"),
+    ("ens-psl", "medecine-humanites", "le-reve-oral"): ("sante", "lettres"),
+    ("ens-psl", "medecine-humanites", "le-suicide-assiste"): ("sante", "lettres"),
+    ("ens-psl", "medecine-humanites", "les-deserts-medicaux"): ("sante", "lettres"),
+    ("ens-psl", "medecine-humanites", "les-experiences-de-mort-imminente"): ("sante", "lettres"),
+    ("ens-psl", "medecine-humanites", "lobesite-oral"): ("sante", "lettres"),
+    ("ens-psl", "medecine-humanites", "maladies-damour-maladies-de-la-jeunesse"): (
+        "sante",
+        "lettres",
+    ),
     ("ens-psl", "selection-internationale-lettres", "economie-choix-residentiels"): ("economie",),
     ("ens-psl", "selection-internationale-lettres", "economie-methodes-de-machine-learning"): (
         "economie",
@@ -784,6 +811,130 @@ PAR_EPREUVE: dict[tuple[str, str, str], tuple[str, ...]] = {
         "informatique",
     ),
     ("x", "mp", "informatique-option"): ("informatique",),
+    ("ens-psl", "cnel-lettres", "euripide-hecube-et-helene-dans-les-troyennes"): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "anthropologie-les-frontieres-pour-les-sportifs-internationaux-oral",
+    ): ("economie",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "anthropologie-michel-naepels-et-la-violence-oral",
+    ): ("economie",),
+    ("ens-psl", "selection-internationale-lettres", "arts-les-photographies-de-bettina-rheims"): (
+        "arts",
+    ),
+    ("ens-psl", "selection-internationale-lettres", "etude-de-documents-leurope-et-le-monde"): (
+        "culture",
+    ),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "etudes-classiques-les-femmes-dans-la-maison-grecque-oral",
+    ): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "etudes-cognitives-lautisme-et-la-motivation-sociale-oral",
+    ): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "etudes-cognitives-schema-corporel-et-image-du-corps-oral",
+    ): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "etudes-politiques-jean-pierre-chretien-et-le-genocide-des-tutsi-oral",
+    ): ("economie",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "etudes-politiques-les-formes-elementaires-de-la-vie-religieuse-oral",
+    ): ("economie",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "etudes-politiques-les-refugies-et-les-conflits",
+    ): ("economie",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "sciences-sociales-nationalisme-et-multiculturalisme-oral",
+    ): ("economie",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "etudes-politiques-religion-et-conflits-sociaux-et-politiques",
+    ): ("economie",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "geographie-les-changements-environnementaux-en-afrique-subsaharienne-oral",
+    ): ("histoire",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "histoire-et-philosophie-du-droit-le-droit-du-travail",
+    ): ("economie",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "histoire-et-philosophie-du-droit-linterpretation-selon-hans-kelsen-oral",
+    ): ("economie",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "histoire-les-limites-de-la-recherche-historique",
+    ): ("histoire",),
+    ("ens-psl", "selection-internationale-lettres", "langue-francaise-lemotion-et-la-democratie"): (
+        "langues",
+    ),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "linguistique-la-conjonction-et-les-predicats-pluriels-oral",
+    ): ("langues",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "litterature-agrippa-daubigne-et-les-tragiques-oral",
+    ): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "litterature-annie-ernaux-et-les-annees-oral",
+    ): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "litterature-charlotte-delbo-et-aucun-de-nous-ne-reviendra-oral",
+    ): ("lettres",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "litterature-laclos-et-les-liaisons-dangereuses-oral",
+    ): ("lettres",),
+    ("ens-psl", "selection-internationale-lettres", "litterature-sarraute-et-enfance-oral"): (
+        "lettres",
+    ),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "litterature-tahar-ben-jelloun-et-lenfant-de-sable-oral",
+    ): ("lettres",),
+    ("ens-psl", "selection-internationale-lettres", "sociologie-classe-race-genre"): ("economie",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "sociologie-identification-image-sociale-et-appartenance-oral",
+    ): ("economie",),
+    (
+        "ens-psl",
+        "selection-internationale-lettres",
+        "sociologie-les-jeunes-hors-emploi-et-formation-oral",
+    ): ("economie",),
     ("ens-psl", "selection-internationale-lettres", "etudes-classiques"): ("lettres",),
     ("ens-psl", "selection-internationale-lettres", "etudes-classiques-oral"): ("lettres",),
     ("ens-psl", "selection-internationale-lettres", "etudes-cognitives-oral"): ("lettres",),
@@ -3407,6 +3558,7 @@ PAR_MATIERE: dict[str, tuple[str, ...]] = {
     "allemand-version-et-theme-ulm": ("langues",),
     "analyse-de-dossier": ("economie",),
     "analyse-economique-generale": ("economie",),
+    "analyse-economique-oral": ("economie",),
     "analyse-et-probabilites": ("maths",),
     "analyse-macroeconomique": ("economie",),
     "analyse-microeconomique": ("economie",),
