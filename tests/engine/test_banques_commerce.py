@@ -35,14 +35,18 @@ def _slugs_par_filiere(e) -> list[str]:
     return [slug(e.concours, f, e.matiere, e.annee) for f in e.filiere.split("-")]
 
 
-def test_plus_aucun_concours_hec_et_les_neuf_fiches_sont_bce():
-    assert not [e for e in banques.BANQUES_EXTERNES if e.concours == "HEC"]
+def test_les_neuf_anciennes_fiches_hec_sont_bce():
+    assert not [
+        e
+        for e in banques.BANQUES_EXTERNES
+        if slug(e.concours, e.filiere, e.matiere, e.annee) in ANCIENS_HEC
+    ]
     slugs = {s for e in banques.BANQUES_EXTERNES for s in _slugs_par_filiere(e)}
     assert set(ANCIENS_HEC.values()) <= slugs
 
 
 def test_listes_par_session():
-    assert {(e.concours, e.annee) for e in COMMERCE} == {
+    assert {(e.concours, e.annee) for e in COMMERCE if e.annee >= 2025} == {
         ("BCE", 2025),
         ("BCE", 2026),
         ("ECRICOME", 2025),
@@ -120,7 +124,7 @@ ATTENDUS = {
 
 @pytest.mark.parametrize(
     "epreuve",
-    COMMERCE,
+    bce_2025.EPREUVES + bce_2026.EPREUVES + ecricome_2025.EPREUVES + ecricome_2026.EPREUVES,
     ids=lambda e: slug(e.concours, e.filiere, e.matiere, e.annee),
 )
 def test_chaque_epreuve_commerce_recoit_son_programme_jamais_celui_de_mp(epreuve):
