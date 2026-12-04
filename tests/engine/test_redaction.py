@@ -116,6 +116,7 @@ def test_matieres_du_registre():
         "Synthèse de textes",
         "Synthèse de documents",  # DALF
         "Résumé de texte",
+        "Contraction de texte",
         "Management",
         # Agrégation d'économie et gestion, option A (externe, puis interne avec la virgule).
         "dissertation portant sur le management — Option A administration et ressources humaines",

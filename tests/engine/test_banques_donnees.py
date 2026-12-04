@@ -23,6 +23,12 @@ _MODULES = sorted(
 )
 
 
+_RECUEILS = {
+    "ena_annexe_oger": range(1949, 2001),
+    "hec_maths_ii_historiques": range(1978, 2004),
+}
+
+
 def _epreuves(nom: str):
     return importlib.import_module(f"{banques_donnees.__name__}.{nom}").EPREUVES
 
@@ -30,16 +36,18 @@ def _epreuves(nom: str):
 def test_noms_de_fichier_banque_annee():
     assert _MODULES, "aucun fichier de données"
     for nom in _MODULES:
-        assert re.fullmatch(r"[a-z0-9]+(?:_[a-z0-9]+)*_(?:19|20)\d\d", nom), nom
+        assert nom in _RECUEILS or re.fullmatch(
+            r"[a-z0-9]+(?:_[a-z0-9]+)*_(?:18|19|20)\d\d", nom
+        ), nom
 
 
 @pytest.mark.parametrize("nom", _MODULES)
 def test_annee_et_urls_de_chaque_fichier(nom):
-    annee = int(nom.rsplit("_", 1)[1])
+    annees = _RECUEILS[nom] if nom in _RECUEILS else (int(nom.rsplit("_", 1)[1]),)
     epreuves = _epreuves(nom)
     assert epreuves, nom
     for e in epreuves:
-        assert e.annee == annee, (nom, e)
+        assert e.annee in annees, (nom, e)
         for url in (e.sujet_url, e.rapport_url):
             if url:
                 assert urlsplit(url).scheme == "https", (nom, url)
@@ -68,7 +76,7 @@ def test_resolution_hors_x_et_sessions():
         ce = chemins_epreuve(e.matiere, e.annee, e.concours, e.filiere)
         extension = "txt" if e.sujet_format == "html" else "pdf"
         assert ce.sujet.as_posix().endswith(f"{e.dossier}/sujet.{extension}"), e
-    annees = {int(nom.rsplit("_", 1)[1]) for nom in _MODULES}
+    annees = {ep.annee for ep in banques._epreuves_des_fichiers()}
     for annee in annees:
         session = epreuves_session(annee)
         for e in banques._epreuves_des_fichiers():

@@ -111,6 +111,7 @@ _MATIERE_CODE = {
     "etude et synthese de textes": "",
     "résumé de texte": "",
     "resume de texte": "",
+    "contraction de texte": "",
     # BCPST / TB (Agro-Véto, G2E, ENS) : la biologie et la géologie relèvent du programme
     # de SVT ; humanités et composition française n'ont pas de programme injectable.
     "biologie": "svt",

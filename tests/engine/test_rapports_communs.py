@@ -79,11 +79,11 @@ def test_tables_couvrent_les_epreuves_du_registre():
 
 
 @pytest.mark.parametrize("annee, table", [(2025, INSP_2025), (2026, INSP_2026)])
-def test_insp_couvre_les_epreuves_du_registre(annee, table):
+def test_insp_couvre_les_epreuves_externes_de_la_voie_generale(annee, table):
     registre = {
         slug(e.concours, e.filiere, e.matiere, e.annee)
         for e in BANQUES_EXTERNES
-        if e.concours == "INSP" and e.annee == annee
+        if e.concours == "INSP" and e.filiere == "Externe" and e.annee == annee
     }
     assert set(table) == registre
     plages = [p for plages in table.values() for p in plages]
