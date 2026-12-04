@@ -10,7 +10,7 @@ est commun ; pages de chaque épreuve : question contemporaine 11-19, économie 
 plafond de 100 pages).
 """
 
-from ..banques import EpreuveExterne
+from ..banques import DocumentComplementaire, EpreuveExterne
 
 _SUJETS = (
     "https://www.insp.gouv.fr/files/files/concours/ressources-utiles/sujets-meilleurs-copies/"
@@ -21,8 +21,28 @@ _RAPPORT = (
     "sujets-copies-rapports/rapport_de_la_presidente_des_jurys_de_concours_insp_2025.pdf"
 )
 
+_MEILLEURES_COPIES = {
+    "Question contemporaine": "https://www.insp.gouv.fr/files/files/concours/ressources-utiles/sujets-meilleurs-copies/concours-externe/concours-externe-2025/ce_2025_question_contemporaine.pdf",
+    "Économie": "https://www.insp.gouv.fr/files/files/concours/ressources-utiles/sujets-meilleurs-copies/concours-externe/concours-externe-2025/ce_2025_economie.pdf",
+    "Droit public": "https://www.insp.gouv.fr/files/files/concours/ressources-utiles/sujets-meilleurs-copies/concours-externe/concours-externe-2025/ce_2025_droit_public.pdf",
+    "Questions à réponses courtes": "https://www.insp.gouv.fr/files/files/concours/ressources-utiles/sujets-meilleurs-copies/concours-externe/concours-externe-2025/ce_2025_questions_a_reponse_courte.pdf",
+    "Cas pratique": "https://www.insp.gouv.fr/files/files/concours/ressources-utiles/sujets-meilleurs-copies/concours-externe/concours-externe-2025/ce_2025_cas_pratique.pdf",
+}
+
 EPREUVES = [
-    EpreuveExterne("INSP", "Externe", matiere, 2025, f"{_SUJETS}{fichier}.pdf", _RAPPORT)
+    EpreuveExterne(
+        "INSP",
+        "Externe",
+        matiere,
+        2025,
+        f"{_SUJETS}{fichier}.pdf",
+        _RAPPORT,
+        documents_complementaires=(
+            DocumentComplementaire("sujet", "Meilleure copie publiée", _MEILLEURES_COPIES[matiere]),
+        )
+        if matiere in _MEILLEURES_COPIES
+        else (),
+    )
     for matiere, fichier in (
         ("Question contemporaine", "1_2025_ce_ce_talents_question_contemporaine"),
         ("Économie", "2_2025_ce_ce_talents_question_economie"),
