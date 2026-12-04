@@ -42,12 +42,12 @@ EPREUVES = [
         "Anglais",
         2011,
         "https://banques-ecoles.fr/cms/wp-content/data/filiere-pc/annales-de-la-banque-pc/session-2011/2011%20Version_LVA2.pdf#page=3",
-        None,
+        "https://upls.fr/wp-content/uploads/2014/03/X-ENS_2011_rapport_anglais_expression.pdf",
         sujet_provenance=(
             "La version en anglais figure page 3 du fascicule. Le cahier complémentaire donne "
             "le texte commun et les questions d’expression écrite. Chaque exercice dure une "
-            "heure et demie. Les gardes portent XEULC. Le rapport propre à cet écrit reste à "
-            "retrouver."
+            "heure et demie. Les gardes portent XEULC. Le rapport retrouvé par l’UPLS traite de "
+            "l’expression écrite. Le rapport de version reste à retrouver."
         ),
         documents_complementaires=(
             DocumentComplementaire(

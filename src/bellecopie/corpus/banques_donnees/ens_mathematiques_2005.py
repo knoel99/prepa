@@ -19,13 +19,13 @@ EPREUVES = [
         "MP-PC",
         "Mathématiques MPI 2",
         2005,
-        "https://www.wikiprepa.fr/concours/data/ens_maths-2_mp-pc_2005.pdf",
-        None,
+        "https://banques-ecoles.fr/cms/wp-content/data/filiere-mp/annales-de-la-banque-mp/session-2005/sujet-2005-ecrit-mp_mathematiques_2.pdf",
+        "https://banques-ecoles.fr/cms/wp-content/data/filiere-mp/rapports-des-jurys-de-la-banque-mp/rapport-de-jury-session-2005/rapport-2005-mp_ecrit_mathematiques_cachan_lyon_paris.pdf",
         sujet_provenance=(
             "Composition de quatre heures commune aux ENS de Paris, Lyon et Cachan pour "
             "les groupes MP/MPI et I de la filière MP. La garde indique également une "
             "option commune à Paris et Lyon pour le groupe I des filières MP et PC. "
-            "Fac-similé du cahier publié par WikiPrépa."
+            "Cahier original publié par la banque."
         ),
     ),
 ]

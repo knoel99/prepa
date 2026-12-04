@@ -133,7 +133,8 @@ class PublicationEtendueTests(TestCase):
             )
             for mode in ("brut", "guide"):
                 (dossier / f"{mode}.md").write_text(
-                    f"# Nouvelle édition {mode}\n![Figure](figures/schema.svg)"
+                    f"# Nouvelle édition {mode}\n"
+                    "![Figure](figures/schema.svg)\n[Original](figures/schema.svg)"
                 )
                 (dossier / f"{mode}.pdf").write_bytes(b"%PDF-1.5")
                 (dossier / f"{mode}.tex").write_text(mode)
@@ -174,7 +175,8 @@ class PublicationEtendueTests(TestCase):
                     self.assertEqual(
                         ligne.contenu,
                         f"# Nouvelle édition {mode}\n"
-                        f"![Figure](/figures/corriges/{historique}/schema.svg)",
+                        f"![Figure](/figures/corriges/{historique}/schema.svg)\n"
+                        f"[Original](/figures/corriges/{historique}/schema.svg)",
                     )
             client.lectures.clear()
             rafraichir_corriges(client, "seau", etags)

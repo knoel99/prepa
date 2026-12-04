@@ -114,6 +114,50 @@ class CreationFichesRegistreTests(AvecFront, TestCase):
                 ep.save(update_fields=["sujet_url"])
                 self.assertEqual(self.client.get(adresse).json()["documents_complementaires"], [])
 
+    def test_billets_et_rapport_histoire_contemporaine_al_2026(self):
+        prefixe = "bel_al_histoire-contemporaine-oral-tronc-commun-"
+        fiches = [f for f in fiches_du_registre() if f.slug.startswith(prefixe) and f.annee == 2026]
+        self.assertEqual(len(fiches), 11)
+        creer_fiches_registre()
+        rapport = (
+            "https://www.ens.psl.eu/sites/default/files/"
+            "2026_al_rappport_oral_histoire_contemporaine_tc.pdf"
+        )
+        for fiche in fiches:
+            with self.subTest(fiche=fiche.slug):
+                reponse = self.client.get(f"/api/catalog/epreuves/{fiche.slug}/")
+                self.assertEqual(reponse.status_code, 200)
+                detail = reponse.json()
+                self.assertEqual(detail["rapport_url"], rapport)
+                if fiche.slug == prefixe + "billets-complementaires-du-rapport_2026":
+                    self.assertEqual(detail["sujet_url"], rapport + "#page=5")
+                    self.assertTrue(detail["has_sujet"])
+                    self.assertIn("35 billets", detail["sujet_provenance"])
+                    self.assertFalse(detail["has_corrige_brut"] or detail["has_corrige_guide"])
+                else:
+                    self.assertTrue(detail["sujet_url"].endswith(".pdf"))
+                    self.assertNotEqual(detail["sujet_url"], rapport)
+                    self.assertTrue(detail["sujet_provenance"])
+
+    def test_feuillet_et_enregistrement_du_meme_document_anglais_pt(self):
+        # En 2021, le huitième MP3 correspond au septième feuillet et le neuvième MP3 est seul.
+        creer_fiches_registre()
+        base = "/api/catalog/epreuves/banque-pt_pt_anglais-oral-obligatoire-"
+        fiche = self.client.get(base + "20009_2021/").json()
+        self.assertIn("/20009%", fiche["sujet_url"])
+        self.assertTrue(fiche["sujet_url"].endswith(".pdf"))
+        (audio,) = fiche["documents_complementaires"]
+        self.assertEqual(audio["onglet"], "sujet")
+        self.assertIn("/20009%", audio["url"])
+        self.assertTrue(audio["url"].endswith(".mp3"))
+
+        sans_feuillet = self.client.get(base + "20010_2021/").json()
+        self.assertIn("/20010%", sans_feuillet["sujet_url"])
+        self.assertTrue(sans_feuillet["sujet_url"].endswith(".mp3"))
+        self.assertEqual(sans_feuillet["documents_complementaires"], [])
+        self.assertTrue(fiche["rapport_url"].endswith("/rapport_lv_ang_oral_2021.pdf"))
+        self.assertEqual(sans_feuillet["rapport_url"], fiche["rapport_url"])
+
     def test_source_secondaire_attribuee_sur_la_fiche(self):
         url = "https://pe-dm.pages-perso.free.fr/sujets/sujets/maths/2026.pdf"
         ep = ExamContext.objects.create(

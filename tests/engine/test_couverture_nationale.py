@@ -96,7 +96,7 @@ def test_documents_pdf_du_concours_2sep_de_rennes():
     from bellecopie.corpus.banques_donnees.ens_rennes_2026 import EPREUVES
 
     assert len(EPREUVES) == 6
-    assert sum(bool(e.rapport_url) for e in EPREUVES) == 4
+    assert {e.matiere for e in EPREUVES if not e.rapport_url} == {"Anglais"}
     for e in EPREUVES:
         assert format_declare(e) == "pdf_declare"
         documents = {f"{e.dossier}/sujet.pdf": e.sujet_url}

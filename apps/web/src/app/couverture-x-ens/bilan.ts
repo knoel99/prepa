@@ -6,16 +6,18 @@ export const colonnes = [
   ["recenses", "Recensés"], ["paires", "Deux éditions sur GitHub"],
   ["complets", "Complets signés"], ["production", "Complets vérifiés sur le site"],
   ["partiels", "Partiels signés"], ["partiels_production", "Partiels vérifiés sur le site"],
+  ["a_confirmer", "Couverture à confirmer"],
+  ["a_confirmer_production", "À confirmer, lecteurs vérifiés"],
   ["schemas", "Schémas des complets"],
 ] as const;
 type Colonne = typeof colonnes[number][0];
-export type Ligne = { nom: string; partiels_production?: number } & Record<Exclude<Colonne, "partiels_production">, number>;
+export type Ligne = { nom: string; partiels_production?: number; a_confirmer?: number; a_confirmer_production?: number } & Record<Exclude<Colonne, "partiels_production" | "a_confirmer" | "a_confirmer_production">, number>;
 type Bilan = { sha256_classeur?: string; blob_tableau?: string; date: string; fichier: string; perimetres: Ligne[]; matieres: Ligne[]; banques: Ligne[]; toutes_modalites?: { matieres: Ligne[]; banques: Ligne[] } };
 
 function lignesValides(lignes: unknown): lignes is Ligne[] {
   return Array.isArray(lignes) && lignes.length > 0 && lignes.every((l) =>
     l && typeof l.nom === "string" && colonnes.every(([cle]) =>
-      (cle === "partiels_production" && l[cle] === undefined) || (Number.isSafeInteger(l[cle]) && l[cle] >= 0),
+      (["partiels_production", "a_confirmer", "a_confirmer_production"].includes(cle) && l[cle] === undefined) || (Number.isSafeInteger(l[cle]) && l[cle] >= 0),
     ),
   );
 }

@@ -11,9 +11,10 @@ et .pdf compilés par scripts/exporter juste avant), écrit dans la sortie :
     corrige_<slug>.meta.json  (slug, epreuve, questions, historique, figures, sorties)
     figures/<slug>/<nom>.svg
 
-Les liens `](figures/<nom>.svg)` du Markdown deviennent `](figures/<slug>/<nom>.svg)`, la forme
-qu'attendent ingest_catalog et sync_corriges. Si un dossier de filière simple devient commun,
-ses figures reçoivent directement leur URL publique, utilisable sur toutes ses fiches.
+Les images `](figures/<nom>.svg)` du Markdown deviennent `](figures/<slug>/<nom>.svg)`, la forme
+qu'attendent ingest_catalog et sync_corriges. Un lien textuel vers une figure reçoit son URL
+publique. Si un dossier de filière simple devient commun, ses images reçoivent également
+leur URL publique, utilisable sur toutes ses fiches.
 Le .tex garde ses chemins relatifs
 (figures/<nom>.pdf), comme les .tex publiés jusqu'ici. Bibliothèque standard seulement.
 """
@@ -22,6 +23,10 @@ import json
 import shutil
 import sys
 from pathlib import Path
+
+# Importer le code de publication du site, y compris sous python -I.
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "apps/api"))
+from catalog.corriges import reecrire_figures  # noqa: E402
 
 NATURES = {"brut": "corrige-brut", "guide": "corrige-guide"}
 
@@ -36,18 +41,20 @@ def convertir(depot: Path, sortie: Path) -> int:
         if slug != src.name:
             sys.exit(f"{src} : slug {slug!r} différent du nom du dossier")
         sorties = {}
-        prefixe_figures = f"figures/{slug}/"
+        images = "relatives"
         # Une publication étendue à d’autres filières conserve les dessins sous le
         # nom de son dossier. Un lien public fonctionne aussi sur les fiches ajoutées.
         segments = slug.split("_")
         filieres = str((pub.get("epreuve") or {}).get("filiere", "")).casefold().split("-")
         if len(segments) == 4 and len(filieres) > 1 and segments[1] in filieres:
-            prefixe_figures = f"/figures/corriges/{slug}/"
+            images = "publiques"
         for court, prefixe in NATURES.items():
             md = src / f"{court}.md"
             if not md.exists():
                 sys.exit(f"{md} absent")
-            texte = md.read_text(encoding="utf-8").replace("](figures/", f"]({prefixe_figures}")
+            texte = reecrire_figures(
+                md.read_text(encoding="utf-8"), slug, images_du_depot=images
+            ).contenu
             (sortie / f"{prefixe}_{slug}.md").write_text(texte, encoding="utf-8")
             sorties[f"corrige_{court}"] = f"{prefixe}_{slug}.md"
             for ext in (".tex", ".pdf"):

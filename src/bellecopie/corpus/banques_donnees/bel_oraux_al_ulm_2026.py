@@ -371,7 +371,7 @@ for rapport, precision, fascicules in (
         ),
     ),
     (
-        None,
+        _RAPPORT_HISTOIRE,
         ("Le fascicule donne les intitulés des sujets d’histoire contemporaine."),
         (
             (
@@ -409,7 +409,7 @@ for rapport, precision, fascicules in (
         ),
     ),
     (
-        None,
+        _RAPPORT_HISTOIRE,
         (
             "Le fascicule donne les intitulés des sujets d’histoire contemporaine. Les entrées "
             "des 26 et 29 juin renvoient au même document, intitulé Histoire 3."
@@ -422,7 +422,7 @@ for rapport, precision, fascicules in (
         ),
     ),
     (
-        None,
+        _RAPPORT_HISTOIRE,
         (
             "Le fascicule donne les intitulés des sujets d’histoire contemporaine. L’index "
             "indique la commission 2, le PDF la commission 1. Le jour et les intitulés "

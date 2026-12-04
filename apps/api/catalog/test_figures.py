@@ -83,6 +83,33 @@ class ReecritureTests(TestCase):
         self.assertEqual(r.refusees, tuple(cibles))
         self.assertEqual(len(messages), len(cibles))
 
+    def test_lien_vers_la_planche_et_image_conservent_le_meme_original(self):
+        nom = "q3-1-assemblage-vertebre-a3"
+        relatif = f"figures/{COMPOSITE}/{nom}.svg"
+        public = url_figure(COMPOSITE, nom)
+        markdown = f'![Coupe sur [0,1)]({relatif})\n\n[Ouvrir la planche A3]({relatif} "Original")'
+        sortie = reecrire_figures(markdown, COMPOSITE)
+        self.assertEqual(sortie.contenu, markdown.replace(relatif, public))
+        self.assertEqual(reecrire_figures(sortie.contenu, COMPOSITE), sortie)
+
+    def test_liens_ordinaires_et_exemples_de_markdown_restent_intacts(self):
+        cible = f"figures/{COMPOSITE}/planche.svg"
+        exemples = [
+            "[Source GitHub](https://github.com/a/b/figures/planche.svg)",
+            "[Autre filière](figures/autre/planche.svg)",
+            f"[Document](figures/{COMPOSITE}/planche.pdf)",
+            f"[Fragment]({cible}#detail)",
+            f"``[code]({cible})``",
+            f"```markdown\n[exemple]({cible})\n```",
+            f"    [exemple indenté]({cible})",
+            rf"\[texte entre crochets]({cible})",
+        ]
+        markdown = "\n\n".join(exemples)
+        messages = []
+        sortie = reecrire_figures(markdown, COMPOSITE, avertir=messages.append)
+        self.assertEqual(sortie.contenu, markdown)
+        self.assertEqual((sortie.figures, sortie.refusees, messages), ((), (), []))
+
     def test_slug_source_invalide_refuse(self):
         with self.assertRaises(ValueError):
             reecrire_figures("x", "../etc")

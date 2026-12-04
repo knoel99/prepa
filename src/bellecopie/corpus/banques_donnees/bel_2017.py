@@ -18,7 +18,19 @@ for matiere, page in (
     ("Composition française", 21),
 ):
     EPREUVES.append(
-        EpreuveExterne("BEL", "BL", matiere, 2017, f"{_COMMUNES}#page={page}", lien_seulement=True)
+        EpreuveExterne(
+            "BEL",
+            "BL",
+            matiere,
+            2017,
+            f"{_COMMUNES}#page={page}",
+            rapport_url=(
+                "https://www.ens.psl.eu/sites/default/files/17_maths_com_ecrit.pdf"
+                if matiere == "Mathématiques"
+                else None
+            ),
+            lien_seulement=True,
+        )
     )
 
 _COMMENTAIRE = (

@@ -110,7 +110,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: publie.txt
-          key: corriges-publie-${{ steps.commit.outputs.sha }}-${{ hashFiles('code/outils/depot-public/vers_publication.py', 'code/apps/api/catalog/publication.py') }}
+          key: corriges-publie-${{ steps.commit.outputs.sha }}-${{ hashFiles('code/outils/depot-public/vers_publication.py', 'code/apps/api/catalog/corriges.py', 'code/apps/api/catalog/publication.py') }}
           lookup-only: true
 
       - name: Rien de nouveau
@@ -297,7 +297,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: publie.txt
-          key: corriges-publie-${{ steps.commit.outputs.sha }}-${{ hashFiles('code/outils/depot-public/vers_publication.py', 'code/apps/api/catalog/publication.py') }}
+          key: corriges-publie-${{ steps.commit.outputs.sha }}-${{ hashFiles('code/outils/depot-public/vers_publication.py', 'code/apps/api/catalog/corriges.py', 'code/apps/api/catalog/publication.py') }}
 
   # Le site lit R2 au déploiement de l'API (sync_catalog_from_r2). Le hook est appelé
   # 10 min après la dernière publication d'une rafale (redeployer-api.yml), pas à chaque run.

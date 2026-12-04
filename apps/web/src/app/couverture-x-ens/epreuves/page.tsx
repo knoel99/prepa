@@ -4,7 +4,7 @@ import Link from "next/link";
 import { metaPage } from "@/lib/seo";
 import { hrefDocument } from "@/lib/api";
 import { campagne, lireBilan } from "../bilan";
-import { chargerEpreuves, chercherEpreuves, controleFichiers, duGroupe, groupeDemande, type Epreuve } from "./registre";
+import { chargerEpreuves, chercherEpreuves, controleFichiers, duGroupe, groupeDemande, sourcesEpreuve, type Epreuve } from "./registre";
 
 const chemin = "/couverture-x-ens/epreuves";
 const taille = 30;
@@ -69,7 +69,7 @@ export default async function Epreuves({ searchParams }: { searchParams: Promise
                 const fichiers = controleFichiers(e);
                 return <tr key={e.identifiant} className="border-b align-top">
                   <th scope="row" className="px-2 py-3 text-left font-normal">
-                    {fiche ? <a className="lien font-medium" href={fiche}>{titre}</a> : titre}
+                    {fiche ? <a className="lien font-medium" href={fiche}>{titre}</a> : <span className="font-medium">{titre}</span>}
                     <div className="mt-1 text-gris">{[e["concours ou banque"], e.filière, e.session, e.modalité].filter(Boolean).join(" · ")}</div>
                   </th>
                   <td className="px-2 py-3">{e["couverture GitHub"]}</td>
@@ -100,7 +100,7 @@ export default async function Epreuves({ searchParams }: { searchParams: Promise
                     </div>}
                   </td>
                   <td className="px-2 py-3"><div className="flex flex-col items-start gap-1">
-                    {e.sujet.startsWith("https://") && <a className="lien" href={e.sujet}>Sujet</a>}
+                    {sourcesEpreuve(e).map(({ url, libelle }) => <a key={libelle} className="lien" href={url}>{libelle}</a>)}
                     {git.startsWith("https://github.com/knoel99/corriges-concours/tree/") && <a className="lien" href={git}>Dossier GitHub</a>}
                   </div></td>
                 </tr>;

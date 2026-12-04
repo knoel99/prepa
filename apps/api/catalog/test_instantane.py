@@ -125,6 +125,7 @@ class FicheInstantaneTests(SimpleTestCase):
 class LibellesTests(SimpleTestCase):
     def test_filiere(self):
         self.assertEqual(libelle_filiere("mp-mpi"), "MP-MPI")
+        self.assertEqual(libelle_filiere("TA"), "T.A.")
         self.assertEqual(libelle_filiere("lv1"), "LV1")
         self.assertEqual(libelle_filiere("Inspecteur externe"), "Inspecteur externe")
         self.assertEqual(libelle_filiere("inspecteur"), "inspecteur")

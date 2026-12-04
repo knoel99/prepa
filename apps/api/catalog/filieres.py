@@ -11,6 +11,9 @@ import re
 
 # Du plus long au plus court : le découpage s'arrête à un tiret ou à la fin.
 _CONNUES: tuple[str, ...] = (
+    "m-prime",
+    "p-prime",
+    "ta",
     "bcpst",
     "mpi",
     "psi",
@@ -26,6 +29,9 @@ _CONNUES: tuple[str, ...] = (
 )
 
 LIBELLES: dict[str, str] = {
+    "m-prime": "M prime",
+    "p-prime": "P prime",
+    "ta": "T.A.",
     "mp": "MP",
     "pc": "PC",
     "psi": "PSI",

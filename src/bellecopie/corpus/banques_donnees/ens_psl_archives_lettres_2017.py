@@ -1,6 +1,6 @@
 """Archives des concours de l’ENS-PSL, session 2017."""
 
-from ..banques import EpreuveExterne
+from ..banques import DocumentComplementaire, EpreuveExterne
 
 EPREUVES = [
     EpreuveExterne("ENS-PSL", voie, matiere, 2017, sujet, rapport, sujet_provenance=precision)
@@ -62,13 +62,27 @@ EPREUVES = [
             " La feuille rangée sous les écrits porte explicitement la mention d’un oral "
             "de vingt minutes suivi d’un entretien de dix minutes.",
         ),
-        (
-            "Sélection internationale Lettres",
-            "Études classiques — solitude et dialogue intérieur chez Sénèque (oral)",
-            "https://www.ens.psl.eu/sites/default/files/lettres-classiques-ecrit2.pdf",
-            None,
-            "La feuille rangée sous les écrits prescrit un oral de vingt minutes, puis "
-            "dix minutes de questions sur trois textes latins traduits.",
-        ),
     )
 ]
+
+EPREUVES.append(
+    EpreuveExterne(
+        "ENS-PSL",
+        "Sélection internationale Lettres",
+        "Études classiques — solitude et dialogue intérieur chez Sénèque (oral)",
+        2017,
+        "https://www.ens.psl.eu/sites/default/files/lettres-classiques-ecrit2.pdf",
+        sujet_provenance=(
+            "Deux feuillets de l’index, classés sous les écrits et les oraux, donnent la "
+            "même épreuve sur trois textes de Sénèque, avec vingt minutes d’exposé et dix "
+            "minutes de questions."
+        ),
+        documents_complementaires=(
+            DocumentComplementaire(
+                "sujet",
+                "Feuillet de la rubrique des oraux",
+                "https://web.archive.org/web/20201230063149id_/https://www.ens.psl.eu/sites/default/files/et.classiques-oral2-si17.pdf",
+            ),
+        ),
+    )
+)

@@ -46,7 +46,8 @@ EPREUVES = [
         sujet_provenance=(
             "La version en anglais figure page 3 du fascicule. Le cahier complémentaire donne "
             "le texte commun et les questions d’expression écrite. Chaque exercice dure une "
-            "heure et demie. Les gardes portent XEULC."
+            "heure et demie. Les gardes portent XEULC. Le rapport du jury couvre l’expression "
+            "écrite. Le rapport de version reste à retrouver."
         ),
         documents_complementaires=(
             DocumentComplementaire(
