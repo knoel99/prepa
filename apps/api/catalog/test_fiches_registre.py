@@ -130,13 +130,10 @@ class CreationFichesRegistreTests(AvecFront, TestCase):
                 detail = reponse.json()
                 self.assertEqual(detail["rapport_url"], rapport)
                 if fiche.slug == prefixe + "billets-complementaires-du-rapport_2026":
-                    self.assertIsNone(detail["sujet_url"])
-                    self.assertFalse(detail["has_sujet"])
+                    self.assertEqual(detail["sujet_url"], rapport + "#page=5")
+                    self.assertTrue(detail["has_sujet"])
+                    self.assertIn("35 billets", detail["sujet_provenance"])
                     self.assertFalse(detail["has_corrige_brut"] or detail["has_corrige_guide"])
-                    (annexe,) = detail["documents_complementaires"]
-                    self.assertEqual(annexe["onglet"], "rapport")
-                    self.assertEqual(annexe["url"], rapport + "#page=3")
-                    self.assertIn("35 billets", annexe["libelle"])
                 else:
                     self.assertTrue(detail["sujet_url"].endswith(".pdf"))
                     self.assertNotEqual(detail["sujet_url"], rapport)
