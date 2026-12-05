@@ -1,11 +1,3 @@
-"""Examen professionnel d'attaché principal territorial, session 2025.
-
-Contrôle du 2026-12-05. Garde nationale : session 2025, « ce sujet comprend
-41 pages ». Le fichier en a 42, la dernière est blanche. Le PDF de Martinique
-ajoute une couverture locale et reprend la même commande (open data).
-La garde nationale ne nomme pas le CDG.
-"""
-
 from ._attache_principal import epreuve, miroir
 
 EPREUVES = [

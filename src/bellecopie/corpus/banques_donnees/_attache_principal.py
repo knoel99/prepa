@@ -1,9 +1,4 @@
-"""Examen professionnel d'attaché principal territorial, filière administrative.
-
-L'épreuve est nationale : une session, un sujet. Les autres centres sont des miroirs.
-L'arrêté du 17 mars 1988 fixe l'épreuve. Ce n'est pas un programme de prépa.
-
-Périodicité de deux ans, inchangée (calendrier triennal FNCDG publié par le CDG 17,
+"""Périodicité de deux ans, inchangée (calendrier triennal FNCDG publié par le CDG 17,
 https://www.cdg17.fr/wp-content/uploads/2025/11/calendrier_trisannuel_2025_2027.pdf :
 8 avril 2021, 6 avril 2023, 3 avril 2025, 8 avril 2027 ; cases 2022, 2024 et 2026 vides).
 La note de cadrage nationale du 1er août 2019 (CIG 92-93-94) ne cite, avant 2019, que

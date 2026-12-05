@@ -1,10 +1,3 @@
-"""Examen professionnel d'attaché principal territorial, session 2021.
-
-Contrôle du 2026-12-05. Garde : cellule pédagogique nationale, session 2021,
-40 pages. Le texte du CDG 31 et celui du CDG 69 décrivent la même mise en
-situation (Admiville, culture et sport). La garde ne nomme pas le CDG.
-"""
-
 from ._attache_principal import epreuve, miroir
 
 EPREUVES = [

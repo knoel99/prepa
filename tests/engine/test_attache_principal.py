@@ -1,5 +1,3 @@
-"""Examen professionnel d’attaché principal territorial : une fiche par session vérifiée."""
-
 from bellecopie.corpus import banques
 from bellecopie.corpus.disciplines import disciplines
 
