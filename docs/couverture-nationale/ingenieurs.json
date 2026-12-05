@@ -963,12 +963,12 @@
         2026
       ],
       "existe_registre": true,
-      "statut": "archive_officielle_hors_registre",
+      "statut": "registre_existant",
       "priorite": "P1",
       "limites": [
         "Années lues dans les libellés de sujets, pas déduites du dossier de dépôt 2025-10.",
         "Pages de conditions déjà partiellement passées en 2027 : ne pas appliquer ces règles aux anciennes sessions.",
-        "Registre limité à 2026 ; autres millésimes à relever par épreuve et annexes."
+        "Écrits 2015–2026 versés au registre, bilan docs/agro-veto-annales.tsv."
       ],
       "preuves": [
         {
@@ -1006,12 +1006,12 @@
         2026
       ],
       "existe_registre": true,
-      "statut": "archive_officielle_hors_registre",
+      "statut": "registre_existant",
       "priorite": "P1",
       "limites": [
         "Années lues dans les libellés de sujets, pas déduites du dossier de dépôt 2025-10.",
         "Pages de conditions déjà partiellement passées en 2027 : ne pas appliquer ces règles aux anciennes sessions.",
-        "Registre limité à 2026 ; autres millésimes à relever par épreuve et annexes."
+        "Écrits 2015–2026 versés au registre, bilan docs/agro-veto-annales.tsv."
       ],
       "preuves": [
         {
@@ -1047,8 +1047,8 @@
         2025,
         2026
       ],
-      "existe_registre": false,
-      "statut": "archive_officielle_hors_registre",
+      "existe_registre": true,
+      "statut": "registre_existant",
       "priorite": "P1",
       "limites": [
         "Années lues dans les libellés de sujets, pas déduites du dossier de dépôt 2025-10.",
@@ -1075,8 +1075,8 @@
         2025,
         2026
       ],
-      "existe_registre": false,
-      "statut": "archive_officielle_hors_registre",
+      "existe_registre": true,
+      "statut": "registre_existant",
       "priorite": "P1",
       "limites": [
         "Années lues dans les libellés de sujets, pas déduites du dossier de dépôt 2025-10.",
@@ -1104,8 +1104,8 @@
         2025,
         2026
       ],
-      "existe_registre": false,
-      "statut": "archive_officielle_hors_registre",
+      "existe_registre": true,
+      "statut": "registre_existant",
       "priorite": "P1",
       "limites": [
         "Années lues dans les libellés de sujets, pas déduites du dossier de dépôt 2025-10.",
@@ -1141,8 +1141,8 @@
         2025,
         2026
       ],
-      "existe_registre": false,
-      "statut": "archive_officielle_hors_registre",
+      "existe_registre": true,
+      "statut": "registre_existant",
       "priorite": "P1",
       "limites": [
         "Années lues dans les libellés de sujets, pas déduites du dossier de dépôt 2025-10.",

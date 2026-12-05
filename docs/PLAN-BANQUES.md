@@ -46,14 +46,17 @@ elle demande une grille de notation propre et un format de corrigé différent (
 - **Registre : 971 épreuves externes** (`BANQUES_EXTERNES`), dont 184 pour la session 2026 :
   Mines-Ponts (27, MP, MPI, PC, PSI), Centrale-Supélec (28, MP, MPI, PC, PSI, TSI), CCINP (32,
   MP, MPI, PC, PSI, TPC, TSI), e3a-Polytech (8), Banque PT (14), ATS (6), G2E (6), Agro-Véto
-  (15, BCPST, TB), ENS (10), X-ENS PSI (5), BCE (24) et ECRICOME (9). Écoles de commerce : § 2.2.
+  (BCPST, TB, Licence, BUT, BTSA-BTS, Apprentissage, sessions 2015–2026 selon les pages
+  officielles), ENS (10), X-ENS PSI (5), BCE (24) et ECRICOME (9). Écoles de commerce : § 2.2.
 - **ENS** (lot L1, 2026) : 5 épreuves propres (Maths C et Info fondamentale MP-MPI, Maths D MP,
   Physique C et Chimie B PC) et 5 du concours ENS BCPST (maths, physique, chimie, biologie,
   sciences de la Terre). Sujets seulement : aucun rapport écrit 2026 publié au 2026-11-12.
 - Annales antérieures (lot L2, `corpus/banques_donnees/`) : **Mines-Ponts 2015–2025** (249
   épreuves, 123 rattachées au rapport commun 2021–2025), **Centrale-Supélec 2017–2025** (223,
   rapport par filière), **CCINP 2015–2025** (282, 198 rapports par épreuve) ; **BCE 2025** (24)
-  et **ECRICOME 2025** (9). Les autres banques n'ont que la session 2026.
+  et **ECRICOME 2025** (9). Agro-Véto : écrits 2015–2026 des voies publiées sur
+  concours-agro-veto.fr (BCPST, TB, Licence, BUT, BTSA-BTS, Apprentissage), bilan
+  `docs/agro-veto-annales.tsv`. Les autres banques n'ont que la session 2026.
 
 ### 1.2 Programmes absents et repli MP — *fait (L0)*
 
@@ -83,7 +86,7 @@ n'est pas tracée dans ce document.
 | P1 | **ENS Paris-Saclay PSI/PT** (SI, « Concours Saclay ») | PSI : SI (XSR) et Physique (XSR) repris en X-ENS PSI (L1) ; PT : pas d'annales sur le site de Saclay, les écrits PT relèvent de la Banque PT |
 | ~~P1~~ | **Annales hors X avant 2026** (2015–2025) — *Mines-Ponts fait (L2) : 249 épreuves 2015–2025, rapport commun 2021–2025 ; Centrale-Supélec fait : 223 épreuves 2017–2025, rapport par filière ; CCINP fait : 282 épreuves 2015–2025, 198 rapports par épreuve* | sans elles, le niveau `annales` est vide hors X ; Mines-Ponts : sujets en archive `.zip` annuelle seulement, aucun rapport écrit publié avant 2021 ; Centrale-Supélec : rien avant 2017, 2017 en MP seulement ; CCINP : aucun rapport 2020–2021, 2020 réduit à TPC/TSI/communes |
 | P2 | **Rapports 2026 encore absents** : Centrale-Supélec (28 épreuves), CCINP TPC (5) et TSI (Physique-chimie, SI), G2E (6), ENS (10), X-ENS PSI (5), Génie civil ATS | veille du 2026-11-13 (chantier D) : aucun n'a paru ; détail daté par épreuve dans `docs/rapports-2026.tsv`. Centrale (un rapport par filière) et G2E (rapport global) publieront des rapports communs ; la TPC CCINP n'a jamais publié de rapport écrit. À relever à leur parution (G2E a déposé ses rapports 2024 et 2025 à la mi-novembre) |
-| P2 | **Agro-Véto voies B (licence) et C (BTS/BUT)**, concours ENV | écrits + rapports publiés |
+| ~~P2~~ | **Agro-Véto voies B (licence) et C (BTS/BUT, apprentissage)** — *fait : écrits 2015–2026 relevés sur les pages du SCAV, `docs/agro-veto-annales.tsv`* | les sessions absentes de ces pages ne sont pas inventées |
 | P2 | **ENSAE / ENSAI** (voie ECG, voie économie) | pont avec les écoles de commerce |
 | P3 | **Post-bac** : Geipi Polytech, Puissance Alpha, Avenir, Advance | surtout des QCM, peu ou pas de rapport, programme = lycée |
 | P3 | **Admissions parallèles** (Avenir+, e3a sur titre) | dossiers et oraux, peu d'écrits publics |

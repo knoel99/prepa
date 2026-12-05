@@ -98,6 +98,10 @@ def genre_epreuve(matiere: str | None) -> str | None:
         return CODES[cle]
     mots = f" {cle} "
     for motif, genre in MOTIFS:
+        # L'épreuve Agro-Véto « analyse et synthèse de documents techniques » n'est pas
+        # la synthèse de documents du DALF : elle reste un sujet à questions.
+        if motif == "synthese de documents" and "analyse et synthese de documents" in cle:
+            continue
         if f" {motif} " in mots:
             return genre
     return None

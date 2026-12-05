@@ -84,6 +84,8 @@ def test_hors_table(matiere):
 def test_gabarit_corrige():
     assert gabarit_corrige("ESH") == "dissertation"
     assert gabarit_corrige("Synthèse de textes") == "synthese"
+    assert genre_epreuve("Synthèse de documents") == "synthese"
+    assert genre_epreuve("Analyse et synthèse de documents techniques et scientifiques") is None
     # Étude de cas : dossiers numérotés, gabarit à questions.
     assert gabarit_corrige("Management") == "questions"
     # Agrégation d'économie et gestion : le management est le sujet d'une dissertation.
