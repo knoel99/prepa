@@ -39,9 +39,14 @@ def _identifiant(annee: int) -> str:
 
 
 def test_une_fiche_par_session_verifiee_sans_2015():
+    """Sessions tenues : 2015 et les années impaires jusqu'en 2025.
+
+    2016, 2018, 2020, 2022 et 2024 n'ont pas de session (calendrier FNCDG, périodicité
+    de deux ans). 2015 a eu lieu, mais le dossier complet n'est plus en ligne.
+    """
     annees = sorted(e.annee for e in _fiches())
     assert annees == [2017, 2019, 2021, 2023, 2025]
-    assert 2015 not in annees
+    assert not {2015, 2016, 2018, 2020, 2022, 2024} & set(annees)
     for e in _fiches():
         assert (e.filiere, e.matiere, e.modalite) == (
             "Administrative",
