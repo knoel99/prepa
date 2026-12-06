@@ -26,7 +26,6 @@ describe("redirections des pages retirées", () => {
   it("renvoie chaque ancienne fiche HEC vers sa fiche BCE, en 308, sous-chemins compris", () => {
     const regles = redirectionsSlugs();
     const table = Object.fromEntries(regles.map((r) => [r.source, r.destination]));
-    assert.equal(Object.keys(SLUGS_RENOMMES).length, 9);
     assert.equal(
       table["/epreuves/hec_ecg_maths-approfondies_2025"],
       "/epreuves/bce_ecg_maths-approfondies-essec-hec_2025",
@@ -37,9 +36,30 @@ describe("redirections des pages retirées", () => {
       "/epreuves/bce_ecg_esh-essec-hec_2025/:chemin*",
     );
     assert.ok(regles.every((r) => r.permanent === true));
-    for (const [ancien, nouveau] of Object.entries(SLUGS_RENOMMES)) {
+    const hec = Object.entries(SLUGS_RENOMMES).filter(([ancien]) => ancien.startsWith("hec_"));
+    assert.equal(hec.length, 9);
+    for (const [ancien, nouveau] of hec) {
       assert.match(ancien, /^hec_ecg_[a-z0-9-]+_2025$/);
       assert.match(nouveau, /^bce_ec[gt]_[a-z0-9-]+_2025$/);
+    }
+  });
+
+  it("renvoie chaque fiche en double d'un corrigé vers la fiche du registre, même session", () => {
+    const table = Object.fromEntries(redirectionsSlugs().map((r) => [r.source, r.destination]));
+    assert.equal(Object.keys(SLUGS_RENOMMES).length, 9 + 25);
+    assert.equal(
+      table["/epreuves/ens-de-cachan_d1_droit-civil_2012"],
+      "/epreuves/ens-rennes_d1_droit-civil_2012",
+    );
+    assert.equal(
+      table["/epreuves/agro-veto_bcpst_svt-sur-documents_2016/:chemin*"],
+      "/epreuves/agro-veto_bcpst_svt_2016/:chemin*",
+    );
+    for (const [ancien, nouveau] of Object.entries(SLUGS_RENOMMES)) {
+      assert.notEqual(ancien, nouveau);
+      // Une redirection ne mène jamais vers une autre ancienne adresse.
+      assert.equal(SLUGS_RENOMMES[nouveau], undefined, nouveau);
+      assert.equal(ancien.split("_").at(-1), nouveau.split("_").at(-1), ancien);
     }
   });
 });

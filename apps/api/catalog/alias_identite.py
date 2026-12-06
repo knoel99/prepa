@@ -1,4 +1,5 @@
-"""Alias d'identité (X / X-ENS, HEC → BCE) : une clé R2 ancienne pointe la fiche canonique.
+"""Alias d'identité (X / X-ENS, HEC → BCE, doublons de corrigés) : une clé R2 ancienne
+pointe la fiche canonique.
 
 Les objets R2 restent où ils sont. Seule l'identité catalogue (concours, filière,
 matière) est réécrite avant création ou rattachement de fiche. Les redirections
@@ -30,6 +31,68 @@ ALIAS_IDENTITE: dict[tuple[str, str, str], tuple[str, str, str]] = {
 }
 
 
+# Corrigés publiés sous d'autres libellés que ceux du registre (méta du dépôt public) :
+# la publication recalcule la clé `corriges/<slug>/` depuis ces libellés, et la synchro
+# créait pour elle une fiche sans sujet ni rapport, la fiche du registre restant sans
+# corrigé. Les méta sont alignées (knoel99/corriges-concours#950 et #951) ; les anciennes
+# clés restent sur R2 et nourrissent la fiche du registre. La migration
+# `0019_suppression_doublons_corriges` supprime les doublons (liste figée, vérifiée contre
+# cette table) et le front redirige leurs adresses (`apps/web/src/lib/redirections.ts`).
+ALIAS_DOUBLONS_CORRIGES = {
+    # Agro-Véto BCPST : l'épreuve de SVT du registre, sous ses intitulés de session.
+    **{
+        ("agro-veto", "bcpst", matiere, annee): ("agro-veto", "bcpst", "svt")
+        for matiere, annees in (
+            ("svt-sur-documents", (2016, 2017, 2018)),
+            ("sciences-de-la-vie-et-de-la-terre", (2019, 2020, 2021)),
+        )
+        for annee in annees
+    },
+    # Session de l'ENS de Cachan, archivée par l'ENS Rennes (registre).
+    **{
+        ("ens-de-cachan", "d1", matiere, annee): ("ens-rennes", "d1", matiere)
+        for annee in (2012, 2013)
+        for matiere in (
+            "composition-dordre-economique",
+            "droit-civil",
+            "droit-commercial",
+            "droit-public",
+        )
+    },
+    ("ccinp", "pc", "mathematiques", 2024): ("ccinp", "pc", "maths"),
+    **{
+        ("ccinp", "psi", "sciences-industrielles-de-lingenieur", annee): (
+            "ccinp",
+            "psi",
+            "sciences-industrielles",
+        )
+        for annee in (2024, 2025)
+    },
+    **{
+        cle: cible
+        for annee in (2024, 2025)
+        for cle, cible in (
+            (
+                ("centralesupelec", "mpi", "physique-chimie-2", annee),
+                ("centrale-supelec", "mpi", "physique-chimie-2"),
+            ),
+            (
+                ("centrale-supelec", "pc", "mathematiques-1", annee),
+                ("centrale-supelec", "pc", "maths-1"),
+            ),
+            (
+                ("centrale-supelec", "pc", "mathematiques-2", annee),
+                ("centrale-supelec", "pc", "maths-2"),
+            ),
+            (
+                ("centralesupelec", "pc", "physique-2", annee),
+                ("centrale-supelec", "pc", "physique-2"),
+            ),
+        )
+    },
+}
+
+
 # En 2010, les fichiers historiquement rangés sous « Informatique A X-ENS »
 # sont les deux originaux des trois ENS. L’X proposait une composition distincte.
 # Les deux cahiers de mathématiques de la même session portent uniquement l’X.
@@ -39,6 +102,7 @@ ALIAS_PAR_SESSION = {
     ("x-ens", "mp", "maths-a", 2010): ("x", "mp", "premiere-composition-de-mathematiques"),
     ("x-ens", "mp", "maths-b", 2010): ("x", "mp", "deuxieme-composition-de-mathematiques"),
     ("x", "mp", "maths-b", 2010): ("x", "mp", "deuxieme-composition-de-mathematiques"),
+    **ALIAS_DOUBLONS_CORRIGES,
 }
 
 
