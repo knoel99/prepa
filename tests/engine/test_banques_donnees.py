@@ -9,6 +9,7 @@ import re
 import subprocess
 import sys
 import zipfile
+from dataclasses import replace
 from urllib.parse import urlsplit
 
 import pytest
@@ -138,6 +139,14 @@ def test_page_du_fascicule_conservee_dans_la_fiche_seule():
         f"{ep.dossier}/sujet.pdf": sujet,
         f"{ep.dossier}/rapport.pdf": rapport,
     }
+
+
+def test_lien_de_telechargement_cdg_aura_seul_vaut_pdf():
+    cdg = "https://www.cdg-aura.fr/file/6356/download?token=MXifFdsS"
+    ep = banques.EpreuveExterne("CDG", "Administrative", "Note", 2019, cdg)
+    assert ep.telechargements() == {f"{ep.dossier}/sujet.pdf": cdg}
+    ailleurs = replace(ep, sujet_url="https://www.cdg59.fr/file/6356/download?token=MXifFdsS")
+    assert ailleurs.telechargements() == {}
 
 
 def test_options_de_rennes_conservent_la_page_et_telechargent_le_fascicule():

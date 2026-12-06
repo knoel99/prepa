@@ -187,6 +187,7 @@ const FAMILLE_DE_BANQUE: Readonly<Record<string, Famille>> = {
   "CPIP": "fonction-publique",
   "DGFiP": "fonction-publique",
   "Gendarmerie": "fonction-publique",
+  "Attaché principal territorial": "fonction-publique",
   "Rédacteur territorial": "fonction-publique",
   "INP": "fonction-publique",
   "CNG": "fonction-publique",
