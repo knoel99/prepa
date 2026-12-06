@@ -122,6 +122,8 @@ _MATIERE_CODE = {
     "humanites": "",
     "composition de français": "",
     "composition de francais": "",
+    "lvf allemand, anglais, arabe": "",
+    "lvf espagnol, italien, portugais, russe": "",
     "composition française": "",
     "composition francaise": "",
     "algorithmique et informatique": "info",

@@ -44,6 +44,10 @@ def _est_pdf(url: str) -> bool:
         url.endswith(".pdf")
         or est_pdf_rennes(url)
         or bool(re.search(r"/media/\d+/download$", url))
+        # Les centres de gestion d’Auvergne-Rhône-Alpes servent leurs PDF par ce lien.
+        or bool(
+            re.fullmatch(r"https://www\.cdg-aura\.fr/file/\d+/download(?:\?token=[\w-]+)?", url)
+        )
         or bool(
             re.fullmatch(
                 r"https://prepas\.org/index\.php\?module=Sujets&voir=get&file=doc-[0-9a-f]{20}", url
