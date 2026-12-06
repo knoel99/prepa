@@ -1,0 +1,161 @@
+"""Écrits du concours Agro-Véto, session 2023.
+
+Relevés le 2026-12-05 sur les pages d'épreuves écrites du Service des concours
+agronomiques et vétérinaires (concours-agro-veto.fr). Les épreuves déjà
+décrites ailleurs dans le registre ne sont pas reprises.
+"""
+
+from ..banques import DocumentComplementaire, EpreuveExterne
+
+EPREUVES = [
+    EpreuveExterne(
+        "Agro-Véto",
+        "Apprentissage",
+        "Analyse et synthèse, agroalimentaire",
+        2023,
+        "https://concours-agro-veto.fr/sites/default/files/media/2025-10/sujet_agroalimentaire_2023.pdf",
+        "https://concours-agro-veto.fr/sites/default/files/media/2025-10/rapport_analyse_et_synthese.pdf",
+    ),
+    EpreuveExterne(
+        "Agro-Véto",
+        "Apprentissage",
+        "Analyse et synthèse, environnement",
+        2023,
+        "https://concours-agro-veto.fr/sites/default/files/media/2025-10/sujet_environnement_2023.pdf",
+        "https://concours-agro-veto.fr/sites/default/files/media/2025-10/rapport_analyse_et_synthese.pdf",
+    ),
+    EpreuveExterne(
+        "Agro-Véto",
+        "Apprentissage",
+        "Analyse et synthèse, paysage",
+        2023,
+        "https://concours-agro-veto.fr/sites/default/files/media/2025-10/sujet_paysage_2023.pdf",
+        "https://concours-agro-veto.fr/sites/default/files/media/2025-10/rapport_analyse_et_synthese.pdf",
+    ),
+    EpreuveExterne(
+        "Agro-Véto",
+        "Apprentissage",
+        "Analyse et synthèse, productions animales",
+        2023,
+        "https://concours-agro-veto.fr/sites/default/files/media/2025-10/sujet_productions_animales_2023.pdf",
+        "https://concours-agro-veto.fr/sites/default/files/media/2025-10/rapport_analyse_et_synthese.pdf",
+    ),
+    EpreuveExterne(
+        "Agro-Véto",
+        "Apprentissage",
+        "Analyse et synthèse, productions végétales",
+        2023,
+        "https://concours-agro-veto.fr/sites/default/files/media/2025-10/sujet_productions_vegetales_2023.pdf",
+        "https://concours-agro-veto.fr/sites/default/files/media/2025-10/rapport_analyse_et_synthese.pdf",
+    ),
+    EpreuveExterne(
+        "Agro-Véto",
+        "Apprentissage",
+        "Anglais",
+        2023,
+        "https://concours-agro-veto.fr/sites/default/files/media/2025-10/app_anglais_sp_2023_errata.pdf",
+        "https://concours-agro-veto.fr/sites/default/files/media/2025-10/rapport_apprentissage_2023_anglais.pdf",
+    ),
+    EpreuveExterne(
+        "Agro-Véto",
+        "BCPST",
+        "Allemand",
+        2023,
+        "https://www.concours-agro-veto.fr/sites/default/files/media/2025-10/abcpst_sp_0523_allemand.pdf",
+        "https://www.concours-agro-veto.fr/sites/default/files/media/2025-10/rapport_a-bcpst_langue_vivante_facultative_allemand_2023.pdf",
+    ),
+    EpreuveExterne(
+        "Agro-Véto",
+        "BCPST",
+        "Espagnol",
+        2023,
+        "https://www.concours-agro-veto.fr/sites/default/files/media/2025-10/abcpst_sp_0523_espagnol.pdf",
+        "https://www.concours-agro-veto.fr/sites/default/files/media/2025-10/rapport_espagnol_agroveto_2023_lvf_espagnol.pdf",
+    ),
+    EpreuveExterne(
+        "Agro-Véto",
+        "BCPST",
+        "Italien",
+        2023,
+        "https://www.concours-agro-veto.fr/sites/default/files/media/2025-10/abcpst_sp_0523_italien.pdf",
+        "https://www.concours-agro-veto.fr/sites/default/files/media/2025-10/rapportitalien2023.pdf",
+    ),
+    EpreuveExterne(
+        "Agro-Véto",
+        "Licence",
+        "Biologie",
+        2023,
+        "https://concours-agro-veto.fr/sites/default/files/media/2025-10/b_sp_b23_biologie-1.pdf",
+    ),
+    EpreuveExterne(
+        "Agro-Véto",
+        "Licence",
+        "Chimie",
+        2023,
+        "https://concours-agro-veto.fr/sites/default/files/media/2025-10/b_sp_c23_chimie.pdf",
+        "https://concours-agro-veto.fr/sites/default/files/media/2025-10/rapport_chimie_2023_pub.pdf",
+    ),
+    EpreuveExterne(
+        "Agro-Véto",
+        "TB",
+        "Algorithmique et informatique",
+        2023,
+        "https://concours-agro-veto.fr/sites/default/files/media/2025-10/atb_sp_0723_info_0.pdf",
+        "https://concours-agro-veto.fr/sites/default/files/media/2025-10/rapport_algo_a-tb_2023_pub_0.pdf",
+    ),
+    EpreuveExterne(
+        "Agro-Véto",
+        "TB",
+        "Anglais",
+        2023,
+        "https://concours-agro-veto.fr/sites/default/files/media/2025-10/atb_sp_0623_anglais.pdf",
+        "https://concours-agro-veto.fr/sites/default/files/media/2025-10/rapport_anglais_a-tb_2023_pub.pdf",
+    ),
+    EpreuveExterne(
+        "Agro-Véto",
+        "TB",
+        "Biotechnologies",
+        2023,
+        "https://concours-agro-veto.fr/sites/default/files/media/2025-10/atb_sp_0323_biotech.pdf",
+        "https://concours-agro-veto.fr/sites/default/files/media/2025-10/rapport_btk_a-tb_2023_pub.pdf",
+    ),
+    EpreuveExterne(
+        "Agro-Véto",
+        "TB",
+        "Composition française",
+        2023,
+        "https://concours-agro-veto.fr/sites/default/files/media/2025-10/atb_sp_0223_francais.pdf",
+        "https://concours-agro-veto.fr/sites/default/files/media/2025-10/rapport_francais_a-tb_2023_pub.pdf",
+    ),
+    EpreuveExterne(
+        "Agro-Véto",
+        "TB",
+        "Méthodes de calcul et raisonnement",
+        2023,
+        "https://concours-agro-veto.fr/sites/default/files/media/2025-10/atb_sp_0523_math.pdf",
+        "https://concours-agro-veto.fr/sites/default/files/media/2025-10/rapport_methodes_de_calcul_a-tb_2023_pub.pdf",
+    ),
+    EpreuveExterne(
+        "Agro-Véto",
+        "TB",
+        "Physique-chimie",
+        2023,
+        "https://concours-agro-veto.fr/sites/default/files/media/2025-10/atb_sp_0423_phichi.pdf",
+        "https://concours-agro-veto.fr/sites/default/files/media/2025-10/rapport_pc_a-tb_2023_pub.pdf",
+    ),
+    EpreuveExterne(
+        "Agro-Véto",
+        "TB",
+        "SVT",
+        2023,
+        "https://concours-agro-veto.fr/sites/default/files/media/2025-10/atb_sp_0123_svt.pdf",
+        "https://concours-agro-veto.fr/sites/default/files/media/2025-10/rapport_svt_a-tb_2023_pub.pdf",
+        documents_complementaires=(
+            DocumentComplementaire(
+                "sujet",
+                "Annexe Sujet SVT",
+                "https://concours-agro-veto.fr/sites/default/files/media/2025-10/atb_sp_0123_svtannexe-1.pdf",
+            ),
+        ),
+    ),
+]
