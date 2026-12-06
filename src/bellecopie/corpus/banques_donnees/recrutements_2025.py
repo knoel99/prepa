@@ -37,6 +37,8 @@ EPREUVES = [
         "Questions - Finances, budgets et intervention économique",
         2025,
         "https://www.cdg-aura.fr/file/13278/download?token=1cd-mpjs",
+        "https://www.cdg-aura.fr/sites/default/files/Rapport%20de%20jurys/"
+        "2025_rapport_jury_redacteur_0.pdf",
     ),
     EpreuveExterne(
         "INP",
