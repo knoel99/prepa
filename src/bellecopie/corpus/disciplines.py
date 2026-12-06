@@ -2833,6 +2833,8 @@ PAR_EPREUVE: dict[tuple[str, str, str], tuple[str, ...]] = {
     ("gendarmerie", "sous-officier", "culture-generale-zone-une---session-de-mars-2025"): (
         "culture",
     ),
+    # Rédacteur territorial externe : note sur dossier de notions générales.
+    ("redacteur-territorial", "externe", "note"): ("culture",),
     ("police", "commissaire", "culture-generale-sur-un-sujet-d-ordre-general"): ("culture",),
     ("police", "commissaire", "droit-administratif-general-ou-libertes-publiques"): ("economie",),
     ("police", "commissaire", "droit-penal-ou-procedure-penale"): ("economie",),
@@ -4310,6 +4312,14 @@ PAR_MATIERE: dict[str, tuple[str, ...]] = {
     "questionnaire": ("autres",),
     "questionnement-relatif-a-la-connaissance-du-systeme-educatif": ("autres",),
     "questions---finances-budgets-et-intervention-economique": ("economie",),
+    "questions---droit-public": ("economie",),
+    "questions---action-sanitaire-et-sociale": ("sante",),
+    "questions---droit-civil": ("economie",),
+    # Rédacteur territorial, interne et 3e concours : note sur dossier dans le domaine choisi.
+    "note---finances-budgets-et-intervention-economique": ("culture", "economie"),
+    "note---droit-public": ("culture", "economie"),
+    "note---action-sanitaire-et-sociale": ("culture", "sante"),
+    "note---droit-civil": ("culture", "economie"),
     "questions-a-reponses-courtes": ("autres",),
     "questions-contemporaines": ("culture",),
     "questions-juridiques---premiere-session": ("economie",),
