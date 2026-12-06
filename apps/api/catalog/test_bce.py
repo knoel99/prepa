@@ -20,6 +20,7 @@ from catalog.client_front import AvecFront
 from catalog.filieres import libelle_filiere
 from catalog.libelles_registre import libelles_officiels
 from catalog.models import ExamContext
+from catalog.test_doublons_corriges import alias_doublons
 from catalog.test_sync_r2 import _commande
 
 REDIRECTIONS_TS = Path(__file__).resolve().parents[2] / "web" / "src" / "lib" / "redirections.ts"
@@ -56,7 +57,8 @@ class RegistreBceTests(TestCase):
         texte = REDIRECTIONS_TS.read_text(encoding="utf-8")
         bloc = texte.split("SLUGS_RENOMMES", 1)[1].split("};", 1)[0]
         paires = dict(re.findall(r'"?([a-z0-9_-]+)"?:\s*"([a-z0-9_-]+)"', bloc))
-        self.assertEqual(paires, _alias_hec())
+        # HEC 2025 → BCE, puis les fiches en double des corrigés (`test_doublons_corriges`).
+        self.assertEqual(paires, {**_alias_hec(), **alias_doublons()})
 
     def test_libelles_officiels_bce_et_ecricome(self):
         self.assertEqual(

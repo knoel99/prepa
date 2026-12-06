@@ -29,6 +29,9 @@ mais ``ingest_catalog`` n'a jamais tourné contre la base de prod) donne une lig
   ``ccinp_mpi_…``…), comme ``ingest_catalog --fiches-par-filiere`` ; une fiche qui
   manque est créée comme dans ``sync_r2`` (libellés du registre via
   ``catalog.libelles_registre``, sinon segments de la clé ; alias X/X-ENS appliqués) ;
+  une clé d'alias (ancienne clé d'un corrigé, ``ALIAS_DOUBLONS_CORRIGES``) passe après
+  les clés canoniques : si les deux existent, la ligne suit l'objet que la publication
+  met à jour ;
 - contenu relu sur R2, figures réécrites par ``reecrire_figures`` (slug source) ;
 - ``meta`` : ``epreuve`` (libellés dont le slug recalculé redonne la clé, ce qui
   permet le rafraîchissement par ETag ci-dessus), ``slug``, ``slug_source``,
@@ -52,7 +55,7 @@ from dataclasses import dataclass, field
 
 from django.db import transaction
 
-from catalog.alias_identite import identite_canonique
+from catalog.alias_identite import est_source_alias, identite_canonique
 from catalog.corriges import reecrire_figures, slug_source, slug_valide
 from catalog.filieres import decouper_liste, libelle_filiere
 from catalog.libelles_registre import contient_marqueur_demo, libelles_officiels
@@ -251,6 +254,21 @@ def identite_depuis_slug(sg: str) -> Identite | None:
     return Identite(sg, epreuve, tuple(dict.fromkeys(fiches)), annee)
 
 
+def _alias_en_dernier(sg: str) -> tuple[bool, str]:
+    """Clé de tri : les clés d'une identité canonique avant celles d'un alias.
+
+    Quand l'ancienne clé d'un alias (``ALIAS_DOUBLONS_CORRIGES``) et la clé canonique
+    sont toutes deux sur R2, la ligne naît de la clé canonique : sa méta désigne l'objet
+    que la publication met à jour, et le rafraîchissement par ETag le suit.
+    """
+    morceaux = sg.split("_")
+    if len(morceaux) == 4 and morceaux[3].isdigit():
+        concours, filiere, matiere, annee = morceaux
+        simple = (decouper_liste(filiere) or (filiere,))[0]
+        return est_source_alias(concours, simple, matiere, int(annee)), sg
+    return False, sg
+
+
 def _fiche(slug_fiche: str, libelles: tuple[str, str, str], annee: int, bilan) -> ExamContext:
     """Fiche existante (slug, sinon identité), ou créée comme ``catalog.fiches_registre``.
 
@@ -295,7 +313,7 @@ def creer_corriges_absents(
             "epreuve__slug", "nature"
         )
     )
-    for sg in sorted(par_slug):
+    for sg in sorted(par_slug, key=_alias_en_dernier):
         identite = identite_depuis_slug(sg)
         if identite is None:
             bilan.erreurs.append(f"corriges/{sg}/ : slug hors contrat, ignoré")
