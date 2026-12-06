@@ -51,6 +51,7 @@ describe("familles de concours", () => {
       assert.equal(familleBanque(banque), "ingenieurs", banque);
     for (const banque of COMMERCE)
       assert.equal(familleBanque(banque), "commerce", banque);
+    assert.equal(familleBanque("Attaché principal territorial"), "fonction-publique");
     assert.equal(familleBanque("Banque inconnue"), undefined);
   });
 

@@ -4331,6 +4331,7 @@ PAR_MATIERE: dict[str, tuple[str, ...]] = {
     "questions-juridiques---premiere-session": ("economie",),
     "ranger-ses-photos": ("informatique",),
     "redaction": ("culture",),
+    "redaction-d-une-note": ("culture",),
     "resume-de-texte": ("culture",),
     "resume-de-texte-icn-isc": ("culture",),
     "russe": ("langues",),
