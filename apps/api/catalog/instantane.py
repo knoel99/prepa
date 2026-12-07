@@ -3,7 +3,8 @@
 Contrat (version 1), lu par le front Next :
 ``{"version": 1, "genere_le": "<ISO 8601 UTC>", "fiches": [...]}``. Chaque fiche
 porte son identité (slug, concours canonique, filière et matière stockées avec leurs
-libellés, année), ses ``disciplines`` (grandes matières du filtre « Matière », table
+libellés, année, ``ajoute_le`` : date d'ajout au catalogue, ISO 8601), puis ses
+``disciplines`` (grandes matières du filtre « Matière », table
 ``bellecopie.corpus.disciplines`` ; liste vide si la table ne connaît pas l'épreuve, le
 front devine alors) et cinq drapeaux : ``sujet`` et ``rapport`` (même règle que le filtre
 « Documents »), ``corrige_brut`` et ``corrige_guide`` (corrigé publié de cette
@@ -41,6 +42,7 @@ _CHAMPS = (
     "cles_copies",
     "cles_annales",
     "presence",
+    "created_at",
 )
 
 
@@ -56,6 +58,7 @@ def fiche_instantane(epreuve, cles: frozenset[str] = frozenset()) -> dict:
         "matiere_libelle": libelle_matiere(epreuve.matiere),
         "disciplines": list(disciplines(epreuve.concours, epreuve.filiere, epreuve.matiere) or ()),
         "annee": int(epreuve.annee),
+        "ajoute_le": epreuve.created_at.date().isoformat(),
         "sujet": document_disponible(epreuve, presence, "sujet"),
         "apercu_sujet": presence.apercu_sujet,
         "apercu_corrige": presence.apercu_corrige,

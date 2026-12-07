@@ -21,6 +21,8 @@ export type FicheInstantane = {
   /** Grandes matières décidées par la table de l'API (`bellecopie.corpus.disciplines`) ; vide ou absent : on devine. */
   disciplines?: string[];
   annee: number;
+  /** Date d'ajout au catalogue (ISO 8601, contrat v1) ; absente d'un instantané ancien. */
+  ajoute_le?: string;
   sujet: boolean;
   apercu_sujet?: boolean;
   apercu_corrige?: boolean;
@@ -635,6 +637,16 @@ export function recentes(fiches: readonly FicheInstantane[], nombre = 8): FicheI
     vus.add(cle);
   }
   return [...premiers, ...reste].slice(0, nombre);
+}
+
+/**
+ * Dernières fiches ajoutées au catalogue : `ajoute_le` décroissant, repli sur la
+ * session décroissante quand l'instantané ne porte pas la date d'ajout.
+ */
+export function ajoutees(fiches: readonly FicheInstantane[], nombre = 8): FicheInstantane[] {
+  return [...fiches]
+    .sort((a, b) => (b.ajoute_le ?? "").localeCompare(a.ajoute_le ?? "") || b.annee - a.annee)
+    .slice(0, nombre);
 }
 
 // ------------------------------------------------------------- Pied de page
