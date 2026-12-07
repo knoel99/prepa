@@ -5,6 +5,7 @@ import fc from "fast-check";
 
 import { toutSupprimer, type EtatFiltres } from "./filtres.ts";
 import {
+  ajoutees,
   disciplinesFiche,
   colonnesPied,
   documentsFiche,
@@ -332,6 +333,20 @@ describe("cartes, similaires et accueil", () => {
     ]);
     // Une banque déjà montrée ne revient qu'après les autres.
     assert.deepEqual(slugs(recentes(CATALOGUE)).slice(-1), ["x_mp_physique_2022"]);
+  });
+
+  it("ajoutées : date d'ajout décroissante, repli sur la session sans date", () => {
+    const avecDates = [
+      fiche({ slug: "ancienne", annee: 2026, ajoute_le: "2026-01-05" }),
+      fiche({ slug: "recente", annee: 2020, ajoute_le: "2026-11-20" }),
+      fiche({ slug: "sans-date", annee: 2025 }),
+    ];
+    assert.deepEqual(slugs(ajoutees(avecDates, 2)), ["recente", "ancienne"]);
+    // Sans aucune date d'ajout, on retombe sur la session décroissante.
+    assert.deepEqual(slugs(ajoutees(CATALOGUE, 2)), [
+      "centrale-supelec_mp_physique-chimie-1_2026",
+      "centrale-supelec_pc_maths-1_2026",
+    ]);
   });
 });
 

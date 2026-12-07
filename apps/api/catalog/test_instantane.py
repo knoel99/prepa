@@ -23,6 +23,7 @@ _CLES_FICHE = {
     "matiere_libelle",
     "disciplines",
     "annee",
+    "ajoute_le",
     "sujet",
     "apercu_sujet",
     "apercu_corrige",
@@ -41,6 +42,7 @@ def _ligne(**champs):
         "filiere": "mp",
         "matiere": "chimie-a",
         "annee": 2025,
+        "created_at": datetime(2026, 11, 21, 10, 30, tzinfo=UTC),
         "has_sujet": False,
         "has_rapport": False,
         "sujet_url": "",
@@ -69,6 +71,7 @@ class FicheInstantaneTests(SimpleTestCase):
         self.assertEqual((fiche["filiere"], fiche["filiere_libelle"]), ("mp", "MP"))
         self.assertEqual((fiche["matiere"], fiche["matiere_libelle"]), ("chimie-a", "Chimie A"))
         self.assertEqual(fiche["annee"], 2025)
+        self.assertEqual(fiche["ajoute_le"], "2026-11-21")
         self.assertFalse(any(fiche[c] for c in ("sujet", "rapport", "corrige_brut", "copie_ia")))
 
     def test_sujet_et_rapport_suivent_le_filtre_documents(self):

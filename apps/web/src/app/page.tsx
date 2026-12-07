@@ -11,6 +11,7 @@ import {
   HREF_METHODE,
   LIBELLE_LECTURE,
   TITRE_ACCUEIL,
+  TITRE_AJOUTEES,
   TITRE_CATEGORIES,
   TITRE_CONCOURS,
   TITRE_RECENTES,
@@ -22,7 +23,7 @@ import { hrefFiltres, toutSupprimer } from "@/lib/filtres";
 import { lireInstantane } from "@/lib/instantane";
 import { MENTION_LOGOS } from "@/lib/logos";
 import { MARQUE } from "@/lib/marque";
-import { effectifsFamilles, recentes, tuilesConcours } from "@/lib/recherche";
+import { ajoutees, effectifsFamilles, recentes, tuilesConcours } from "@/lib/recherche";
 import { DESCRIPTION_SITE, donneesOrganisation, IMAGE_ACCUEIL_META, metaPage } from "@/lib/seo";
 
 export const metadata: Metadata = metaPage({
@@ -46,6 +47,7 @@ export default async function Accueil() {
     { id: "autres", libelle: "Autres concours", tuiles: tuiles.filter((t) => !t.famille) },
   ].filter((groupe) => groupe.tuiles.length > 0);
   const dernieres = fiches ? recentes(fiches) : [];
+  const dernieresAjoutees = fiches ? ajoutees(fiches) : [];
 
   return (
     <div className="cadre accueil">
@@ -55,6 +57,17 @@ export default async function Accueil() {
         <h1 id="accroche" className="accueil__titre">{TITRE_ACCUEIL}</h1>
         <p className="accueil__chapo">{CHAPO_ACCUEIL}</p>
         <Link href={HREF_CATALOGUE} className="lien accueil__lien">{LIBELLE_LECTURE}</Link>
+      </section>
+
+      <section className="accueil__bloc" aria-labelledby="ajoutees">
+        <h2 id="ajoutees" className="accueil__h2">{TITRE_AJOUTEES}</h2>
+        {!fiches ? (
+          <p className="texte-aide accueil__message">{HORS_LIGNE_RECENTES}</p>
+        ) : dernieresAjoutees.length === 0 ? (
+          <p className="texte-aide accueil__message">{VIDE_RECENTES}</p>
+        ) : (
+          <ListeEpreuves fiches={dernieresAjoutees} carrousel libelle={TITRE_AJOUTEES} />
+        )}
       </section>
 
       {groupes.length > 0 && (

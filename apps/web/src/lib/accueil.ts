@@ -111,6 +111,8 @@ export function epreuveAvecGuide(fiches: readonly FicheInstantane[]): FicheInsta
 
 // ------------------------------------------------ Épreuves récentes (§2.2)
 
+export const TITRE_AJOUTEES = "Récemment ajoutées";
+
 export const TITRE_RECENTES = "Épreuves récentes";
 
 export const HORS_LIGNE_RECENTES =
