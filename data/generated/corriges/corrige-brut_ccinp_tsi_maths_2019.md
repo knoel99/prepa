@@ -351,7 +351,7 @@ $$\boxed{\sum_{k=0}^{+\infty} u_k x^k = \int_{-\pi/2}^{\pi/2} \frac{1}{1 - x\cos
 
 #### Solution
 
-Posons $u = 	an\frac{t}{2}$. Alors $\cos t = \frac{1-u^2}{1+u^2}$, $\mathrm{d}t = \frac{2\,\mathrm{d}u}{1+u^2}$, et $t \in [-\frac{\pi}{2}, \frac{\pi}{2}]$ correspond à $u \in [-1, 1]$. De plus
+Posons $u = \tan\frac{t}{2}$. Alors $\cos t = \frac{1-u^2}{1+u^2}$, $\mathrm{d}t = \frac{2\,\mathrm{d}u}{1+u^2}$, et $t \in [-\frac{\pi}{2}, \frac{\pi}{2}]$ correspond à $u \in [-1, 1]$. De plus
 
 $$1 - x\cos t = 1 - x\frac{1-u^2}{1+u^2} = \frac{(1-x) + (1+x)u^2}{1+u^2},$$
 

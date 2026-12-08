@@ -698,7 +698,7 @@ $$\frac{T}{2} = \frac{2 V_{\max}}{V_{\mathrm{sat}}/(R_3 C)} = 2\,\frac{R_2}{R_1}
 
 D'où la période $T = 4\,\dfrac{R_2}{R_1}\,R_3 C$ et la fréquence :
 
-$$\boxed{f = \frac{1}{T} = rac{R_1}{4\,R_2\,R_3\,C}}$$
+$$\boxed{f = \frac{1}{T} = \frac{R_1}{4\,R_2\,R_3\,C}}$$
 
 ### Q67
 
