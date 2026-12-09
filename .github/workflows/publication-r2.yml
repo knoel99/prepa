@@ -179,13 +179,16 @@ jobs:
 
       - name: Compiler les corrigés (incrémental)
         if: env.TYPE == 'corriges' && steps.deja.outputs.cache-hit != 'true'
+        # Borné sous le délai du job : un gros lot (plusieurs centaines d'épreuves) s'arrête
+        # proprement, garde ses compilations en cache, et un nouveau run reprend où il en était.
+        timeout-minutes: 95
         run: |
           set -euo pipefail
           python3 depot/scripts/exporter/exporter.py --pdf --bilan bilan-pdf.md
           cat bilan-pdf.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Garder les compilations pour le prochain run
-        if: env.TYPE == 'corriges' && steps.deja.outputs.cache-hit != 'true'
+        if: always() && env.TYPE == 'corriges' && steps.deja.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: |
