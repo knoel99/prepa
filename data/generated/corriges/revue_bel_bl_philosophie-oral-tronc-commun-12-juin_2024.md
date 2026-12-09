@@ -1,0 +1,45 @@
+# Revue — bel_bl_philosophie-oral-tronc-commun-12-juin_2024
+
+Relecture des deux corrigés produits pour l'épreuve orale de philosophie (tronc commun) B/L du 12 juin 2024.
+
+## Contrat de fichiers
+
+- Répertoire : `data/generated/corriges/_lot/bel_bl_philosophie-oral-tronc-commun-12-juin_2024/`.
+- Exactement trois fichiers écrits : `corrige-brut_bel_bl_philosophie-oral-tronc-commun-12-juin_2024.md`, `corrige-guide_bel_bl_philosophie-oral-tronc-commun-12-juin_2024.md`, `revue_bel_bl_philosophie-oral-tronc-commun-12-juin_2024.md`. **Aucun `meta.json`** (non demandé pour ce lot).
+- En-têtes conformes : `# BEL BL — Philosophie (oral, tronc commun) — 12 juin 2024 · Corrigé` (brut) et `· Corrigé guidé` (guide), suivis de la ligne `*Corrigé rédigé par IA, non officiel. Signalez toute erreur.*`, puis de la signature `**Rédaction** · mistral-large-4 high · vitesse non renseignée`.
+
+## Structure
+
+- Gabarit « à questions » retenu, conformément à la table de détection de `docs/CORRIGES.md` (philosophie → gabarit à questions, inchangé) : `### Q1` à `### Q11` dans l'ordre exact du sujet, chacune suivie d'une `#### Solution`. Aucune question sautée.
+- Chaque binôme « question / notion » du sujet est traité en deux options (A : la question, B : la notion), puisque le candidat n'en choisit qu'une à l'oral ; les onze binômes sont couverts.
+- Sections `## Présentation du sujet` et `## Bilan` présentes dans le brut et dans le guide.
+- Guide : au moins deux `> [!INDICATION]` graduées avant chaque `#### Solution` (elles orientent sans donner la problématique ni le plan), blocs `> [!METHODE]`, `> [!PIEGE]` et un `> [!JURY]` (formulé sans guillemets ni attribution, donc sans fausse citation de rapport), six blocs « Compléments de cours » (après Q1, Q3, Q5, Q7, Q9, Q11). Taille : brut 38 523 octets, guide 62 765 octets, soit un rapport de 1,63 (règle : au moins 1,2).
+- Brut sans encadré pédagogique (`[!INDICATION]` etc. absents du brut).
+
+## Erreurs trouvées à la relecture et corrections
+
+1. **Coquille dans le brut (Q2, option A)** : « ce que nous en attendons et en rememberedons » — mot anglais parasite. Corrigé en « ce que nous en attendons et à ce dont nous avons mémoire ».
+2. **Coquille dans le bilan du brut** : « la precisión des références » (espagnol). Corrigé en « la précision des références ».
+3. **Typographie du sujet** : dans `sujet.txt`, le deuxième binôme est écrit « Peut-on comprendre le présent » (sans point d'interrogation). Le point d'interrogation a été restitué dans les titres Q2 des deux corrigés, comme pour toutes les autres questions du sujet ; signalé ici pour transparence.
+4. **Vérification des citations** : aucune citation d'auteur n'est placée entre guillemets dans les deux corrigés (tous les propos sont paraphrasés), conformément à la règle « aucune citation inventée ». Les titres d'ouvrages cités en italique sont exacts (ex. *Tractatus logico-philosophicus*, *La Fable des abeilles*, *Les Voix du silence*) ; les traductions françaises de titres anglais sont données entre parenthèses quand elles existent (*On Heroes…*, 1841).
+
+## Références vérifiées (auteur, titre, date)
+
+Platon, *Théétète* ; Platon, *Apologie de Socrate* (399 av. J.-C.) ; Aristote, *Métaphysique* (livre Alpha), *Seconds Analytiques* ; Descartes, *Règles pour la direction de l'esprit* (1628), *Méditations métaphysiques* (1641) ; Locke, *Essai sur l'entendement humain* (1689), *Lettre sur la tolérance* (1689) ; Leibniz, *Monadologie* (1714) ; Mandeville, *La Fable des abeilles* (1714) ; Vico, *La Science nouvelle* (1725, 3e éd. 1744) ; Voltaire, *Traité sur la tolérance* (1763) ; Winckelmann, *Histoire de l'art de l'Antiquité* (1764) ; Rousseau, *Discours sur l'inégalité* (1755), *Émile* (1762), lettre à d'Alembert *Sur les spectacles* (1758), *Les Rêveries du promeneur solitaire* (1776-1778) ; Kant, *Critique de la faculté de juger* (1790), *Fondements de la métaphysique des mœurs* (1785), « Qu'est-ce que les Lumières ? » (1784), « Idée d'une histoire universelle » (1784) ; Hume, *Traité de la nature humaine* (1739-1740) ; Adam Smith, *Théorie des sentiments moraux* (1759), *La Richesse des nations* (1776) ; Burke, *Réflexions sur la révolution de France* (1790) ; Comte, *Cours de philosophie positive* (1830-1842) ; Tocqueville, *De la démocratie en Amérique* (1835, 1840) ; Hegel, *Phénoménologie de l'esprit* (1807), *Principes de la philosophie du droit* (1821), *Cours d'esthétique* (1818-1829, publié 1835-1842), *Leçons sur la philosophie de l'histoire* (1822-1837) ; Marx, *L'Idéologie allemande* (1845), « Thèses sur Feuerbach » (1845), *Le 18 Brumaire de Louis Bonaparte* (1852), *Manuscrits de 1844* ; Stendhal, *De l'amour* (1822) ; Schiller, *Lettres sur l'éducation esthétique de l'homme* (1795) ; Machiavel, *Le Prince* (1513, publié 1532) ; Carlyle, *On Heroes, Hero-Worship and the Heroic in History* (1841) ; Emerson, « Self-Reliance », *Essais* (1841) ; Thoreau, *Walden* (1854) ; Tolstoï, *Guerre et Paix* (1869) ; Nietzsche, *La Généalogie de la morale* (1887), *Considérations inactuelles* II (1874) ; Bayle, *Commentaire philosophique* (1686-1688) ; Freud, *Malaise dans la culture* (1930), *L'Interprétation du rêve* (1899) ; Bergson, *Matière et Mémoire* (1896) ; Spinoza, *Éthique* (1677) ; Montaigne, *Essais* (1580) ; Pascal, *Pensées* (1670) ; Érasme, *Éloge de la folie* (1511) ; Destutt de Tracy, *Éléments d'idéologie* (1801-1815) ; Mannheim, « Le Problème des générations » (1928), *Idéologie et Utopie* (1929) ; Heidegger, *Être et Temps* (1927), « La Question de la technique » (1953) ; Gadamer, *Vérité et méthode* (1960) ; Koselleck, « Futur passé » (1979) ; Hartog, *Régimes d'historicité* (2003) ; Ricoeur, *La Mémoire, l'Histoire, l'Oubli* (2000) ; Arendt, *Condition de l'homme moderne* (1958), *Les Origines du totalitarisme* (1951), « La Crise de la culture » (1961, dans *Entre passé et avenir*), « La Tradition et l'Âge moderne » (1954, dans *Entre passé et avenir*), « Penser ce que nous faisons » (1958) ; Ortega y Gasset, *La Révolte des masses* (1930) ; Huizinga, *Homo ludens* (1938) ; Bataille, *La Part maudite* (1949) ; Benjamin, « L'Œuvre d'art à l'époque de sa reproductibilité technique » (1935) ; Malraux, *Les Voix du silence* (1951) ; Danto, *La Transfiguration du lieu commun* (1981) ; Gombrich, *Histoire de l'art* (1950) ; Valéry, « Introduction à la méthode de Léonard de Vinci » (1895) ; Baudelaire, « Le Peintre de la vie moderne » (1863) ; Gautier, préface de *Mademoiselle de Maupin* (1835) ; Gracián, *L'Homme de cour* (1647) ; Simmel, « Le Flirt », dans *Philosophie de l'argent* (1900) ; Jankélévitch, *Le Je-ne-sais-quoi et le presque-rien* (1957) ; Wittgenstein, *Tractatus logico-philosophicus* (1921), *Recherches philosophiques* (1953) ; Austin, *Quand dire, c'est faire* (1962) ; Garfinkel, *Recherches en ethnométhodologie* (1967) ; Eco, *Lector in fabula* (1979) ; Levinas, *Totalité et Infini* (1961) ; Althusser, « Idéologie et appareils idéologiques d'État » (1970, dans *Pour Marx*) ; Gramsci, *Cahiers de prison* (1929-1935) ; Bowlby, *Attachement et perte* (1969) ; Winnicott, « La Préoccupation maternelle primaire » (1956, repris dans *De la pédiatrie à la psychanalyse*, 1969) ; John Cage, *4'33"* (1952) ; Melville, *Bartleby* (1853) ; Popper, *Logique de la découverte scientifique* (1934) ; Kuhn, *La Structure des révolutions scientifiques* (1962) ; Bachelard, *La Formation de l'esprit scientifique* (1938) ; Épicure, *Lettre à Ménécée* ; Galilée, *Dialogue sur les deux grands systèmes du monde* (1632) ; Hobbes, *Léviathan* (1651).
+
+Toutes ces références sont des œuvres réelles avec des dates standard ; aucune n'a été inventée. Les dates de première publication sont celles des éditions de référence usuelles.
+
+## Format technique
+
+- Aucun bloc mathématique `$$…$$`, donc aucune règle de formule (pas de `\begin{align}`, `\newcommand`, tikz, matrices) ne s'applique ; aucun caractère de contrôle ; UTF-8 propre, français soigné, sans emoji.
+- Titres de questions : `### Q1` à `### Q11` suivis du binôme exact du sujet (avec « ? » restitué, voir point 3 ci-dessus) ; solutions en `#### Solution`.
+
+## Limites de la source
+
+- `data/sources/annales/bel_bl_philosophie-oral-tronc-commun-12-juin_2024/sujet.txt` est un texte intégral (619 octets) : il ne contient **aucune image ni figure illisible**, donc aucune question n'a dû être traitée « par méthode seule » et **rien n'a été inventé** pour compenser un document manquant.
+- Le sujet ne donne ni durée officielle de l'exposé ni consignes de longueur : la présentation du guidé indique des ordres de grandeur usuels (préparation ~20-30 min, exposé ~10-15 min, entretien), formulés comme des conseils, non comme des données du sujet.
+
+## Bilan de la revue
+
+- Erreurs majeures : 0. Erreurs mineures corrigées : 3 (points 1, 2, 3 ci-dessus). Questions non traitées : 0 (les 11 binômes, soit 22 options, sont couverts).
+- Les deux corrigés restent des propositions de traitement (un plan possible par option), non des corrigés officiels : l'en-tête « non officiel » le rappelle.
