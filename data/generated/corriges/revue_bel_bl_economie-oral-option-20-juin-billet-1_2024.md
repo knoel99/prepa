@@ -1,0 +1,41 @@
+# Revue — bel_bl_economie-oral-option-20-juin-billet-1_2024
+
+Relecture du corrigé IA (brut et guidé) pour l'épreuve BEL BL — Économie (oral option), 20 juin 2024, billet 1 (jury : Nina Guyon et Mathieu Parenti).
+
+## Résumé
+
+- **Nature de l'épreuve** : oral à option, **billet à deux sujets au choix** (« L'optimalité en économie » / « Concurrence et régulation »). Le gabarit rédactionnel « dissertation à sujets au choix » de `docs/CORRIGES.md` a été appliqué : le brut propose **une copie complète par sujet**, séparées par `## Sujet 1 — …` et `## Sujet 2 — …`, chacune précédée de sa ligne `**Problématique** : …`, sans aucun sous-titre dans le corps (`* * *` entre les blocs) ; le guidé reprend les mêmes titres de sujets et contient, sous chacun, toutes les sections du gabarit dissertation décalées d'un niveau (`### Analyse du sujet`, `### Problématique`, `### Rappels de cours`, `### Plan détaillé`, `#### Partie I…`, `##### Solution`, `### Références et exemples`, `### Introduction et conclusion rédigées`, `### Pièges à éviter`), avec `> [!INDICATION]` avant chaque solution. Ce n'est pas une épreuve à questions : aucune `### Q<n>` n'est attendue.
+- **Sujets traités** : 2/2 (une copie modèle par intitulé, conformément au choix laissé au candidat).
+- **Erreurs majeures trouvées** : 0. **Erreurs mineures trouvées** : 1 (corrigée : un caractère parasite « 敌 » dans une indication du guide, remplacé par « ennemie »). **Limites de la source** : 1 (voir ci-dessous).
+
+## Tableau de relecture
+
+| Élément | Problème relevé | Gravité | Correction retenue |
+|---|---|---|---|
+| Sujet.txt | L'extraction ne contient que les deux intitulés et la mention du jury : ni dossier, ni figure, ni consigne de durée | limite de source | Aucune modalité de durée inventée (préparation/exposé/entretien décrits en termes généraux) ; aucune figure à restituer ; consigné ici et dans la présentation des deux corrigés |
+| Choix du gabarit | Risque de traiter le billet comme une épreuve à questions | — | Gabarit rédactionnel appliqué strictement (section « Épreuves rédactionnelles » + « Dissertations à sujets au choix » de `docs/CORRIGES.md`) : pas de `### Q<n>`, brut sans titre dans le corps hors `## Sujet N`, `* * *` entre les blocs |
+| Sujet 1 — copie | Risque de confondre optimalité de Pareto (efficacité) et équité | mineure (prévenue) | Distinction explicite en I.1 et en conclusion ; critère de Kaldor-Hicks et second théorème du bien-être mobilisés pour la répartition ; `[!PIEGE]` correspondant dans le guide |
+| Sujet 1 — références | Vérification des références citées | — | Toutes vérifiées (auteur, titre, date) : Smith 1776 ; Pareto 1906 ; Edgeworth 1881 ; Walras 1874 ; Kaldor 1939 ; Hicks 1939 ; Arrow 1951 ; Sonnenschein 1973, Mantel 1974, Debreu 1974 ; Pigou 1920 ; Coase 1960 ; Samuelson 1954 ; Hardin 1968 ; Akerlof 1970 ; Rothschild-Stiglitz 1976 ; Stiglitz-Weiss 1981 ; Lipsey-Lancaster 1956 ; Hayek 1945 ; Diamond-Mirrlees 1971 ; Vickrey 1961 ; rapport Stiglitz-Sen-Fitoussi 2009. Aucune citation entre guillemets inventée |
+| Sujet 1 — formules | Une seule relation par bloc `$$…$$` | — | Quatre blocs, chacun une seule relation (égalité des TMS ; $C_S = C_P + C_E$ ; $\tau^{*} = C_E'(Q^{*})$ ; somme des TMS = TMT) ; aucune relation enchaînée par virgule ou `\quad` sur une ligne |
+| Sujet 2 — copie | Risque de réduire la régulation au droit de la concurrence | mineure (prévenue) | Deux objets distingués (faire respecter la concurrence / organiser les marchés non concurrentiels) ; `[!PIEGE]` correspondant dans le guide |
+| Sujet 2 — chiffres | Vérification des données chiffrées citées | — | Amendes Commission européenne vérifiées : Google Shopping 2017 = 2,42 Md€ ; Android 2018 = 4,34 Md€ ; Microsoft 2004 = 497 M€. Dates vérifiées : règlement (CE) n° 1/2003 ; directives 96/92/CE (1996), 98/30/CE (1998), 91/440/CEE (1991) ; ouverture des télécoms au 1er janvier 1998 ; loi du 10 février 2000 (CRE) ; ouverture électricité/gaz à tous les consommateurs le 1er juillet 2007 ; LME du 4 août 2008 ; loi du 27 juin 2018 (pacte ferroviaire) ; privatisation de British Telecom (1984), formule RPI−X de Littlechild (1983) ; bouclier tarifaire (2022). Aucun autre chiffre inventé |
+| Sujet 2 — références | Vérification des références citées | — | Toutes vérifiées : Cournot 1838 ; Bertrand 1883 ; Stackelberg 1934 ; Nash 1950 ; Chamberlin 1933 ; Robinson 1933 ; Hotelling 1929 ; Schumpeter 1942 ; Baumol-Panzar-Willig 1982 ; Lerner 1934 ; Posner 1969 ; Ramsey 1927 ; Baron-Myerson 1982 ; Laffont-Tirole 1993 ; Stigler 1971 ; Peltzman 1976 ; Demsetz 1968 |
+| Guide — indications | Chaque `#### Solution` / `##### Solution` doit être précédée d'au moins un `> [!INDICATION]` ; aucune indication ne doit livrer le résultat | — | Vérifié : 1 à 3 indications graduées avant chaque solution, formulées comme des pistes (théorème, auteur, distinction) ; les solutions donnent seules les résultats |
+| Guide — coquille | Caractère parasite « 敌 » dans une indication de la partie III du sujet 2 | mineure | Corrigé en « ennemie » avant publication |
+| Guide — `[!JURY]` | Ne pas inventer de citation de rapport de jury | — | Blocs `[!JURY]` rédigés comme des exigences générales de l'oral (définition des termes, références mobilisées, réponse explicite en conclusion), sans guillemets ni attribution à un rapport particulier |
+
+## Incertitudes et limites de la source
+
+- **Source très courte** : `sujet.txt` ne contient que « Concours B/L 2024 — Économie — Épreuve à option : oral — Jury : Nina Guyon et Mathieu Parenti », puis « Sujet au choix : L'optimalité en économie / Ou / Concurrence et régulation ». Il n'y a **aucune figure, aucun document d'appui, aucune question numérotée, aucune consigne de durée** : rien n'a été inventé pour combler ces absences. Les modalités de l'oral (durées de préparation et d'exposé) sont décrites en termes généraux dans la présentation du guide.
+- **Connaissances mobilisées** : l'ensemble des notions, références bibliographiques et données chiffrées provient du programme B/L et de faits vérifiables (textes européens et français, amendes de la Commission européenne) ; la liste ci-dessus en atteste. Aucune citation entre guillemets n'est reproduite sans être exacte mot pour mot (les seules formulations entre guillemets sont les titres d'ouvrages et les intitulés (« main invisible », « Google Shopping », « bouclier tarifaire », « lemons »), qui sont des titres ou des désignations usuelles).
+- **Choix éditorial** : le corrigé propose une copie modèle **par sujet**, sans laisser entendre que le candidat devrait traiter les deux ; ce choix est rappelé dans la présentation du brut et du guide.
+
+## Contrôle de forme
+
+- En-têtes exacts : `# BEL BL — Économie (oral option) — 20 juin, billet 1 2024 · Corrigé` (brut) et `… · Corrigé guidé` (guide), suivis de la ligne `*Corrigé rédigé par IA, non officiel. Signalez toute erreur.*` puis de la signature `**Rédaction** · mistral-large-4 high · vitesse non renseignée` : présents dans les deux fichiers.
+- Sections `## Présentation du sujet` et `## Bilan` présentes dans le **brut** et dans le **guide** ; dans le brut, pas de `### Q<n>` (gabarit rédactionnel) et pas de sous-titres dans les copies (`## Sujet 1` / `## Sujet 2` seuls, séparateurs `* * *`).
+- Guide : `> [!INDICATION]` avant chaque solution ; `> [!METHODE]`/`[!PIEGE]`/`[!JURY]` présents là où ils apportent quelque chose (`[!PIEGE]` et `[!JURY]` dans chaque sujet) ; rappels de cours dédiés (`### Rappels de cours`) pour chaque sujet.
+- Taille : brut 21,8 ko, guide 42,8 ko, soit ≈ 2,0 × le brut (contrat : au moins 1,2 ×, viser 1,5-2 ×).
+- LaTeX : pas de `\begin{align}`, pas de `\newcommand`, pas de tikz, pas de matrice ; blocs `$$…$$` par paires, **une seule relation par ligne de bloc** ; aucun caractère de contrôle ; UTF-8, français soigné, sans emoji.
+- Zéro bloc d'encadré pédagogique (`[!…]`) dans le brut.
+- Fichiers écrits dans `data/generated/corriges/_lot/bel_bl_economie-oral-option-20-juin-billet-1_2024/` : `corrige-brut_bel_bl_economie-oral-option-20-juin-billet-1_2024.md`, `corrige-guide_bel_bl_economie-oral-option-20-juin-billet-1_2024.md`, `revue_bel_bl_economie-oral-option-20-juin-billet-1_2024.md`. **Pas de `meta.json`**, conformément à la consigne.
