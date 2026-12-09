@@ -1,0 +1,20 @@
+# Revue du corrigé — CCINP PC, Physique, 2019
+
+- **Source et couverture.** La source est l'extraction textuelle `data/sources/annales/ccinp_pc_physique_2019/sujet.txt` (18 439 octets, 535 lignes), lue en entier. **Cette extraction est corrompue** : la couche de prose du PDF (polices à encodage personnalisé sans table de transcodage) n'a pas été extraite. Ne sont lisibles que l'en-tête (SESSION 2019, PCPH003, « ÉPREUVE SPÉCIFIQUE - FILIÈRE PC », PHYSIQUE, « Mardi 30 avril : 8 h - 12 h », N.B. de rédaction), le pied de page (« IMPRIMERIE NATIONALE – 19 1151 – D'après documents fournis ») et les symboles mathématiques (lettres grecques α, θ, ϕ, ε, ω, λ, ρ, δ, µ, γ, Γ, Ω, ∆, opérateurs ∂, ∧, π, ∞, →). **Aucun titre de problème, aucune partie, aucun numéro de question, aucun énoncé, aucune donnée chiffrée, aucune légende de figure n'est lisible.** Le PDF (`sujet.pdf`) n'est pas lisible en lecture textuelle (fichier binaire). Aucune copie de candidat, aucun corrigé officiel ni rapport de jury n'a été fourni ; aucun bloc `[!JURY]` n'est rédigé et aucune citation n'est attribuée au jury.
+- **Conséquence sur la couverture.** Conformément à l'instruction « n'invente rien », **aucune question n'a été reconstituée** : le brut et le guidé ne contiennent aucune section `### Q<n>` et aucun corrigé question par question. Les sections `###` du guidé sont des thèmes reconstruits à partir des seuls fragments mathématiques lisibles (coordonnées sphériques, dipôle électrostatique, équations de Maxwell dans le vide, angle solide et aires élémentaires, cinématique du solide, éléments non interprétables), pas des questions du sujet. Les questions du sujet sont donc toutes non traitées, faute de source lisible.
+- **Figures et texte illisibles.** L'ensemble du corps du sujet est illisible dans la source (prose perdue, figures en images sans texte). Les fragments récupérés sont inventoriés dans le guidé avec une interprétation prudente et explicitement signalée comme telle ; aucune valeur numérique ni aucun résultat n'en a été déduit, et la graduation d'axe « 0 1 2 3 4 5 6 » est restée sans interprétation.
+
+## Lectures qui ne pouvaient pas être achevées
+
+- **Tout le corps de l'énoncé** : structure en parties, numérotation des questions, énoncés, données chiffrées, tableaux, légendes — perdus dans l'extraction. Il est impossible de déterminer combien de questions compte le sujet.
+- **Le PDF source** : non lisible à la lecture textuelle (binaire) ; aucune réextraction ni OCR n'était possible avec les seuls outils de lecture et d'écriture de fichiers disponibles.
+
+## Conventions et contrôles
+
+- **Mise en forme contrôlée** : en-têtes conformes (`# CCINP PC — Physique 2019 · Corrigé` / `· Corrigé guidé`, avertissement en italique, signature `**Rédaction** · mistral-large-4 high · vitesse non renseignée`), sections `## Présentation du sujet` et `## Bilan` présentes dans le brut et dans le guidé, `> [!INDICATION]` avant chaque explication du guidé, une seule relation par bloc `$$…$$`, pas de `\begin{align}`, de `\newcommand` ni de TikZ, pas de matrice (aucune n'était nécessaire), pas de caractère de contrôle, pas de `meta.json` (hors périmètre demandé). Le guidé fait 8 292 octets contre 2 897 pour le brut, soit ≈ 2,86 fois la taille du brut (≥ 1,2 requis).
+- **Interprétations prudentes** : chaque fragment du guidé est présenté avec son interprétation la plus probable, explicitement signalée ; aucune donnée chiffrée n'est attribuée au sujet, et le thème « éléments non interprétables » regroupe ce qui n'a pas pu être rattaché à un rappel de cours.
+- **Vérification de la source** : comparaison avec l'extraction 2018 de la même épreuve (`ccinp_pc_physique_2018/sujet.txt`), propre et lisible, ce qui confirme que la corruption est propre au fichier 2019 (polices sans table ToUnicode) et non à la méthode de lecture.
+
+erreurs_majeures : 0  
+erreurs_mineures : 0  
+questions_non_traitees_source : toutes — la numérotation du sujet est illisible dans l'extraction corrompue (nombre de questions indéterminé)
