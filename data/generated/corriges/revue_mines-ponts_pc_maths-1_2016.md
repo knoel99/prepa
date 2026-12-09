@@ -1,0 +1,13 @@
+# Revue — Mines-Ponts PC — Maths 1 2016
+
+- **Périmètre.** Les 22 questions du sujet (parties A à D) sont traitées, dans l'ordre et la numérotation du sujet, dans les deux versions (brut et guidé). Il s'agit d'une rédaction originale : aucune copie antérieure ni aucun rapport de jury n'ont été fournis pour cette épreuve.
+- **Lisibilité de la source.** L'extraction du sujet comporte des symboles mathématiques dégradés, restitués à partir du contexte et de la cohérence interne du problème : coefficient binomial $\binom{2k}{k}$ en Q1 (lu « 2k sur k »), définition de $h$ par morceaux $h(x)=1/x$ sur $[e^{-1},1]$ en partie B (la valeur 2 de Q5 et l'équivalent $2\sqrt n$ de Q7 ne sont cohérents qu'avec cette lecture), constante $\sqrt\pi$ de l'hypothèse de la partie B, et bornes $\frac{2(\sqrt\beta-1)}{\beta-1}$, $\frac{2(1-\sqrt\alpha)}{1-\alpha}$ en Q10 (seules formes tendant vers 1 quand $\alpha,\beta\to1$, ce qu'exige Q11). La figure 1 (exemple de trajectoire de la marche) n'est pas extraite en texte : elle est purement illustrative, aucune question n'en dépend, aucune réponse n'est donc affectée ; signalé dans la présentation du guidé et dans son bilan.
+- **Résultats admis.** L'égalité de Karamata (Q6 de la partie B) et la valeur $\int_0^{+\infty}\frac{e^{-t}}{\sqrt t}dt=\sqrt\pi$ sont utilisées telles que l'énoncé les admet.
+- **Points vérifiés.** Cohérence A–D : $P(S_{2p}=0)=\frac{1}{4^p}\binom{2p}{p}$ (Q17) est bien la suite $a_p$ de la partie A, et Q18 redonne $\sum_p a_p x^{2p}=\frac{1}{\sqrt{1-x^2}}$ (Q1). Q19 : l'équivalent $P(E_n)\sim\sqrt{2/(\pi n)}$ est cohérent avec la formule exacte extraite de Q18, $P(E_{2m})=P(E_{2m+1})=\frac{1}{4^m}\binom{2m}{m}\sim\frac{1}{\sqrt{\pi m}}$, et avec la récurrence classique de la marche symétrique sur $\mathbb Z$. Q22 : $P(T=2)=\frac12$, $P(T=4)=\frac18$, valeurs directes. Q20 : $\sum_n P(T=n)=1$ (par Q21 en $x=1$) est cohérent avec $P(T=+\infty)=0$. Q7 : la fonction seuil donne bien $\sum_{k=0}^n a_k\sim2\sqrt n$ avec $x=e^{-1/n}$ et $\sqrt{1-e^{-1/n}}\sim n^{-1/2}$. Q10–Q11 : les deux bornes encadrent $\sqrt n\,a_n$ et tendent vers 1 quand $\alpha\to1^-$, $\beta\to1^+$. Conventions Q14 : $A_{n,n}=A_n$ et $E_0=\Omega$ ($T\ge1$), signalées dans le corrigé.
+- **Choix de rédaction.** En Q19, on se ramène strictement aux résultats admis des parties B et C en appliquant celles-ci à la suite rescalée $a'_n=\sqrt{\pi/2}\,P(E_n)$ (hypothèse $\sqrt{1-x}f(x)\to\sqrt\pi$ vérifiée via Q18), ce qui évite d'invoquer une forme non énoncée du théorème. La formule exacte $P(E_{2m})=\frac{1}{4^m}\binom{2m}{m}$ est donnée en complément dans le guidé, par extraction de coefficient dans Q18.
+
+erreurs_majeures: 0
+
+erreurs_mineures: 0
+
+questions_non_traitees_source: 0
