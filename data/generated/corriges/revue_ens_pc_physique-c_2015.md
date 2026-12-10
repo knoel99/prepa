@@ -1,0 +1,28 @@
+# ENS PC — Physique C 2015 · Revue du corrigé
+
+## Périmètre
+
+Rédaction originale à partir des seize pages du sujet extrait dans `data/sources/annales/ens_pc_physique-c_2015/sujet.txt`. Les exemples publiés ont servi de gabarits. La revue porte sur les raisonnements et les réponses des deux versions, sans copie antérieure ni rapport de jury associé dans le dossier du sujet. Les 81 questions, de Q1 à Q81, sont couvertes dans les deux versions.
+
+## Points vérifiés et conventions
+
+- **Q2–Q8.** Le solénoïde est modélisé par une nappe de courant azimutale neutre. Les champs pendant la coupure sont ceux du modèle quasi statique. La coupure est supposée brève à l'échelle du mouvement de la particule, ce qui permet de calculer l'impulsion à rayon fixé. Dans le solénoïde, l'impulsion due à la force magnétique est d'ordre supérieur en durée de coupure.
+- **Q12–Q21.** La condition paraxiale porte sur les angles, la condition de Fraunhofer sur la phase quadratique à travers l'ouverture. La courbe demandée en Q18 est construite à partir de la densité calculée. L'interfrange prédit pour les neutrons est de l'ordre de $80\,\mathrm{\mu m}$.
+- **Q22–Q27.** Les deux trajets partent de fentes distinctes. L'interprétation de la différence de phases comme une circulation suppose de compléter la boucle par la préparation commune des deux faisceaux. Le signe du flux est commandé par l'orientation de cette boucle. Les signes affichés en (14) et (16) sont repris pour le déplacement demandé. Avec deux trajets rectilignes refermés par le segment entre les fentes dans le même repère direct, le choix de bras qui donne le signe positif dans (14) ferait circuler le contour dans le sens du flux positif en Q26. Le déphasage en valeur absolue et la période en flux sont indépendants de ce choix. En Q24, un critère géométrique exclut les faisceaux principaux, à la précision de l'approximation paraxiale. L'exclusion stricte relève de l'hypothèse d'inaccessibilité du solénoïde.
+- **Q32–Q33.** La combinaison dimensionnelle proposée fixe l'échelle thermique à un facteur numérique près. Elle augmente lorsque la température décroît. Sa valeur à $1\,\mathrm K$ reste inférieure à la taille caractéristique de l'anneau dans cette estimation, de sorte que le calcul justifie le refroidissement sans établir que $1\,\mathrm K$ suffit.
+- **Q35–Q53.** Le signe de la force de Lorentz donne une rotation dans le sens trigonométrique pour un électron et un champ orienté suivant $+\mathbf u_z$. L'impulsion canonique utilisée en Q37 et l'impulsion mécanique utilisée en Q49 sont distinguées. En Q53, la dépendance en champ à indice fixé est insuffisante pour déterminer $\gamma$. La comparaison de plusieurs indices donne la condition recherchée.
+- **Q54–Q72.** Le centre-guide suit une équipotentielle dans l'approximation de variation lente du champ. Pour lever l'ambiguïté du terme « croissant » en Q69, une barrière répulsive pour un électron est traitée comme une hausse de son énergie potentielle $-eV$ vers le mur, donc comme une baisse du potentiel électrique $V$. Le sens des arcs à paroi dure est cohérent avec celui obtenu par cette convention. Le courant total de Hall dépend des valeurs du potentiel aux contacts, moyennant le remplissage uniforme des cellules supposé en Q63 et la validité de l'équation (22).
+- **Q73–Q81.** Les signes des indices et de l'angle sont liés à la convention $e^{i(kz-\omega t)}$ et à la polarisation circulaire droite définie dans le sujet. La rotation est calculée avec les indices linéarisés, à conductivités réelles et à partir du champ prescrit à l'entrée. Les constantes très arrondies du formulaire suffisent pour estimer l'ordre de grandeur de l'angle. La valeur usuelle de $\alpha$ est utilisée pour situer la prédiction à l'échelle du milliradian.
+
+## Figures et données expérimentales
+
+| Questions | Élément lisible et traitement | Limite |
+|---|---|---|
+| Q18 | Construction de l'enveloppe et des franges à partir de la formule obtenue. | La courbe théorique est représentée par un tracé échantillonné à échelle indiquée. |
+| Q21 | Calcul de l'interfrange avec les données du jet et méthode par mesure de plusieurs intervalles entre maxima. | La courbe extraite ne fournit ni positions de maxima ni graduation exploitable pour en mesurer l'écart. |
+| Q24–Q28 | Critère géométrique sur la distance au bord des faisceaux, orientation de la boucle et analogie entre deux bras. | Le texte ne fournit pas les dimensions nécessaires pour déterminer un rayon maximal en valeur numérique. |
+| Q31 | Calcul de la période théorique, de l'ordre de $20\,\mathrm{mT}$, et méthode de lecture sur $Z(B)$. | Aucune série de valeurs de $Z$ ni série d'abscisses de maxima n'est transcrite. |
+| Q42–Q43 | Le couple $\lambda=96\,\mathrm{\mu m}$ et $B=8\,\mathrm T$ suffit à tester la masse libre et à estimer la masse effective. | Les autres points du tracé de droite ne sont pas lisibles. La linéarité et la dispersion autour d'un ajustement ne sont donc pas vérifiées. |
+| Q52–Q53 | Interprétation des pics et exploitation de la loi en $\sqrt{nB}$ annoncée par le texte. | Aucune position de pic supplémentaire n'est déduite des axes seuls. |
+| Q57–Q61 et Q68–Q71 | Schémas de principe ou descriptions construits à partir des signes de dérive, du rebond spéculaire et des types d'équipotentielles. | Les courbes des figures de départ n'étant pas transcrites, leur géométrie exacte et les positions des points à prolonger restent indéterminées. |
+| Q81 | Mise en regard de l'angle théorique usuel et des graduations de l'axe vertical, de $6{,}5$ à $8\,\mathrm{mrad}$. | L'ordonnée exacte du plateau et son écart à la prédiction demandent un tracé lisible. |
