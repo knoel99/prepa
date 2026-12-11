@@ -3368,6 +3368,17 @@ ul.prompt-public__liste {
 
 /* ------------------------------------------------- Vue Sessions du catalogue */
 
+.legende-sessions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  color: var(--color-gris);
+  font-size: 0.8125rem;
+  list-style: none;
+}
+
 /* Une tuile par concours · filière · session : logo, en-tête, synthèse, puis les
    épreuves en puces-liens. Une colonne au téléphone, deux ou trois au bureau. */
 .tuiles-sessions {
@@ -3434,6 +3445,11 @@ ul.prompt-public__liste {
   list-style: none;
 }
 
+.tuile-session__epreuves > li {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .puce-epreuve {
   display: inline-flex;
   align-items: center;
@@ -3454,27 +3470,31 @@ ul.prompt-public__liste {
   background: var(--color-survol);
 }
 
+.puce-epreuve__icone {
+  flex: none;
+  line-height: 1;
+}
+
 .puce-epreuve__nom {
   min-width: 0;
   overflow-wrap: anywhere;
 }
 
-/* Corrigé guidé : coche et puce accentuée. */
-.puce-epreuve--guide {
-  border-color: var(--color-accent-filet);
-  background: var(--color-accent-doux);
+.coche-corrige {
+  flex: none;
   color: var(--color-accent-encre);
-  font-weight: 600;
+  font-weight: 750;
+  white-space: nowrap;
 }
 
-.puce-epreuve--guide:hover {
-  background: var(--color-accent-doux);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.coche-corrige--double {
+  letter-spacing: -0.18em;
+  padding-inline-end: 0.18em;
 }
 
 /* Copie IA seule : mention discrète. */
 .puce-epreuve__copie {
+  flex: none;
   color: var(--color-gris);
   font-size: 0.75rem;
 }

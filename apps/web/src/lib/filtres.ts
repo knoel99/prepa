@@ -3,7 +3,7 @@
  * lecture, écriture, filtres actifs. Le filtrage lui-même est dans `recherche.ts`.
  */
 import { familleBanque, libelleBanque, libelleFamille, lireFamille, type Famille } from "./banques.ts";
-import { libelleDiscipline, libelleOption, normaliser, type Facettes } from "./recherche.ts";
+import { libelleDiscipline, libelleOption, normaliser, type Facettes, type OptionFacette } from "./recherche.ts";
 
 /** Le catalogue vit sur `/epreuves` ; l'accueil est la page d'arrivée. */
 export const CHEMIN_CATALOGUE = "/epreuves";
@@ -87,6 +87,24 @@ export function correspondFiltreListe(libelle: string, identifiant: string, requ
   const aiguille = normaliser(requete);
   if (!aiguille) return true;
   return normaliser(libelle).includes(aiguille) || normaliser(identifiant).includes(aiguille);
+}
+
+type ChoixFiltre = Pick<OptionFacette, "valeur" | "libelle"> & { nombre?: number };
+
+/** Choix du panneau, y compris les valeurs cochées qui ne sont plus dans les facettes. */
+export function choixPanneau(
+  rubrique: CleFiltre,
+  options: readonly OptionFacette[],
+  cochees: readonly string[],
+): ChoixFiltre[] {
+  const parValeur = new Map<string, ChoixFiltre>(options.map((option) => [option.valeur, option]));
+  const valeurs = new Set([...cochees, ...parValeur.keys()]);
+  return [...valeurs].map((valeur) => parValeur.get(valeur) ?? { valeur, libelle: valeur }).sort((a, b) => {
+    if (rubrique === "annee") return comparerLibellesFiltres(b.valeur, a.valeur);
+    // « Autres épreuves » ferme la liste des matières.
+    const rang = rubrique === "discipline" ? Number(a.valeur === "autres") - Number(b.valeur === "autres") : 0;
+    return rang || comparerLibellesFiltres(a.libelle, b.libelle);
+  });
 }
 
 /** `affichage=liste`, `affichage=sessions`, et l'ancienne valeur `galerie` qui désigne la vue Sessions. */

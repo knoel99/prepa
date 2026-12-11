@@ -307,6 +307,11 @@ describe("cartes, similaires et accueil", () => {
     );
   });
 
+  it("vue Sessions : la synthèse signale le format guidé même pour une seule épreuve", () => {
+    const fiches = [fiche({ slug: "guide", corrige_guide: true })];
+    assert.equal(regrouperSessions(fiches)[0]!.synthese, "1 corrigé guidé sur 1");
+  });
+
   it("épreuves similaires : même banque et filière, même matière d'abord", () => {
     assert.deepEqual(slugs(similaires(CATALOGUE, "x-ens_mp_maths-a_2024")), ["x-ens_mp_maths-a_2023", "x_mp_physique_2022"]);
     assert.deepEqual(similaires(CATALOGUE, "inconnue"), []);
