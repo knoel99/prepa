@@ -276,6 +276,7 @@ const parcours = {
     verifier("catalogue", "vue Sessions : aucune puce ne répète le concours ni la session",
       tuiles.every((t) => t.puces.every((p) => !p.includes(t.concours) && !p.includes(t.session))),
       tuiles.slice(0, 2).map((t) => t.puces.join(", ")).join(" / "));
+    await page.screenshot({ path: join(preuves, "catalogue-sessions-bureau.png") });
     const puce = page.locator(".tuile-session a.puce-epreuve").first();
     const cibleSlug = await puce.getAttribute("data-slug");
     await Promise.all([page.waitForURL((url) => url.pathname === `/epreuves/${cibleSlug}`), puce.click()]);
@@ -501,6 +502,17 @@ const parcours = {
 
     // Panneau Filtres : brouillon, compte en direct (route /epreuves/compte), puis application.
     await mobile.goto(`${WEB}/epreuves?famille=ingenieurs&q=demo&affichage=sessions`, { waitUntil: "networkidle" });
+    const mathsDemo = vueSessions.getByRole("link", { name: "Maths A, Corrigé IA disponible", exact: true });
+    const physiqueDemo = vueSessions.getByRole("link", { name: "Physique", exact: true });
+    const legendeCoches = mobile.getByRole("list", { name: "Signification des coches" });
+    verifier("catalogue", "vue Sessions : coche accessible pour le corrigé, légende des deux symboles",
+      await mathsDemo.isVisible() && (await mathsDemo.locator('.coche-corrige[title="Corrigé IA disponible"]').allTextContents()).join("") === "✓" &&
+      await physiqueDemo.isVisible() && (await physiqueDemo.locator(".coche-corrige").count()) === 0 &&
+      await legendeCoches.getByText("✓✓ Corrigé relu par une autre IA", { exact: true }).isVisible());
+    verifier("catalogue", "vue Sessions : les icônes décoratives distinguent les maths et la physique",
+      (await mathsDemo.locator('.puce-epreuve__icone[aria-hidden="true"]').allTextContents()).join("") === "📐" &&
+      (await physiqueDemo.locator('.puce-epreuve__icone[aria-hidden="true"]').allTextContents()).join("") === "🔭");
+    await mobile.screenshot({ path: join(preuves, "catalogue-coches-mobile.png") });
     const rapides = mobile.getByRole("group", { name: "Filtres rapides" });
     const boutons = await rapides.getByRole("button").evaluateAll((b) => b.map((e) => e.getAttribute("aria-label") ?? e.textContent));
     const pastille = await rapides.locator(".puce--ronde .puce__compte").innerText();
@@ -516,9 +528,10 @@ const parcours = {
     const panneau = mobile.getByRole("dialog");
     const choix = panneau.locator(".panneau-filtres__option > span:first-child");
     const sessions = await choix.allTextContents();
+    await mobile.screenshot({ path: join(preuves, "catalogue-choix-sessions-mobile.png") });
     await panneau.getByRole("checkbox", { name: "2024", exact: true }).check();
-    verifier("catalogue", "les sessions restent croissantes après avoir coché une année",
-      sessions.length > 1 && sessions.every((annee, i) => !i || Number(sessions[i - 1]) < Number(annee)) &&
+    verifier("catalogue", "les sessions restent décroissantes après avoir coché une année",
+      sessions.length > 1 && sessions.every((annee, i) => !i || Number(sessions[i - 1]) > Number(annee)) &&
       JSON.stringify(await choix.allTextContents()) === JSON.stringify(sessions), sessions.join(" "));
     verifier("catalogue", "la session cochée reste en brouillon", !new URL(mobile.url()).searchParams.has("annee"));
     await panneau.getByRole("button", { name: "Valider la sélection" }).click();
