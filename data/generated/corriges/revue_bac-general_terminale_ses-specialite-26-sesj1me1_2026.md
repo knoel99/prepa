@@ -1,0 +1,23 @@
+# Bac général Terminale — SES (spécialité) — 26-SESJ1ME1 2026 · Revue
+
+Relecture des deux corrigés à partir des dix pages du sujet. La page 1 donne le choix entre la dissertation et l’épreuve composée. Les deux options sont traitées dans l’ordre de l’énoncé, et les trois parties de l’épreuve composée sont couvertes. [Transcription intégrale du sujet](../../../../sources/annales/bac-general_terminale_ses-specialite-26-sesj1me1_2026/sujet.txt)
+
+## Limites de l’extraction et vérifications des graphiques
+
+- **Dissertation, document 3, page 4.** L’extraction conserve le champ, la source et la phrase de lecture, qui donne environ 560 millions d’euros d’investissements dans les énergies renouvelables en 2023. Le graphique se lit dans le PDF local en repérant l’extrémité des barres bleues sur l’axe gradué en millions d’euros. Les économies d’énergie occupent le premier rang des investissements réalisés. La légende associe le rouge aux études en prévision d’un investissement. La phrase de lecture présente les 40 millions d’euros comme une prévision d’investissement. Le montant repris dans les corrigés est celui des investissements réalisés, et le guidé reprend la distinction de la légende. [Graphique des investissements, page 4](../../../../sources/annales/bac-general_terminale_ses-specialite-26-sesj1me1_2026/sujet.pdf#page=4)
+- **Épreuve composée, troisième partie, document 1, page 8.** Le texte seul donne l’objet, la période et l’unité du graphique. Les secteurs et les montants se lisent dans le PDF local. Pour chaque secteur, le solde se calcule en retranchant les importations des exportations. L’aéronautique et le spatial exportent 57,1 milliards d’euros et importent 27,7 milliards, soit un excédent de 29,4 milliards. Les deux autres excédents sont de 20,0 et 6,5 milliards. Le guidé relève que les produits agricoles et agroalimentaires arrivent en tête des trois catégories pour le montant exporté et que l’aéronautique et le spatial arrivent en tête pour l’excédent. [Graphique des échanges sectoriels, page 8](../../../../sources/annales/bac-general_terminale_ses-specialite-26-sesj1me1_2026/sujet.pdf#page=8)
+
+## Contrôles de fond
+
+| Passage | Vérification |
+| --- | --- |
+| Dissertation, document 1 | La somme des quinze lignes nommées donne 56 714 publications en 2010 et 171 092 en 2020. La ligne « Total » affiche 75 509 et 230 900. Le périmètre de ce total reste indéterminé à partir de la page 2. Les exemples chiffrés des corrigés proviennent des lignes France et Chine. |
+| Dissertation, documents 2 et 4 | Le sondage mesure une priorité parmi les réponses proposées, puisqu’un seul choix est autorisé. La COP21 de 2015 précède le lancement de Take OFF, évoqué dans l’article de juin 2016. L’exemple sert à expliquer la coopération et la mise en visibilité de la cause. |
+| Épreuve composée, première partie | Le raisonnement relie une baisse nationale de la demande aux besoins de soutien de l’activité. La difficulté vient du niveau auquel les taux directeurs sont fixés et de la situation différente dans le reste de la zone euro. |
+| Épreuve composée, deuxième partie, Q1 | Les baisses entre 2012 et 2022 sont de 9,5 points de pourcentage chez les 18–29 ans et de 10,8 points pour l’ensemble des inscrits, soit 1,3 point d’écart. Le guidé indique aussi les baisses relatives, autour de 35,4 % et de 22,6 %. |
+| Épreuve composée, deuxième partie, Q2 | Les écarts de 2022 sont de 30,4 points entre les 65 ans ou plus et les 18–29 ans, et de 14,9 points entre les diplômés du supérieur et les inscrits sans diplôme. Le guidé relève l’inversion entre les deux catégories intermédiaires de diplôme. Le tableau étaye une comparaison de la régularité du vote et les connaissances de cours élargissent le raisonnement aux autres formes d’engagement. |
+| Épreuve composée, troisième partie, documents 2 et 3 | Le fonctionnement en continu de la machine d’Aequs est un objectif annoncé. La commande de Safran illustre le rôle du sous-traitant dans une filière exportatrice. Les données du Conseil national de productivité renseignent sur les évolutions du salaire moyen par tête et de la productivité globale des facteurs. Le coût salarial unitaire s’établit à partir du coût du travail et de la productivité du travail. |
+
+## Contrôles de forme
+
+Le brut donne une copie continue pour la dissertation et pour le raisonnement sur dossier. Les titres qui les précèdent servent de repères dans le corrigé complet. Les deux questions numérotées du sujet, Q1 et Q2, appartiennent à l’étude du document. Le guidé propose un plan commenté pour la dissertation et des indications avant chaque solution. Sa longueur atteint environ 1,95 fois celle du brut.
