@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 from django.test import Client, SimpleTestCase, TestCase
 
+from bellecopie.provenance import relecture_par_autre_ia
 from catalog.client_front import AvecFront
 from catalog.filieres import libelle_filiere
 from catalog.instantane import construire_instantane, fiche_instantane
@@ -30,8 +31,12 @@ _CLES_FICHE = {
     "rapport",
     "corrige_brut",
     "corrige_guide",
+    "corrige_relu",
     "copie_ia",
 }
+
+_AUTEUR = {"phase": "redaction", "modele": "gpt-6.2-astra", "session": "redaction-maths"}
+_RELECTEUR = {"phase": "relecture_corrige", "modele": "GPT-6.2 Sol"}
 
 
 def _ligne(**champs):
@@ -52,6 +57,7 @@ def _ligne(**champs):
         "presence": {},
         "has_corrige_brut_annote": False,
         "has_corrige_guide_annote": False,
+        "metas_corriges": [],
         "nb_copies_annote": 0,
     }
     valeurs.update(champs)
@@ -87,7 +93,9 @@ class FicheInstantaneTests(SimpleTestCase):
 
     def test_corriges_et_copie(self):
         fiche = fiche_instantane(_ligne(has_corrige_guide_annote=True))
-        self.assertEqual((fiche["corrige_brut"], fiche["corrige_guide"]), (False, True))
+        self.assertFalse(fiche["corrige_brut"])
+        self.assertTrue(fiche["corrige_guide"])
+        self.assertFalse(fiche["corrige_relu"])
         self.assertTrue(fiche_instantane(_ligne(nb_copies_annote=2))["copie_ia"])
         variante = _ligne(cles_copies=["copies/ccinp/mp/chimie-a/2025/opus.md"])
         self.assertTrue(fiche_instantane(variante)["copie_ia"])
@@ -123,6 +131,42 @@ class FicheInstantaneTests(SimpleTestCase):
         self.assertEqual(corps["version"], 1)
         self.assertEqual(corps["genere_le"], "2026-11-21T10:30:00Z")
         self.assertEqual([f["slug"] for f in corps["fiches"]], ["d", "a", "c", "b"])
+
+
+class RelectureCorrigeTests(SimpleTestCase):
+    def test_autre_modele_ou_autre_session_identifiee(self):
+        self.assertTrue(relecture_par_autre_ia([_AUTEUR, _RELECTEUR]))
+        self.assertTrue(
+            relecture_par_autre_ia(
+                [_AUTEUR, {**_AUTEUR, "phase": "revision", "session": "relecture-maths"}]
+            )
+        )
+
+    def test_l_orthographe_du_modele_ne_suffit_pas(self):
+        self.assertFalse(
+            relecture_par_autre_ia([_AUTEUR, {**_RELECTEUR, "modele": "GPT-6.2 Astra"}])
+        )
+
+    def test_relecteur_deja_auteur(self):
+        self.assertFalse(
+            relecture_par_autre_ia([_AUTEUR, {**_RELECTEUR, "phase": "redaction"}, _RELECTEUR])
+        )
+
+    def test_une_retouche_ou_un_autocontrole_ne_suffit_pas(self):
+        for phase in ("retouches", "autocontrole", "verification_gel"):
+            with self.subTest(phase=phase):
+                self.assertFalse(relecture_par_autre_ia([_AUTEUR, {**_RELECTEUR, "phase": phase}]))
+
+    def test_identite_indeterminee_ou_journal_incomplet(self):
+        for journal in (
+            None,
+            {"contributions": []},
+            [_RELECTEUR],
+            [_AUTEUR, None, {"phase": "relecture"}],
+            [{"phase": "redaction", "famille_modele": "GPT-6"}, _RELECTEUR],
+        ):
+            with self.subTest(journal=journal):
+                self.assertFalse(relecture_par_autre_ia(journal))
 
 
 class LibellesTests(SimpleTestCase):
@@ -185,8 +229,46 @@ class InstantaneVueTests(AvecFront, TestCase):
         x = corps["fiches"][-1]
         self.assertEqual(set(x), _CLES_FICHE)
         self.assertEqual(
-            (x["corrige_brut"], x["corrige_guide"], x["copie_ia"]), (True, False, True)
+            (x["corrige_brut"], x["corrige_guide"], x["corrige_relu"], x["copie_ia"]),
+            (True, False, False, True),
         )
+
+    def test_relecture_attestee_sur_le_brut_ou_le_guide_publie(self):
+        for slug, nature in (
+            ("x-ens_mp_maths-a_2022", NatureCopie.CORRIGE_BRUT),
+            ("ccinp_mp_chimie_2025", NatureCopie.CORRIGE_GUIDE),
+        ):
+            GeneratedCopy.objects.create(
+                epreuve=ExamContext.objects.get(slug=slug),
+                nature=nature,
+                provider="publication",
+                contenu="#",
+                meta={"contributions": [_AUTEUR, _RELECTEUR]},
+            )
+        with self.assertNumQueries(1):
+            reponse = self.client.get(self.URL)
+        fiches = {f["slug"]: f for f in reponse.json()["fiches"]}
+        self.assertTrue(fiches["x-ens_mp_maths-a_2022"]["corrige_relu"])
+        self.assertTrue(fiches["ccinp_mp_chimie_2025"]["corrige_relu"])
+        self.assertFalse(fiches["ccinp_mp_chimie_2024"]["corrige_relu"])
+        self.assertNotContains(reponse, "redaction-maths")
+
+    def test_seul_le_journal_d_un_corrige_publie_fait_foi(self):
+        epreuve = ExamContext.objects.get(slug="x-ens_mp_maths-a_2022")
+        for nature, publie in ((NatureCopie.CORRIGE_GUIDE, False), (NatureCopie.COPIE, True)):
+            GeneratedCopy.objects.create(
+                epreuve=epreuve,
+                nature=nature,
+                provider="historique",
+                contenu="#",
+                published=publie,
+                meta={"contributions": [_AUTEUR, _RELECTEUR]},
+            )
+        GeneratedCopy.objects.filter(epreuve=epreuve, nature=NatureCopie.CORRIGE_BRUT).update(
+            analyse="Rapport de relecture", meta={"contributions": "journal illisible"}
+        )
+        fiche = self.client.get(self.URL).json()["fiches"][-1]
+        self.assertFalse(fiche["corrige_relu"])
 
     def test_une_requete_quel_que_soit_le_nombre_de_fiches(self):
         with self.assertNumQueries(1):

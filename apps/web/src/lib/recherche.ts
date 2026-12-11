@@ -29,6 +29,8 @@ export type FicheInstantane = {
   rapport: boolean;
   corrige_brut: boolean;
   corrige_guide: boolean;
+  /** Relecture par une autre IA attestée pour un corrigé publié ; absente d'un instantané ancien. */
+  corrige_relu?: boolean;
   copie_ia: boolean;
 };
 
@@ -199,6 +201,11 @@ const SERIES_BAC = /\b(STI2D|STL|STMG|ST2S|STHR|S2TMD|STD2A|STAV|Biotechnologies
 
 const disciplinesCache = new WeakMap<FicheInstantane, Discipline[]>();
 
+/** Disciplines de la table de l'API, dans l'ordre publié. */
+export function disciplinesPubliees(fiche: Pick<FicheInstantane, "disciplines">): Discipline[] {
+  return (fiche.disciplines ?? []).filter((id): id is Discipline => LIBELLES_DISCIPLINE.has(id));
+}
+
 /**
  * Disciplines d'une épreuve : celles de la table de l'API (`f.disciplines`) quand elle la
  * connaît ; sinon, en secours, devinées d'après son intitulé, sinon sa filière (enseignement :
@@ -209,7 +216,7 @@ const disciplinesCache = new WeakMap<FicheInstantane, Discipline[]>();
 export function disciplinesFiche(f: FicheInstantane): Discipline[] {
   const deja = disciplinesCache.get(f);
   if (deja) return deja;
-  const table = (f.disciplines ?? []).filter((d): d is Discipline => LIBELLES_DISCIPLINE.has(d));
+  const table = disciplinesPubliees(f);
   if (table.length) {
     disciplinesCache.set(f, table);
     return table;
@@ -506,8 +513,7 @@ export type GroupeSession = {
 function syntheseSession(fiches: readonly FicheInstantane[], session: number): string | null {
   const parties: string[] = [];
   const guides = fiches.filter((f) => f.corrige_guide).length;
-  // Une seule épreuve : sa coche le dit déjà.
-  if (guides > 0 && fiches.length > 1) {
+  if (guides > 0) {
     parties.push(`${guides} corrigé${guides > 1 ? "s" : ""} guidé${guides > 1 ? "s" : ""} sur ${fiches.length}`);
   }
   if (fiches.every((f) => !f.rapport)) {

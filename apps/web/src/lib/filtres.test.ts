@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import {
+  choixPanneau,
   correspondFiltreListe,
   effacerFiltres,
   hrefFiltres,
@@ -117,7 +118,24 @@ describe("filtres actifs", () => {
   });
 });
 
-describe("menu de filtre : recherche dans la liste", () => {
+describe("choix des filtres dans le panneau", () => {
+  it("trie les sessions par année décroissante avec leurs effectifs et les valeurs cochées", () => {
+    const options = [option("1842"), option("2025"), { ...option("2026"), nombre: 3 }];
+    assert.deepEqual(choixPanneau("annee", options, ["2025", "2024"]), [
+      { valeur: "2026", libelle: "2026", nombre: 3 },
+      option("2025"),
+      { valeur: "2024", libelle: "2024" },
+      option("1842"),
+    ]);
+  });
+
+  it("trie les autres listes par libellé et place « Autres épreuves » en dernier", () => {
+    assert.deepEqual(choixPanneau("matiere", MENUS.matiere, []), [...MENUS.matiere].reverse());
+    const maths = option("maths", "Mathématiques");
+    const autres = option("autres", "Autres épreuves");
+    assert.deepEqual(choixPanneau("discipline", [autres, maths], []), [maths, autres]);
+  });
+
   it("« français », « francais » et « FRANÇAIS » trouvent Composition française", () => {
     for (const requete of ["français", "francais", "FRANÇAIS", "compo"]) {
       assert.equal(correspondFiltreListe("Composition française", "composition-francaise", requete), true, requete);

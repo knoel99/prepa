@@ -139,6 +139,44 @@ def contributions_corrige(
     return journal
 
 
+def _identifiants_contribution(entree: dict) -> dict[str, str]:
+    return {
+        champ: re.sub(r"[\W_]+", " ", texte.casefold()).strip()
+        for champ in ("modele", "famille_modele", "agent", "session")
+        if isinstance(texte := entree.get(champ), str)
+    }
+
+
+def _ia_distinctes(auteur: dict[str, str], relecteur: dict[str, str]) -> bool:
+    if not (auteur.get("modele") or auteur.get("famille_modele")):
+        return False
+    if not (relecteur.get("modele") or relecteur.get("famille_modele")):
+        return False
+    # Comparer les champs de même nature : une famille seule ne précise pas le modèle exact.
+    return any(
+        valeur and relecteur.get(champ) and valeur != relecteur[champ]
+        for champ, valeur in auteur.items()
+    )
+
+
+def relecture_par_autre_ia(journal: object) -> bool:
+    """Une relecture explicite attribuée à une IA distincte des auteurs précédents."""
+    if not isinstance(journal, list):
+        return False
+    auteurs = []
+    for entree in journal:
+        if not isinstance(entree, dict):
+            continue
+        phase = entree.get("phase")
+        if phase == "redaction":
+            auteurs.append(_identifiants_contribution(entree))
+        elif phase in ("relecture", "relecture_corrige", "revision") and auteurs:
+            relecteur = _identifiants_contribution(entree)
+            if all(_ia_distinctes(auteur, relecteur) for auteur in auteurs):
+                return True
+    return False
+
+
 def _libelle_modele(identifiant: str) -> str:
     """Afficher la version et la déclinaison archivées sans compléter un identifiant inconnu."""
     modele = re.fullmatch(

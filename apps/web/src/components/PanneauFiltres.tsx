@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { libelleBanque, libelleFamille, type Famille } from "@/lib/banques";
 import {
   AFFICHAGES,
+  choixPanneau,
   comparerLibellesFiltres,
   correspondFiltreListe,
   effacerFiltres,
@@ -72,28 +73,23 @@ function DetailFiltre({
 }) {
   const [recherche, setRecherche] = useState("");
   const cochees = casesCochees(etat, rubrique, options);
-  const parValeur = new Map(options.map((o) => [o.valeur, o]));
-  // « Autres épreuves » ferme la liste des matières, hors de l'ordre alphabétique.
-  const rang = (valeur: string) => Number(rubrique === "discipline" && valeur === "autres");
-  const valeurs = [...new Set([...cochees, ...options.map((o) => o.valeur)])].sort((a, b) =>
-    rang(a) - rang(b) || comparerLibellesFiltres(parValeur.get(a)?.libelle ?? a, parValeur.get(b)?.libelle ?? b),
-  );
-  const visibles = valeurs.filter((valeur) => correspondFiltreListe(parValeur.get(valeur)?.libelle ?? valeur, valeur, recherche));
+  const choix = choixPanneau(rubrique, options, cochees);
+  const visibles = choix.filter(({ libelle, valeur }) => correspondFiltreListe(libelle, valeur, recherche));
 
   return (
     <>
-      {valeurs.length > 8 && (
+      {choix.length > 8 && (
         <input type="search" className="champ" placeholder="Chercher dans la liste…"
           aria-label="Chercher dans la liste" value={recherche}
           onChange={(event) => setRecherche(event.target.value)} />
       )}
       <fieldset className="panneau-filtres__choix">
         <legend className="sr-only">{libelleRubrique(rubrique, etat.famille)}</legend>
-        {visibles.length === 0 && <p className="texte-aide">{valeurs.length ? "Aucun choix trouvé." : "Aucun choix disponible."}</p>}
-        {visibles.map((valeur) => (
+        {visibles.length === 0 && <p className="texte-aide">{choix.length ? "Aucun choix trouvé." : "Aucun choix disponible."}</p>}
+        {visibles.map(({ valeur, libelle, nombre }) => (
           <label className="panneau-filtres__option" key={valeur}>
-            <span>{parValeur.get(valeur)?.libelle ?? valeur}</span>
-            <Nombre n={parValeur.get(valeur)?.nombre} />
+            <span>{libelle}</span>
+            <Nombre n={nombre} />
             <input type="checkbox" checked={cochees.includes(valeur)}
               onChange={(event) => {
                 const selection = cochees.filter((item) => item !== valeur);
