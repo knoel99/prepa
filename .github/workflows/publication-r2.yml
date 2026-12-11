@@ -170,7 +170,9 @@ jobs:
             depot/20*/*/*/*.tex
             depot/20*/*/*/figures/*.pdf
             depot/20*/*/*/.construction
-          key: corriges-exports-${{ steps.commit.outputs.sha }}
+          key: corriges-exports-${{ steps.commit.outputs.sha }}-${{ github.run_id }}
+          # Clé unique par run : une clé de cache est immuable, un run interrompu ne pouvait pas
+          # enregistrer ses compilations. Le préfixe reprend le cache le plus récent.
           restore-keys: corriges-exports-
 
       - name: Installer la chaîne LaTeX
@@ -196,7 +198,7 @@ jobs:
             depot/20*/*/*/*.tex
             depot/20*/*/*/figures/*.pdf
             depot/20*/*/*/.construction
-          key: corriges-exports-${{ steps.commit.outputs.sha }}
+          key: corriges-exports-${{ steps.commit.outputs.sha }}-${{ github.run_id }}
 
       - name: Reconstituer le dossier à publier
         if: steps.deja.outputs.cache-hit != 'true'
