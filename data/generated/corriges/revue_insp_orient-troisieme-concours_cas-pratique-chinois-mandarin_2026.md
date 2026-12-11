@@ -1,0 +1,22 @@
+# INSP Orient troisième concours — Cas pratique (Chinois (mandarin)) 2026 · Revue
+
+## Périmètre et sources
+
+Les deux propositions sont rédigées à partir du sujet et des huit pièces du dossier. La revue vérifie le protocole, le mandarin et la portée des affirmations. Les repères Q1 et Q2 correspondent, dans l’ordre, aux deux commandes de la page 2. Le gabarit à questions convient à ce cas pratique de langue, qui demande une note verbale et des éléments de langage.
+
+Le fichier `sujet.txt` a été lu intégralement. Il conserve la consigne et les documents 2 à 8. Pour le document 1, il donne uniquement le repère et les pieds des pages 4 à 6. Le texte chinois de ces trois pages a été lu sur les images du PDF local. Il s’agit du compte rendu du ministère chinois des Affaires étrangères daté du 5 décembre 2025, intitulé 习近平同法国总统马克龙在成都进行友好交流. Les photographies et la vignette vidéo illustrent la visite. Le dernier paragraphe de fond du compte rendu imprimé donne les thèmes des déclarations conjointes.
+
+Le sommaire imprimé comporte des écarts de pagination. Les repères dans le corps du dossier situent le document 5 aux pages 12 à 14, le document 7 aux pages 17 à 20 et le document 8 à la page 21. La revue suit ces repères.
+
+## Relecture des solutions
+
+| Point vérifié | Incidence | Choix dans les deux corrigés |
+| --- | --- | --- |
+| Q1 et Q2 — Dates de la visite | La note antérieure du 29 novembre (doc. 8) mentionne les 3–6 décembre. Le doc. 6 annonce les 3–5 décembre et le doc. 7 confirme un départ de Chengdu le 5 au soir. | La visite est datée du 3 au 5 décembre 2025. La nouvelle note porte le lieu et le mois donnés par le scénario. |
+| Q1 — Destinataire et registre | Le doc. 8 est destiné au service de presse. La consigne demande un entretien avec le directeur du département Europe. | Adresse à 中华人民共和国外交部欧洲司. Remerciement, demande de rendez-vous et liste des thèmes à la troisième personne, suivis d’une formule de courtoisie. |
+| Q1 et Q2 — Déclarations conjointes | Le doc. 1 atteste des déclarations sur la gouvernance mondiale, le climat et l’environnement, l’usage pacifique du nucléaire, l’agriculture et l’alimentation, l’Ukraine et la Palestine. | Les six thèmes figurent dans la note et sont repris pendant l’entretien. Le passage sur Gaza formule les objectifs que l’ambassadeur propose de porter dans la suite du dialogue. Le compte rendu atteste l’existence de la déclaration sur la Palestine. |
+| Q2 — Résultats et portée de l’investissement | Les docs. 4 et 7 font état de douze accords. Le doc. 7 relève des signes d’ouverture à l’investissement et rapporte aussi des jugements plus réservés. Le doc. 3 souligne le caractère préliminaire de la lettre d’intention. | L’ambassadeur reconnaît l’intérêt du dialogue et demande l’identification de projets. La formulation réserve aux entreprises l’annonce de leurs commandes et laisse le choix des coopérations technologiques aux acteurs intéressés. |
+| Q2 — Périmètre des chiffres et des compétences | Le déficit d’environ 300 milliards d’euros du doc. 3 concerne l’Union européenne. Les droits sur les véhicules électriques relèvent du cadre commercial européen (docs. 4, 5 et 7). | Le chiffre est attribué à l’Union. Les demandes sur les produits français et les terres rares sont formulées comme des sujets de discussion. L’ambassadeur soutient la poursuite des échanges sur les véhicules électriques au niveau européen. |
+| Q2 — Ukraine | Le doc. 5 rapporte la demande française de protéger les infrastructures civiles, en particulier énergétiques, à l’approche de l’hiver. Le texte distingue cette demande de la déclaration publique chinoise sur la recherche d’une solution politique. | L’intervention rappelle la souveraineté de l’Ukraine et demande à Pékin une démarche précise auprès de Moscou. |
+| Q2 — Taïwan et Japon | Les docs. 5 et 6 donnent des cadrages différents. Le doc. 5 situe l’expression des attentes chinoises dans le compte rendu ministériel de Pékin. Les déclarations publiques des deux présidents ont porté sur d’autres sujets. | Une réponse est prévue si le directeur soulève la question. Elle reprend la politique française d’une seule Chine et l’appel à la stabilité du détroit. |
+| Q2 — Coopérations et échanges humains | Les docs. 2 à 4 et 7 documentent le jumelage, les échanges à l’université du Sichuan et l’accueil à Dujiangyan. Les docs. 5 et 7 rendent compte de la coopération sur les pandas. | Le texte propose de poursuivre les échanges universitaires, locaux et culturels et la coopération sur les pandas. |
