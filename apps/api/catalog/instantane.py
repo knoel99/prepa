@@ -20,7 +20,7 @@ from __future__ import annotations
 from collections.abc import Iterable
 from datetime import UTC, datetime
 
-from django.db.models import Aggregate, Func, JSONField, Q
+from django.db.models import Aggregate, Func, JSONField, Min, Q
 
 from bellecopie.corpus.disciplines import disciplines
 from bellecopie.provenance import relecture_par_autre_ia
@@ -77,7 +77,9 @@ def fiche_instantane(epreuve, cles: frozenset[str] = frozenset()) -> dict:
         "matiere_libelle": libelle_matiere(epreuve.matiere),
         "disciplines": list(disciplines(epreuve.concours, epreuve.filiere, epreuve.matiere) or ()),
         "annee": int(epreuve.annee),
-        "ajoute_le": epreuve.created_at.date().isoformat(),
+        # Date de mise en ligne : le premier corrigé publié (une fiche ancienne qui reçoit un
+        # corrigé remonte dans « Récemment ajoutées »), sinon la création de la fiche.
+        "ajoute_le": (getattr(epreuve, "premier_corrige", None) or epreuve.created_at).date().isoformat(),
         "sujet": document_disponible(epreuve, presence, "sujet"),
         "apercu_sujet": presence.apercu_sujet,
         "apercu_corrige": presence.apercu_corrige,
@@ -118,6 +120,12 @@ def queryset_instantane():
                     copies__nature__in=NATURES_CORRIGE,
                     copies__meta__has_key="contributions",
                 ),
+            ),
+        )
+        .annotate(
+            premier_corrige=Min(
+                "copies__created_at",
+                filter=Q(copies__published=True, copies__nature__in=NATURES_CORRIGE),
             ),
         )
         .order_by()

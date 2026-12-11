@@ -80,6 +80,10 @@ class FicheInstantaneTests(SimpleTestCase):
         self.assertEqual(fiche["ajoute_le"], "2026-11-21")
         self.assertFalse(any(fiche[c] for c in ("sujet", "rapport", "corrige_brut", "copie_ia")))
 
+    def test_ajoute_le_suit_le_premier_corrige_publie(self):
+        fiche = fiche_instantane(_ligne(premier_corrige=datetime(2026, 12, 12, 8, 0, tzinfo=UTC)))
+        self.assertEqual(fiche["ajoute_le"], "2026-12-12")
+
     def test_sujet_et_rapport_suivent_le_filtre_documents(self):
         self.assertTrue(fiche_instantane(_ligne(has_sujet=True))["sujet"])
         self.assertTrue(fiche_instantane(_ligne(rapport_url="https://ex.org/r.pdf"))["rapport"])
