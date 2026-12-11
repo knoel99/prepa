@@ -1,0 +1,42 @@
+{
+  "horodatage": "2026-12-11T21:17:11+00:00",
+  "slug": "cpe_externe_sujet-de-la-deuxieme-epreuve-ecrite-du-concours-externe-de-cpe-de-2017-266580_2017",
+  "epreuve": {
+    "concours": "CPE",
+    "filiere": "Externe",
+    "matiere": "Sujet de la deuxième épreuve écrite du concours externe de Cpe de 2017-266580",
+    "annee": 2017
+  },
+  "modele": {
+    "provider": "codex",
+    "model": "gpt-6.3-astra"
+  },
+  "contributions": [
+    {
+      "phase": "redaction",
+      "modele": "gpt-6.3-astra",
+      "provider": "codex",
+      "effort": "max",
+      "vitesse": "standard",
+      "perimetre": "Corrigé brut et guidé rédigés par une session Codex à partir du sujet extrait en texte (pdftotext -layout, sans OCR)."
+    }
+  ],
+  "source": {
+    "sujet": [
+      "data/sources/annales/cpe_externe_sujet-de-la-deuxieme-epreuve-ecrite-du-concours-externe-de-cpe-de-2017-266580_2017/sujet.pdf"
+    ],
+    "rapport_reference": null
+  },
+  "sorties": {
+    "corrige_brut": "corrige-brut_cpe_externe_sujet-de-la-deuxieme-epreuve-ecrite-du-concours-externe-de-cpe-de-2017-266580_2017.md",
+    "corrige_guide": "corrige-guide_cpe_externe_sujet-de-la-deuxieme-epreuve-ecrite-du-concours-externe-de-cpe-de-2017-266580_2017.md",
+    "revue": "revue_cpe_externe_sujet-de-la-deuxieme-epreuve-ecrite-du-concours-externe-de-cpe-de-2017-266580_2017.md"
+  },
+  "revue": {
+    "erreurs_majeures": 0,
+    "erreurs_mineures": 0,
+    "questions_non_traitees_source": 0
+  },
+  "questions": 0,
+  "figures": []
+}
