@@ -79,7 +79,9 @@ def fiche_instantane(epreuve, cles: frozenset[str] = frozenset()) -> dict:
         "annee": int(epreuve.annee),
         # Date de mise en ligne : le premier corrigé publié (une fiche ancienne qui reçoit un
         # corrigé remonte dans « Récemment ajoutées »), sinon la création de la fiche.
-        "ajoute_le": (getattr(epreuve, "premier_corrige", None) or epreuve.created_at).date().isoformat(),
+        "ajoute_le": (getattr(epreuve, "premier_corrige", None) or epreuve.created_at)
+        .date()
+        .isoformat(),
         "sujet": document_disponible(epreuve, presence, "sujet"),
         "apercu_sujet": presence.apercu_sujet,
         "apercu_corrige": presence.apercu_corrige,
