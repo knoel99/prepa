@@ -1,0 +1,42 @@
+{
+  "horodatage": "2026-12-10T23:53:19+00:00",
+  "slug": "x_mp_informatique-option_2003",
+  "epreuve": {
+    "concours": "X",
+    "filiere": "MP",
+    "matiere": "Informatique (option)",
+    "annee": 2003
+  },
+  "modele": {
+    "provider": "codex",
+    "model": "gpt-6.2-sol"
+  },
+  "contributions": [
+    {
+      "phase": "redaction",
+      "modele": "gpt-6.2-sol",
+      "provider": "codex",
+      "effort": "ultra",
+      "vitesse": "standard",
+      "perimetre": "Corrigé brut et guidé rédigés par une session Codex à partir du sujet extrait en texte (pdftotext -layout, sans OCR)."
+    }
+  ],
+  "source": {
+    "sujet": [
+      "data/sources/annales/x_mp_informatique-option_2003/sujet.pdf"
+    ],
+    "rapport_reference": null
+  },
+  "sorties": {
+    "corrige_brut": "corrige-brut_x_mp_informatique-option_2003.md",
+    "corrige_guide": "corrige-guide_x_mp_informatique-option_2003.md",
+    "revue": "revue_x_mp_informatique-option_2003.md"
+  },
+  "revue": {
+    "erreurs_majeures": 0,
+    "erreurs_mineures": 0,
+    "questions_non_traitees_source": 0
+  },
+  "questions": 17,
+  "figures": []
+}
