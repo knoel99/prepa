@@ -34,6 +34,10 @@ export const metadata: Metadata = metaPage({
   image: IMAGE_ACCUEIL_META,
 });
 
+// L'instantané est lu hors du cache de données de Next (`fetchHorsCache`) : sans cette durée, la
+// page restait figée jusqu'au prochain déploiement du front (« Récemment ajoutées » incluse).
+export const revalidate = 60;
+
 export default async function Accueil() {
   // Page statique régénérée chaque minute (cache de l'instantané).
   // ponytail : prérendue au build sans l'API (réseau privé absent au build Render), elle
