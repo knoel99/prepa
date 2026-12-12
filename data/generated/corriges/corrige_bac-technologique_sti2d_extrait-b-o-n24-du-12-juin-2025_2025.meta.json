@@ -1,0 +1,42 @@
+{
+  "horodatage": "2026-12-12T11:35:09+00:00",
+  "slug": "bac-technologique_sti2d_extrait-b-o-n24-du-12-juin-2025_2025",
+  "epreuve": {
+    "concours": "Bac technologique",
+    "filiere": "STI2D",
+    "matiere": "Extrait B O N°24 du 12 juin 2025",
+    "annee": 2025
+  },
+  "modele": {
+    "provider": "codex",
+    "model": "gpt-6.3-astra"
+  },
+  "contributions": [
+    {
+      "phase": "redaction",
+      "modele": "gpt-6.3-astra",
+      "provider": "codex",
+      "effort": "max",
+      "vitesse": "standard",
+      "perimetre": "Corrigé brut et guidé rédigés par une session Codex à partir du sujet extrait en texte (pdftotext -layout, sans OCR)."
+    }
+  ],
+  "source": {
+    "sujet": [
+      "data/sources/annales/bac-technologique_sti2d_extrait-b-o-n24-du-12-juin-2025_2025/sujet.pdf"
+    ],
+    "rapport_reference": null
+  },
+  "sorties": {
+    "corrige_brut": "corrige-brut_bac-technologique_sti2d_extrait-b-o-n24-du-12-juin-2025_2025.md",
+    "corrige_guide": "corrige-guide_bac-technologique_sti2d_extrait-b-o-n24-du-12-juin-2025_2025.md",
+    "revue": "revue_bac-technologique_sti2d_extrait-b-o-n24-du-12-juin-2025_2025.md"
+  },
+  "revue": {
+    "erreurs_majeures": 0,
+    "erreurs_mineures": 0,
+    "questions_non_traitees_source": 0
+  },
+  "questions": 0,
+  "figures": []
+}
