@@ -3,7 +3,7 @@
 Contrat (version 1), lu par le front Next :
 ``{"version": 1, "genere_le": "<ISO 8601 UTC>", "fiches": [...]}``. Chaque fiche
 porte son identité (slug, concours canonique, filière et matière stockées avec leurs
-libellés, année, ``ajoute_le`` : date d'ajout au catalogue, ISO 8601), puis ses
+libellés, année, ``ajoute_le`` : horodatage d'ajout au catalogue, ISO 8601), puis ses
 ``disciplines`` (grandes matières du filtre « Matière », table
 ``bellecopie.corpus.disciplines`` ; liste vide si la table ne connaît pas l'épreuve, le
 front devine alors) et des drapeaux : ``sujet`` et ``rapport`` (même règle que le filtre
@@ -77,11 +77,11 @@ def fiche_instantane(epreuve, cles: frozenset[str] = frozenset()) -> dict:
         "matiere_libelle": libelle_matiere(epreuve.matiere),
         "disciplines": list(disciplines(epreuve.concours, epreuve.filiere, epreuve.matiere) or ()),
         "annee": int(epreuve.annee),
-        # Date de mise en ligne : le premier corrigé publié (une fiche ancienne qui reçoit un
-        # corrigé remonte dans « Récemment ajoutées »), sinon la création de la fiche.
+        # Mise en ligne, à la seconde (un lot entier tombe le même jour : la date seule ne
+        # classait plus rien) : le premier corrigé publié, sinon la création de la fiche.
         "ajoute_le": (getattr(epreuve, "premier_corrige", None) or epreuve.created_at)
-        .date()
-        .isoformat(),
+        .astimezone(UTC)
+        .isoformat(timespec="seconds"),
         "sujet": document_disponible(epreuve, presence, "sujet"),
         "apercu_sujet": presence.apercu_sujet,
         "apercu_corrige": presence.apercu_corrige,
