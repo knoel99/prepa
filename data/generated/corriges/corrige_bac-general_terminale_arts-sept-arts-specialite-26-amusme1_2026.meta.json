@@ -1,0 +1,42 @@
+{
+  "horodatage": "2026-12-11T09:00:40+00:00",
+  "slug": "bac-general_terminale_arts-sept-arts-specialite-26-amusme1_2026",
+  "epreuve": {
+    "concours": "Bac général",
+    "filiere": "Terminale",
+    "matiere": "Arts (sept arts) (spécialité) — 26-AMUSME1",
+    "annee": 2026
+  },
+  "modele": {
+    "provider": "codex",
+    "model": "gpt-6.2-sol"
+  },
+  "contributions": [
+    {
+      "phase": "redaction",
+      "modele": "gpt-6.2-sol",
+      "provider": "codex",
+      "effort": "max",
+      "vitesse": "standard",
+      "perimetre": "Corrigé brut et guidé rédigés par une session Codex à partir du sujet extrait en texte (pdftotext -layout, sans OCR)."
+    }
+  ],
+  "source": {
+    "sujet": [
+      "data/sources/annales/bac-general_terminale_arts-sept-arts-specialite-26-amusme1_2026/sujet.pdf"
+    ],
+    "rapport_reference": null
+  },
+  "sorties": {
+    "corrige_brut": "corrige-brut_bac-general_terminale_arts-sept-arts-specialite-26-amusme1_2026.md",
+    "corrige_guide": "corrige-guide_bac-general_terminale_arts-sept-arts-specialite-26-amusme1_2026.md",
+    "revue": "revue_bac-general_terminale_arts-sept-arts-specialite-26-amusme1_2026.md"
+  },
+  "revue": {
+    "erreurs_majeures": 0,
+    "erreurs_mineures": 0,
+    "questions_non_traitees_source": 0
+  },
+  "questions": 2,
+  "figures": []
+}

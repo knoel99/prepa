@@ -1,0 +1,25 @@
+# Revue — Bac général Terminale — Arts (sept arts) (spécialité) — 26-AAPME1 2026
+
+## Périmètre
+
+Rédaction originale relue dans les deux versions à partir des sept pages du sujet. La première partie est commune et vaut 12 points. La seconde vaut 8 points et le candidat indique le seul sujet qu’il a choisi. Le corrigé propose les deux options pour l’entraînement, en conservant les repères « Première partie », « Sujet A » et « Sujet B » de cette épreuve mixte. La relecture s’appuie sur le sujet et sur les références locales indiquées ci-dessous. [Sujet en texte](../../../../sources/annales/bac-general_terminale_arts-sept-arts-specialite-26-aapme1_2026/sujet.txt), [sujet en PDF](../../../../sources/annales/bac-general_terminale_arts-sept-arts-specialite-26-aapme1_2026/sujet.pdf)
+
+## Vérification du contenu
+
+| Passage | Point vérifié | Traitement retenu |
+|---|---|---|
+| Première partie, annexe 1 | La consigne demande deux œuvres du corpus au minimum, une réflexion personnelle et un élargissement à d’autres œuvres. | Les quatre œuvres alimentent le raisonnement. *Ma gouvernante* et *La Persistance de la mémoire* prolongent respectivement l’analyse des usages et celle de la vraisemblance. |
+| Document 1, *99 Cent* | L’épreuve couleur est datée de 1999 et mesure 197 × 327 cm. Les rangées, la signalétique et les figures sont discernables dans la reproduction. | Le passage de la vue d’ensemble au détail est fondé sur le grand format et la composition. La notice identifie le tirage et le procédé d’épreuve. |
+| Document 2, *La Raie* | La source identifie l’huile sur toile de Chardin datée de 1728 et conservée au Louvre. Le rapport des côtés de la reproduction diffère de celui que donnent les dimensions imprimées sous la figure. | L’analyse s’appuie sur le placement des éléments et les contrastes de matière et de lumière. Le format exact de la toile reste à confirmer. |
+| Document 3, *Roue de bicyclette* | La notice distingue la conception à Paris en 1913, la photographie de 1916 et la sixième version de 1964 réalisée à Milan sous la direction de Duchamp. | La photographie historique est connue par la notice. L’analyse visuelle porte sur la reproduction associée à la version de 1964. La rotation évoquée par l’objet relève de sa fonction ordinaire et de la lecture de la forme. |
+| Document 4, *Spider* | La notice identifie le bronze de 1996, 337 × 668 × 633 cm, de la Fondation Itaú. La personne visible donne un repère d’échelle. | Les perceptions d’abri et de menace sont rattachées à la disposition des pattes et à la disproportion. Elles sont proposées comme des lectures du spectateur. |
+| Sujet A, annexe 2 | Le texte est signé Selma Chougar et daté du 6 avril 2024. Le crédit de l’illustration indique Pierrick Chevalier et Midjourney. | Le commentaire relie le vocabulaire de l’enquête, la circulation des images et l’apparence de l’illustration. Le quartier sous l’eau est explicitement un exemple de projet imaginé. |
+| Sujet B | Le titre imposé est « Encore plus déroutant ». Le projet doit respecter l’intégrité de l’œuvre choisie. | La note retient l’exemplaire de Duchamp cité dans le dossier. La déambulation, la vitrine, le cartel et le disque de médiation constituent les modalités proposées. La consultation du prêteur est comprise dans le projet et l’œuvre demeure immobile dans sa configuration de prêt. |
+
+Les notices de *Ma gouvernante* et de *La Persistance de la mémoire* ont été recoupées avec les sujets d’histoire des arts de l’ENS de Lyon, session 2026. La présentation d’*Edmond de Belamy* s’appuie sur le texte d’anglais reproduit dans le sujet Mines-Ponts 2019, qui date l’enquête citée d’octobre 2018 et décrit l’impression sur toile, le cadre et la formule. [Dossier d’histoire des arts](../../../../sources/annales/ens-de-lyon_series-a-l_etudes-theatrales-oral_2026/sujet.txt), [sujet de langue vivante](../../../../sources/annales/mines-ponts_mp-pc-psi_langue-vivante_2019/sujet.txt)
+
+## Limites documentaires
+
+Le fichier texte contient les consignes, les notices et la retranscription de l’extrait de presse. Les quatre reproductions d’œuvres et la capture de l’article y sont absentes. Les observations de composition, de couleur, de point de vue et d’échelle relative ont été vérifiées sur les pages 3 à 7 du PDF local. À partir du seul texte, on peut raisonner sur les techniques, l’échelle indiquée dans les notices, l’assemblage et les circonstances de production. La méthode du guidé demande de rattacher les autres observations à des détails vérifiables dans le PDF avant d’en proposer une interprétation.
+
+Pour l’article, l’analyse du propos se limite au passage transcrit et au titre. La capture permet de commenter l’insecte et son apparence, et le crédit précise le procédé déclaré. Les images du sujet permettent d’étudier les effets visibles à cette échelle de reproduction. Les dimensions réelles sont tirées des notices lorsqu’elles sont mobilisées, et la copie explicite les effets d’exposition qui relèvent d’une hypothèse.

@@ -1,0 +1,19 @@
+# Bac technologique STI2D — 10 - Système de mesurage Bluelab Guardian Monitor Connect - SIN 2024 2024 · Revue
+
+## Périmètre de la relecture
+
+Relecture de la rédaction originale des deux corrigés à partir du texte intégral du sujet 2024-19-SIN et du PDF associé dans le dépôt. Les dix questions et les DTR1 à DTR6 ont été confrontés aux réponses. Pour les documents graphiques, l’extraction texte conserve leurs références. Les valeurs, niveaux logiques et cotes ci-dessous ont été vérifiés sur les pages correspondantes du PDF.
+
+## Points de vigilance et traitement
+
+| Question | Constat | Traitement retenu dans les corrigés |
+| --- | --- | --- |
+| Q1 et Q10 | Le dossier décrit la circulation de l’eau, les avantages attendus des circuits courts et une chaîne de surveillance à distance. | Les bénéfices sont rattachés à des mécanismes décrits dans le sujet. Les mesures permettent à l’exploitant de repérer une dérive et d’intervenir. Le trajet des relevés suit la figure 2, avec ZigBee jusqu’au Connect Stick puis USB jusqu’au PC. |
+| Q2 | Le DTR1 indique « 20 min » pour le relevage. La fréquence des cycles est indéterminée. | Un cycle par jour est retenu explicitement. Chaque cycle consomme environ 0,0833 kWh. Les trois autres pompes totalisent 400,95 kWh sur trente jours. Avec trente cycles, le total mensuel atteint 403,45 kWh. |
+| Q2 à Q4 | Le total de la Q2 projeté sur 365 jours vaut environ 4 908,64 kWh sous l’hypothèse retenue. Le sujet fournit 4 922 kWh annuels pour la Q3 et 13,5 kWh journaliers pour la Q4. | Chaque calcul utilise la donnée fournie pour sa question. Le coût de la Q3 et la surface minimale de la Q4 restent ainsi liés aux valeurs imposées dans l’énoncé. |
+| Q3 | DTR2, page 7. La courbe est absente de l’extraction texte. La lecture à l’abscisse 2030 sur le PDF donne environ 27,3 c€/kWh. La résolution graphique limite la précision de la lecture. | Conversion en 0,273 €/kWh et application au volume annuel imposé. Avec cette lecture, la dépense est d’environ 1 344 € et l’augmentation de 67,5 % par rapport aux 802,32 € fournis pour 2018. Le graphique donne un tarif pour un particulier, utilisé ici comme donnée de l’exercice. |
+| Q4, Q5 et Q10 | Les 3 kWh/m² sont une irradiation journalière. L’aération et la pompe principale sont en service continu. | Le calcul fournit 0,42 kWh/m² par jour et une surface minimale d’environ 32,1 m² pour le bilan journalier. Avec 40 m², la production calculée est de 16,8 kWh par jour. La continuité de l’alimentation est abordée en Q10, car elle dépend de la disponibilité de l’énergie au fil de la journée et des variations d’ensoleillement. |
+| Q5 | DTR3, page 8. Le hachurage, son renvoi et les cotes sont graphiques. | Le PDF identifie un rectangle de 12,00 m sur 6,25 m, la largeur se déduisant des cotes de 22,00 m et 15,75 m. L’aire de 75,0 m² suffit aux 40 m² prévus. |
+| Q6 et Q7 | Le DTR4 donne 12 bits et la Q6 indique une alimentation de 5 V. | Le calcul du quantum prend une plage de conversion de 0 à 5 V. Il donne environ 1,22 mV. Les 4 096 codes commencent à 0 et vont jusqu’à 4 095, soit FFF en hexadécimal. |
+| Q8 | Figure 3, page 5, et figure 4, page 9. L’extraction texte conserve la légende et les échelles de la capture, ainsi que le format de trame du DTR5. Le tracé, les curseurs et les étiquettes LSB/MSB se lisent sur le PDF. | La figure 4 sert à identifier l’ordre des poids. L’octet est relevé sur la figure 3, qui donne les bits à 1 aux rangs 0 et 6. La valeur 65 concorde avec le caractère A affiché sur l’écran. L’écart de 104 µs entre les curseurs est compatible avec le débit nominal de 9 600 bit/s. |
+| Q9 | DTR6, page 10. Les trois bandes et leur attribution régionale figurent dans le tableau graphique de la figure 6. | Les plages relevées sont 868–868,6 MHz en Europe, 902–928 MHz aux États-Unis et 2 400–2 483,50 MHz dans toutes les régions selon le tableau. Ce dernier périmètre justifie le choix du fabricant pour le marché international. |

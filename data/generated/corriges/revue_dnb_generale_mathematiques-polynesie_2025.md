@@ -1,0 +1,37 @@
+# DNB Générale — Mathématiques — Polynésie 2025 · Revue
+
+*Corrigé rédigé par IA, non officiel. Signalez toute erreur.*
+
+**Rédaction** · mistral-large-4 high · vitesse non renseignée
+
+## Périmètre de la relecture
+
+Le texte de l'épreuve 25GENMATPO1 (session 2025, sujet de Polynésie) a été lu intégralement : 6 pages, cinq exercices indépendants (exercice 1 : 6 questions ; exercice 2 : 5 questions dont 3a/3b et 4a/4b ; exercice 3 : QCM de 5 questions ; exercice 4 : 4 questions dont 2a/2b et 3a/3b ; exercice 5 : partie A questions 1–3, partie B questions 1–2, notées Q4/Q5 en continu dans les corrigés). Le PDF du dossier source est un fichier binaire non lisible avec les outils de lecture disponibles ; les vérifications ont donc été faites sur l'extraction texte `sujet.txt`, les figures étant des images. Les deux corrigés suivent la numérotation de l'énoncé (sous-questions 3a/3b, 4a/4b, 2a/2b, 3a/3b ; parties A/B de l'exercice 5 annoncées en gras) et couvrent l'ensemble des questions.
+
+## Limites du texte et traitement dans le corrigé
+
+| Repère | Limite de l'extrait texte | Traitement dans le corrigé |
+| --- | --- | --- |
+| Exercice 1, feuille de calcul (p. 2) | Le tableur (âges, effectifs, cellule H2) est une image non lisible. | Q1, Q2, Q4, Q5, Q6 : méthode donnée (lecture de l'effectif des 12 ans ; somme des effectifs ; proportion des 14 ans ou plus comparée à 1/5 ; moyenne pondérée comparée à 13 ; hausse de 10 % = ×1,10). Q3 : formule `=SOMME(B2:G2)` en H2, la plage étant déduite de la position de H2 en ligne 2, juste après les cellules d'effectifs. Aucune valeur d'effectif inventée. |
+| Exercice 2, figure (p. 3) | La figure du quadrilatère ABCD est une image non lisible. | Données textuelles suffisantes pour Q1 (DB = 750 + 250 = 1 000 m), Q2 (triangle ABD rectangle en A, seul sommet cohérent avec AD ≈ 866 m : si le droit était en B, AD vaudrait √(500² + 1000²) ≈ 1 118 m ; AD = √(1000² − 500²) = √750 000 ≈ 866 m), Q3 (sin(EAB) = BE/AB = 250/500 = 1/2 → 30° ; le résultat est d'ailleurs aussi forcé par le texte seul : cos(ABD) = AB/DB = 1/2 donc ABD = 60°, et dans le triangle ABE avec AB = 500, BE = 250, on retrouve sin(EAB) = 1/2), Q4b (CD = 500 × 750/250 = 1 500 m), Q5 (périmètre 4 189 m, t = 4 189/1,1 ≈ 3 808 s > 3 600 s → non). Q4a : réciproque de Thalès avec AE/CE = BE/DE = 1/3 (rapport lu sur la figure) ; cette configuration est confirmée par les données textuelles : avec AE = 250√3 et CE = 3·AE = 750√3 (triangle ABE rectangle en E), on retrouve CD = √(750² + (750√3)²) = 1 500 m (valeur annoncée en Q4b) et BC = √(250² + (750√3)²) = √1 750 000 ≈ 1 322,9 ≈ 1 323 m, exactement la valeur « environ 1 323 m » donnée dans l'énoncé de la Q5. |
+| Exercice 3, Q4 et Q5 (p. 4) | Figures images non lisibles (segment [BG] et longueurs en x ; pavage de neuf rectangles ADCB). | Méthode donnée (exprimer [BG] en fonction de x ; image de GFHI par la translation D → M, de mêmes dimensions, déplacée du vecteur DM) ; lettres exactes non inventées. |
+| Exercice 4, Q3a (p. 5) | Les trois représentations graphiques sont des images non lisibles. | Critère déductible du texte : f(x) = 2x − 8 est affine, donc sa courbe est une droite de coefficient directeur 2 passant par (0 ; −8) et (4 ; 0) ; n°1 (courbe non droite) et n°2 (mauvaise droite) ne conviennent pas, n°3 convient. |
+| Exercice 5, photo du dé et bloc « Lancer » (p. 6) | Images non lisibles (photo du dé ; lignes du bloc Scratch). | Partie A entièrement résoluble du texte (1/12 ; 6/12 = 1/2 ; 4/12 = 1/3 ≈ 0,333 > 0,3 → oui). Partie B : structure du bloc déduite du texte (ligne 1 : dé n°1 aléatoire ; ligne 2 : dé n°2 aléatoire entre 1 et 12 ; ligne 3 : somme = dé n°1 + dé n°2 ; ligne 4 : affichage) — la formulation exacte des blocs se lit sur l'image ; Q2 : 8 + 3 = 11, le programme affiche 11. |
+
+## Vérifications mathématiques
+
+- **Exercice 1.** Q3 : `=SOMME(B2:G2)` (somme de la plage des effectifs en ligne 2, total en H2). Q4 : proportion des 14 ans ou plus comparée à 1/5. Q5 : moyenne pondérée $\bar{a} = \frac{\sum \text{âge} \times \text{effectif}}{N}$ comparée à 13. Q6 : N′ = 1,10 × N. Valeurs d'effectifs non lisibles dans le texte : non inventées.
+- **Exercice 2.** Q1 : DB = 750 + 250 = 1 000 m. Q2 : AD² = 1 000 000 − 250 000 = 750 000, AD ≈ 866,03 → 866 m (arrondi au mètre). Q3a : sin(EAB) = 250/500 = 1/2. Q3b : arcsin(1/2) = 30°. Q4a : BE/DE = 250/750 = 1/3 = AE/CE → réciproque de Thalès → (AB) ∥ (DC). Q4b : CD = 500 × 750/250 = 1 500 m. Q5 : P = 500 + 1 323 + 1 500 + 866 = 4 189 m ; t = 4 189/1,1 = 3 808,18 s ≈ 63 min 28 s > 3 600 s → non (environ 1 h 3 min).
+- **Exercice 3.** Q1 : (−3)² = 9 → réponse D. Q2 : 360 = 2³ × 3² × 5 = 8 × 9 × 5 → réponse B (A = 4×9×5 = 180 ; C = 4×9×7 = 252 ; D = 180). Q3 : 135/3 = 45 cm → réponse B. Q4, Q5 : figures illisibles, méthode donnée, lettres non inventées.
+- **Exercice 4.** Q1 : (5+4)(5−2) − 25 = 27 − 25 = 2. Q2a : expression C. Q2b : (x+4)(x−2) − x² = x² + 2x − 8 − x² = 2x − 8. Q3a : f affine → droite passant par (0 ; −8) et (4 ; 0), coefficient directeur 2 → n°3. Q3b : f(4) = 0. Q4 : 2x − 8 = 100 → 2x = 108 → x = 54.
+- **Exercice 5.** Partie A : P(4) = 1/12 ; P(pair) = 6/12 = 1/2 ; P(multiple de 3) = 4/12 = 1/3 ≈ 0,333 > 0,3 → oui. Partie B : bloc « Lancer » complété (dé n°2 aléatoire, somme, affichage) ; pour dé n°1 = 8 et dé n°2 = 3, la somme vaut 8 + 3 = 11, le programme affiche 11.
+
+## Vérifications de forme
+
+- En-tête conforme dans les trois fichiers : `# DNB Générale — Mathématiques — Polynésie 2025 · Corrigé` (brut), `· Corrigé guidé` (guide), `· Revue` (revue), suivis de la ligne d'avertissement en italique `*Corrigé rédigé par IA, non officiel. Signalez toute erreur.*` et de la signature `**Rédaction** · mistral-large-4 high · vitesse non renseignée`.
+- Sections `## Présentation du sujet` et `## Bilan` présentes dans le brut et dans le guidé ; exercices en `## Exercice N (points) — …` ; chaque question en `### Q…` (sous-questions 3a/3b, 4a/4b, 2a/2b, 3a/3b ; exercice 5 : parties A/B annoncées en gras, questions de la partie B titrées « Q4 — Partie B, question 1 » et « Q5 — Partie B, question 2 » pour garder des titres uniques) suivie d'une `#### Solution`.
+- Guidé : au moins un bloc `> [!INDICATION]` avant chaque `#### Solution` (1 à 2 indications graduées, sans jamais donner le résultat), rappels de cours en tête de chaque exercice, encadrés `[!METHODE]` / `[!PIEGE]` ciblés (exercice 1 Q3 ; exercice 2 Q2, Q3a, Q4a, Q5 ; exercice 4 Q2b, Q3a ; exercice 5 Q3).
+- Le guidé (24 277 octets) fait environ 1,48 fois la taille du brut (16 422 octets), au-dessus du minimum de 1,2 exigé.
+- Formules en blocs `$$…$$` par paires, une relation par ligne (`\begin{aligned}` avec une étape par ligne, ou un bloc par relation), résultats en `\boxed{…}` ; aucun `\begin{align}`, aucun `\newcommand`, aucun TikZ, aucune matrice (pmatrix non nécessaire ici) ; aucun caractère de contrôle ; UTF-8, français soigné, sans emoji.
+- Zéro bloc `[!INDICATION]` dans le brut ; aucune valeur lisible seulement sur une image n'a été inventée (règle « méthode + réponse déductible, limite signalée ici » appliquée à la feuille de calcul de l'exercice 1, à la figure de l'exercice 2 pour le rapport AE/CE, aux figures de l'exercice 3 Q4/Q5, aux représentations de l'exercice 4 Q3a, à la photo et aux blocs de l'exercice 5).
+- Exactement trois fichiers écrits dans `data/generated/corriges/_lot/dnb_generale_mathematiques-polynesie_2025/` (brut, guidé, revue) ; pas de `meta.json`.

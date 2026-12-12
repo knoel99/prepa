@@ -1,0 +1,13 @@
+# Revue — ENA Troisième concours — Questions sociales 2019
+
+**Périmètre.** Le sujet comporte une commande unique de note administrative, sans question numérotée. Les motifs de l’intervention, le contenu de la convention et ses modalités de mise en œuvre et de suivi sont traités. Aucun rapport de jury ni aucune copie antérieure distincte n’ont été fournis ; le plan et les arbitrages proposés ne sont pas présentés comme officiels.
+
+**Figures non intégralement lisibles.** Dans le document 1, la carte des dix premiers mois de 2017 ne permet pas, dans l’extraction, de lire un effectif propre aux Hauts-de-France. Il faudrait relever la valeur ou la classe sur la carte originale, ou obtenir le tableau régional de même période. Le texte établit en revanche que les Hauts-de-France appartiennent au groupe de cinq régions qui accueille les deux tiers des salariés détachés. Dans le graphique sur les Français détachés en France en 2017, l’histogramme donne les effectifs par pays d’envoi et la courbe les parts cumulées ; hors premier pays, une part individuelle se lit par différence entre cumuls successifs. Le texte donne 43 750 salariés français, soit 8,5 % des salariés détachés, et la légende indique 36 % du total des Français détachés pour le Luxembourg. Aucun effectif par barre n’a été reconstitué. Ces limites n’empêchent pas de traiter la commande.
+
+**Écarts documentaires pris en compte.** La fiche du document 5, bien que consultée en juin 2019, reproduit l’ancien barème de l’amende administrative de détachement : 2 000 euros, puis 4 000 euros en cas de réitération dans l’année. Le corrigé retient l’article L. 1264-3 modifié par la loi du 5 septembre 2018 : 4 000 euros, puis 8 000 euros en cas de réitération dans les deux ans, avec un plafond total inchangé de 500 000 euros. Le délai de quarante-huit heures est rattaché à la déclaration subsidiaire du cocontractant, non à la déclaration préalable de l’employeur. L’article de 2015 sur la « liste noire » est utilisé pour son mécanisme judiciaire et ses garanties, non comme une habilitation à publier des signalements.
+
+**Limites d’évaluation.** L’extrait ne fournit ni taux régional de fraude, ni estimation des heures dissimulées, ni moyens disponibles des services et des partenaires. Les effectifs déclarés et les résultats des contrôles ciblés ne remplacent pas ces données. Durée de la convention, calendrier, terrains pilotes et indicateurs sont des propositions ; leur coût et leurs cibles restent à arrêter avec les signataires. Les compteurs ci-dessous portent sur le corrigé, non sur les écarts des documents d’appui.
+
+erreurs_majeures: 0  
+erreurs_mineures: 0  
+questions_non_traitees_source: 0

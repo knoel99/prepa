@@ -1,0 +1,42 @@
+{
+  "horodatage": "2026-12-11T10:05:51+00:00",
+  "slug": "cpe_externe_sujet-de-la-deuxieme-epreuve-ecrite-du-concours-externe-de-cpe-de-2024-476486_2024",
+  "epreuve": {
+    "concours": "CPE",
+    "filiere": "Externe",
+    "matiere": "Sujet de la deuxième épreuve écrite du concours externe de CPE de 2024-476486",
+    "annee": 2024
+  },
+  "modele": {
+    "provider": "vibe",
+    "model": "mistral-large-4"
+  },
+  "contributions": [
+    {
+      "phase": "redaction",
+      "modele": "mistral-large-4",
+      "provider": "vibe",
+      "effort": "high",
+      "vitesse": null,
+      "perimetre": "Corrigé brut et guidé rédigés par une session Mistral Vibe à partir du sujet extrait en texte (pdftotext -layout, sans OCR)."
+    }
+  ],
+  "source": {
+    "sujet": [
+      "data/sources/annales/cpe_externe_sujet-de-la-deuxieme-epreuve-ecrite-du-concours-externe-de-cpe-de-2024-476486_2024/sujet.pdf"
+    ],
+    "rapport_reference": null
+  },
+  "sorties": {
+    "corrige_brut": "corrige-brut_cpe_externe_sujet-de-la-deuxieme-epreuve-ecrite-du-concours-externe-de-cpe-de-2024-476486_2024.md",
+    "corrige_guide": "corrige-guide_cpe_externe_sujet-de-la-deuxieme-epreuve-ecrite-du-concours-externe-de-cpe-de-2024-476486_2024.md",
+    "revue": "revue_cpe_externe_sujet-de-la-deuxieme-epreuve-ecrite-du-concours-externe-de-cpe-de-2024-476486_2024.md"
+  },
+  "revue": {
+    "erreurs_majeures": 0,
+    "erreurs_mineures": 0,
+    "questions_non_traitees_source": 0
+  },
+  "questions": 0,
+  "figures": []
+}

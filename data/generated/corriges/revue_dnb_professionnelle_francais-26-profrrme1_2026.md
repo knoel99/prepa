@@ -1,0 +1,39 @@
+# DNB Professionnelle — Français — 26-PROFRRME1 2026 · Revue
+
+## Verdict
+
+Les deux corrigés couvrent la partie « Rédaction » du sujet 26-PROFRRME1 (DNB série professionnelle, session 2026) : deux sujets au choix, un seul traité par copie modèle, conformément à l’énoncé. Le brut propose une copie complète par sujet (un récit d’imagination et un développement argumenté de réflexion), le guidé déroule pour chaque sujet le gabarit rédactionnel (présentation, analyse du sujet, problématique, plan détaillé, références et exemples, introduction et conclusion rédigées, pièges, rappels de cours, bilan). Aucune erreur majeure relevée ; les points de vigilance, notamment la gravure illisible, sont listés ci-dessous.
+
+## Vérification du fond
+
+| Repère | Point de relecture | Traitement dans les corrigés |
+| --- | --- | --- |
+| **Sujet 1 — Sujet d’imagination** | « À partir de la gravure, imaginez que vous êtes témoin de cette scène. Racontez-la en précisant les circonstances de l’évènement, son déroulement et son dénouement », au moins 25 lignes, soin de la construction des phrases, de l’orthographe et de la grammaire. | La copie modèle fait du narrateur le témoin de la scène montrée par la gravure ; elle précise les circonstances (16 juin 1902, midi, une rue de Paris, une foule rassemblée), le déroulement (le cheval du fiacre emballé, la peur de la foule, l’intervention calme du livreur) et le dénouement (personne de blessé, la suite donnée par le journal le lendemain). Longueur supérieure au minimum de 25 lignes ; récit à la première personne, temps du passé, dialogues au tiret. |
+| **Sujet 2 — Sujet de réflexion** | « De plus en plus de jeunes s’impliquent pour la protection et la préservation de l’environnement. Pourquoi cet engagement est-il important ? », réponse justifiée par des arguments et des exemples, au moins 20 lignes, même soin de la langue. | La copie modèle est un développement argumenté en deux parties (l’engagement répond à une urgence documentée ; il produit des effets concrets et entraîne les autres), avec introduction, transitions et conclusion répondant à la problématique. Longueur supérieure au minimum de 20 lignes. |
+| **Appui sur la partie A (26PROFRQGCME1)** | La rédaction utilise en support la partie « Grammaire et compétences linguistiques — compréhension et compétences d’interprétation ». | Le texte de Monica Sabolo (« La Pieuvre », *À nous la terre !*, 2021) et la gravure parue dans *Le Petit Journal* le 16 juin 1902 ont été lus dans `data/sources/annales/dnb_professionnelle_francais-26-profrqgcme1_2026/sujet.txt` ; le texte de Sabolo sert d’appui au sujet 2, la gravure est le point de départ du sujet 1. |
+| **Citations entre guillemets** | Exactitude mot à mot. | « nos quatre cœurs battant à l’unisson » et « À nous la terre ! » sont reproduits tels quels d’après le `sujet.txt` de la partie A. Les énoncés des deux sujets sont cités entre guillemets tels quels du `sujet.txt` de la rédaction (y compris « l’évènement »). Aucune autre citation entre guillemets. |
+| **Références d’œuvres et de faits** | Auteur, titre, date exacts ; faits datés vérifiables ; aucune référence inventée. | Monica Sabolo, *À nous la terre !*, 2021 (source partie A) ; GIEC créé en 1988 ; Accord de Paris adopté le 12 décembre 2015 à la COP21 ; Greta Thunberg, grève scolaire à partir d’août 2018, « Fridays for Future » ; WWF fondé en 1961 ; Greenpeace fondé en 1971 ; *Le Petit Journal* fondé en 1890. Tous sont des repères réels et datables. |
+| **Consignes communes** | Durée 1 h 30, notée sur 40 points, coefficient 2, copie distincte, dictionnaire autorisé, calculatrice interdite, anonymat (pas de signature, pas de nom de camarade ou d’établissement). | Rappelées dans la présentation du brut et du guidé ; l’anonymat est rappelé comme piège dans le guidé. Aucune copie modèle ne comporte de signature ni de nom. |
+
+## Vérification de la forme
+
+- En-têtes exacts : `# DNB Professionnelle — Français — 26-PROFRRME1 2026 · Corrigé` (brut), `· Corrigé guidé` (guidé) et `· Revue` (revue), suivis de la ligne d’avertissement en italique puis de la signature `**Rédaction** · mistral-large-4 high · vitesse non renseignée`.
+- Sections `## Présentation du sujet` et `## Bilan` présentes dans le brut et dans le guidé ; pas de `### Q` (épreuve rédactionnelle sans numérotation).
+- Brut : aucune titre `##` dans le corps des copies ; les deux copies sont séparées par `---` avec un titre de sujet en gras, chacune précédée d’une ligne `**Problématique**` et structurée par les séparateurs `* * *` entre introduction, parties et conclusion.
+- Guidé : gabarit rédactionnel par sujet (`## Sujet 1/2 — …`, puis `### Présentation du sujet`, `### Analyse du sujet`, `### Problématique`, `### Plan détaillé` avec `#### Partie I/II/III`, `### Références et exemples`, `### Introduction et conclusion rédigées`, `### Pièges à éviter`, `### Rappels de cours`, `### Bilan`) ; chaque `##### Solution` est précédée d’au moins une indication `> [!INDICATION]` ; blocs `> [!PIEGE]` et `> [!JURY]` présents (le bloc jury est formulé comme une exigence générale de rédaction, sans citation de rapport) ; rappels de cours présents pour chaque sujet.
+- Taille : le guidé (29 185 octets) fait environ 2,8 fois le brut (10 458 octets), au-delà du minimum de 1,2 fois requis.
+- Aucune formule mathématique dans ces fichiers (épreuve de français) : pas de `\begin{align}`, de `\newcommand`, de TikZ, ni de matrice ; aucun `$$` isolé ou par paires.
+- Encodage UTF-8, français soigné, aucun emoji, aucun caractère de contrôle hors sauts de ligne.
+
+## Erreurs trouvées et corrections apportées
+
+- **0 erreur majeure.**
+- Relecture point par point : les citations de Sabolo ont été contrôlées mot à mot contre le `sujet.txt` de la partie A (« nos quatre cœurs battant à l’unisson » ; titre du recueil « À nous la terre ! ») ; les énoncés des deux sujets cités entre guillemets sont conformes au `sujet.txt` de la rédaction ; les dates et organismes cités (GIEC 1988, Accord de Paris 2015, Greta Thunberg août 2018, WWF 1961, Greenpeace 1971, *Le Petit Journal* 1890) sont des repères réels ; les longueurs minimales (25 et 20 lignes) sont dépassées par les deux copies ; la règle « un seul sujet traité » est respectée (une copie modèle par option, sans laisser croire que les deux sont exigées).
+- Retouche effectuée pendant la rédaction : coquille corrigée dans une indication du guidé (« établissent » au lieu d’un verbe anglais parasite).
+
+## Périmètre des sources et limites
+
+- `data/sources/annales/dnb_professionnelle_francais-26-profrrme1_2026/sujet.txt` a été lu en entier (2 pages) : consignes générales, sujet d’imagination et sujet de réflexion.
+- **Gravure illisible** : la gravure du sujet (document image du PDF, repris dans la partie A page 3/5) n’est pas lisible dans l’extraction texte ; seule sa légende est connue : « Gravure parue dans *Le Petit Journal* le 16 Juin 1902 ». Conformément à la règle du lot, la méthode est donnée (lire la légende, situer l’époque et le type de document, construire circonstances — déroulement — dénouement), la réponse déductible du texte est indiquée, et **rien n’est inventé sur le contenu de l’image** : la copie modèle du sujet 1 illustre la structure exigée sur une scène imaginée (un fiacre dont le cheval s’emballe), ce que la consigne demande précisément (« imaginez que vous êtes témoin de cette scène »), sans affirmer que la gravure représente cette scène. Cette limite est rappelée dans la présentation du brut et du guidé.
+- Le texte de Monica Sabolo et la légende de la gravure ont été lus dans `data/sources/annales/dnb_professionnelle_francais-26-profrqgcme1_2026/sujet.txt` (partie A de la même épreuve) ; ils servent d’appui, sans être reproduits intégralement.
+- Hors périmètre de cette relecture : la confrontation à un éventuel rapport de jury du DNB 2026 et la vérification des éditions intégrales des œuvres citées.

@@ -1,0 +1,29 @@
+# Bac technologique STI2D — Bac STI2D EE 2024 - Parc photovoltaïque flottant 2024 · Revue
+
+## Périmètre
+
+Relecture des deux corrigés sur les 50 questions du sujet 24-2D2IDEEME3, dont 28 pour la partie commune et 22 pour la spécialité. Le fichier sujet.txt a été lu en entier. Le PDF du même dossier a servi à vérifier les schémas, les abaques et les fiches techniques absents ou incomplets dans l’extraction. Les pages ci-dessous correspondent aux numéros imprimés sur le sujet.
+
+## Documents graphiques et limites du texte
+
+| Questions | Vérification dans le PDF local | Limite de l’extraction texte |
+|---|---|---|
+| Q1.3, Q1.6 et Q2.2 | DT3, p. 13. Couverture strictement inférieure à 50 %, réduction visée de 12 tonnes de CO₂ par an et puissance d’au moins 13 MWc après 25 ans. DT4, p. 14. Garantie minimale de 92 % de la puissance nominale à 25 ans. | Le texte donne de quoi calculer le recouvrement et la puissance initiale. Les seuils et la garantie sont dans les images. |
+| Q2.3 à Q2.5 et Q5.1 | DT5 à DT7, p. 14–15, et DR4–DR5, p. 22–23. Vérification des interfaces, du sens du flux électrique et de la réception des informations par SCADA. | Les libellés sont en partie extraits. La disposition des blocs, les flèches et le tableau électrique du DT5 nécessitent le PDF. |
+| Q3.1, Q3.2 et Q3.4 | DT9–DT10, p. 16–17, DR7, p. 24, et figure 5, p. 8. Repérage des blocs manquants, des deux ouvertures de type $S_1$ et quatre de type $S_2$, et du trou oblong du flotteur. | Les cotes numériques seules permettent de poser les calculs. Le nombre d’ouvertures et la forme du trou dépendent des figures. |
+| Q4.1 à Q4.5 | DT11–DT13, p. 18–19. Rafale de 33,7 m/s, effort d’environ 210 kN pour l’îlot Sud et capacité en tension de 47,3 kN à 6 404 N·m. | Les tableaux et l’abaque sont absents du texte. Les 210 kN constituent une lecture graphique arrondie. Le calcul des cinq pieux concerne l’îlot Sud et la seule direction de vent étudiée. |
+| Q5.2 et Q5.3 | Figure 8, p. 11. Adresse de la caméra 2 proposée dans le sous-réseau /27, sous réserve de sa disponibilité. La figure présente trois clients et deux équipements d’infrastructure. | Le réseau est explicitement partiel. Le nombre de clients de toute l’installation et l’affectation des adresses des caméras restent inconnus. |
+| QA.3, QB.1–QB.6 et QC.1–QC.6 | DTS1 à DTS5, p. 31–34. Vérification de la formule de température, du coefficient de puissance de −0,27 %/°C, des données électriques des modules, des calibres des conteneurs et onduleurs et des caractéristiques des câbles. | Plusieurs annexes ne livrent que leur titre dans le texte. Les pertes linéiques de QC.5 sont une lecture graphique d’environ 15 W/m, contrôlée par le calcul Joule. |
+| QD.1 à QD.3 | DTS6, p. 35. Le 16 mars, la mesure est sensiblement sous la prévision autour de la mi-journée. Le 18 mars, les tracés se rapprochent. | Les courbes mises à l’échelle permettent une comparaison qualitative. Le dossier décrit l’épisode de poussières mais laisse ouvertes les causes précises des écarts et du retour à la normale. |
+
+## Incohérences et conventions retenues
+
+- **Q1.2, donnée préremplie du DR1.** Le facteur d’émission du gaz a pour unité la tonne de CO₂ équivalent par MWh. Après multiplication par la production annuelle en MWh/an, le résultat est une masse annuelle. Le DR1 affiche 417,56 avec une unité restée « par MWh ». Le produit vaut 417,56715 t/an, arrondi à 417,57 t/an. Le total de 572,22 t/an utilise les masses avant arrondi.
+- **Q1.5, grille qualitative.** Les signes de la correction suivent les commentaires du DR3. Pour la faune et la flore, le signe neutre traduit la similitude des deux situations. Dans les deux cas, le DR3 décrit des nuisances limitées et prévoit des mesures compensatoires.
+- **Q2.5, azimut.** L’énoncé donne une valeur de 15° et le DT8 place l’orientation du côté est du sud. Le corrigé donne la valeur et le sens, puis la saisie signée de −15° pour la convention PVGIS.
+- **Q2.6, total du DT8.** La case « Total » indique 10 002,5 kWh, tandis que la somme des douze valeurs mensuelles affichées donne 11 967,5 kWh. Le verbe « relever » conduit à reporter le total imprimé sur le DR6 et à l’utiliser pour la suite.
+- **Q2.7, unité du DR6.** La ligne du DR6 porte « m » pour les valeurs 158, 205 et 251. La figure 4 cote le pas entre rangées en centimètres. Les calculs de Q2.7 et Q2.8 retiennent 1,58 m, 2,05 m et 2,51 m.
+- **Q3.4 à Q3.6, aire d’appui.** La géométrie de la figure 5 donne environ 1,576 m². Q3.5 impose une valeur de calcul de 1,60 m². Dans la formule de flottaison, le symbole d’aire imprimé $S_1$ désigne ici la surface d’appui $S_a$ de la question.
+- **QA.2, QA.4 à QA.6, totaux du DRS1.** Les sommes des valeurs mensuelles affichées donnent 1 334,5 kWh/kWc au sol et 1 207,4 kWh/kWc sur l’eau sans refroidissement. Le corrigé utilise les totaux imprimés de 1 334,4 et 1 207,5 kWh/kWc comme données de référence. Le total de la colonne refroidie, à compléter, est la somme de ses valeurs arrondies au dixième, soit 1 213,7 kWh/kWc.
+- **Effectifs des panneaux.** La partie commune utilise 34 000 modules. La partie A de la spécialité en utilise 30 590. Le calcul du minimum à la QB.1 donne 30 589 modules. À partir de la QB.3, l’effectif imposé de 30 592 est divisible par huit et fournit des chaînes complètes.
+- **QB.6 et QC.2–QC.6, portée des vérifications.** Le choix du P100TL est justifié par la puissance et la tension au point de puissance maximale. Le DTS4 fixe aussi 80 A maximum par suiveur MPPT et une section de 25 à 120 mm² pour le raccordement direct aux bornes CC. Les 97,12 A de QC.1 et le câble de 16 mm² étudié en partie C servent au calcul de section thermique et de chute de tension de la liaison. Une validation du raccordement complet demanderait le détail de la répartition des chaînes et des raccords.

@@ -1,0 +1,30 @@
+# Revue — ENS MP-PC — Mathématiques-informatique 2003
+
+## Sources et périmètre
+
+Le fichier `sujet.txt` a été lu en entier. Il contient uniquement les neuf numéros de page et leurs sauts de page. L’intégralité de l’énoncé a été récupérée par lecture des neuf pages de `sujet.pdf`, présent dans le même dossier du dépôt. La relecture porte sur les 17 questions officielles, de 1.1 à 1.7, de 2.1 à 2.6 et de 3.1 à 3.4, y compris les demandes successives sous un même numéro. La rédaction est originale. La revue porte sur l’énoncé et les raisonnements proposés, en l’absence de copie IA source et de rapport de jury consulté.
+
+Les figures 1 à 4 sont absentes de l’extraction textuelle et lisibles dans le scan. La figure 1 permet de suivre le jeu de réussite sur le mot $(7,2,3,6,1,5,4)$. Les valeurs finales au bas des colonnes sont $(1,3,4)$, et la valeur 3 apparaît avant 1 dans le mot initial. Les figures 2 et 3 permettent de vérifier le sens de lecture des tableaux et la chaîne de valeurs évincées, $5$, $6$, puis $7$, lors de l’insertion de $4$. La figure 4 montre les formes successives communes aux deux tableaux de Robinson–Schensted. Les preuves reposent sur les règles de l’énoncé et les figures servent d’illustrations.
+
+La phrase de la page 2 sur $\sigma c_{ij}$ est exacte avec la composition usuelle. Le produit à droite fait passer en position $j$ la carte de position $i$. À la page 5, le premier argument de $T(j,i)$ est la colonne, et le second est la ligne, numérotée du bas vers le haut. Ainsi $T(j,\cdot)$ désigne la colonne $j$ et $T(\cdot,i)$ la ligne $i$. Le pseudo-code suit la consigne de la page 2, qui demande une formulation de haut niveau et laisse libres le langage et les structures de données.
+
+## Points contrôlés
+
+| Questions | Contrôle |
+|---|---|
+| 1.1–1.2 | L’inversion renverse l’ordre des facteurs et conserve la famille de déplacements. La concaténation donne la majoration de la longueur. Une transposition de positions adjacentes est un déplacement. Deux déplacements suffisent pour une transposition non adjacente et le support exclut qu’un seul suffise. |
+| 1.3 | Un déplacement préserve l’ordre relatif de toutes les autres cartes. Pour obtenir la borne inverse, une sous-suite croissante maximale est conservée et les cartes restantes sont réinsérées dans l’ordre voulu. |
+| 1.4–1.5 | La longueur maximale est égale au nombre de colonnes. Une sous-suite effective se reconstruit à partir d’indices dans le mot d’origine. La seule lecture des valeurs au bas des colonnes peut donner des valeurs apparues dans un autre ordre. |
+| 1.6–1.7 | Un échange adjacent modifie le nombre d’inversions d’une unité. L’algorithme retire exactement les inversions comptabilisées quand il place chaque plus grande valeur restante. Dans la variante proposée en fin de 1.7, le mot 231 donne un compteur de deux alors qu’un seul déplacement suffit. |
+| 2.1 | Le décompte récursif distingue les partitions qui utilisent la plus grande part autorisée et celles qui l’excluent. Le reste nul possède une partition vide. |
+| 2.2–2.4 | L’insertion en ligne applique à la ligne du bas la même mise à jour que la réussite. La commutation admise entre insertion en ligne et insertion en colonne permet de passer au mot miroir, et la transposition échange largeur et hauteur. Un diagramme de taille $n^2$ a au moins une de ces dimensions supérieure ou égale à $n$. Des blocs décroissants sur des intervalles successifs réalisent l’égalité. |
+| 2.5–2.6 | La case de plus grande étiquette dans le tableau d’enregistrement est amovible. Lors de l’inversion, le plus grand terme strictement inférieur au terme transporté retrouve la case de l’éviction. La croissance verticale assure l’existence de ce terme dans chaque ligne traversée et la colonne choisie ne décroît pas en descendant. Les couples de même forme se comptent indépendamment dans chaque forme. Le résultat admis sur l’inverse de la permutation ramène les involutions aux couples de deux tableaux égaux. Le décompte selon le nombre de paires inclut l’identité. |
+| 3.1–3.2 | Les transpositions sont conjuguées et engendrent le groupe, ce qui ramène tout caractère de dimension un aux deux valeurs possibles sur une transposition. Sur l’espace complexe, la somme de produits hermitiens est définie positive et invariante. L’orthogonal d’un sous-espace stable est donc stable pour ce produit, ce qui permet de décomposer par récurrence. |
+| 3.3 | L’hyperplan de somme nulle est stable. Pour démontrer l’irréductibilité, il faut couvrir le cas de coordonnées répétées. Une seule paire de coordonnées distinctes suffit pour produire, en soustrayant l’image du vecteur par une transposition, un multiple non nul d’une différence de vecteurs de base. Les permutations donnent ensuite toutes ces différences, qui engendrent l’hyperplan. |
+| 3.4 | Les formes et dimensions se contrôlent en retirant la case de plus grand numéro. Pour $\mathfrak S_3$, $\mathfrak S_4$ et $\mathfrak S_5$, les listes de dimensions, avec multiplicités, sont respectivement $(1,1,2)$, $(1,1,2,3,3)$ et $(1,1,4,4,5,5,6)$. Leurs carrés se somment respectivement à $6$, $24$ et $120$, comme en 2.5. La forme $(n-1,1)$ donne $n-1$ choix pour le numéro inscrit dans la case supérieure. |
+
+## Contrôles des livrables
+
+Les deux corrigés contiennent chacun 17 solutions dans l’ordre du sujet. Le guidé contient des indications avant chaque solution et représente environ 1,82 fois la longueur du brut en caractères. Les 27 blocs mathématiques de chaque version ont été contrôlés, ainsi que les six matrices de Q3.4. Le répertoire contient les trois fichiers Markdown demandés.
+
+Des vérifications exhaustives sur les permutations de taille au plus six ont confronté les distances minimales de déplacement à la formule de Q1.3. Pour les tailles au plus sept, les vérifications ont porté sur la reconstruction des sous-suites croissantes, le miroir, l’insertion inverse et les comptages de formes et d’involutions. Ces vérifications complètent les démonstrations rédigées.
