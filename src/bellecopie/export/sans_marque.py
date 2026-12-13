@@ -57,17 +57,24 @@ _REGLES: tuple[tuple[re.Pattern[str], object], ...] = (
 # Sensible à la casse : « une belle copie » (expression courante) n'est pas la marque.
 _RESTE = re.compile(_NOMS + r"|labellecopie|sujet-corriges\.ai")
 
+# Seule exception : l'adresse du site au pied des PDF de corrigés (gabarit
+# `scripts/exporter/ressources/corrige.latex` du dépôt public), sans nom de marque.
+PIED_URL = r"\url{https://sujet-corriges.ai}"
+
 
 def retirer_marque(texte: str) -> str:
     """Le texte sans marque ni nom de site (idempotente)."""
-    for motif, remplacement in _REGLES:
-        texte = motif.sub(remplacement, texte)
-    return texte
+    morceaux = texte.split(PIED_URL)  # le pied de page autorisé n'est pas retiré
+    for i, morceau in enumerate(morceaux):
+        for motif, remplacement in _REGLES:
+            morceau = motif.sub(remplacement, morceau)
+        morceaux[i] = morceau
+    return PIED_URL.join(morceaux)
 
 
 def contient_marque(texte: str) -> bool:
     """Vrai s'il reste une marque ou un domaine du site dans le texte."""
-    return bool(_RESTE.search(texte))
+    return bool(_RESTE.search(texte.replace(PIED_URL, "")))
 
 
 def main(argv: list[str] | None = None) -> int:
