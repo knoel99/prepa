@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from bellecopie.export.sans_marque import contient_marque, main, retirer_marque
+from bellecopie.export.sans_marque import PIED_URL, contient_marque, main, retirer_marque
 from bellecopie.prompts import copy as prompts_copy
 
 RACINE = Path(__file__).resolve().parents[2]
@@ -92,3 +92,11 @@ def test_cli_reecrit_et_verifie(tmp_path, capsys):
     assert main([str(f)]) == 0
     assert "Belle" not in f.read_text(encoding="utf-8")
     assert main(["--verifier", str(f)]) == 0
+
+
+def test_url_du_pied_de_page_autorisee_seule():
+    pied = "\\fancyfoot[C]{\\footnotesize " + PIED_URL + "}"
+    assert not contient_marque(pied)
+    assert retirer_marque(pied) == pied
+    assert contient_marque(pied + " La Belle Copie")
+    assert contient_marque("Voir https://sujet-corriges.ai/epreuves")
