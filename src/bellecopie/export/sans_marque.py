@@ -57,9 +57,9 @@ _REGLES: tuple[tuple[re.Pattern[str], object], ...] = (
 # Sensible à la casse : « une belle copie » (expression courante) n'est pas la marque.
 _RESTE = re.compile(_NOMS + r"|labellecopie|sujet-corriges\.ai")
 
-# Seule exception : l'adresse du site au pied des PDF de corrigés (gabarit
-# `scripts/exporter/ressources/corrige.latex` du dépôt public), sans nom de marque.
-PIED_URL = r"\url{https://sujet-corriges.ai}"
+# Seule exception : le nom et l'adresse du site au pied des PDF de corrigés (gabarit
+# `scripts/exporter/ressources/corrige.latex` du dépôt public), décision du propriétaire.
+PIED_URL = r"Sujets et corrigés.ai · \url{https://sujet-corriges.ai}"
 
 
 def retirer_marque(texte: str) -> str:
