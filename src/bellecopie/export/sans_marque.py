@@ -58,7 +58,7 @@ _REGLES: tuple[tuple[re.Pattern[str], object], ...] = (
 _RESTE = re.compile(_NOMS + r"|labellecopie|sujet-corriges\.ai")
 
 # Seule exception : le nom et l'adresse du site au pied des PDF de corrigés (gabarit
-# `scripts/exporter/ressources/corrige.latex` du dépôt public), avec le nom du site (décision du propriétaire).
+# `scripts/exporter/ressources/corrige.latex` du dépôt public), décision du propriétaire.
 PIED_URL = r"Sujets et corrigés.ai · \url{https://sujet-corriges.ai}"
 
 
