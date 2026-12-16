@@ -65,7 +65,7 @@ jobs:
   publier:
     name: Publication ${{ inputs.type || 'corriges' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 330
     # Au niveau du job, pas du workflow : un run qui attend le redéploiement groupé
     # ne bloque pas la publication suivante.
     concurrency:
