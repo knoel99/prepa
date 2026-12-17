@@ -175,6 +175,21 @@ jobs:
           # enregistrer ses compilations. Le préfixe reprend le cache le plus récent.
           restore-keys: corriges-exports-
 
+      # Épreuves antérieures à 2000 : cache à part, pour ne pas invalider celui des années 20xx
+      # (la version d'un cache dépend de ses chemins). Sans lui, ~340 PDF étaient recompilés à
+      # chaque run, un tiers du délai de compilation.
+      - name: Restaurer les compilations précédentes (avant 2000)
+        if: env.TYPE == 'corriges' && steps.deja.outputs.cache-hit != 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            depot/1*/*/*/*.pdf
+            depot/1*/*/*/*.tex
+            depot/1*/*/*/figures/*.pdf
+            depot/1*/*/*/.construction
+          key: corriges-anciens-${{ steps.commit.outputs.sha }}-${{ github.run_id }}
+          restore-keys: corriges-anciens-
+
       - name: Installer la chaîne LaTeX
         if: env.TYPE == 'corriges' && steps.deja.outputs.cache-hit != 'true'
         uses: ./depot/.github/actions/chaine-latex
@@ -199,6 +214,17 @@ jobs:
             depot/20*/*/*/figures/*.pdf
             depot/20*/*/*/.construction
           key: corriges-exports-${{ steps.commit.outputs.sha }}-${{ github.run_id }}
+
+      - name: Garder les compilations pour le prochain run (avant 2000)
+        if: always() && env.TYPE == 'corriges' && steps.deja.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            depot/1*/*/*/*.pdf
+            depot/1*/*/*/*.tex
+            depot/1*/*/*/figures/*.pdf
+            depot/1*/*/*/.construction
+          key: corriges-anciens-${{ steps.commit.outputs.sha }}-${{ github.run_id }}
 
       - name: Reconstituer le dossier à publier
         if: steps.deja.outputs.cache-hit != 'true'
