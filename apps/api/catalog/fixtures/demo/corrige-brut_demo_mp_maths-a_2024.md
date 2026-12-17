@@ -2,6 +2,11 @@
 
 *Corrigé rédigé par IA, non officiel. Signalez toute erreur.*
 
+| Rôle | Modèle | Réglages | Date | Modifications |
+|:--|:--|:--|:--|:--|
+| Rédaction | GPT-6.2 Astra | ultra · standard | 04/12/2026 | — |
+| Révision (tour 1) | GPT-6.2 Sol | high · ultrafast | 15/12/2026 | [voir le diff](https://github.com/knoel99/corriges-concours/commits/master) |
+
 ## Partie I — Propriétés générales
 
 ### Question 1
