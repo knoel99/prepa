@@ -10,12 +10,14 @@ INDEX.md est réécrit à partir de toutes les épreuves présentes dans le dép
 
 import json
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
 # En mode -I, seul le paquet de ce checkout de confiance est ajouté aux imports.
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 from bellecopie.provenance import (  # noqa: E402
+    DEPOT_PUBLIC,
     contributions_corrige,
     jumeau_copie,
     provenance_corrige,
@@ -39,10 +41,23 @@ for meta_f in sorted(SRC.glob("corrige_*.meta.json")):
     contributions = contributions_corrige(meta, copie, precedent.get("contributions"))
     for court, prefixe in NATURES.items():
         texte = (SRC / f"{prefixe}_{slug}.md").read_text()
-        texte = signer_markdown(texte, contributions)
-        (cible / f"{court}.md").write_text(
-            texte.replace(f"](figures/{slug}/", "](figures/"), encoding="utf-8"
-        )
+        fichier = cible / f"{court}.md"
+        texte = texte.replace(f"](figures/{slug}/", "](figures/")
+        historique = None
+        if fichier.is_file():
+            # Diff des révisions : lien vers l'historique du fichier dès qu'il aura deux commits
+            # (déjà le cas, ou le corps change avec ce versement).
+            ancien = fichier.read_text(encoding="utf-8")
+            commits = subprocess.run(
+                ["git", "-C", str(DST), "log", "--oneline", "--", str(fichier.relative_to(DST))],
+                capture_output=True,
+                text=True,
+            ).stdout.count("\n")
+            if commits >= 2 or signer_markdown(ancien, contributions) != signer_markdown(
+                texte, contributions
+            ):
+                historique = f"{DEPOT_PUBLIC}/commits/master/{fichier.relative_to(DST).as_posix()}"
+        fichier.write_text(signer_markdown(texte, contributions, historique), encoding="utf-8")
     figs = SRC / "figures" / slug
     if figs.is_dir():
         (cible / "figures").mkdir(exist_ok=True)

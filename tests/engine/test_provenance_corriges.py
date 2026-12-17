@@ -295,3 +295,12 @@ def test_reversement_du_stock_garde_sa_mention_et_remplace_les_anciennes_lignes(
     assert "Modèle :" not in signe and "modèle exact non renseigné (famille GPT-6)" in signe
     assert signer_markdown(signe, journal) == signe
     assert signe.endswith("Corps du corrigé.\n")
+
+
+def test_colonne_modifications_lien_vers_l_historique_des_revisions():
+    journal = [contribution("redaction", AUTEUR), contribution("relecture_corrige", RELECTEUR)]
+    url = "https://github.com/x/y/commits/master/a/guide.md"
+    lignes = signer_markdown("# T\n\nCorps.\n", journal, url).splitlines()
+    rangs = [ligne for ligne in lignes if ligne.startswith("| R")][1:]
+    assert rangs[0].endswith("| — |") and rangs[1].endswith(f"| [diff]({url}) |")
+    assert "[diff]" not in signer_markdown("# T\n\nCorps.\n", journal)

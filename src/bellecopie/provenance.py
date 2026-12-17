@@ -233,24 +233,29 @@ def signature_contribution(entree: dict, *, nom_phase: str | None = None) -> tup
 
 _EFFORTS = {"low", "medium", "high", "xhigh", "max", "ultra"}
 _VITESSES = {"standard", "ultrafast", "fast"}
-ENTETE_TABLEAU = "| Rôle | Modèle | Réglages | Date |"
+DEPOT_PUBLIC = "https://github.com/knoel99/corriges-concours"
+ENTETE_TABLEAU = "| Rôle | Modèle | Réglages | Date | Modifications |"
 LIGNE_TABLEAU = re.compile(r"\|[^\n]*\|")
 
 
 def _date_lisible(date: object) -> str:
     """Date ISO (AAAA-MM-JJ) en JJ/MM/AAAA, telle quelle sinon."""
-    m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", str(date or ""))
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})(?:$|T)", str(date or ""))
     return f"{m[3]}/{m[2]}/{m[1]}" if m else "non renseignée"
 
 
-def tableau_contributions(contributions: list[dict]) -> str:
-    """Tableau Markdown des contributions : rôle, modèle, réglages, date."""
+def tableau_contributions(contributions: list[dict], historique: str | None = None) -> str:
+    """Tableau Markdown des contributions : rôle, modèle, réglages, date, lien vers le diff.
+
+    `historique` : adresse de l'historique des commits du fichier publié (diff de chaque
+    révision) ; sans elle, ou pour la rédaction initiale, la colonne porte un tiret.
+    """
 
     def cellule(valeur: str) -> str:
         return re.sub(r"([\\`*_{}\[\]<>$|])", r"\\\1", valeur)
 
-    lignes = [ENTETE_TABLEAU, "|:--|:--|:--|:--|"]
-    for entree in contributions:
+    lignes = [ENTETE_TABLEAU, "|:--|:--|:--|:--|:--|"]
+    for rang, entree in enumerate(contributions):
         nom, libelle = signature_contribution(entree)
         effort = entree.get("effort")
         vitesse = entree.get("vitesse")
@@ -268,15 +273,15 @@ def tableau_contributions(contributions: list[dict]) -> str:
             + " | ".join(
                 cellule(c) for c in (nom, modele, reglages, _date_lisible(entree.get("date")))
             )
-            + " |"
+            + f" | {f'[diff]({historique})' if historique and rang else '—'} |"
         )
     return "\n".join(lignes)
 
 
-def signer_markdown(texte: str, contributions: list[dict]) -> str:
+def signer_markdown(texte: str, contributions: list[dict], historique: str | None = None) -> str:
     """Actualiser les signatures placées sous la mention non officielle de l’en-tête."""
 
-    tableau = tableau_contributions(contributions)
+    tableau = tableau_contributions(contributions, historique)
     titre = re.match(r"\A(?:[^\S\n]*\n)*#[ \t]+[^\n]*(?:\n|$)", texte)
     position = titre.end() if titre else 0
     avant = texte[:position].rstrip("\n")
