@@ -10,7 +10,6 @@ INDEX.md est réécrit à partir de toutes les épreuves présentes dans le dép
 
 import json
 import shutil
-import subprocess
 import sys
 from pathlib import Path
 
@@ -19,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 from bellecopie.provenance import (  # noqa: E402
     adresses_diff,
     contributions_corrige,
+    etapes_depot,
     jumeau_copie,
     provenance_corrige,
     signer_markdown,
@@ -26,14 +26,6 @@ from bellecopie.provenance import (  # noqa: E402
 
 SRC = Path(sys.argv[1])
 DST = Path(sys.argv[2])
-COURT = (
-    subprocess.run(
-        ["git", "-C", str(DST), "rev-parse", "--is-shallow-repository"],
-        capture_output=True,
-        text=True,
-    ).stdout.strip()
-    == "true"
-)  # historique tronqué : pas de lien plutôt qu'un lien faux
 NATURES = {"brut": "corrige-brut", "guide": "corrige-guide"}
 lignes = []
 for meta_f in sorted(SRC.glob("corrige_*.meta.json")):
@@ -51,19 +43,9 @@ for meta_f in sorted(SRC.glob("corrige_*.meta.json")):
         texte = (SRC / f"{prefixe}_{slug}.md").read_text()
         fichier = cible / f"{court}.md"
         texte = texte.replace(f"](figures/{slug}/", "](figures/")
-        diffs = None
+        etapes = etapes_depot(DST, cible.relative_to(DST).as_posix())
         rel = fichier.relative_to(DST).as_posix()
-        if fichier.is_file() and not COURT:
-            # Diff de chaque révision sur le fichier : il faut tout l'historique du dépôt.
-            ancien = fichier.read_text(encoding="utf-8")
-            commits = subprocess.run(
-                ["git", "-C", str(DST), "log", "--reverse", "--format=%H", "--", rel],
-                capture_output=True,
-                text=True,
-            ).stdout.split()
-            if signer_markdown(ancien, contributions) != signer_markdown(texte, contributions):
-                commits.append("master")  # le versement en cours ajoute un commit
-            diffs = adresses_diff(rel, commits, len(contributions))
+        diffs = None if etapes is None else adresses_diff(rel, etapes, len(contributions))
         fichier.write_text(signer_markdown(texte, contributions, diffs), encoding="utf-8")
     figs = SRC / "figures" / slug
     if figs.is_dir():

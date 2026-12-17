@@ -17,6 +17,7 @@ from bellecopie.provenance import (
     contribution,
     contributions_corrige,
     contributions_redaction,
+    etapes_depot,
     provenance_corrige,
     signer_latex,
     signer_markdown,
@@ -299,12 +300,36 @@ def test_reversement_du_stock_garde_sa_mention_et_remplace_les_anciennes_lignes(
     assert signe.endswith("Corps du corrigé.\n")
 
 
-def test_colonne_modifications_lien_vers_le_diff_du_fichier():
+def test_colonne_modifications_lien_vers_le_commit_de_la_revision():
     journal = [contribution("redaction", AUTEUR), contribution("relecture_corrige", RELECTEUR)]
-    diffs = adresses_diff("2025/ens/s/guide.md", ["aaa", "bbb"], 2)
-    assert diffs[0] is None and diffs[1].startswith(f"{DEPOT_PUBLIC}/compare/aaa...bbb#diff-")
-    assert adresses_diff("x", ["seul"], 2) == [None, None]  # révision dans le premier commit
+    chemin = "2025/ens/s/guide.md"
+    # Révision arrivée au second commit : lien vers ce commit, ancré sur le fichier.
+    diffs = adresses_diff(chemin, [("aaa", 1), ("bbb", 2)], 2)
+    assert diffs[0] is None and diffs[1].startswith(f"{DEPOT_PUBLIC}/commit/bbb#diff-")
+    # Publiée avec la rédaction : pas de diff ; épreuve nouvelle : pas de lien.
+    assert adresses_diff(chemin, [("aaa", 2)], 2) == [None, None]
+    assert adresses_diff(chemin, [], 2) == [None, None]
+    # Versement en cours : historique du fichier.
+    assert adresses_diff(chemin, [("aaa", 1)], 2)[1] == f"{DEPOT_PUBLIC}/commits/master/{chemin}"
     lignes = signer_markdown("# T\n\nCorps.\n", journal, diffs).splitlines()
     rangs = [ligne for ligne in lignes if ligne.startswith("| R")][1:]
     assert rangs[0].endswith("| — |") and rangs[1].endswith(f"| [voir le diff]({diffs[1]}) |")
     assert "diff" not in signer_markdown("# T\n\nCorps.\n", journal)
+
+
+def test_etapes_depot_lit_le_nombre_de_contributions_par_commit(tmp_path):
+    def git(*args):
+        subprocess.run(["git", "-C", str(tmp_path), *args], check=True, capture_output=True)
+
+    git("init", "-q")
+    git("config", "user.email", "t@t")
+    git("config", "user.name", "t")
+    dossier = tmp_path / "2025/ens/s"
+    dossier.mkdir(parents=True)
+    for n in (1, 2):
+        meta = {"contributions": [{"phase": "redaction", "modele": "é"}] * n}
+        (dossier / "meta.json").write_text(json.dumps(meta, ensure_ascii=False))
+        git("add", ".")
+        git("commit", "-q", "-m", str(n))
+    assert [n for _, n in etapes_depot(tmp_path, "2025/ens/s")] == [1, 2]
+    assert etapes_depot(tmp_path, "2025/ens/autre") == []

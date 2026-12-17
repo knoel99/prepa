@@ -154,7 +154,7 @@ Une session Claude **peut fusionner ses propres PR**, sans demander de confirmat
 - la CI concernée est verte (ou ne s'applique pas, comme pour une PR de documentation filtrée par chemins) ;
 - les vérifications locales demandées par la tâche sont passées.
 
-La fusion se fait en **squash**, puis on supprime la branche distante si le proxy git l'autorise. Sinon, la branche à supprimer figure dans le rapport final. Une session ne fusionne jamais une PR à la CI rouge, ni la PR d'une autre session sans l'accord du propriétaire. Les **branches de données** (`donnees/*`) ne sont jamais fusionnées dans `master` : une fois la branche publiée et vérifiée, on la garde en tag `archive/<branche>`, puis on la supprime (`docs/PIPELINE.md`). Cette règle remplace la consigne « n'ouvre que des PR, ne fusionne jamais » des anciens prompts.
+La fusion se fait en **squash** (dans le dépôt public `knoel99/corriges-concours` : en **commit de fusion**, pour garder un commit par épreuve, `docs/DEPOT-PUBLIC.md`), puis on supprime la branche distante si le proxy git l'autorise. Sinon, la branche à supprimer figure dans le rapport final. Une session ne fusionne jamais une PR à la CI rouge, ni la PR d'une autre session sans l'accord du propriétaire. Les **branches de données** (`donnees/*`) ne sont jamais fusionnées dans `master` : une fois la branche publiée et vérifiée, on la garde en tag `archive/<branche>`, puis on la supprime (`docs/PIPELINE.md`). Cette règle remplace la consigne « n'ouvre que des PR, ne fusionne jamais » des anciens prompts.
 
 ## Plugins Claude Code
 

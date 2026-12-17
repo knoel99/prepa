@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import re
+import subprocess
 from itertools import groupby
 from pathlib import Path
 
@@ -237,22 +239,66 @@ _VITESSES = {"standard", "ultrafast", "fast"}
 DEPOT_PUBLIC = "https://github.com/knoel99/corriges-concours"
 
 
-def adresses_diff(chemin: str, commits: list[str], nb_contributions: int) -> list[str | None]:
-    """Diff GitHub du fichier `chemin` pour chaque contribution (la première n'en a pas).
+def adresses_diff(chemin: str, etapes: list[tuple[str, int]], nb: int) -> list[str | None]:
+    """Lien GitHub vers le diff de chaque contribution sur le fichier `chemin` publié.
 
-    `commits` : commits qui touchent le fichier, du plus ancien au plus récent (le dernier
-    peut être « master » pour le commit en cours). La contribution k est alignée par la fin :
-    elle compare le commit qui la porte au précédent, ancré sur le fichier par le hachage
-    SHA-256 de son chemin (convention de GitHub). Sans commit précédent : None.
+    `etapes` : commits qui touchent l'épreuve, du plus ancien au plus récent, avec le nombre
+    de contributions de leur meta.json. La contribution k pointe vers le premier commit qui
+    la contient, ancré sur le fichier (hachage SHA-256 du chemin, convention de GitHub).
+    Arrivée avec la première publication : pas de diff. Pas encore commitée (versement en
+    cours) : l'historique du fichier, où elle sera en tête.
     """
+    if not etapes:
+        return [None] * nb
     ancre = "diff-" + hashlib.sha256(chemin.encode()).hexdigest()
     adresses: list[str | None] = [None]
-    for k in range(1, nb_contributions):
-        i = len(commits) - nb_contributions + k
-        adresses.append(
-            f"{DEPOT_PUBLIC}/compare/{commits[i - 1]}...{commits[i]}#{ancre}" if i >= 1 else None
-        )
+    for k in range(1, nb):
+        i = next((i for i, (_, n) in enumerate(etapes) if n > k), None)
+        if i is None:
+            adresses.append(f"{DEPOT_PUBLIC}/commits/master/{chemin}")
+        else:
+            adresses.append(f"{DEPOT_PUBLIC}/commit/{etapes[i][0]}#{ancre}" if i else None)
     return adresses
+
+
+def etapes_depot(depot: Path, dossier: str) -> list[tuple[str, int]] | None:
+    """Commits du dépôt public qui touchent `dossier`, avec le nombre de contributions de leur
+    meta.json. None hors dépôt git ou si l'historique est tronqué : mieux vaut pas de lien."""
+
+    def git(*args: str, entree: str | None = None) -> str:
+        return subprocess.run(
+            ["git", "-C", str(depot), *args],
+            input=entree,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout
+
+    verif = subprocess.run(
+        ["git", "-C", str(depot), "rev-parse", "--is-shallow-repository"],
+        capture_output=True,
+        text=True,
+    )
+    if verif.returncode or verif.stdout.strip() == "true":
+        return None  # pas un dépôt git, ou historique tronqué
+    commits = git("log", "--reverse", "--format=%H", "--", dossier).split()
+    if not commits:
+        return []
+    sortie = git(
+        "cat-file", "--batch", entree="".join(f"{c}:{dossier}/meta.json\n" for c in commits)
+    )
+    etapes, reste = [], sortie
+    for c in commits:
+        entete, _, reste = reste.partition("\n")
+        if entete.endswith("missing"):
+            etapes.append((c, 0))
+            continue
+        taille = int(entete.rsplit(" ", 1)[1])
+        # Taille en octets : le texte est découpé après réencodage.
+        brut = reste.encode()
+        contenu, reste = brut[:taille].decode(), brut[taille + 1 :].decode()
+        etapes.append((c, len(json.loads(contenu).get("contributions") or [])))
+    return etapes
 
 
 ENTETE_TABLEAU = "| Rôle | Modèle | Réglages | Date | Modifications |"
