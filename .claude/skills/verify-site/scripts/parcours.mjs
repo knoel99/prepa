@@ -127,6 +127,10 @@ async function parcoursFiche(navigateur) {
   await page.locator(".katex").first().waitFor({ timeout: 15000 }); // rendu côté client
   const replis = await page.locator(".copie-prose details").count();
   verifier("fiche", "en mode guidé, indications et solutions repliées", replis > 0, `${replis} <details>`);
+  const tableau = page.locator(".copie-prose table").first();
+  verifier("fiche", "tableau des modèles rendu en <table> (Rôle… Modifications, lien « voir le diff »)",
+    (await tableau.count()) === 1 && (await tableau.locator("th").first().innerText()).trim() === "Rôle" &&
+      (await tableau.getByRole("link", { name: "voir le diff" }).count()) === 1);
   verifier("fiche", "plus de sélection de blocs ni de lien Commenter",
     (await page.locator(".copie-prose [data-bloc], .copie-prose a.ancre-commentaire").count()) === 0);
   verifier("fiche", "mode guidé : Signaler une erreur → erreur.yml (Corrigé guidé)",
@@ -759,6 +763,7 @@ const parcours = {
       vue: window.innerWidth,
     }));
     verifier("telephone", "aucun défilement horizontal à 344 px", large <= vue, `largeur ${large} px pour ${vue} px visibles`);
+    verifier("telephone", "tableau des modèles rendu en <table> au téléphone", (await page.locator(".copie-prose table").count()) > 0);
     await page.screenshot({ path: join(preuves, "telephone-corrige.png"), fullPage: true });
     // Un sommaire sticky ne doit pas recouvrir le menu Formats déplié : le point central
     // du lien doit appartenir au lien lui-même (sinon un autre élément intercepte le clic).

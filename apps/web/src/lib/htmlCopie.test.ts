@@ -610,3 +610,13 @@ describe("rendu servi par le serveur (rendreTexte)", () => {
     assert.deepEqual(sommaire.map((e) => e.niveau), [2, 3]);
   });
 });
+
+it("tableau des modèles en tête de corrigé rendu en <table>, lien compris", () => {
+  const md =
+    "# T\n\n| Rôle | Modèle | Modifications |\n|:--|:--|:--|\n" +
+    "| Révision | GPT-6.2 Sol | [voir le diff](https://github.com/x/y/commit/abc) |\n\nEnviron ~3 cm et ~4 cm.\n";
+  const html = htmlCopie(md);
+  assert.match(html, /<table>/);
+  assert.match(html, /<a href="https:\/\/github.com\/x\/y\/commit\/abc">voir le diff<\/a>/);
+  assert.doesNotMatch(html, /<del>/);
+});

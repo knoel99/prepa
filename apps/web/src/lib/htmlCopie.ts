@@ -4,6 +4,7 @@ import { toText } from "hast-util-to-text";
 import katex from "katex";
 import rehypeKatex from "rehype-katex";
 import rehypeStringify from "rehype-stringify";
+import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
@@ -650,6 +651,8 @@ function rendre(
   const sommaire: EntreeSommaire[] = [];
   const base = unified()
     .use(remarkParse)
+    // Tableaux (en-tête des modèles, revues) ; un « ~ » isolé n'est pas du texte barré.
+    .use(remarkGfm, { singleTilde: false })
     .use(remarkMath)
     .use(remarkRehype, { allowDangerousHtml: true })
     .use(preparerFormules);

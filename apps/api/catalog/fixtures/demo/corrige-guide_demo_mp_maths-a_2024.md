@@ -2,6 +2,11 @@
 
 *Corrigé rédigé par IA, non officiel. Signalez toute erreur.*
 
+| Rôle | Modèle | Réglages | Date | Modifications |
+|:--|:--|:--|:--|:--|
+| Rédaction | GPT-6.2 Astra | ultra · standard | 04/12/2026 | — |
+| Révision (tour 1) | GPT-6.2 Sol | high · ultrafast | 15/12/2026 | [voir le diff](https://github.com/knoel99/corriges-concours/commits/master) |
+
 ## Présentation du sujet
 
 Sujet court d'algèbre bilinéaire autour des **matrices de Gram**. La partie I relie la matrice de Gram au rang de la famille ; la partie II en tire la formule de la distance à un sous-espace, puis un calcul. Notions : produit scalaire, théorème du rang, projection orthogonale, déterminant. Les questions 1, 2b et 5 sont abordables et ne doivent pas être laissées de côté.

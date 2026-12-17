@@ -1903,6 +1903,30 @@ textarea.champ {
   overflow-x: auto;
 }
 
+/* Tableau sobre, façon document officiel (en-tête des modèles, revues). */
+.copie-prose table {
+  border-collapse: collapse;
+  margin-block: 1rem 1.5rem;
+  font-size: 0.9em;
+  line-height: 1.5;
+}
+
+.copie-prose th,
+.copie-prose td {
+  padding: 0.35rem 0.9rem 0.35rem 0;
+  border-bottom: 1px solid var(--color-filet);
+  text-align: left;
+  vertical-align: top;
+  /* Coupure aux espaces seulement : le tableau défile dans son cadre plutôt que de hacher les mots. */
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.copie-prose thead th {
+  border-bottom: 2px solid var(--color-filet-fort);
+  white-space: nowrap;
+}
+
 /*
  * Sommaire des titres. Les liens visent les `id` déjà rendus. Tiroir fermé
  * (translate hors écran) tant que la fiche n'a pas de marge : il part sous la
