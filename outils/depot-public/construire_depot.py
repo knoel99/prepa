@@ -16,7 +16,9 @@ from pathlib import Path
 # En mode -I, seul le paquet de ce checkout de confiance est ajouté aux imports.
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 from bellecopie.provenance import (  # noqa: E402
+    adresses_diff,
     contributions_corrige,
+    etapes_depot,
     jumeau_copie,
     provenance_corrige,
     signer_markdown,
@@ -39,10 +41,12 @@ for meta_f in sorted(SRC.glob("corrige_*.meta.json")):
     contributions = contributions_corrige(meta, copie, precedent.get("contributions"))
     for court, prefixe in NATURES.items():
         texte = (SRC / f"{prefixe}_{slug}.md").read_text()
-        texte = signer_markdown(texte, contributions)
-        (cible / f"{court}.md").write_text(
-            texte.replace(f"](figures/{slug}/", "](figures/"), encoding="utf-8"
-        )
+        fichier = cible / f"{court}.md"
+        texte = texte.replace(f"](figures/{slug}/", "](figures/")
+        etapes = etapes_depot(DST, cible.relative_to(DST).as_posix())
+        rel = fichier.relative_to(DST).as_posix()
+        diffs = None if etapes is None else adresses_diff(rel, etapes, len(contributions))
+        fichier.write_text(signer_markdown(texte, contributions, diffs), encoding="utf-8")
     figs = SRC / "figures" / slug
     if figs.is_dir():
         (cible / "figures").mkdir(exist_ok=True)

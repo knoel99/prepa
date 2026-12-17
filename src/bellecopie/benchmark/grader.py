@@ -29,7 +29,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from ..provenance import LIGNE_SIGNATURE
+from ..provenance import LIGNE_SIGNATURE, LIGNE_TABLEAU
 
 try:  # sympy est optionnel (extra [capacite]) — dégradation contrôlée s'il manque.
     import sympy
@@ -320,6 +320,8 @@ def _texte_compte(texte: str, gabarit: str = "synthese", resume: bool = False) -
     for ligne in texte.splitlines():
         brute = ligne.strip()
         if brute.startswith("#") or _ANNONCE_MOTS.match(brute) or LIGNE_SIGNATURE.fullmatch(brute):
+            continue
+        if LIGNE_TABLEAU.fullmatch(brute):  # tableau des modèles (rôle, modèle, réglages, date)
             continue
         if re.fullmatch(r"(\*\s*){3,}|-{3,}|_{3,}", brute):
             continue

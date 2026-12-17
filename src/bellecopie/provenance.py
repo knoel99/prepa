@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 import re
+import subprocess
 from itertools import groupby
 from pathlib import Path
 
@@ -231,21 +234,132 @@ def signature_contribution(entree: dict, *, nom_phase: str | None = None) -> tup
     return nom, texte
 
 
-def signer_markdown(texte: str, contributions: list[dict]) -> str:
-    """Actualiser les signatures placées sous la mention non officielle de l’en-tête."""
+_EFFORTS = {"low", "medium", "high", "xhigh", "max", "ultra"}
+_VITESSES = {"standard", "ultrafast", "fast"}
+DEPOT_PUBLIC = "https://github.com/knoel99/corriges-concours"
 
-    def proteger(valeur: str) -> str:
+
+def adresses_diff(chemin: str, etapes: list[tuple[str, int]], nb: int) -> list[str | None]:
+    """Lien GitHub vers le diff de chaque contribution sur le fichier `chemin` publié.
+
+    `etapes` : commits qui touchent l'épreuve, du plus ancien au plus récent, avec le nombre
+    de contributions de leur meta.json. La contribution k pointe vers le premier commit qui
+    la contient, ancré sur le fichier (hachage SHA-256 du chemin, convention de GitHub).
+    Arrivée avec la première publication : pas de diff. Pas encore commitée (versement en
+    cours) : l'historique du fichier, où elle sera en tête.
+    """
+    if not etapes:
+        return [None] * nb
+    ancre = "diff-" + hashlib.sha256(chemin.encode()).hexdigest()
+    adresses: list[str | None] = [None]
+    for k in range(1, nb):
+        i = next((i for i, (_, n) in enumerate(etapes) if n > k), None)
+        if i is None:
+            adresses.append(f"{DEPOT_PUBLIC}/commits/master/{chemin}")
+        else:
+            adresses.append(f"{DEPOT_PUBLIC}/commit/{etapes[i][0]}#{ancre}" if i else None)
+    return adresses
+
+
+def etapes_depot(depot: Path, dossier: str) -> list[tuple[str, int]] | None:
+    """Commits du dépôt public qui touchent `dossier`, avec le nombre de contributions de leur
+    meta.json. None hors dépôt git ou si l'historique est tronqué : mieux vaut pas de lien."""
+
+    def git(*args: str, entree: str | None = None) -> str:
+        return subprocess.run(
+            ["git", "-C", str(depot), *args],
+            input=entree,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout
+
+    verif = subprocess.run(
+        ["git", "-C", str(depot), "rev-parse", "--is-shallow-repository"],
+        capture_output=True,
+        text=True,
+    )
+    if verif.returncode or verif.stdout.strip() == "true":
+        return None  # pas un dépôt git, ou historique tronqué
+    commits = git("log", "--reverse", "--format=%H", "--", dossier).split()
+    if not commits:
+        return []
+    sortie = git(
+        "cat-file", "--batch", entree="".join(f"{c}:{dossier}/meta.json\n" for c in commits)
+    )
+    etapes, reste = [], sortie
+    for c in commits:
+        entete, _, reste = reste.partition("\n")
+        if entete.endswith("missing"):
+            etapes.append((c, 0))
+            continue
+        taille = int(entete.rsplit(" ", 1)[1])
+        # Taille en octets : le texte est découpé après réencodage.
+        brut = reste.encode()
+        contenu, reste = brut[:taille].decode(), brut[taille + 1 :].decode()
+        etapes.append((c, len(json.loads(contenu).get("contributions") or [])))
+    return etapes
+
+
+ENTETE_TABLEAU = "| Rôle | Modèle | Réglages | Date | Modifications |"
+LIGNE_TABLEAU = re.compile(r"\|[^\n]*\|")
+
+
+def _date_lisible(date: object) -> str:
+    """Date ISO (AAAA-MM-JJ) en JJ/MM/AAAA, telle quelle sinon."""
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})(?:$|T)", str(date or ""))
+    return f"{m[3]}/{m[2]}/{m[1]}" if m else "non renseignée"
+
+
+def tableau_contributions(contributions: list[dict], diffs: list[str | None] | None = None) -> str:
+    """Tableau Markdown des contributions : rôle, modèle, réglages, date, lien vers le diff.
+
+    `diffs` : une adresse de diff GitHub (sur le fichier) par contribution, ou None ; sans
+    elle, et pour la rédaction initiale, la colonne porte un tiret.
+    """
+
+    def cellule(valeur: str) -> str:
         return re.sub(r"([\\`*_{}\[\]<>$|])", r"\\\1", valeur)
 
-    lignes = [
-        f"**{proteger(nom)}** · {proteger(libelle)}"
-        for nom, libelle in map(signature_contribution, contributions)
-    ]
+    lignes = [ENTETE_TABLEAU, "|:--|:--|:--|:--|:--|"]
+    for rang, entree in enumerate(contributions):
+        nom, libelle = signature_contribution(entree)
+        effort = entree.get("effort")
+        vitesse = entree.get("vitesse")
+        effort = effort.lower() if effort and effort.lower() in _EFFORTS else effort
+        vitesse = vitesse.lower() if vitesse and vitesse.lower() in _VITESSES else vitesse
+        reglages = " · ".join(
+            (effort or "effort non renseigné", vitesse or "vitesse non renseignée")
+        )
+        modele = libelle.split(" · ")[0]
+        for suffixe in (vitesse, effort):
+            if suffixe:
+                modele = re.sub(rf"\s+{re.escape(suffixe)}\s*$", "", modele, flags=re.I)
+        adresse = diffs[rang] if diffs and rang < len(diffs) else None
+        lien = f"[voir le diff]({adresse})" if adresse else "—"
+        lignes.append(
+            "| "
+            + " | ".join(
+                cellule(c) for c in (nom, modele, reglages, _date_lisible(entree.get("date")))
+            )
+            + f" | {lien} |"
+        )
+    return "\n".join(lignes)
+
+
+def signer_markdown(
+    texte: str, contributions: list[dict], diffs: list[str | None] | None = None
+) -> str:
+    """Actualiser les signatures placées sous la mention non officielle de l’en-tête."""
+
+    tableau = tableau_contributions(contributions, diffs)
     titre = re.match(r"\A(?:[^\S\n]*\n)*#[ \t]+[^\n]*(?:\n|$)", texte)
     position = titre.end() if titre else 0
     avant = texte[:position].rstrip("\n")
-    # Seul le bloc éditorial au début est géré. Le reste peut citer la signature.
-    bloc = re.compile(r"\A(?:\n*" + LIGNE_SIGNATURE.pattern + r"(?:\n|$))*")
+    # Seul le bloc éditorial au début est géré (anciennes lignes ou tableau, avant ou après la
+    # mention). Le reste peut citer la signature.
+    ligne = "(?:" + LIGNE_SIGNATURE.pattern + "|" + LIGNE_TABLEAU.pattern + ")"
+    bloc = re.compile(r"\A(?:\n*" + ligne + r"(?:\n|$))*")
     apres = bloc.sub("", texte[position:]).lstrip("\n")
     mention, _, suite = apres.partition("\n")
     italique = mention.strip()
@@ -257,7 +371,7 @@ def signer_markdown(texte: str, contributions: list[dict]) -> str:
         apres = bloc.sub("", suite).lstrip("\n")
     else:
         mention = ""
-    return "\n\n".join(partie for partie in (avant, mention, *lignes, apres) if partie) + (
+    return "\n\n".join(partie for partie in (avant, mention, tableau, apres) if partie) + (
         "" if apres else "\n"
     )
 

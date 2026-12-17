@@ -89,7 +89,19 @@ ceux qui étaient versionnés.
    (sujet, rapport du jury, programme ; l'agent `relecteur-corrige` peut aider), seuls des
    `.md`, des figures et éventuellement la liste `figures` de `meta.json` touchés. Le PDF compilé
    est dans l'artefact `pdf` du run.
-2. **Fusionner** (squash). La publication suit d'elle-même (voir plus haut).
+2. **Fusionner** en commit de fusion (« Create a merge commit », `merge_method=merge`), jamais en
+   squash. La publication suit d'elle-même (voir plus haut).
+
+## Un commit par épreuve
+
+Depuis le 17 décembre 2026, chaque commit du dépôt public ne touche qu'une épreuve
+(`AAAA/banque/slug/`) ; les fichiers communs (INDEX.md, scripts) ont leurs propres commits.
+L'historique antérieur a été réécrit ainsi (`master` sauvegardé dans la branche
+`sauvegarde/master-avant-reecriture`, à garder : les liens `attestation_historique` des
+`meta.json` pointent vers ses commits). Les PR sont fusionnées en commit de fusion pour garder ce
+découpage, et la colonne « Modifications » du tableau des modèles pointe vers le commit de chaque
+révision (`provenance.adresses_diff`). `outils/depot-public/resigner_depot.py` réécrit ce tableau
+sur les épreuves déjà publiées, un commit par épreuve.
 
 ## Ajouter des corrigés neufs
 
