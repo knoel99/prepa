@@ -12,6 +12,8 @@ from bellecopie.generation import copy as moteur
 from bellecopie.llm import GenerationResult
 from bellecopie.provenance import (
     AVERTISSEMENT,
+    DEPOT_PUBLIC,
+    adresses_diff,
     contribution,
     contributions_corrige,
     contributions_redaction,
@@ -297,10 +299,12 @@ def test_reversement_du_stock_garde_sa_mention_et_remplace_les_anciennes_lignes(
     assert signe.endswith("Corps du corrigé.\n")
 
 
-def test_colonne_modifications_lien_vers_l_historique_des_revisions():
+def test_colonne_modifications_lien_vers_le_diff_du_fichier():
     journal = [contribution("redaction", AUTEUR), contribution("relecture_corrige", RELECTEUR)]
-    url = "https://github.com/x/y/commits/master/a/guide.md"
-    lignes = signer_markdown("# T\n\nCorps.\n", journal, url).splitlines()
+    diffs = adresses_diff("2025/ens/s/guide.md", ["aaa", "bbb"], 2)
+    assert diffs[0] is None and diffs[1].startswith(f"{DEPOT_PUBLIC}/compare/aaa...bbb#diff-")
+    assert adresses_diff("x", ["seul"], 2) == [None, None]  # révision dans le premier commit
+    lignes = signer_markdown("# T\n\nCorps.\n", journal, diffs).splitlines()
     rangs = [ligne for ligne in lignes if ligne.startswith("| R")][1:]
-    assert rangs[0].endswith("| — |") and rangs[1].endswith(f"| [diff]({url}) |")
-    assert "[diff]" not in signer_markdown("# T\n\nCorps.\n", journal)
+    assert rangs[0].endswith("| — |") and rangs[1].endswith(f"| [voir le diff]({diffs[1]}) |")
+    assert "diff" not in signer_markdown("# T\n\nCorps.\n", journal)

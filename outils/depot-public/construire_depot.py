@@ -17,7 +17,7 @@ from pathlib import Path
 # En mode -I, seul le paquet de ce checkout de confiance est ajouté aux imports.
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 from bellecopie.provenance import (  # noqa: E402
-    DEPOT_PUBLIC,
+    adresses_diff,
     contributions_corrige,
     jumeau_copie,
     provenance_corrige,
@@ -26,6 +26,14 @@ from bellecopie.provenance import (  # noqa: E402
 
 SRC = Path(sys.argv[1])
 DST = Path(sys.argv[2])
+COURT = (
+    subprocess.run(
+        ["git", "-C", str(DST), "rev-parse", "--is-shallow-repository"],
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+    == "true"
+)  # historique tronqué : pas de lien plutôt qu'un lien faux
 NATURES = {"brut": "corrige-brut", "guide": "corrige-guide"}
 lignes = []
 for meta_f in sorted(SRC.glob("corrige_*.meta.json")):
@@ -43,21 +51,20 @@ for meta_f in sorted(SRC.glob("corrige_*.meta.json")):
         texte = (SRC / f"{prefixe}_{slug}.md").read_text()
         fichier = cible / f"{court}.md"
         texte = texte.replace(f"](figures/{slug}/", "](figures/")
-        historique = None
-        if fichier.is_file():
-            # Diff des révisions : lien vers l'historique du fichier dès qu'il aura deux commits
-            # (déjà le cas, ou le corps change avec ce versement).
+        diffs = None
+        rel = fichier.relative_to(DST).as_posix()
+        if fichier.is_file() and not COURT:
+            # Diff de chaque révision sur le fichier : il faut tout l'historique du dépôt.
             ancien = fichier.read_text(encoding="utf-8")
             commits = subprocess.run(
-                ["git", "-C", str(DST), "log", "--oneline", "--", str(fichier.relative_to(DST))],
+                ["git", "-C", str(DST), "log", "--reverse", "--format=%H", "--", rel],
                 capture_output=True,
                 text=True,
-            ).stdout.count("\n")
-            if commits >= 2 or signer_markdown(ancien, contributions) != signer_markdown(
-                texte, contributions
-            ):
-                historique = f"{DEPOT_PUBLIC}/commits/master/{fichier.relative_to(DST).as_posix()}"
-        fichier.write_text(signer_markdown(texte, contributions, historique), encoding="utf-8")
+            ).stdout.split()
+            if signer_markdown(ancien, contributions) != signer_markdown(texte, contributions):
+                commits.append("master")  # le versement en cours ajoute un commit
+            diffs = adresses_diff(rel, commits, len(contributions))
+        fichier.write_text(signer_markdown(texte, contributions, diffs), encoding="utf-8")
     figs = SRC / "figures" / slug
     if figs.is_dir():
         (cible / "figures").mkdir(exist_ok=True)

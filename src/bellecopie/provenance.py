@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import re
 from itertools import groupby
 from pathlib import Path
@@ -234,6 +235,26 @@ def signature_contribution(entree: dict, *, nom_phase: str | None = None) -> tup
 _EFFORTS = {"low", "medium", "high", "xhigh", "max", "ultra"}
 _VITESSES = {"standard", "ultrafast", "fast"}
 DEPOT_PUBLIC = "https://github.com/knoel99/corriges-concours"
+
+
+def adresses_diff(chemin: str, commits: list[str], nb_contributions: int) -> list[str | None]:
+    """Diff GitHub du fichier `chemin` pour chaque contribution (la première n'en a pas).
+
+    `commits` : commits qui touchent le fichier, du plus ancien au plus récent (le dernier
+    peut être « master » pour le commit en cours). La contribution k est alignée par la fin :
+    elle compare le commit qui la porte au précédent, ancré sur le fichier par le hachage
+    SHA-256 de son chemin (convention de GitHub). Sans commit précédent : None.
+    """
+    ancre = "diff-" + hashlib.sha256(chemin.encode()).hexdigest()
+    adresses: list[str | None] = [None]
+    for k in range(1, nb_contributions):
+        i = len(commits) - nb_contributions + k
+        adresses.append(
+            f"{DEPOT_PUBLIC}/compare/{commits[i - 1]}...{commits[i]}#{ancre}" if i >= 1 else None
+        )
+    return adresses
+
+
 ENTETE_TABLEAU = "| Rôle | Modèle | Réglages | Date | Modifications |"
 LIGNE_TABLEAU = re.compile(r"\|[^\n]*\|")
 
@@ -244,11 +265,11 @@ def _date_lisible(date: object) -> str:
     return f"{m[3]}/{m[2]}/{m[1]}" if m else "non renseignée"
 
 
-def tableau_contributions(contributions: list[dict], historique: str | None = None) -> str:
+def tableau_contributions(contributions: list[dict], diffs: list[str | None] | None = None) -> str:
     """Tableau Markdown des contributions : rôle, modèle, réglages, date, lien vers le diff.
 
-    `historique` : adresse de l'historique des commits du fichier publié (diff de chaque
-    révision) ; sans elle, ou pour la rédaction initiale, la colonne porte un tiret.
+    `diffs` : une adresse de diff GitHub (sur le fichier) par contribution, ou None ; sans
+    elle, et pour la rédaction initiale, la colonne porte un tiret.
     """
 
     def cellule(valeur: str) -> str:
@@ -268,20 +289,24 @@ def tableau_contributions(contributions: list[dict], historique: str | None = No
         for suffixe in (vitesse, effort):
             if suffixe:
                 modele = re.sub(rf"\s+{re.escape(suffixe)}\s*$", "", modele, flags=re.I)
+        adresse = diffs[rang] if diffs and rang < len(diffs) else None
+        lien = f"[voir le diff]({adresse})" if adresse else "—"
         lignes.append(
             "| "
             + " | ".join(
                 cellule(c) for c in (nom, modele, reglages, _date_lisible(entree.get("date")))
             )
-            + f" | {f'[diff]({historique})' if historique and rang else '—'} |"
+            + f" | {lien} |"
         )
     return "\n".join(lignes)
 
 
-def signer_markdown(texte: str, contributions: list[dict], historique: str | None = None) -> str:
+def signer_markdown(
+    texte: str, contributions: list[dict], diffs: list[str | None] | None = None
+) -> str:
     """Actualiser les signatures placées sous la mention non officielle de l’en-tête."""
 
-    tableau = tableau_contributions(contributions, historique)
+    tableau = tableau_contributions(contributions, diffs)
     titre = re.match(r"\A(?:[^\S\n]*\n)*#[ \t]+[^\n]*(?:\n|$)", texte)
     position = titre.end() if titre else 0
     avant = texte[:position].rstrip("\n")
