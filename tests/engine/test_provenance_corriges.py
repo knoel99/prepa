@@ -88,8 +88,8 @@ def test_versement_et_publication_de_la_paire(tmp_path):
     assert export["historique"]["modele"] == "modele-B"
     for mode in ["brut", "guide"]:
         md = (dossier / f"{mode}.md").read_text()
-        assert f"**Rédaction** · {AUTEUR['model']} High flex" in md
-        assert f"**Révision** · {RELECTEUR['model']} Medium · vitesse non renseignée" in md
+        assert f"| Rédaction | {AUTEUR['model']} | high · flex |" in md
+        assert f"| Révision | {RELECTEUR['model']} | medium · vitesse non renseignée |" in md
         assert md == (plat / f"corrige-{mode}_{SLUG}.md").read_text()
         assert signer_markdown(md, export["contributions"]) == md
     assert (
@@ -105,7 +105,7 @@ def test_signature_hors_decompte_apres_la_mention_non_officielle():
     signe = signer_markdown(
         texte, contributions_corrige({"provenance": {"redaction": AUTEUR, "revision": RELECTEUR}})
     )
-    assert signe.startswith(f"# Titre\n\n{AVERTISSEMENT}\n\n**Rédaction**")
+    assert signe.startswith(f"# Titre\n\n{AVERTISSEMENT}\n\n| Rôle |")
     assert "ancien" not in signe
     assert (
         signer_markdown(
@@ -201,9 +201,9 @@ def test_reversement_garde_les_tours_publics_et_une_nouvelle_contribution(tmp_pa
     assert json.loads((dossier / "meta.json").read_text())["contributions"] == attendu
     assert json.loads((plat / f"corrige_{SLUG}.meta.json").read_text())["contributions"] == attendu
     md = (dossier / "brut.md").read_text()
-    assert "**Rédaction** · GPT-6.2 Astra Ultra standard" in md
-    assert "**Révision (tour 1)** · GPT-6.2 Sol High · vitesse non renseignée" in md
-    assert "**Retouches** · GPT-6.2 Astra Ultra ultrafast" in md
+    assert "| Rédaction | GPT-6.2 Astra | ultra · standard |" in md
+    assert "| Révision (tour 1) | GPT-6.2 Sol | high · vitesse non renseignée |" in md
+    assert "| Retouches | GPT-6.2 Astra | ultra · ultrafast |" in md
 
 
 @pytest.mark.parametrize(
@@ -227,7 +227,8 @@ def test_modele_exact_et_famille_seule_sur_les_deux_exports(modele, famille, att
             "vitesse": "priority",
         }
     ]
-    assert attendu in signer_markdown("# Corrigé", journal)
+    md = signer_markdown("# Corrigé", journal)
+    assert f"| {attendu.removesuffix(' Ultra priority')} | ultra · priority |" in md
     assert attendu in signer_latex("Texte.", journal)
 
 
@@ -246,9 +247,9 @@ def test_les_couples_des_continuations_gardent_leur_perimetre():
         "Copie générée, partie 4",
     ]
     texte = signer_markdown("# Corrigé", interventions)
-    assert "**Rédaction** · GPT-6.2 Astra Ultra priority" in texte
-    assert "**Rédaction** · GPT-6.2 Sol Ultra · vitesse non renseignée" in texte
-    assert "**Rédaction** · GPT-6.2 Sol Ultra default" in texte
+    assert "| Rédaction | GPT-6.2 Astra | ultra · priority |" in texte
+    assert "| Rédaction | GPT-6.2 Sol | ultra · vitesse non renseignée |" in texte
+    assert "| Rédaction | GPT-6.2 Sol | ultra · default |" in texte
     assert all(e["date"] is None for e in interventions)
 
 
@@ -289,8 +290,8 @@ def test_reversement_du_stock_garde_sa_mention_et_remplace_les_anciennes_lignes(
     assert journal[0]["modele"] is None
     assert journal[0]["famille_modele"] == "GPT-6"
     signe = signer_markdown(ancien, journal)
-    assert signe.startswith(f"# Épreuve\n\n{mention}\n\n**Rédaction**")
-    assert signe.count("**Rédaction**") == signe.count("**Révision**") == 1
+    assert signe.startswith(f"# Épreuve\n\n{mention}\n\n| Rôle |")
+    assert signe.count("| Rédaction |") == signe.count("| Révision |") == 1
     assert "Modèle :" not in signe and "modèle exact non renseigné (famille GPT-6)" in signe
     assert signer_markdown(signe, journal) == signe
     assert signe.endswith("Corps du corrigé.\n")

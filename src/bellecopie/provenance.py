@@ -231,21 +231,59 @@ def signature_contribution(entree: dict, *, nom_phase: str | None = None) -> tup
     return nom, texte
 
 
+_EFFORTS = {"low", "medium", "high", "xhigh", "max", "ultra"}
+_VITESSES = {"standard", "ultrafast", "fast"}
+ENTETE_TABLEAU = "| Rôle | Modèle | Réglages | Date |"
+LIGNE_TABLEAU = re.compile(r"\|[^\n]*\|")
+
+
+def _date_lisible(date: object) -> str:
+    """Date ISO (AAAA-MM-JJ) en JJ/MM/AAAA, telle quelle sinon."""
+    m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", str(date or ""))
+    return f"{m[3]}/{m[2]}/{m[1]}" if m else "non renseignée"
+
+
+def tableau_contributions(contributions: list[dict]) -> str:
+    """Tableau Markdown des contributions : rôle, modèle, réglages, date."""
+
+    def cellule(valeur: str) -> str:
+        return re.sub(r"([\\`*_{}\[\]<>$|])", r"\\\1", valeur)
+
+    lignes = [ENTETE_TABLEAU, "|:--|:--|:--|:--|"]
+    for entree in contributions:
+        nom, libelle = signature_contribution(entree)
+        effort = entree.get("effort")
+        vitesse = entree.get("vitesse")
+        effort = effort.lower() if effort and effort.lower() in _EFFORTS else effort
+        vitesse = vitesse.lower() if vitesse and vitesse.lower() in _VITESSES else vitesse
+        reglages = " · ".join(
+            (effort or "effort non renseigné", vitesse or "vitesse non renseignée")
+        )
+        modele = libelle.split(" · ")[0]
+        for suffixe in (vitesse, effort):
+            if suffixe:
+                modele = re.sub(rf"\s+{re.escape(suffixe)}\s*$", "", modele, flags=re.I)
+        lignes.append(
+            "| "
+            + " | ".join(
+                cellule(c) for c in (nom, modele, reglages, _date_lisible(entree.get("date")))
+            )
+            + " |"
+        )
+    return "\n".join(lignes)
+
+
 def signer_markdown(texte: str, contributions: list[dict]) -> str:
     """Actualiser les signatures placées sous la mention non officielle de l’en-tête."""
 
-    def proteger(valeur: str) -> str:
-        return re.sub(r"([\\`*_{}\[\]<>$|])", r"\\\1", valeur)
-
-    lignes = [
-        f"**{proteger(nom)}** · {proteger(libelle)}"
-        for nom, libelle in map(signature_contribution, contributions)
-    ]
+    tableau = tableau_contributions(contributions)
     titre = re.match(r"\A(?:[^\S\n]*\n)*#[ \t]+[^\n]*(?:\n|$)", texte)
     position = titre.end() if titre else 0
     avant = texte[:position].rstrip("\n")
-    # Seul le bloc éditorial au début est géré. Le reste peut citer la signature.
-    bloc = re.compile(r"\A(?:\n*" + LIGNE_SIGNATURE.pattern + r"(?:\n|$))*")
+    # Seul le bloc éditorial au début est géré (anciennes lignes ou tableau, avant ou après la
+    # mention). Le reste peut citer la signature.
+    ligne = "(?:" + LIGNE_SIGNATURE.pattern + "|" + LIGNE_TABLEAU.pattern + ")"
+    bloc = re.compile(r"\A(?:\n*" + ligne + r"(?:\n|$))*")
     apres = bloc.sub("", texte[position:]).lstrip("\n")
     mention, _, suite = apres.partition("\n")
     italique = mention.strip()
@@ -257,7 +295,7 @@ def signer_markdown(texte: str, contributions: list[dict]) -> str:
         apres = bloc.sub("", suite).lstrip("\n")
     else:
         mention = ""
-    return "\n\n".join(partie for partie in (avant, mention, *lignes, apres) if partie) + (
+    return "\n\n".join(partie for partie in (avant, mention, tableau, apres) if partie) + (
         "" if apres else "\n"
     )
 
