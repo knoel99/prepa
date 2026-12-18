@@ -59,7 +59,7 @@ _RESTE = re.compile(_NOMS + r"|labellecopie|sujet-corriges\.ai")
 
 # Seule exception : le nom et l'adresse du site au pied des PDF de corrigés (gabarit
 # `scripts/exporter/ressources/corrige.latex` du dépôt public), décision du propriétaire.
-PIED_URL = r"Sujets et corrigés.ai · \url{https://sujet-corriges.ai}"
+PIED_URL = r"Sujets et corrigés.ai · \href{https://sujet-corriges.ai}{https://sujet-corriges.ai}"
 
 
 def retirer_marque(texte: str) -> str:
