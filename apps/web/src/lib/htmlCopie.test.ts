@@ -620,3 +620,9 @@ it("tableau des modèles en tête de corrigé rendu en <table>, lien compris", (
   assert.match(html, /<a href="https:\/\/github.com\/x\/y\/commit\/abc">voir le diff<\/a>/);
   assert.doesNotMatch(html, /<del>/);
 });
+
+it("alignement des colonnes (`---:`, `:---:`) transmis aux cellules", () => {
+  const html = htmlCopie("| a | b | c |\n|---|---:|:---:|\n| x | 1 | 2 |\n");
+  assert.match(html, /<td align="right">1<\/td>/);
+  assert.match(html, /<td align="center">2<\/td>/);
+});

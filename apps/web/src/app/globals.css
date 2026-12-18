@@ -1922,9 +1922,18 @@ textarea.champ {
   word-break: normal;
 }
 
+/* Alignement demandé par le Markdown (`---:`, `:---:`), que `text-align: left` écraserait. */
+.copie-prose :is(th, td)[align="right"] {
+  text-align: right;
+}
+
+.copie-prose :is(th, td)[align="center"] {
+  text-align: center;
+}
+
+/* Les en-têtes passent à la ligne : sinon un intitulé long élargit le tableau et cache ses dernières colonnes. */
 .copie-prose thead th {
   border-bottom: 2px solid var(--color-filet-fort);
-  white-space: nowrap;
 }
 
 /*
