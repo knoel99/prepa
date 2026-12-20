@@ -71,3 +71,20 @@ def test_construire_tableau_remplace_un_jour_refait():
         {"jour": "2026-12-19", "page": "/epreuves/x", "vues": 1},
         {"jour": "2026-12-20", "page": "/epreuves/x", "vues": 1},
     ]
+
+
+def test_agreger_compte_les_appels_mcp_sans_les_compter_comme_requetes():
+    app = {
+        "timestamp": "2026-12-19T10:00:00Z",
+        "labels": [{"name": "type", "value": "app"}],
+        "message": "[mcp] tools/call outil=lire_corrige",
+    }
+    init = dict(app, message="[mcp] initialize client=claude-ai")
+    r = audience.agreger([app, app, init, _ligne("/mcp", "node")], PLAGES, "2026-12-19")
+    assert r["requetes"] == 1
+    assert r["mcp"] == {"mcp_outil": {"lire_corrige": 2}, "mcp_client": {"claude-ai": 1}}
+    tables = audience.construire_tableau([r])
+    assert tables["jours"][0]["mcp_outils_appeles"] == 2
+    assert {"famille": "mcp_outil", "agent": "lire_corrige", "requetes": 2}.items() <= next(
+        a for a in tables["agents"] if a["agent"] == "lire_corrige"
+    ).items()

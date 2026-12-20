@@ -28,6 +28,10 @@ rafraîchit les plages IP publiées par OpenAI, Perplexity et Google (`scripts/a
   pour les agents qui se présentent comme un navigateur (`ia_navigateur`). Un User-Agent se falsifie ;
   aucune vérification par DNS inverse.
 - **Portes d'entrée des agents** : `/mcp`, `/llms.txt`, versions `.md` des fiches.
+- **Appels MCP** : le serveur `/mcp` écrit une ligne `[mcp] …` par requête JSON-RPC (outil appelé,
+  nom du client à l'initialisation, sans IP ; `lignesJournal` de `apps/web/src/lib/mcp/http.ts`).
+  `collecte` les lit dans les journaux applicatifs Render ; ils apparaissent dans la table `agents`
+  (familles `mcp_outil` et `mcp_client`).
 
 ## Tableau de bord
 

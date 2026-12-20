@@ -98,6 +98,9 @@ _STATIQUE = re.compile(
     r"^/(_next|logos|figures|favicon|icon|apple|robots\.txt|sitemap|llms\.txt|mcp|api|healthz"
     r"|epreuves/compte)|\.(js|css|png|svg|ico|webp|jpg|txt|xml|json|woff2?|md|pdf|tex)$"
 )
+# Lignes écrites par le serveur MCP du site (apps/web/src/lib/mcp/http.ts, `lignesJournal`).
+_MCP = re.compile(r"\[mcp\] (?:tools/call outil=(\S+)|initialize client=(\S+))")
+MCP_LIBELLES = {"mcp_outil": "MCP : outil appelé", "mcp_client": "MCP : client connecté"}
 _MOBILE = re.compile(r"Mobile|Android|iPhone|iPad", re.I)
 
 
@@ -154,11 +157,17 @@ def agreger(lignes, plages, jour: str | None = None) -> dict:
     portes, statuts, temps = collections.Counter(), collections.Counter(), []
     telechargements = 0
     total = 0
+    mcp = {"mcp_outil": collections.Counter(), "mcp_client": collections.Counter()}
     for ligne in lignes:
         if jour and not ligne["timestamp"].startswith(jour):
             continue
         lab = {x["name"]: x["value"] for x in ligne["labels"]}
         message = ligne.get("message", "")
+        if lab.get("type") == "app":  # journal applicatif : seuls comptent les appels MCP
+            m = _MCP.search(message)
+            if m:
+                mcp["mcp_outil" if m.group(1) else "mcp_client"][m.group(1) or m.group(2)] += 1
+            continue
         ua, ip = _champ(message, "userAgent"), _champ(message, "clientIP")
         chemin, methode, code = (
             lab.get("path", ""),
@@ -218,6 +227,7 @@ def agreger(lignes, plages, jour: str | None = None) -> dict:
         },
         "agents": dict(agents.most_common(30)),
         "pages_ia": dict(pages_ia.most_common(15)),
+        "mcp": {cle: dict(c.most_common()) for cle, c in mcp.items()},
         "portes_agents": dict(portes),
         "http": dict(statuts),
         "temps_ms": {"p50": _centile(temps, 0.5), "p95": _centile(temps, 0.95)},
@@ -253,29 +263,32 @@ def rafraichir_plages(dossier: Path = PLAGES_DIR) -> None:
 
 
 def collecter(jour: str, sortie: Path) -> int:
-    """Écrit en JSONL les requêtes du jour (UTC) au service front ; rend le nombre de lignes."""
+    """Écrit en JSONL les requêtes du jour (UTC) au service front, puis ses lignes `[mcp]`."""
     debut = dt.datetime.fromisoformat(jour).replace(tzinfo=dt.timezone.utc)
-    curseur, n = (debut + dt.timedelta(days=1)).isoformat(), 0
+    n = 0
     with sortie.open("w") as f:
-        while True:
-            r = _api(
-                "logs",
-                {
-                    "ownerId": PROPRIETAIRE,
-                    "resource": SERVICE_FRONT,
-                    "type": "request",
-                    "limit": 100,
-                    "direction": "backward",
-                    "startTime": debut.isoformat(),
-                    "endTime": curseur,
-                },
-            )
-            for ligne in r["logs"]:
-                f.write(json.dumps(ligne) + "\n")
-            n += len(r["logs"])
-            if not r.get("hasMore"):
-                return n
-            curseur = r["nextEndTime"]
+        for filtre in ({"type": "request"}, {"type": "app", "text": "[mcp]"}):
+            curseur = (debut + dt.timedelta(days=1)).isoformat()
+            while True:
+                r = _api(
+                    "logs",
+                    {
+                        "ownerId": PROPRIETAIRE,
+                        "resource": SERVICE_FRONT,
+                        "limit": 100,
+                        "direction": "backward",
+                        "startTime": debut.isoformat(),
+                        "endTime": curseur,
+                    }
+                    | filtre,
+                )
+                for ligne in r["logs"]:
+                    f.write(json.dumps(ligne) + "\n")
+                n += len(r["logs"])
+                if not r.get("hasMore"):
+                    break
+                curseur = r["nextEndTime"]
+    return n
 
 
 TABLES = ("jours", "pages", "agents", "pages_ia")
@@ -294,6 +307,7 @@ def lignes_tableau(resume: dict) -> dict[str, list[dict]]:
         "mobile": h["appareils"].get("mobile", 0),
         "ordinateur": h["appareils"].get("ordinateur", 0),
         "mcp": sum(n for k, n in portes.items() if k.startswith("/mcp")),
+        "mcp_outils_appeles": sum(resume.get("mcp", {}).get("mcp_outil", {}).values()),
         "llms_txt": portes.get("/llms.txt", 0),
         "fiches_md": portes.get("fiches .md", 0),
         "http_4xx": resume["http"].get("4xx", 0),
@@ -313,6 +327,17 @@ def lignes_tableau(resume: dict) -> dict[str, list[dict]]:
                 "requetes": n,
             }
         )
+    for famille, compte in resume.get("mcp", {}).items():
+        for nom, n in compte.items():
+            agents.append(
+                {
+                    "jour": j,
+                    "famille": famille,
+                    "libelle": MCP_LIBELLES[famille],
+                    "agent": nom,
+                    "requetes": n,
+                }
+            )
     return {
         "jours": [ligne],
         "pages": [{"jour": j, "page": p, "vues": n} for p, n in h["pages"].items()],

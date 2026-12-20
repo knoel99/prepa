@@ -45,6 +45,29 @@ export function methodeNonPermise(): Response {
 
 const limiteurParDefaut = new Limiteur();
 
+/** Nom venu du client, réduit à un jeton sûr pour une ligne de journal (pas d'injection de lignes). */
+function jeton(valeur: unknown): string {
+  return typeof valeur === "string" ? valeur.replace(/[^\w./\-]/g, "_").slice(0, 60) || "?" : "?";
+}
+
+/**
+ * Lignes de journal `[mcp] …` d'une requête JSON-RPC, pour la mesure d'audience
+ * (scripts/audience.py) : méthode, outil appelé, nom du client à l'initialisation. Aucune IP.
+ */
+export function lignesJournal(corps: unknown): string[] {
+  const messages = Array.isArray(corps) ? corps : [corps];
+  return messages.flatMap((m) => {
+    if (!m || typeof m !== "object" || typeof (m as { method?: unknown }).method !== "string") return [];
+    const { method, params } = m as { method: string; params?: Record<string, unknown> };
+    if (method === "tools/call") return [`[mcp] tools/call outil=${jeton(params?.name)}`];
+    if (method === "initialize") {
+      const client = (params?.clientInfo as { name?: unknown } | undefined)?.name;
+      return [`[mcp] initialize client=${jeton(client)}`];
+    }
+    return method.startsWith("notifications/") ? [] : [`[mcp] ${jeton(method)}`];
+  });
+}
+
 export async function traiterPost(
   requete: Request,
   source: SourceCatalogue,
@@ -70,6 +93,7 @@ export async function traiterPost(
   } catch {
     return erreurRpc(400, -32700, "JSON illisible.");
   }
+  for (const ligne of lignesJournal(corps)) console.info(ligne);
 
   // Un client qui oublie l'en-tête Accept reçoit quand même du JSON.
   const entetes = new Headers(requete.headers);
