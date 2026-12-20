@@ -226,6 +226,7 @@ __marimo__/
 /data/sources/annales/**/*.pdf
 /data/sources/annales/**/*.md
 /data/generated/verification/
+/data/generated/audience/
 /data/generated/copies/*.md
 /data/generated/copies/*.pdf
 /data/generated/copies/*.tex
