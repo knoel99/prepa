@@ -246,7 +246,7 @@ def _api(chemin: str, params: dict) -> dict:
             if e.code != 429 and e.code < 500:
                 raise
             time.sleep(int(e.headers.get("Retry-After") or min(60, 2**essai)))
-        except urllib.error.URLError:
+        except (urllib.error.URLError, TimeoutError):  # coupure en cours de lecture
             time.sleep(min(60, 2**essai))
     raise SystemExit(f"API Render indisponible : {chemin}")
 
