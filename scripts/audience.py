@@ -1,0 +1,369 @@
+"""Mesure d'audience du site tirée des journaux de requêtes Render (sans cookie ni traceur).
+
+Le site ne pose aucun traceur : on compte à partir des journaux que Render garde déjà
+(IP, chemin, navigateur ; cf. /confidentialite). Deux sous-commandes :
+
+    python scripts/audience.py collecte --jour 2026-12-19 --sortie logs.jsonl
+    python scripts/audience.py agrege logs.jsonl [--jour 2026-12-19] > jour.json
+    python scripts/audience.py tableau jour.json [...] [--base tables/] --sortie tables/
+
+`collecte` lit l'API Render (clé `RENDER_API_KEY`, ou injectée par le proxy de la session) ;
+`agrege` est pur et produit un résumé JSON du jour, sans IP ni navigateur.
+Doc : docs/AUDIENCE.md.
+"""
+
+from __future__ import annotations
+
+import argparse
+import collections
+import datetime as dt
+import ipaddress
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+PROPRIETAIRE = "tea-cspvi9ogph6c73fsqtq0"
+SERVICE_FRONT = "srv-d971heks728c738gva70"  # bellecopie-front
+PLAGES_DIR = Path(__file__).resolve().parent / "audience_plages"
+
+# Plages IP publiées par les éditeurs d'agents (rafraîchies par `collecte`).
+SOURCES_PLAGES = {
+    "chatgpt-user": "https://openai.com/chatgpt-user.json",
+    "oai-searchbot": "https://openai.com/searchbot.json",
+    "gptbot": "https://openai.com/gptbot.json",
+    "perplexity-user": "https://www.perplexity.com/perplexity-user.json",
+    "perplexitybot": "https://www.perplexity.com/perplexitybot.json",
+    "google-user-triggered": "https://developers.google.com/static/search/apis/ipranges/user-triggered-fetchers-google.json",
+    "google-user-triggered-cloud": "https://developers.google.com/static/search/apis/ipranges/user-triggered-fetchers.json",
+}
+
+# Ordre = priorité ; motif cherché dans le User-Agent.
+FAMILLES = [
+    (
+        "ia_utilisateur",
+        "IA : agent envoyé par un humain",
+        r"ChatGPT-User|Claude-User|Perplexity-User|MistralAI-User|Gemini-User|Google-Agent|DuckAssistBot|Manus",
+    ),
+    (
+        "ia_recherche",
+        "IA : index de moteur de réponse",
+        r"OAI-SearchBot|Claude-SearchBot|PerplexityBot|meta-webindexer|YouBot|Bravebot|PhindBot",
+    ),
+    (
+        "ia_entrainement",
+        "IA : collecte pour entraînement",
+        r"GPTBot|ClaudeBot|anthropic-ai|CCBot|Bytespider|meta-externalagent|Amazonbot|cohere|Diffbot"
+        r"|AI2Bot|PanguBot|img2dataset|Timpibot|omgili|Google-CloudVertexBot|TikTokSpider|ImagesiftBot",
+    ),
+    (
+        "moteurs",
+        "Moteurs de recherche",
+        r"Googlebot|GoogleOther|Google-InspectionTool|bingbot|Applebot|YandexBot|DuckDuckBot|Qwant"
+        r"|Baiduspider|SeznamBot|Ecosia|PetalBot|MojeekBot",
+    ),
+    (
+        "seo",
+        "Outils SEO",
+        r"AhrefsBot|SemrushBot|DataForSeo|MJ12bot|DotBot|Barkrowler|SEOkicks|serpstat|BLEXBot|SiteAuditBot",
+    ),
+    (
+        "apercus",
+        "Aperçus de liens",
+        r"facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|TelegramBot"
+        r"|Pinterest|redditbot|Iframely|Embedly",
+    ),
+    (
+        "scripts",
+        "Scripts et clients HTTP",
+        r"python|curl|wget|Go-http|axios|node-fetch|undici|httpx|aiohttp|okhttp|Java/|libwww|Scrapy"
+        r"|HeadlessChrome|Playwright|Puppeteer|^$",
+    ),
+    ("robots", "Autres robots", r"bot|crawl|spider|slurp|fetch|monitor|uptime|preview|scan"),
+]
+LIBELLES = {cle: libelle for cle, libelle, _ in FAMILLES} | {
+    "ia_navigateur": "IA : agent sous navigateur (IP publiée)",
+    "navigateurs": "Navigateurs",
+}
+_FAMILLES = [(cle, re.compile(motif, re.I)) for cle, _, motif in FAMILLES]
+_NOM = re.compile(
+    r"([A-Za-z][\w\-.]*(?:bot|User|Agent|Other|indexer|crawler|spider|fetch)[\w\-]*)", re.I
+)
+_STATIQUE = re.compile(
+    r"^/(_next|logos|figures|favicon|icon|apple|robots\.txt|sitemap|llms\.txt|mcp|api|healthz"
+    r"|epreuves/compte)|\.(js|css|png|svg|ico|webp|jpg|txt|xml|json|woff2?|md|pdf|tex)$"
+)
+_MOBILE = re.compile(r"Mobile|Android|iPhone|iPad", re.I)
+
+
+def charger_plages(dossier: Path = PLAGES_DIR) -> list[tuple[ipaddress._BaseNetwork, str]]:
+    plages = []
+    for fichier in sorted(dossier.glob("*.json")):
+        for p in json.loads(fichier.read_text()).get("prefixes", []):
+            reseau = p.get("ipv4Prefix") or p.get("ipv6Prefix")
+            if reseau:
+                plages.append((ipaddress.ip_network(reseau), fichier.stem))
+    return plages
+
+
+def source_ip(ip: str, plages) -> str | None:
+    try:
+        adresse = ipaddress.ip_address(ip)
+    except ValueError:
+        return None
+    return next((nom for r, nom in plages if r.version == adresse.version and adresse in r), None)
+
+
+def classer(ua: str, ip: str, plages) -> tuple[str, str]:
+    """(famille, nom court de l'agent) d'une requête."""
+    for cle, motif in _FAMILLES:
+        if motif.search(ua):
+            nom = _NOM.search(ua)
+            return cle, nom.group(1) if nom else (ua.split(" ")[0] or "(vide)")
+    source = source_ip(ip, plages)
+    if source:
+        return "ia_navigateur", source
+    return "navigateurs", "navigateur"
+
+
+def _champ(message: str, nom: str) -> str:
+    m = re.search(nom + r'=(?:"([^"]*)"|(\S+))', message)
+    return (m.group(1) if m.group(1) is not None else m.group(2)) if m else ""
+
+
+def _centile(valeurs: list[int], q: float) -> int | None:
+    if not valeurs:
+        return None
+    valeurs = sorted(valeurs)
+    return valeurs[min(len(valeurs) - 1, int(q * len(valeurs)))]
+
+
+def agreger(lignes, plages, jour: str | None = None) -> dict:
+    """Résumé d'un jour de journaux Render (dicts de l'API /v1/logs). Aucune IP en sortie."""
+    familles = collections.defaultdict(lambda: {"requetes": 0, "ip": set()})
+    agents = collections.Counter()
+    pages_ia = collections.Counter()
+    pages, appareils = collections.Counter(), collections.Counter()
+    pages_par = collections.defaultdict(collections.Counter)  # (ip, ua) -> pages HTML
+    avec_js = set()  # (ip, ua) qui ont exécuté le JavaScript (préchargements _rsc, /_next)
+    portes, statuts, temps = collections.Counter(), collections.Counter(), []
+    telechargements = 0
+    total = 0
+    for ligne in lignes:
+        if jour and not ligne["timestamp"].startswith(jour):
+            continue
+        lab = {x["name"]: x["value"] for x in ligne["labels"]}
+        message = ligne.get("message", "")
+        ua, ip = _champ(message, "userAgent"), _champ(message, "clientIP")
+        chemin, methode, code = (
+            lab.get("path", ""),
+            lab.get("method", ""),
+            lab.get("statusCode", ""),
+        )
+        base = chemin.split("?")[0]
+        famille, nom = classer(ua, ip, plages)
+        total += 1
+        familles[famille]["requetes"] += 1
+        familles[famille]["ip"].add(ip)
+        statuts[(code[:1] or "?") + "xx"] += 1
+        ms = _champ(message, "responseTimeMS")
+        if ms.isdigit():
+            temps.append(int(ms))
+        if famille != "navigateurs":
+            agents[f"{famille}|{nom}"] += 1
+        if famille.startswith("ia_") and not _STATIQUE.search(base):
+            pages_ia[base] += 1
+        if base.startswith("/mcp"):
+            portes[f"/mcp {methode}"] += 1
+        elif base in ("/llms.txt", "/robots.txt") or base.startswith("/sitemap"):
+            portes[base] += 1
+        elif base.endswith(".md"):
+            portes["fiches .md"] += 1
+        if famille != "navigateurs":
+            continue
+        if base.endswith((".pdf", ".tex")):
+            telechargements += 1
+        if "_rsc=" in chemin or base.startswith("/_next/"):
+            avec_js.add((ip, ua))
+            continue
+        # Pages vues : documents HTML seulement (les requêtes _rsc sont surtout des préchargements).
+        if methode == "GET" and code.startswith("2") and not _STATIQUE.search(base):
+            pages_par[(ip, ua)][base] += 1
+    # Un navigateur réel exécute le JS (préchargements) ; un robot déguisé en Chrome, non.
+    confirmes = [k for k in pages_par if k in avec_js]
+    for k in confirmes:
+        pages.update(pages_par[k])
+        appareils["mobile" if _MOBILE.search(k[1]) else "ordinateur"] += 1
+    vues = sum(pages.values())
+    return {
+        "jour": jour,
+        "requetes": total,
+        "familles": {
+            f: {"libelle": LIBELLES[f], "requetes": v["requetes"], "ip": len(v["ip"])}
+            for f, v in sorted(familles.items(), key=lambda kv: -kv[1]["requetes"])
+        },
+        "humains": {
+            "visiteurs": len(confirmes),
+            "pages_chargees": vues,
+            "visiteurs_plafond": len(pages_par),
+            "pages_chargees_plafond": sum(sum(c.values()) for c in pages_par.values()),
+            "telechargements": telechargements,
+            "appareils": dict(appareils),
+            "pages": dict(pages.most_common(20)),
+        },
+        "agents": dict(agents.most_common(30)),
+        "pages_ia": dict(pages_ia.most_common(15)),
+        "portes_agents": dict(portes),
+        "http": dict(statuts),
+        "temps_ms": {"p50": _centile(temps, 0.5), "p95": _centile(temps, 0.95)},
+    }
+
+
+def _api(chemin: str, params: dict) -> dict:
+    cle = os.environ.get("RENDER_API_KEY", "injectee-par-le-proxy")
+    url = f"https://api.render.com/v1/{chemin}?{urllib.parse.urlencode(params)}"
+    for essai in range(12):
+        try:
+            requete = urllib.request.Request(url, headers={"Authorization": f"Bearer {cle}"})
+            with urllib.request.urlopen(requete, timeout=60) as reponse:
+                return json.load(reponse)
+        except urllib.error.HTTPError as e:
+            if e.code != 429 and e.code < 500:
+                raise
+            time.sleep(int(e.headers.get("Retry-After") or min(60, 2**essai)))
+        except urllib.error.URLError:
+            time.sleep(min(60, 2**essai))
+    raise SystemExit(f"API Render indisponible : {chemin}")
+
+
+def rafraichir_plages(dossier: Path = PLAGES_DIR) -> None:
+    dossier.mkdir(exist_ok=True)
+    for nom, url in SOURCES_PLAGES.items():
+        try:
+            with urllib.request.urlopen(url, timeout=30) as reponse:
+                contenu = json.load(reponse)
+            (dossier / f"{nom}.json").write_text(json.dumps(contenu))
+        except (urllib.error.URLError, ValueError) as e:  # on garde la copie précédente
+            print(f"plages {nom} non rafraîchies : {e}", file=sys.stderr)
+
+
+def collecter(jour: str, sortie: Path) -> int:
+    """Écrit en JSONL les requêtes du jour (UTC) au service front ; rend le nombre de lignes."""
+    debut = dt.datetime.fromisoformat(jour).replace(tzinfo=dt.timezone.utc)
+    curseur, n = (debut + dt.timedelta(days=1)).isoformat(), 0
+    with sortie.open("w") as f:
+        while True:
+            r = _api(
+                "logs",
+                {
+                    "ownerId": PROPRIETAIRE,
+                    "resource": SERVICE_FRONT,
+                    "type": "request",
+                    "limit": 100,
+                    "direction": "backward",
+                    "startTime": debut.isoformat(),
+                    "endTime": curseur,
+                },
+            )
+            for ligne in r["logs"]:
+                f.write(json.dumps(ligne) + "\n")
+            n += len(r["logs"])
+            if not r.get("hasMore"):
+                return n
+            curseur = r["nextEndTime"]
+
+
+TABLES = ("jours", "pages", "agents", "pages_ia")
+
+
+def lignes_tableau(resume: dict) -> dict[str, list[dict]]:
+    """Lignes des quatre tables du tableau de bord pour un résumé quotidien."""
+    j, h, portes = resume["jour"], resume["humains"], resume["portes_agents"]
+    ligne = {
+        "jour": j,
+        "requetes": resume["requetes"],
+        "visiteurs": h["visiteurs"],
+        "pages_chargees": h["pages_chargees"],
+        "visiteurs_plafond": h["visiteurs_plafond"],
+        "telechargements": h["telechargements"],
+        "mobile": h["appareils"].get("mobile", 0),
+        "ordinateur": h["appareils"].get("ordinateur", 0),
+        "mcp": sum(n for k, n in portes.items() if k.startswith("/mcp")),
+        "llms_txt": portes.get("/llms.txt", 0),
+        "fiches_md": portes.get("fiches .md", 0),
+        "http_4xx": resume["http"].get("4xx", 0),
+        "http_5xx": resume["http"].get("5xx", 0),
+        "temps_p50_ms": resume["temps_ms"]["p50"],
+        "temps_p95_ms": resume["temps_ms"]["p95"],
+    } | {f: resume["familles"].get(f, {}).get("requetes", 0) for f in LIBELLES}
+    agents = []
+    for cle, n in resume["agents"].items():
+        famille, nom = cle.split("|", 1)
+        agents.append(
+            {
+                "jour": j,
+                "famille": famille,
+                "libelle": LIBELLES[famille],
+                "agent": nom,
+                "requetes": n,
+            }
+        )
+    return {
+        "jours": [ligne],
+        "pages": [{"jour": j, "page": p, "vues": n} for p, n in h["pages"].items()],
+        "agents": agents,
+        "pages_ia": [{"jour": j, "page": p, "requetes": n} for p, n in resume["pages_ia"].items()],
+    }
+
+
+def construire_tableau(resumes: list[dict], base: dict[str, list[dict]] | None = None) -> dict:
+    """Fusionne des résumés quotidiens dans les tables ; un jour refait remplace l'ancien."""
+    jours = {r["jour"] for r in resumes}
+    tables = {t: [x for x in (base or {}).get(t, []) if x["jour"] not in jours] for t in TABLES}
+    for resume in resumes:
+        for t, lignes in lignes_tableau(resume).items():
+            tables[t].extend(lignes)
+    for t in TABLES:
+        tables[t].sort(key=lambda x: x["jour"])
+    return tables
+
+
+def main(argv=None) -> None:
+    parseur = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    sous = parseur.add_subparsers(dest="commande", required=True)
+    c = sous.add_parser("collecte")
+    c.add_argument("--jour", required=True, help="AAAA-MM-JJ (UTC)")
+    c.add_argument("--sortie", type=Path, required=True)
+    a = sous.add_parser("agrege")
+    a.add_argument("journal", type=Path)
+    a.add_argument("--jour")
+    t = sous.add_parser("tableau", help="tables du tableau de bord (JSON) depuis des résumés")
+    t.add_argument("resumes", type=Path, nargs="+", help="résumés JSON produits par `agrege`")
+    t.add_argument("--base", type=Path, help="dossier des tables actuelles, à compléter")
+    t.add_argument("--sortie", type=Path, required=True)
+    args = parseur.parse_args(argv)
+    if args.commande == "collecte":
+        rafraichir_plages()
+        print(collecter(args.jour, args.sortie), "requêtes", file=sys.stderr)
+    elif args.commande == "tableau":
+        base = None
+        if args.base:
+            base = {t: json.loads((args.base / f"{t}.json").read_text()) for t in TABLES}
+        tables = construire_tableau([json.loads(p.read_text()) for p in args.resumes], base)
+        args.sortie.mkdir(parents=True, exist_ok=True)
+        for nom, lignes in tables.items():
+            (args.sortie / f"{nom}.json").write_text(json.dumps(lignes, ensure_ascii=False))
+        print({nom: len(lignes) for nom, lignes in tables.items()}, file=sys.stderr)
+    else:
+        with args.journal.open() as f:
+            resume = agreger((json.loads(x) for x in f), charger_plages(), args.jour)
+        json.dump(resume, sys.stdout, ensure_ascii=False, indent=1)
+
+
+if __name__ == "__main__":
+    main()
