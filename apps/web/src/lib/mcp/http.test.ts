@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { MAX_CORPS, methodeNonPermise, optionsMcp, traiterPost } from "./http.ts";
+import { MAX_CORPS, lignesJournal, methodeNonPermise, optionsMcp, traiterPost } from "./http.ts";
 import { Limiteur } from "./limite.ts";
 import { MAX_CARACTERES } from "./texte.ts";
 import type { SourceCatalogue } from "./serveur.ts";
@@ -339,5 +339,27 @@ describe("serveur MCP sans état", () => {
       new Limiteur(),
     );
     assert.equal(r.status, 200);
+  });
+});
+
+describe("lignesJournal", () => {
+  it("résume outils, clients et méthodes sans les notifications", () => {
+    assert.deepEqual(
+      lignesJournal([
+        { jsonrpc: "2.0", id: 1, method: "initialize", params: { clientInfo: { name: "claude-ai" } } },
+        { jsonrpc: "2.0", method: "notifications/initialized" },
+        { jsonrpc: "2.0", id: 2, method: "tools/list" },
+        { jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "lire_corrige" } },
+      ]),
+      ["[mcp] initialize client=claude-ai", "[mcp] tools/list", "[mcp] tools/call outil=lire_corrige"],
+    );
+  });
+
+  it("neutralise un nom hostile et ignore ce qui n'est pas une requête", () => {
+    assert.deepEqual(lignesJournal({ method: "tools/call", params: { name: "x\n[mcp] faux" } }), [
+      "[mcp] tools/call outil=x__mcp__faux",
+    ]);
+    assert.deepEqual(lignesJournal("texte"), []);
+    assert.deepEqual(lignesJournal({ method: "initialize" }), ["[mcp] initialize client=?"]);
   });
 });
