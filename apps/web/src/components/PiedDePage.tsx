@@ -1,6 +1,13 @@
 import Link from "next/link";
 
-import { HREF_CONTRIBUER, HREF_METHODE, HREF_SOUTENIR, LIBELLE_CONTRIBUER, LIBELLE_SOUTENIR } from "@/lib/accueil";
+import {
+  HREF_CONTRIBUER,
+  HREF_METHODE,
+  HREF_SOUTENIR,
+  HREF_STATISTIQUES,
+  LIBELLE_CONTRIBUER,
+  LIBELLE_SOUTENIR,
+} from "@/lib/accueil";
 import { hrefFiltres, toutSupprimer } from "@/lib/filtres";
 import { MARQUE } from "@/lib/marque";
 import { LIENS_LEGAUX } from "@/lib/pagesLegales";
@@ -15,6 +22,7 @@ export function PiedDePage({ soutenir, colonnes }: { soutenir: boolean; colonnes
   const liens = [
     { href: HREF_CONTRIBUER, libelle: LIBELLE_CONTRIBUER },
     { href: HREF_METHODE, libelle: "Méthode" },
+    { href: HREF_STATISTIQUES, libelle: "Statistiques" },
     ...LIENS_LEGAUX,
     ...(soutenir ? [{ href: HREF_SOUTENIR, libelle: LIBELLE_SOUTENIR }] : []),
   ];

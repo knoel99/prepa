@@ -1,0 +1,155 @@
+{
+ "jour": "2026-12-18",
+ "requetes": 50932,
+ "familles": {
+  "ia_recherche": {
+   "libelle": "IA : index de moteur de réponse",
+   "requetes": 22198,
+   "ip": 133
+  },
+  "ia_entrainement": {
+   "libelle": "IA : collecte pour entraînement",
+   "requetes": 11478,
+   "ip": 127
+  },
+  "moteurs": {
+   "libelle": "Moteurs de recherche",
+   "requetes": 9133,
+   "ip": 976
+  },
+  "navigateurs": {
+   "libelle": "Navigateurs",
+   "requetes": 2943,
+   "ip": 1755
+  },
+  "seo": {
+   "libelle": "Outils SEO",
+   "requetes": 2826,
+   "ip": 61
+  },
+  "scripts": {
+   "libelle": "Scripts et clients HTTP",
+   "requetes": 2306,
+   "ip": 18
+  },
+  "robots": {
+   "libelle": "Autres robots",
+   "requetes": 25,
+   "ip": 8
+  },
+  "apercus": {
+   "libelle": "Aperçus de liens",
+   "requetes": 18,
+   "ip": 13
+  },
+  "ia_utilisateur": {
+   "libelle": "IA : agent envoyé par un humain",
+   "requetes": 4,
+   "ip": 2
+  },
+  "ia_navigateur": {
+   "libelle": "IA : agent sous navigateur (IP publiée)",
+   "requetes": 1,
+   "ip": 1
+  }
+ },
+ "humains": {
+  "visiteurs": 8,
+  "pages_chargees": 260,
+  "visiteurs_plafond": 1524,
+  "pages_chargees_plafond": 1802,
+  "telechargements": 4,
+  "appareils": {
+   "ordinateur": 7,
+   "mobile": 1
+  },
+  "pages": {
+   "/epreuves": 208,
+   "/": 4,
+   "/epreuves/ccinp_tsi_anglais_2026": 2,
+   "/epreuves/ccinp_pc_anglais_2026": 2,
+   "/epreuves/x-ens_mp_allemand_2026": 2,
+   "/epreuves/mines-ponts_mp_chimie_2026": 2,
+   "/epreuves/centrale-supelec_mp_allemand_2026": 2,
+   "/epreuves/agregation_chimie_composition-de-chimie_2026": 2,
+   "/epreuves/agro-veto_apprentissage_analyse-et-synthese-agroalimentaire_2026": 2,
+   "/epreuves/ats_ats_anglais_2026": 2,
+   "/epreuves/bac-general_premiere_francais-epreuve-anticipee-ecrite_2026": 2,
+   "/epreuves/bac-technologique_premiere_francais-epreuve-anticipee-ecrite_2026": 2,
+   "/mentions-legales": 2,
+   "/confidentialite": 2,
+   "/epreuves/x-ens_pc_russe_2010": 2,
+   "/epreuves/x-ens_pc_russe_2009": 2,
+   "/epreuves/x-ens_pc_russe_2008": 2,
+   "/epreuves/x-ens_pc_russe_2007": 2,
+   "/epreuves/x-ens_pc_portugais_2010": 2,
+   "/epreuves/x-ens_pc_portugais_2009": 2
+  }
+ },
+ "agents": {
+  "ia_recherche|meta-webindexer": 22188,
+  "ia_entrainement|meta-externalagent": 9276,
+  "moteurs|GoogleOther": 6683,
+  "seo|MJ12bot": 2392,
+  "scripts|Mozilla/5.0": 2243,
+  "ia_entrainement|GPTBot": 2202,
+  "moteurs|Googlebot": 1339,
+  "moteurs|Applebot": 975,
+  "seo|DotBot": 228,
+  "seo|SemrushBot": 206,
+  "moteurs|bingbot": 130,
+  "scripts|curl/8.5.0": 51,
+  "apercus|facebookexternalhit/1.1": 15,
+  "robots|robot": 9,
+  "ia_recherche|OAI-SearchBot": 8,
+  "scripts|python-requests/2.34.2": 8,
+  "moteurs|Qwantbot": 6,
+  "robots|RegistriusBot": 6,
+  "ia_utilisateur|ChatGPT-User": 4,
+  "robots|NetAPI/1.1": 4,
+  "robots|AzureAI-SearchBot": 4,
+  "apercus|Twitterbot": 3,
+  "scripts|curl/8.7.1": 2,
+  "ia_recherche|PerplexityBot": 2,
+  "robots|DomainCategoryBot": 2,
+  "scripts|(vide)": 1,
+  "scripts|Go-http-client/2.0": 1,
+  "ia_navigateur|google-user-triggered": 1
+ },
+ "pages_ia": {
+  "/epreuves": 14336,
+  "/": 52,
+  "/methode": 26,
+  "/contribuer": 26,
+  "/epreuves/bel_bl_espagnol_2024": 15,
+  "/epreuves/bel_bl_economie-oral-commun-14-juin-dossier-1_2024": 13,
+  "/epreuves/bel_bl_histoire-contemporaine-oral-tronc-commun-10-juin_2024": 13,
+  "/epreuves/bce_ece_mathematiques-e-hec_2018": 13,
+  "/epreuves/bel_al_italien-theme-lyon_2025": 13,
+  "/epreuves/bel_bl_economie-oral-option-17-juin-billet-3_2024": 12,
+  "/epreuves/bel_bl_economie-oral-commun-14-juin-dossier-2_2024": 12,
+  "/epreuves/bel_bl_economie-oral-option-20-juin-billet-2_2024": 12,
+  "/epreuves/bel_bl_histoire-contemporaine-oral-tronc-commun-12-juin_2024": 12,
+  "/epreuves/agro-veto_tb_methodes-de-calcul-et-raisonnement_2016": 12,
+  "/epreuves/bce_ece_esh-hec_2018": 12
+ },
+ "mcp": {
+  "mcp_outil": {},
+  "mcp_client": {}
+ },
+ "portes_agents": {
+  "fiches .md": 2189,
+  "/robots.txt": 211,
+  "/sitemaps/.env": 1,
+  "/sitemap.xml": 2
+ },
+ "http": {
+  "2xx": 50210,
+  "3xx": 651,
+  "4xx": 71
+ },
+ "temps_ms": {
+  "p50": 41,
+  "p95": 628
+ }
+}

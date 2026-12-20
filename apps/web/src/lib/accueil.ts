@@ -29,6 +29,8 @@ export const HREF_CATALOGUE = CHEMIN_CATALOGUE;
 
 export const HREF_METHODE = "/methode";
 
+export const HREF_STATISTIQUES = "/statistiques";
+
 /** Liens du bandeau, dans l'ordre. « Contribuer » est le bouton plein, à part. */
 export const LIENS_NAV = [
   { href: HREF_CATALOGUE, libelle: "Annales", section: "catalogue" },

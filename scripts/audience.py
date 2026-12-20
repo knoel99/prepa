@@ -5,7 +5,7 @@ Le site ne pose aucun traceur : on compte à partir des journaux que Render gard
 
     python scripts/audience.py collecte --jour 2026-12-19 --sortie logs.jsonl
     python scripts/audience.py agrege logs.jsonl [--jour 2026-12-19] > jour.json
-    python scripts/audience.py tableau jour.json [...] [--base tables/] --sortie tables/
+    python scripts/audience.py tableau jour.json [...] [--base tableau.json] --sortie tableau.json
 
 `collecte` lit l'API Render (clé `RENDER_API_KEY`, ou injectée par le proxy de la session) ;
 `agrege` est pur et produit un résumé JSON du jour, sans IP ni navigateur.
@@ -155,7 +155,7 @@ def agreger(lignes, plages, jour: str | None = None) -> dict:
     pages_par = collections.defaultdict(collections.Counter)  # (ip, ua) -> pages HTML
     avec_js = set()  # (ip, ua) qui ont exécuté le JavaScript (préchargements _rsc, /_next)
     portes, statuts, temps = collections.Counter(), collections.Counter(), []
-    telechargements = 0
+    telechargements = collections.Counter()  # (ip, ua) -> PDF et LaTeX
     total = 0
     mcp = {"mcp_outil": collections.Counter(), "mcp_client": collections.Counter()}
     for ligne in lignes:
@@ -196,7 +196,7 @@ def agreger(lignes, plages, jour: str | None = None) -> dict:
         if famille != "navigateurs":
             continue
         if base.endswith((".pdf", ".tex")):
-            telechargements += 1
+            telechargements[(ip, ua)] += 1
         if "_rsc=" in chemin or base.startswith("/_next/"):
             avec_js.add((ip, ua))
             continue
@@ -221,7 +221,8 @@ def agreger(lignes, plages, jour: str | None = None) -> dict:
             "pages_chargees": vues,
             "visiteurs_plafond": len(pages_par),
             "pages_chargees_plafond": sum(sum(c.values()) for c in pages_par.values()),
-            "telechargements": telechargements,
+            # Ceux des navigateurs confirmés : les robots déguisés aspirent les PDF par milliers.
+            "telechargements": sum(n for k, n in telechargements.items() if k in avec_js),
             "appareils": dict(appareils),
             "pages": dict(pages.most_common(20)),
         },
@@ -358,6 +359,15 @@ def construire_tableau(resumes: list[dict], base: dict[str, list[dict]] | None =
     return tables
 
 
+def jours_a_collecter(tables: dict | None, hier: str, recul: int = 13) -> list[str]:
+    """Jours après le dernier du tableau jusqu'à `hier`, dans la rétention de Render."""
+    fin = dt.date.fromisoformat(hier)
+    debut = fin - dt.timedelta(days=recul - 1)
+    if tables and tables.get("jours"):
+        debut = max(debut, dt.date.fromisoformat(tables["jours"][-1]["jour"]) + dt.timedelta(1))
+    return [(debut + dt.timedelta(n)).isoformat() for n in range((fin - debut).days + 1)]
+
+
 def main(argv=None) -> None:
     parseur = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sous = parseur.add_subparsers(dest="commande", required=True)
@@ -369,20 +379,32 @@ def main(argv=None) -> None:
     a.add_argument("--jour")
     t = sous.add_parser("tableau", help="tables du tableau de bord (JSON) depuis des résumés")
     t.add_argument("resumes", type=Path, nargs="+", help="résumés JSON produits par `agrege`")
-    t.add_argument("--base", type=Path, help="dossier des tables actuelles, à compléter")
-    t.add_argument("--sortie", type=Path, required=True)
+    t.add_argument("--base", type=Path, help="tables actuelles (dossier ou .json), à compléter")
+    t.add_argument("--sortie", type=Path, required=True, help="dossier, ou fichier .json unique")
+    m = sous.add_parser("manquants", help="jours à collecter pour compléter un tableau .json")
+    m.add_argument("--base", type=Path, required=True)
+    m.add_argument("--jusqu-a", required=True, help="dernier jour voulu (AAAA-MM-JJ)")
     args = parseur.parse_args(argv)
-    if args.commande == "collecte":
+    if args.commande == "manquants":
+        tables = json.loads(args.base.read_text()) if args.base.exists() else None
+        print(*jours_a_collecter(tables, args.jusqu_a), sep="\n")
+    elif args.commande == "collecte":
         rafraichir_plages()
         print(collecter(args.jour, args.sortie), "requêtes", file=sys.stderr)
     elif args.commande == "tableau":
         base = None
-        if args.base:
+        # Un fichier .json réunit les quatre tables (page /statistiques) ; sinon un dossier.
+        if args.base and args.base.suffix == ".json":
+            base = json.loads(args.base.read_text()) if args.base.exists() else None
+        elif args.base:
             base = {t: json.loads((args.base / f"{t}.json").read_text()) for t in TABLES}
         tables = construire_tableau([json.loads(p.read_text()) for p in args.resumes], base)
-        args.sortie.mkdir(parents=True, exist_ok=True)
-        for nom, lignes in tables.items():
-            (args.sortie / f"{nom}.json").write_text(json.dumps(lignes, ensure_ascii=False))
+        if args.sortie.suffix == ".json":
+            args.sortie.write_text(json.dumps(tables, ensure_ascii=False))
+        else:
+            args.sortie.mkdir(parents=True, exist_ok=True)
+            for nom, lignes in tables.items():
+                (args.sortie / f"{nom}.json").write_text(json.dumps(lignes, ensure_ascii=False))
         print({nom: len(lignes) for nom, lignes in tables.items()}, file=sys.stderr)
     else:
         with args.journal.open() as f:

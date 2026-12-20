@@ -1,0 +1,144 @@
+{
+ "jour": "2026-12-07",
+ "requetes": 9881,
+ "familles": {
+  "navigateurs": {
+   "libelle": "Navigateurs",
+   "requetes": 5735,
+   "ip": 2348
+  },
+  "seo": {
+   "libelle": "Outils SEO",
+   "requetes": 2012,
+   "ip": 60
+  },
+  "ia_entrainement": {
+   "libelle": "IA : collecte pour entraînement",
+   "requetes": 1234,
+   "ip": 126
+  },
+  "moteurs": {
+   "libelle": "Moteurs de recherche",
+   "requetes": 549,
+   "ip": 480
+  },
+  "ia_recherche": {
+   "libelle": "IA : index de moteur de réponse",
+   "requetes": 208,
+   "ip": 70
+  },
+  "scripts": {
+   "libelle": "Scripts et clients HTTP",
+   "requetes": 96,
+   "ip": 7
+  },
+  "apercus": {
+   "libelle": "Aperçus de liens",
+   "requetes": 27,
+   "ip": 18
+  },
+  "robots": {
+   "libelle": "Autres robots",
+   "requetes": 20,
+   "ip": 13
+  }
+ },
+ "humains": {
+  "visiteurs": 23,
+  "pages_chargees": 270,
+  "visiteurs_plafond": 2269,
+  "pages_chargees_plafond": 2880,
+  "telechargements": 2,
+  "appareils": {
+   "mobile": 6,
+   "ordinateur": 17
+  },
+  "pages": {
+   "/epreuves": 208,
+   "/": 21,
+   "/epreuves/ats_ats_physique_2026": 3,
+   "/epreuves/mines-ponts_mp_chimie_2026": 2,
+   "/epreuves/centrale-supelec_mp_allemand_2026": 2,
+   "/epreuves/agregation_chimie_composition-de-chimie_2026": 2,
+   "/epreuves/bac-general_premiere_francais-epreuve-anticipee-ecrite_2026": 2,
+   "/epreuves/bac-technologique_premiere_francais-epreuve-anticipee-ecrite_2026": 2,
+   "/mentions-legales": 2,
+   "/confidentialite": 2,
+   "/epreuves/ats_ats_anglais_2026": 2,
+   "/epreuves/ats_ats_francais_2026": 2,
+   "/epreuves/ats_ats_genie-civil_2026": 2,
+   "/epreuves/ats_ats_maths_2026": 2,
+   "/epreuves/ats_ats_sciences-industrielles_2026": 2,
+   "/epreuves/agro-veto_apprentissage_analyse-et-synthese-agroalimentaire_2026": 2,
+   "/epreuves/agro-veto_apprentissage_analyse-et-synthese-biologie-biotechnologie-sante_2026": 2,
+   "/epreuves/x-ens_mp_allemand_2026": 2,
+   "/methode": 2,
+   "/contribuer": 2
+  }
+ },
+ "agents": {
+  "seo|MJ12bot": 1509,
+  "ia_entrainement|meta-externalagent": 1233,
+  "moteurs|Applebot": 460,
+  "seo|SemrushBot": 270,
+  "seo|DotBot": 231,
+  "ia_recherche|meta-webindexer": 202,
+  "moteurs|bingbot": 76,
+  "scripts|Python-urllib/3.12": 46,
+  "scripts|curl/8.5.0": 22,
+  "apercus|facebookexternalhit/1.1": 18,
+  "scripts|Python/3.14": 16,
+  "robots|robots": 14,
+  "scripts|python-requests/2.34.2": 8,
+  "moteurs|Qwantbot": 7,
+  "ia_recherche|OAI-SearchBot": 6,
+  "apercus|WhatsApp/2.23.20.0": 5,
+  "robots|CollecteEntreprisesBot": 4,
+  "moteurs|Googlebot": 4,
+  "seo|AhrefsBot": 2,
+  "apercus|Twitterbot": 2,
+  "moteurs|Googlebot-Image": 2,
+  "scripts|Go-http-client/2.0": 2,
+  "apercus|Facebot": 2,
+  "robots|User-Agent": 2,
+  "scripts|Python-urllib/3.11": 2,
+  "ia_entrainement|GPTBot": 1
+ },
+ "pages_ia": {
+  "/epreuves": 161,
+  "/": 47,
+  "/methode": 39,
+  "/contribuer": 32,
+  "/epreuves/agro-veto_bcpst_biologie_2020": 11,
+  "/epreuves/agro-veto_bcpst_biologie_2021": 11,
+  "/epreuves/agro-veto_bcpst_biologie_2019": 11,
+  "/epreuves/agro-veto_bcpst_biologie_2018": 11,
+  "/epreuves/agro-veto_bcpst_biologie_2017": 11,
+  "/epreuves/agro-veto_bcpst_biologie_2016": 11,
+  "/epreuves/x_pc_anglais_2006": 11,
+  "/epreuves/x_pc_francais_2008": 11,
+  "/epreuves/x_pc_russe_2007": 11,
+  "/epreuves/x_pc_francais_2007": 10,
+  "/epreuves/x_pc_portugais_2007": 9
+ },
+ "mcp": {
+  "mcp_outil": {},
+  "mcp_client": {}
+ },
+ "portes_agents": {
+  "fiches .md": 245,
+  "/robots.txt": 95,
+  "/mcp POST": 50,
+  "/sitemap.xml": 2,
+  "/llms.txt": 1
+ },
+ "http": {
+  "3xx": 790,
+  "2xx": 8433,
+  "4xx": 658
+ },
+ "temps_ms": {
+  "p50": 48,
+  "p95": 932
+ }
+}

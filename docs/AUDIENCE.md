@@ -22,6 +22,8 @@ rafraîchit les plages IP publiées par OpenAI, Perplexity et Google (`scripts/a
   (préchargements `_rsc` ou fichiers `/_next`). Un robot déguisé en Chrome ne charge que le HTML :
   il compte seulement dans le **plafond** (`visiteurs_plafond`). Le vrai chiffre est entre les deux,
   près du premier (un navigateur qui économise les données peut ne rien précharger).
+- **Téléchargements** : PDF et LaTeX demandés par ces mêmes visiteurs (les robots déguisés en
+  aspirent des milliers par jour).
 - **Pages chargées** : documents HTML servis à ces visiteurs. Les navigations internes passent par
   `_rsc` et ne sont pas comptées (on ne sait pas les séparer des préchargements).
 - **Familles de robots** : classement par User-Agent (`FAMILLES`), puis par plages IP publiées
@@ -33,9 +35,24 @@ rafraîchit les plages IP publiées par OpenAI, Perplexity et Google (`scripts/a
   `collecte` les lit dans les journaux applicatifs Render ; ils apparaissent dans la table `agents`
   (familles `mcp_outil` et `mcp_client`).
 
-## Tableau de bord
+## Page Statistiques du site
 
-Artefact « Audience Sujets et corrigés.ai » (type Data, privé au propriétaire), alimenté chaque
-jour par une tâche planifiée : collecte de la veille (UTC), `agrege`, `tableau --base` sur les
-tables actuelles de l'artefact, puis envoi des quatre fichiers (`jours`, `pages`, `agents`,
-`pages_ia`).
+`/statistiques` (lien du pied de page, hors index) affiche les 30 derniers jours et les classements
+des 7 derniers : visiteurs, pages lues, téléchargements, robots d'IA, pages lues par les IA, appels
+MCP. La chaîne ne dépend d'aucun outil d'IA :
+
+1. **Workflow `.github/workflows/audience.yml`** (chaque nuit à 04:23 UTC, ou à la main) : lit
+   `audience/tableau.json` sur R2, liste les jours manquants jusqu'à la veille (`manquants`, au plus
+   13 jours : la rétention de Render), puis pour chacun `collecte`, `agrege`, `tableau --base` et
+   renvoi sur R2. Le journal brut (IP, navigateurs) est effacé aussitôt agrégé. Sans tableau sur R2,
+   il part de l'historique versionné `scripts/audience_historique/` (résumés du 7 au 19 décembre 2026,
+   recueillis avant le workflow).
+2. **API** : `GET /api/catalog/audience/` sert ce fichier (`document_views.audience`, cache 10 min) ;
+   la route `documents/` ne le sert pas.
+3. **Front** : `app/statistiques/page.tsx`, synthèse pure dans `lib/statistiques.ts`.
+
+Secrets du dépôt : `RENDER_API_KEY` (clé d'API Render du propriétaire, lecture des journaux) et les
+secrets R2 de `publication-r2.yml`. Un jour très chargé (170 000 requêtes) prend près d'une heure
+de collecte : l'API Render limite le débit.
+
+L'artefact « Audience Sujets et corrigés.ai » de claude.ai (type Data) a précédé cette page.

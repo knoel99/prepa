@@ -1,0 +1,132 @@
+{
+ "jour": "2026-12-11",
+ "requetes": 8559,
+ "familles": {
+  "navigateurs": {
+   "libelle": "Navigateurs",
+   "requetes": 5240,
+   "ip": 1455
+  },
+  "seo": {
+   "libelle": "Outils SEO",
+   "requetes": 1172,
+   "ip": 75
+  },
+  "scripts": {
+   "libelle": "Scripts et clients HTTP",
+   "requetes": 1036,
+   "ip": 19
+  },
+  "moteurs": {
+   "libelle": "Moteurs de recherche",
+   "requetes": 605,
+   "ip": 494
+  },
+  "ia_entrainement": {
+   "libelle": "IA : collecte pour entraînement",
+   "requetes": 301,
+   "ip": 111
+  },
+  "ia_recherche": {
+   "libelle": "IA : index de moteur de réponse",
+   "requetes": 158,
+   "ip": 69
+  },
+  "robots": {
+   "libelle": "Autres robots",
+   "requetes": 27,
+   "ip": 9
+  },
+  "apercus": {
+   "libelle": "Aperçus de liens",
+   "requetes": 20,
+   "ip": 11
+  }
+ },
+ "humains": {
+  "visiteurs": 8,
+  "pages_chargees": 14,
+  "visiteurs_plafond": 1386,
+  "pages_chargees_plafond": 1440,
+  "telechargements": 1,
+  "appareils": {
+   "ordinateur": 7,
+   "mobile": 1
+  },
+  "pages": {
+   "/epreuves": 6,
+   "/": 6,
+   "/epreuves/ccinp_mpi_informatique_2026": 1,
+   "/epreuves/x_admission_composition-mathematique_1863": 1
+  }
+ },
+ "agents": {
+  "seo|MJ12bot": 738,
+  "scripts|curl/8.5.0": 658,
+  "moteurs|Applebot": 456,
+  "ia_entrainement|meta-externalagent": 300,
+  "scripts|Python-urllib/3.13": 291,
+  "seo|SemrushBot": 213,
+  "seo|DotBot": 210,
+  "ia_recherche|meta-webindexer": 152,
+  "moteurs|bingbot": 125,
+  "scripts|Mozilla/5.0": 68,
+  "apercus|facebookexternalhit/1.1": 15,
+  "moteurs|Qwantbot": 12,
+  "seo|AhrefsBot": 11,
+  "robots|EnrikCrawler": 10,
+  "scripts|python-requests/2.34.2": 8,
+  "moteurs|Googlebot": 7,
+  "scripts|(vide)": 6,
+  "ia_recherche|OAI-SearchBot": 6,
+  "robots|ShopCheckBot": 6,
+  "apercus|Twitterbot": 5,
+  "moteurs|DuckDuckBot": 4,
+  "robots|BoehmBot": 3,
+  "robots|WPCensusBot": 3,
+  "robots|robots": 3,
+  "scripts|Go-http-client/2.0": 3,
+  "robots|RecordedFuture": 2,
+  "moteurs|Googlebot-Image": 1,
+  "ia_entrainement|GPTBot": 1,
+  "scripts|axios/1.17.0": 1,
+  "scripts|python-requests/2.32.5": 1
+ },
+ "pages_ia": {
+  "/epreuves": 36,
+  "/epreuves/bce_ect_management-hec_2024": 11,
+  "/epreuves/bce_ect_management-hec_2023": 11,
+  "/epreuves/bce_ect_management-hec_2019": 11,
+  "/epreuves/bce_ect_management-hec_2021": 11,
+  "/epreuves/bce_ect_management-hec_2022": 11,
+  "/epreuves/bce_ect_management-hec_2020": 11,
+  "/epreuves/bce_ect_management-hec_2018": 10,
+  "/epreuves/bce_ect_management-hec_2017": 10,
+  "/epreuves/enm_auditeurs_cas-pratique-de-droit-penal-2e-3e-concours_2025": 7,
+  "/epreuves/x-ens_mp_arabe_2026": 7,
+  "/": 6,
+  "/epreuves/bce_ect_contraction-de-texte-hec_2022": 6,
+  "/epreuves/bce_ect_contraction-de-texte-hec_2020": 6,
+  "/epreuves/bce_ect_culture-generale-emlyon-hec_2021": 6
+ },
+ "mcp": {
+  "mcp_outil": {},
+  "mcp_client": {}
+ },
+ "portes_agents": {
+  "/robots.txt": 113,
+  "fiches .md": 806,
+  "/sitemap.xml": 5,
+  "/llms.txt": 7,
+  "/mcp POST": 333
+ },
+ "http": {
+  "2xx": 5226,
+  "3xx": 2132,
+  "4xx": 1201
+ },
+ "temps_ms": {
+  "p50": 34,
+  "p95": 534
+ }
+}

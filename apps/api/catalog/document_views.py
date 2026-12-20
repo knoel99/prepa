@@ -28,6 +28,7 @@ from bellecopie.corpus.urls import urls_epreuve
 from .cles import cle_plate_pdf, reecrire_cle_plate
 from .corriges import cle_figure, nom_valide, slug_valide
 from .document_store import (
+    CLE_AUDIENCE,
     CleInvalide,
     DocumentIllisible,
     DocumentIntrouvable,
@@ -272,3 +273,29 @@ def figure_corrige(request, slug: str, fichier: str):
     reponse["Cache-Control"] = CACHE_FIGURE
     reponse["Content-Length"] = str(len(contenu))
     return _hors_index(reponse)
+
+
+# --- Statistiques d'audience ----------------------------------------------------------
+
+
+@require_safe
+@limiter_lecture
+def audience(request):
+    """GET /api/catalog/audience/ — tables de la page Statistiques (docs/AUDIENCE.md).
+
+    Agrégats quotidiens sans IP ni navigateur, tirés des journaux Render par le workflow
+    nocturne ``audience.yml`` et déposés sous ``audience/tableau.json``.
+    """
+    try:
+        contenu = get_document_store().lire_texte(CLE_AUDIENCE)
+    except DocumentIntrouvable:
+        return _introuvable()
+    except ImproperlyConfigured:
+        logger.warning("stockage documents non configuré")
+        return _erreur(503, "stockage non configuré")
+    except (StockageIndisponible, DocumentIllisible) as exc:
+        logger.warning("lecture audience impossible (%s)", type(exc).__name__)
+        return _erreur(502, "stockage indisponible")
+    reponse = HttpResponse(contenu, content_type="application/json")
+    reponse["Cache-Control"] = "public, max-age=600"
+    return reponse

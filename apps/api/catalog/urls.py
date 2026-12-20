@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from django.urls import path
 
-from .document_views import document_contenu, figure_corrige
+from .document_views import audience, document_contenu, figure_corrige
 from .prompt_vue import PromptEpreuveView
 from .views import (
     ExamContextDetailView,
@@ -28,6 +28,8 @@ urlpatterns = [
     path("epreuves/<slug:slug>/texte/<str:adresse>", texte_epreuve, name="epreuve-texte"),
     # Fichier du store (PDF en flux ou redirection R2, Markdown, LaTeX), sans slash final.
     path("documents/<path:cle>", document_contenu, name="document"),
+    # Statistiques d'audience (page /statistiques du front).
+    path("audience/", audience, name="audience"),
     # Figures SVG des corrigés : slug et nom validés dans la vue (404 sinon).
     path(
         "figures/corriges/<str:slug>/<str:fichier>",

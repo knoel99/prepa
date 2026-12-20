@@ -1,0 +1,144 @@
+{
+ "jour": "2026-12-12",
+ "requetes": 10953,
+ "familles": {
+  "scripts": {
+   "libelle": "Scripts et clients HTTP",
+   "requetes": 5851,
+   "ip": 18
+  },
+  "navigateurs": {
+   "libelle": "Navigateurs",
+   "requetes": 2748,
+   "ip": 1372
+  },
+  "moteurs": {
+   "libelle": "Moteurs de recherche",
+   "requetes": 1098,
+   "ip": 904
+  },
+  "seo": {
+   "libelle": "Outils SEO",
+   "requetes": 834,
+   "ip": 68
+  },
+  "ia_recherche": {
+   "libelle": "IA : index de moteur de réponse",
+   "requetes": 227,
+   "ip": 67
+  },
+  "ia_entrainement": {
+   "libelle": "IA : collecte pour entraînement",
+   "requetes": 101,
+   "ip": 69
+  },
+  "robots": {
+   "libelle": "Autres robots",
+   "requetes": 61,
+   "ip": 6
+  },
+  "apercus": {
+   "libelle": "Aperçus de liens",
+   "requetes": 33,
+   "ip": 29
+  }
+ },
+ "humains": {
+  "visiteurs": 21,
+  "pages_chargees": 147,
+  "visiteurs_plafond": 1237,
+  "pages_chargees_plafond": 1450,
+  "telechargements": 2,
+  "appareils": {
+   "mobile": 3,
+   "ordinateur": 18
+  },
+  "pages": {
+   "/epreuves": 105,
+   "/": 8,
+   "/epreuves/agro-veto_bcpst_biologie_2026": 2,
+   "/epreuves/bac-general_terminale_arts-sept-arts-specialite-22-atheme1_2022": 1,
+   "/epreuves/x-ens_mp_allemand_2026": 1,
+   "/epreuves/mines-ponts_mp_chimie_2026": 1,
+   "/epreuves/centrale-supelec_mp_allemand_2026": 1,
+   "/epreuves/agregation_chimie_composition-de-chimie_2026": 1,
+   "/epreuves/agro-veto_apprentissage_analyse-et-synthese-agroalimentaire_2026": 1,
+   "/epreuves/ats_ats_anglais_2026": 1,
+   "/epreuves/bac-technologique_premiere_francais-epreuve-anticipee-ecrite_2026": 1,
+   "/epreuves/bac-general_premiere_francais-epreuve-anticipee-ecrite_2026": 1,
+   "/mentions-legales": 1,
+   "/confidentialite": 1,
+   "/methode": 1,
+   "/contribuer": 1,
+   "/epreuves/ens-paris-saclay_economie-gestion-option-1_epreuve-a-option-dominante-economique_2019": 1,
+   "/epreuves/ens-paris-saclay_economie-gestion-option-1_analyse-monetaire-et-politique-economique_2021": 1,
+   "/epreuves/ens-paris-saclay_economie-gestion-option-1_epreuve-a-option-dominante-economique_2017": 1,
+   "/epreuves/ens-paris-saclay_economie-gestion-option-1_epreuve-a-option-dominante-economique_2016": 1
+  }
+ },
+ "agents": {
+  "scripts|Python-urllib/3.13": 5788,
+  "moteurs|Applebot": 930,
+  "seo|MJ12bot": 455,
+  "ia_recherche|meta-webindexer": 220,
+  "seo|SemrushBot": 200,
+  "seo|DotBot": 177,
+  "moteurs|bingbot": 129,
+  "ia_entrainement|meta-externalagent": 100,
+  "robots|.fr": 52,
+  "scripts|curl/8.5.0": 50,
+  "moteurs|Mozilla/5.0": 33,
+  "apercus|facebookexternalhit/1.1": 32,
+  "scripts|python-requests/2.34.2": 8,
+  "ia_recherche|OAI-SearchBot": 5,
+  "moteurs|Qwantbot": 5,
+  "scripts|(vide)": 4,
+  "robots|Mozilla/5.0": 4,
+  "robots|PressBackBot": 2,
+  "ia_recherche|PerplexityBot": 2,
+  "seo|AhrefsBot": 2,
+  "robots|visionheight.com/scan": 2,
+  "moteurs|Ecosia/3487": 1,
+  "apercus|Facebot": 1,
+  "ia_entrainement|GPTBot": 1,
+  "scripts|Go-http-client/2.0": 1,
+  "robots|TheNetworkBot": 1
+ },
+ "pages_ia": {
+  "/epreuves": 53,
+  "/": 12,
+  "/epreuves/ccinp_psi_physique-chimie_2026": 9,
+  "/contribuer": 9,
+  "/methode": 8,
+  "/epreuves/ens_bcpst_biologie_2026": 6,
+  "/epreuves/ccinp_psi_sciences-industrielles_2024": 5,
+  "/epreuves/ccinp_psi_sciences-industrielles_2025": 5,
+  "/epreuves/ccinp_psi_physique-chimie_2024": 5,
+  "/epreuves/mines-ponts_pc_chimie_2026": 3,
+  "/epreuves/agregation_chimie_composition-de-physique_2025": 3,
+  "/epreuves/x-ens_pc_maths-pc_2026": 2,
+  "/epreuves/banque-pt_pt_sciences-industrielles-c_2026": 2,
+  "/epreuves/enm_auditeurs_qrc-de-droit-civil-3e-concours_2025": 2,
+  "/epreuves/ecricome_ecg_hggmc_2026": 2
+ },
+ "mcp": {
+  "mcp_outil": {},
+  "mcp_client": {}
+ },
+ "portes_agents": {
+  "/robots.txt": 95,
+  "fiches .md": 134,
+  "/mcp POST": 3058,
+  "/sitemap.xml": 3,
+  "/llms.txt": 1
+ },
+ "http": {
+  "2xx": 10512,
+  "3xx": 401,
+  "4xx": 40
+ },
+ "temps_ms": {
+  "p50": 87,
+  "p95": 906
+ }
+}
