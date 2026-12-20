@@ -1,0 +1,146 @@
+{
+ "jour": "2026-12-16",
+ "requetes": 168058,
+ "familles": {
+  "navigateurs": {
+   "libelle": "Navigateurs",
+   "requetes": 163994,
+   "ip": 2679
+  },
+  "seo": {
+   "libelle": "Outils SEO",
+   "requetes": 1661,
+   "ip": 81
+  },
+  "moteurs": {
+   "libelle": "Moteurs de recherche",
+   "requetes": 1562,
+   "ip": 1294
+  },
+  "ia_recherche": {
+   "libelle": "IA : index de moteur de réponse",
+   "requetes": 687,
+   "ip": 78
+  },
+  "scripts": {
+   "libelle": "Scripts et clients HTTP",
+   "requetes": 81,
+   "ip": 14
+  },
+  "ia_entrainement": {
+   "libelle": "IA : collecte pour entraînement",
+   "requetes": 51,
+   "ip": 43
+  },
+  "apercus": {
+   "libelle": "Aperçus de liens",
+   "requetes": 11,
+   "ip": 8
+  },
+  "ia_utilisateur": {
+   "libelle": "IA : agent envoyé par un humain",
+   "requetes": 8,
+   "ip": 3
+  },
+  "robots": {
+   "libelle": "Autres robots",
+   "requetes": 3,
+   "ip": 2
+  }
+ },
+ "humains": {
+  "visiteurs": 19,
+  "pages_chargees": 145,
+  "visiteurs_plafond": 2022,
+  "pages_chargees_plafond": 138968,
+  "telechargements": 3,
+  "appareils": {
+   "ordinateur": 14,
+   "mobile": 5
+  },
+  "pages": {
+   "/epreuves": 105,
+   "/": 13,
+   "/epreuves/ats_ats_physique_2026": 2,
+   "/epreuves/bac-technologique_premiere_francais-epreuve-anticipee-ecrite_2026": 1,
+   "/mentions-legales": 1,
+   "/confidentialite": 1,
+   "/epreuves/x-ens_mp_allemand_2026": 1,
+   "/epreuves/mines-ponts_mp_chimie_2026": 1,
+   "/epreuves/centrale-supelec_mp_allemand_2026": 1,
+   "/epreuves/agregation_chimie_composition-de-chimie_2026": 1,
+   "/epreuves/agro-veto_apprentissage_analyse-et-synthese-agroalimentaire_2026": 1,
+   "/epreuves/ats_ats_anglais_2026": 1,
+   "/epreuves/bac-general_premiere_francais-epreuve-anticipee-ecrite_2026": 1,
+   "/methode": 1,
+   "/contribuer": 1,
+   "/epreuves/x-ens_pc_russe_2010": 1,
+   "/epreuves/x-ens_pc_russe_2009": 1,
+   "/epreuves/x-ens_pc_russe_2008": 1,
+   "/epreuves/x-ens_pc_russe_2007": 1,
+   "/epreuves/x-ens_pc_portugais_2010": 1
+  }
+ },
+ "agents": {
+  "moteurs|Applebot": 1388,
+  "seo|MJ12bot": 1252,
+  "ia_recherche|meta-webindexer": 682,
+  "seo|DotBot": 206,
+  "seo|SemrushBot": 177,
+  "moteurs|bingbot": 146,
+  "ia_entrainement|meta-externalagent": 50,
+  "scripts|curl/8.5.0": 37,
+  "scripts|Mozilla/5.0": 32,
+  "seo|AhrefsBot": 26,
+  "moteurs|Googlebot": 14,
+  "moteurs|Qwantbot": 10,
+  "apercus|facebookexternalhit/1.1": 9,
+  "ia_utilisateur|ChatGPT-User": 8,
+  "scripts|python-requests/2.34.2": 8,
+  "ia_recherche|OAI-SearchBot": 5,
+  "moteurs|DuckDuckBot": 4,
+  "scripts|(vide)": 3,
+  "apercus|WhatsApp/2.2648.100": 2,
+  "robots|FirmableBot": 2,
+  "robots|Prefetch": 1,
+  "scripts|python-requests/2.32.5": 1,
+  "ia_entrainement|GPTBot": 1
+ },
+ "pages_ia": {
+  "/epreuves": 157,
+  "/": 69,
+  "/methode": 53,
+  "/contribuer": 47,
+  "/epreuves/e3a-polytech_psi_maths_2026": 10,
+  "/epreuves/e3a-polytech_pc_physique-chimie_2026": 9,
+  "/epreuves/ens_mp_maths-d_2020": 9,
+  "/epreuves/mines-ponts_mp_physique-1_2024": 7,
+  "/epreuves/ccinp_mpi_maths-2_2025": 7,
+  "/epreuves/bce_ecg_maths-2-appliquees-essec_2026": 7,
+  "/epreuves/e3a-polytech_pc_maths_2026": 6,
+  "/epreuves/x-ens_mpi_informatique-c_2026": 6,
+  "/epreuves/ens_mp_maths-d_2017": 6,
+  "/epreuves/ens_mp_maths-d_2024": 6,
+  "/epreuves/ens_mp_maths-d_2021": 6
+ },
+ "mcp": {
+  "mcp_outil": {},
+  "mcp_client": {}
+ },
+ "portes_agents": {
+  "fiches .md": 2782,
+  "/robots.txt": 86,
+  "/sitemaps/.env": 1,
+  "/sitemap.xml": 2,
+  "/llms.txt": 3
+ },
+ "http": {
+  "2xx": 161170,
+  "3xx": 5623,
+  "4xx": 1265
+ },
+ "temps_ms": {
+  "p50": 39,
+  "p95": 316
+ }
+}

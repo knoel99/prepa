@@ -43,6 +43,8 @@ _ROLE_ANNALE = r"(?:sujet|rapport)"
 _ANNEE = r"\d{4}"
 _META_CORRIGE = re.compile(rf"corriges/{_SEGMENT}/meta\.json\Z")
 _APERCU = re.compile(rf"apercus/(?:sujets|corriges)/{_SEGMENT}\.webp\Z")
+# Tables de la page Statistiques, déposées chaque nuit par .github/workflows/audience.yml.
+CLE_AUDIENCE = "audience/tableau.json"
 _CLE_PUBLIEE = re.compile(
     rf"(?:annales/{_SEGMENT}/{_ROLE_ANNALE}\.{_EXT_PUBLIEE}"
     rf"|annales/{_SEGMENT}/{_SEGMENT}/{_SEGMENT}/{_ANNEE}/{_ROLE_ANNALE}\.{_EXT_PUBLIEE}"
@@ -93,7 +95,7 @@ def normaliser_cle(cle: str) -> str:
     extension = Path(morceaux[-1]).suffix.lower()
     if (
         extension not in _EXTENSIONS
-        or (extension == ".json" and not _META_CORRIGE.fullmatch(cle))
+        or (extension == ".json" and not (_META_CORRIGE.fullmatch(cle) or cle == CLE_AUDIENCE))
         or (extension == ".webp" and not _APERCU.fullmatch(cle))
     ):
         raise CleInvalide("extension refusée")

@@ -1,0 +1,77 @@
+# Statistiques d'audience de la page /statistiques (docs/AUDIENCE.md).
+#
+# Chaque nuit : lit sur R2 le tableau `audience/tableau.json`, collecte dans les
+# journaux de requêtes Render les jours qui lui manquent (veille comprise, au plus
+# 13 jours : la rétention de Render), agrège chaque jour sans IP ni navigateur et
+# renvoie le tableau sur R2 après chaque jour. L'API le sert à /api/catalog/audience/.
+# Le premier tableau part de l'historique versionné (scripts/audience_historique/).
+#
+# Secrets : RENDER_API_KEY (clé d'API Render, lecture des journaux) et les secrets R2
+# déjà utilisés par publication-r2.yml.
+name: Audience du site
+
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: audience
+  cancel-in-progress: false
+
+jobs:
+  collecter:
+    runs-on: ubuntu-latest
+    # Un jour chargé (170 000 requêtes) prend près d'une heure, freiné par l'API Render.
+    timeout-minutes: 330
+    env:
+      RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      # R2 refuse les sommes de contrôle que l'AWS CLI récent ajoute d'office.
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT_URL || secrets.R2_ENDPOINT || format('https://{0}.r2.cloudflarestorage.com', secrets.R2_ACCOUNT_ID) }}
+      CIBLE: s3://${{ secrets.R2_BUCKET || secrets.R2_BUCKET_NAME }}/audience/tableau.json
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Vérifier les secrets (sans les afficher)
+        run: |
+          [ -n "$RENDER_API_KEY" ] || { echo "::error::secret RENDER_API_KEY absent (Settings → Secrets and variables → Actions)"; exit 1; }
+          [ -n "$AWS_ACCESS_KEY_ID" ] && [ -n "$AWS_SECRET_ACCESS_KEY" ] || { echo "::error::secrets R2 absents"; exit 1; }
+
+      - name: Lire le tableau actuel
+        run: |
+          # Seul un objet absent (404) fait repartir de l'historique : une autre erreur
+          # arrête tout, pour ne jamais écraser le tableau de R2.
+          if sortie=$(aws s3 cp --endpoint-url "$R2_ENDPOINT" --only-show-errors "$CIBLE" tableau.json 2>&1); then
+            echo "Tableau lu sur R2."
+          elif grep -q "(404)" <<<"$sortie"; then
+            echo "Pas de tableau sur R2 : départ de l'historique versionné."
+            python scripts/audience.py tableau scripts/audience_historique/*.json --sortie tableau.json
+          else
+            echo "$sortie"; exit 1
+          fi
+
+      - name: Collecter les jours manquants
+        run: |
+          hier=$(date -u -d yesterday +%F)
+          for jour in $(python scripts/audience.py manquants --base tableau.json --jusqu-a "$hier"); do
+            echo "::group::$jour"
+            python scripts/audience.py collecte --jour "$jour" --sortie "journal_$jour.jsonl"
+            python scripts/audience.py agrege "journal_$jour.jsonl" --jour "$jour" > "resume_$jour.json"
+            rm "journal_$jour.jsonl"  # IP et navigateurs : jamais conservés
+            python scripts/audience.py tableau "resume_$jour.json" --base tableau.json --sortie tableau.json
+            aws s3 cp --endpoint-url "$R2_ENDPOINT" --only-show-errors \
+              --content-type application/json tableau.json "$CIBLE"
+            echo "::endgroup::"
+          done

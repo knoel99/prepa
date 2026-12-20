@@ -1,0 +1,154 @@
+{
+ "jour": "2026-12-15",
+ "requetes": 30583,
+ "familles": {
+  "navigateurs": {
+   "libelle": "Navigateurs",
+   "requetes": 26025,
+   "ip": 1491
+  },
+  "seo": {
+   "libelle": "Outils SEO",
+   "requetes": 1567,
+   "ip": 119
+  },
+  "moteurs": {
+   "libelle": "Moteurs de recherche",
+   "requetes": 1386,
+   "ip": 1132
+  },
+  "robots": {
+   "libelle": "Autres robots",
+   "requetes": 1164,
+   "ip": 40
+  },
+  "ia_recherche": {
+   "libelle": "IA : index de moteur de réponse",
+   "requetes": 355,
+   "ip": 81
+  },
+  "ia_entrainement": {
+   "libelle": "IA : collecte pour entraînement",
+   "requetes": 40,
+   "ip": 37
+  },
+  "scripts": {
+   "libelle": "Scripts et clients HTTP",
+   "requetes": 26,
+   "ip": 8
+  },
+  "ia_utilisateur": {
+   "libelle": "IA : agent envoyé par un humain",
+   "requetes": 12,
+   "ip": 2
+  },
+  "apercus": {
+   "libelle": "Aperçus de liens",
+   "requetes": 8,
+   "ip": 6
+  }
+ },
+ "humains": {
+  "visiteurs": 34,
+  "pages_chargees": 135,
+  "visiteurs_plafond": 1212,
+  "pages_chargees_plafond": 20034,
+  "telechargements": 1,
+  "appareils": {
+   "mobile": 4,
+   "ordinateur": 30
+  },
+  "pages": {
+   "/epreuves": 78,
+   "/": 17,
+   "/epreuves/ccinp_pc_anglais_2025": 3,
+   "/epreuves/bac-general_terminale_mathematiques-specialite-metropole-jour-1_2026": 1,
+   "/epreuves/banque-pt_pt_physique-b---thermodynamique_2026": 1,
+   "/epreuves/x-ens_pc_chimie-a_2026": 1,
+   "/epreuves/ens-de-lyon_series-la-lv-sh-a-l_composition-francaise-ecrit_2022": 1,
+   "/epreuves/itrf_bap-c-technicien_c4b42-admissibilite-annexe-univ-lorraine-technicien-ne-d-exploitation-d-instrument_2021": 1,
+   "/epreuves/insp_orient-interne_deux-series-de-deux-questions-a-reponse-courte_2026": 1,
+   "/epreuves/x_mp_premiere-composition-de-mathematiques_2002": 1,
+   "/epreuves/ccinp_psi_maths_2016": 1,
+   "/epreuves/bel_bl_mathematiques_2017": 1,
+   "/epreuves/bel_al_portugais-commentaire-et-traduction_2022": 1,
+   "/epreuves/x_fui-ff-2_francais_2020": 1,
+   "/epreuves/x_fui-ff-2_physique_2022": 1,
+   "/epreuves/x-ens_pc_arabe_2022": 1,
+   "/epreuves/bac-technologique_sthr_epreuves-ecrites-de-specialite-hors-mathematiques_2024": 1,
+   "/epreuves/itrf_bap-j-technicien_j4d43-admissibilite-univ-aix-marseille-gestionnaire-en-ressources-humaines_2024": 1,
+   "/epreuves/ens-paris-saclay_economie-gestion-option-1_analyse-monetaire-et-politique-economique_2016": 1,
+   "/mentions-legales": 1
+  }
+ },
+ "agents": {
+  "moteurs|Applebot": 1220,
+  "robots|DocumentFetcher": 1130,
+  "seo|MJ12bot": 1088,
+  "ia_recherche|meta-webindexer": 349,
+  "seo|SemrushBot": 206,
+  "seo|DotBot": 194,
+  "moteurs|bingbot": 122,
+  "seo|AhrefsBot": 77,
+  "ia_entrainement|meta-externalagent": 39,
+  "moteurs|Mozilla/5.0": 26,
+  "robots|WebMCPIndexBot": 13,
+  "ia_utilisateur|ChatGPT-User": 12,
+  "moteurs|Googlebot": 9,
+  "scripts|python-requests/2.34.2": 8,
+  "scripts|(vide)": 7,
+  "apercus|facebookexternalhit/1.1": 6,
+  "robots|robots": 6,
+  "ia_recherche|OAI-SearchBot": 6,
+  "moteurs|Qwantbot": 6,
+  "robots|robot": 6,
+  "scripts|Go-http-client/1.1": 6,
+  "robots|Mozilla/5.0": 4,
+  "robots|PrestalgoBot": 4,
+  "scripts|Python/3.11": 3,
+  "apercus|Twitterbot": 2,
+  "moteurs|DuckDuckBot": 2,
+  "seo|SemrushBot-BA": 2,
+  "scripts|curl/8.5.0": 2,
+  "moteurs|Googlebot-Image": 1,
+  "robots|Prefetch": 1
+ },
+ "pages_ia": {
+  "/epreuves": 97,
+  "/": 24,
+  "/methode": 22,
+  "/contribuer": 20,
+  "/epreuves/ens_mp_maths-d_2016": 6,
+  "/epreuves/bce_ecg_maths-2-appliquees-essec_2025": 6,
+  "/epreuves/ccinp_psi_physique-chimie_2026": 4,
+  "/epreuves/e3a-polytech_pc_physique-chimie_2026": 4,
+  "/epreuves/ccinp_pc_informatique_2026": 4,
+  "/epreuves/ens_mp_maths-d_2020": 4,
+  "/epreuves/agregation_chimie_composition-de-physique_2025": 3,
+  "/epreuves/banque-pt_pt_physique-b---chimie_2024": 3,
+  "/epreuves/banque-pt_pt_physique-b---chimie_2018": 3,
+  "/epreuves/centrale-supelec_mpi_physique-chimie-2_2026": 3,
+  "/epreuves/banque-pt_pt_physique-b---chimie_2020": 3
+ },
+ "mcp": {
+  "mcp_outil": {},
+  "mcp_client": {}
+ },
+ "portes_agents": {
+  "/robots.txt": 106,
+  "fiches .md": 837,
+  "/sitemap.xml": 6,
+  "/mcp GET": 1,
+  "/sitemaps/.env": 1,
+  "/llms.txt": 1
+ },
+ "http": {
+  "2xx": 28630,
+  "3xx": 1890,
+  "4xx": 63
+ },
+ "temps_ms": {
+  "p50": 59,
+  "p95": 456
+ }
+}

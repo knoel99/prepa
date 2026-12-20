@@ -1,0 +1,134 @@
+{
+ "jour": "2026-12-10",
+ "requetes": 10356,
+ "familles": {
+  "ia_entrainement": {
+   "libelle": "IA : collecte pour entraînement",
+   "requetes": 3905,
+   "ip": 130
+  },
+  "seo": {
+   "libelle": "Outils SEO",
+   "requetes": 2762,
+   "ip": 75
+  },
+  "navigateurs": {
+   "libelle": "Navigateurs",
+   "requetes": 2446,
+   "ip": 1293
+  },
+  "moteurs": {
+   "libelle": "Moteurs de recherche",
+   "requetes": 578,
+   "ip": 460
+  },
+  "scripts": {
+   "libelle": "Scripts et clients HTTP",
+   "requetes": 329,
+   "ip": 20
+  },
+  "ia_recherche": {
+   "libelle": "IA : index de moteur de réponse",
+   "requetes": 271,
+   "ip": 67
+  },
+  "robots": {
+   "libelle": "Autres robots",
+   "requetes": 61,
+   "ip": 29
+  },
+  "apercus": {
+   "libelle": "Aperçus de liens",
+   "requetes": 4,
+   "ip": 3
+  }
+ },
+ "humains": {
+  "visiteurs": 14,
+  "pages_chargees": 17,
+  "visiteurs_plafond": 1237,
+  "pages_chargees_plafond": 1257,
+  "telechargements": 1,
+  "appareils": {
+   "ordinateur": 11,
+   "mobile": 3
+  },
+  "pages": {
+   "/": 9,
+   "/epreuves": 2,
+   "/epreuves/ccinp_pc_francais-philosophie_2025": 1,
+   "/epreuves/ccinp_pc_francais-philosophie_2026": 1,
+   "/epreuves/agro-veto_bcpst_anglais_2026": 1,
+   "/epreuves/x_mp_physique-et-si_2026": 1,
+   "/epreuves/centrale-supelec_pc_chimie_2026": 1,
+   "/epreuves/ccinp_tsi_anglais_2026": 1
+  }
+ },
+ "agents": {
+  "ia_entrainement|GPTBot": 3366,
+  "seo|MJ12bot": 2246,
+  "ia_entrainement|meta-externalagent": 539,
+  "moteurs|Applebot": 410,
+  "seo|SemrushBot": 268,
+  "ia_recherche|meta-webindexer": 263,
+  "seo|DotBot": 235,
+  "scripts|Python-urllib/3.13": 183,
+  "moteurs|bingbot": 151,
+  "scripts|curl/8.5.0": 129,
+  "robots|AzureAI-SearchBot": 24,
+  "seo|AhrefsBot": 13,
+  "robots|SargoEnrichBot": 13,
+  "robots|robots": 11,
+  "moteurs|Googlebot": 9,
+  "robots|h9p3r.fr": 8,
+  "scripts|python-requests/2.34.2": 8,
+  "ia_recherche|OAI-SearchBot": 6,
+  "scripts|(vide)": 4,
+  "apercus|facebookexternalhit/1.1": 4,
+  "robots|NetAPI/1.1": 4,
+  "moteurs|Qwantbot": 4,
+  "scripts|Scrapy/2.20.0": 4,
+  "ia_recherche|PerplexityBot": 2,
+  "moteurs|GoogleOther-Image": 2,
+  "moteurs|DuckDuckBot": 2,
+  "robots|Prefetch": 1,
+  "scripts|python-requests/2.32.5": 1
+ },
+ "pages_ia": {
+  "/epreuves": 389,
+  "/": 51,
+  "/contribuer": 46,
+  "/methode": 38,
+  "/epreuves/agro-veto_tb_composition-francaise_2024": 21,
+  "/epreuves/agro-veto_tb_composition-francaise_2022": 21,
+  "/epreuves/agro-veto_tb_composition-francaise_2018": 17,
+  "/epreuves/agro-veto_tb_composition-francaise_2016": 17,
+  "/epreuves/agro-veto_tb_composition-francaise_2015": 17,
+  "/epreuves/agro-veto_tb_composition-francaise_2020": 17,
+  "/epreuves/agro-veto_tb_composition-francaise_2023": 17,
+  "/epreuves/agro-veto_tb_composition-francaise_2017": 17,
+  "/epreuves/agro-veto_tb_composition-francaise_2019": 17,
+  "/epreuves/agro-veto_tb_composition-francaise_2025": 17,
+  "/epreuves/agro-veto_tb_composition-francaise_2021": 17
+ },
+ "mcp": {
+  "mcp_outil": {},
+  "mcp_client": {}
+ },
+ "portes_agents": {
+  "fiches .md": 761,
+  "/robots.txt": 101,
+  "/sitemap.xml": 3,
+  "/mcp POST": 186,
+  "/llms.txt": 3
+ },
+ "http": {
+  "2xx": 9836,
+  "4xx": 51,
+  "3xx": 469
+ },
+ "temps_ms": {
+  "p50": 45,
+  "p95": 606
+ }
+}

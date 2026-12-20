@@ -1,0 +1,140 @@
+{
+ "jour": "2026-12-17",
+ "requetes": 89432,
+ "familles": {
+  "navigateurs": {
+   "libelle": "Navigateurs",
+   "requetes": 84641,
+   "ip": 3455
+  },
+  "seo": {
+   "libelle": "Outils SEO",
+   "requetes": 2052,
+   "ip": 171
+  },
+  "moteurs": {
+   "libelle": "Moteurs de recherche",
+   "requetes": 1641,
+   "ip": 1314
+  },
+  "ia_recherche": {
+   "libelle": "IA : index de moteur de réponse",
+   "requetes": 744,
+   "ip": 91
+  },
+  "scripts": {
+   "libelle": "Scripts et clients HTTP",
+   "requetes": 182,
+   "ip": 8
+  },
+  "ia_entrainement": {
+   "libelle": "IA : collecte pour entraînement",
+   "requetes": 153,
+   "ip": 92
+  },
+  "robots": {
+   "libelle": "Autres robots",
+   "requetes": 11,
+   "ip": 8
+  },
+  "apercus": {
+   "libelle": "Aperçus de liens",
+   "requetes": 8,
+   "ip": 7
+  }
+ },
+ "humains": {
+  "visiteurs": 13,
+  "pages_chargees": 18,
+  "visiteurs_plafond": 3039,
+  "pages_chargees_plafond": 62100,
+  "telechargements": 1,
+  "appareils": {
+   "ordinateur": 10,
+   "mobile": 3
+  },
+  "pages": {
+   "/": 5,
+   "/epreuves": 4,
+   "/mentions-legales": 1,
+   "/confidentialite": 1,
+   "/epreuves/agro-veto_bcpst_biologie_2026": 1,
+   "/epreuves/ccinp_tsi_physique-chimie_2026": 1,
+   "/epreuves/ens_mp_allemand-langue-etrangere-b_2011": 1,
+   "/epreuves/banque-pt_pt_sciences-industrielles-b_2019": 1,
+   "/epreuves/ens-psl_selection-internationale-lettres_sociologie-jouanneau-et-les-vocations-dimams-oral_2016": 1,
+   "/epreuves/ats_ats_physique_2026": 1,
+   "/epreuves/agregation_maths_analyse-et-probabilites_2026": 1
+  }
+ },
+ "agents": {
+  "moteurs|Applebot": 1479,
+  "seo|MJ12bot": 1452,
+  "ia_recherche|meta-webindexer": 738,
+  "seo|DotBot": 228,
+  "seo|SemrushBot": 186,
+  "seo|AhrefsBot": 186,
+  "ia_entrainement|meta-externalagent": 152,
+  "moteurs|bingbot": 142,
+  "scripts|Mozilla/5.0": 49,
+  "scripts|wget/1.21": 48,
+  "scripts|Go-http-client/1.1": 27,
+  "scripts|python-requests/2.28.1": 27,
+  "scripts|curl/7.88.1": 15,
+  "apercus|facebookexternalhit/1.1": 8,
+  "scripts|python-requests/2.34.2": 8,
+  "moteurs|Qwantbot": 7,
+  "moteurs|DuckDuckBot": 6,
+  "scripts|(vide)": 6,
+  "ia_recherche|OAI-SearchBot": 6,
+  "moteurs|Googlebot": 5,
+  "robots|SurdotlyBot": 3,
+  "robots|Mozilla/5.0": 2,
+  "moteurs|Googlebot-Image": 2,
+  "robots|AzureAI-SearchBot": 2,
+  "robots|AllUrlInfoBot": 2,
+  "robots|Spiderworld-LAB": 1,
+  "robots|Prefetch": 1,
+  "scripts|python-httpx/0.28.1": 1,
+  "scripts|Go-http-client/2.0": 1,
+  "ia_entrainement|GPTBot": 1
+ },
+ "pages_ia": {
+  "/epreuves": 192,
+  "/": 66,
+  "/contribuer": 49,
+  "/methode": 41,
+  "/epreuves/ccinp_mpi_maths-2_2023": 9,
+  "/epreuves/ccinp_mpi_maths-2_2024": 9,
+  "/epreuves/centrale-supelec_mpi_informatique_2024": 9,
+  "/epreuves/x-ens_mpi_informatique-c_2026": 7,
+  "/epreuves/ats_ats_maths_2026": 7,
+  "/epreuves/x-ens_mpi_informatique-c_2025": 6,
+  "/epreuves/ats_ats_sciences-industrielles_2026": 6,
+  "/epreuves/x-ens_mpi_espagnol_2026": 6,
+  "/epreuves/ccinp_psi_physique-chimie_2026": 6,
+  "/epreuves/x-ens_mpi_arabe_2026": 6,
+  "/epreuves/ccinp_mpi_maths-2_2026": 6
+ },
+ "mcp": {
+  "mcp_outil": {},
+  "mcp_client": {}
+ },
+ "portes_agents": {
+  "fiches .md": 2438,
+  "/robots.txt": 85,
+  "/sitemap.xml": 3,
+  "/sitemaps/.env": 3,
+  "/mcp GET": 10
+ },
+ "http": {
+  "2xx": 77845,
+  "3xx": 10545,
+  "4xx": 1041,
+  "5xx": 1
+ },
+ "temps_ms": {
+  "p50": 54,
+  "p95": 366
+ }
+}

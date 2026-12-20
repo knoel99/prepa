@@ -1,0 +1,147 @@
+{
+ "jour": "2026-12-09",
+ "requetes": 10410,
+ "familles": {
+  "ia_entrainement": {
+   "libelle": "IA : collecte pour entraînement",
+   "requetes": 3637,
+   "ip": 126
+  },
+  "navigateurs": {
+   "libelle": "Navigateurs",
+   "requetes": 3370,
+   "ip": 1914
+  },
+  "seo": {
+   "libelle": "Outils SEO",
+   "requetes": 1580,
+   "ip": 83
+  },
+  "ia_recherche": {
+   "libelle": "IA : index de moteur de réponse",
+   "requetes": 868,
+   "ip": 90
+  },
+  "moteurs": {
+   "libelle": "Moteurs de recherche",
+   "requetes": 754,
+   "ip": 646
+  },
+  "scripts": {
+   "libelle": "Scripts et clients HTTP",
+   "requetes": 149,
+   "ip": 27
+  },
+  "robots": {
+   "libelle": "Autres robots",
+   "requetes": 43,
+   "ip": 23
+  },
+  "apercus": {
+   "libelle": "Aperçus de liens",
+   "requetes": 9,
+   "ip": 8
+  }
+ },
+ "humains": {
+  "visiteurs": 14,
+  "pages_chargees": 263,
+  "visiteurs_plafond": 1800,
+  "pages_chargees_plafond": 2083,
+  "telechargements": 1,
+  "appareils": {
+   "ordinateur": 9,
+   "mobile": 5
+  },
+  "pages": {
+   "/epreuves": 206,
+   "/": 14,
+   "/epreuves/x-ens_mp_allemand_2026": 2,
+   "/epreuves/mines-ponts_mp_chimie_2026": 2,
+   "/epreuves/centrale-supelec_mp_allemand_2026": 2,
+   "/epreuves/agregation_chimie_composition-de-chimie_2026": 2,
+   "/epreuves/ats_ats_anglais_2026": 2,
+   "/epreuves/bac-general_premiere_francais-epreuve-anticipee-ecrite_2026": 2,
+   "/epreuves/bac-technologique_premiere_francais-epreuve-anticipee-ecrite_2026": 2,
+   "/mentions-legales": 2,
+   "/confidentialite": 2,
+   "/epreuves/agro-veto_apprentissage_analyse-et-synthese-agroalimentaire_2026": 2,
+   "/epreuves/agro-veto_apprentissage_analyse-et-synthese-biologie-biotechnologie-sante_2026": 2,
+   "/epreuves/agro-veto_apprentissage_analyse-et-synthese-environnement_2026": 2,
+   "/epreuves/agro-veto_apprentissage_analyse-et-synthese-paysage_2026": 2,
+   "/epreuves/agro-veto_apprentissage_analyse-et-synthese-productions-animales_2026": 2,
+   "/epreuves/agro-veto_apprentissage_analyse-et-synthese-productions-vegetales_2026": 2,
+   "/epreuves/agro-veto_apprentissage_anglais_2026": 2,
+   "/epreuves/agro-veto_bcpst_allemand_2026": 2,
+   "/methode": 2
+  }
+ },
+ "agents": {
+  "ia_entrainement|meta-externalagent": 3636,
+  "seo|MJ12bot": 1112,
+  "ia_recherche|meta-webindexer": 860,
+  "moteurs|Applebot": 641,
+  "seo|SemrushBot": 264,
+  "seo|DotBot": 185,
+  "scripts|curl/8.5.0": 122,
+  "moteurs|bingbot": 73,
+  "moteurs|Googlebot": 34,
+  "seo|AhrefsBot": 19,
+  "robots|robots": 17,
+  "scripts|Go-http-client/1.1": 12,
+  "apercus|facebookexternalhit/1.1": 9,
+  "scripts|python-requests/2.34.2": 8,
+  "robots|DataPublicBot": 7,
+  "ia_recherche|OAI-SearchBot": 6,
+  "scripts|(vide)": 6,
+  "robots|webXtrendBot": 6,
+  "robots|domainsbot": 5,
+  "moteurs|Qwantbot": 4,
+  "robots|visionheight.com/scan": 3,
+  "moteurs|DuckDuckBot": 2,
+  "ia_recherche|PerplexityBot": 2,
+  "robots|timon-bizdev-scan/1.0": 2,
+  "scripts|Go-http-client/2.0": 1,
+  "robots|AonsightMetaBot": 1,
+  "robots|ZCode-WebFetch": 1,
+  "robots|HatchFeed/1.0": 1,
+  "ia_entrainement|GPTBot": 1
+ },
+ "pages_ia": {
+  "/epreuves": 315,
+  "/": 97,
+  "/contribuer": 70,
+  "/methode": 69,
+  "/epreuves/banque-pt_pt_sciences-industrielles-c_2026": 15,
+  "/epreuves/agro-veto_bcpst_allemand_2016": 11,
+  "/epreuves/agro-veto_bcpst_espagnol_2024": 11,
+  "/epreuves/agro-veto_bcpst_espagnol_2016": 11,
+  "/epreuves/agro-veto_bcpst_espagnol_2019": 11,
+  "/epreuves/agro-veto_bcpst_espagnol_2020": 11,
+  "/epreuves/agro-veto_bcpst_espagnol_2025": 11,
+  "/epreuves/agro-veto_bcpst_allemand_2024": 11,
+  "/epreuves/agro-veto_bcpst_espagnol_2026": 11,
+  "/epreuves/agro-veto_bcpst_allemand_2023": 11,
+  "/epreuves/agro-veto_bcpst_espagnol_2017": 11
+ },
+ "mcp": {
+  "mcp_outil": {},
+  "mcp_client": {}
+ },
+ "portes_agents": {
+  "/robots.txt": 100,
+  "fiches .md": 734,
+  "/sitemap.xml": 12,
+  "/sitemap_index.xml": 4
+ },
+ "http": {
+  "2xx": 9862,
+  "3xx": 468,
+  "4xx": 71,
+  "5xx": 9
+ },
+ "temps_ms": {
+  "p50": 34,
+  "p95": 732
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "jour": "2026-12-08",
+ "requetes": 17964,
+ "familles": {
+  "seo": {
+   "libelle": "Outils SEO",
+   "requetes": 7158,
+   "ip": 222
+  },
+  "navigateurs": {
+   "libelle": "Navigateurs",
+   "requetes": 6315,
+   "ip": 2350
+  },
+  "scripts": {
+   "libelle": "Scripts et clients HTTP",
+   "requetes": 2782,
+   "ip": 4
+  },
+  "ia_entrainement": {
+   "libelle": "IA : collecte pour entraînement",
+   "requetes": 529,
+   "ip": 121
+  },
+  "moteurs": {
+   "libelle": "Moteurs de recherche",
+   "requetes": 462,
+   "ip": 365
+  },
+  "ia_recherche": {
+   "libelle": "IA : index de moteur de réponse",
+   "requetes": 399,
+   "ip": 56
+  },
+  "robots": {
+   "libelle": "Autres robots",
+   "requetes": 302,
+   "ip": 21
+  },
+  "apercus": {
+   "libelle": "Aperçus de liens",
+   "requetes": 17,
+   "ip": 12
+  }
+ },
+ "humains": {
+  "visiteurs": 10,
+  "pages_chargees": 29,
+  "visiteurs_plafond": 2151,
+  "pages_chargees_plafond": 2250,
+  "telechargements": 2,
+  "appareils": {
+   "mobile": 4,
+   "ordinateur": 6
+  },
+  "pages": {
+   "/": 24,
+   "/epreuves/agregation_physique_composition-de-physique_2026": 2,
+   "/epreuves/attache-principal-territorial_administrative_redaction-d-une-note_2025": 2,
+   "/epreuves": 1
+  }
+ },
+ "agents": {
+  "seo|AhrefsBot": 4261,
+  "seo|MJ12bot": 2326,
+  "scripts|Python-urllib/3.12": 1673,
+  "scripts|curl/8.5.0": 1099,
+  "ia_entrainement|meta-externalagent": 528,
+  "ia_recherche|meta-webindexer": 392,
+  "moteurs|Applebot": 333,
+  "seo|SemrushBot": 326,
+  "robots|ShapBot": 278,
+  "seo|DotBot": 245,
+  "moteurs|bingbot": 106,
+  "robots|robots": 21,
+  "apercus|facebookexternalhit/1.1": 17,
+  "moteurs|Qwantbot": 11,
+  "moteurs|Googlebot": 9,
+  "scripts|python-requests/2.34.2": 8,
+  "ia_recherche|OAI-SearchBot": 5,
+  "moteurs|Googlebot-Image": 3,
+  "scripts|Go-http-client/2.0": 2,
+  "ia_recherche|PerplexityBot": 2,
+  "robots|dailynewdomains-bot": 2,
+  "robots|Prefetch": 1,
+  "ia_entrainement|GPTBot": 1
+ },
+ "pages_ia": {
+  "/epreuves": 114,
+  "/": 46,
+  "/methode": 36,
+  "/contribuer": 30,
+  "/epreuves/centrale-supelec_mpi_informatique_2026": 13,
+  "/epreuves/insp_externe_question-contemporaine_2024": 11,
+  "/epreuves/insp_externe_question-contemporaine_2022": 11,
+  "/epreuves/insp_externe_question-contemporaine_2023": 11,
+  "/epreuves/banque-pt_pt_francais-b_2026": 7,
+  "/epreuves/centrale-supelec_mpi_physique-chimie-2_2024": 6,
+  "/epreuves/centrale-supelec_mpi_physique-chimie-2_2025": 6,
+  "/epreuves/banque-pt_pt_francais-b_2005": 6,
+  "/epreuves/banque-pt_pt_francais-b_2008": 6,
+  "/epreuves/banque-pt_pt_francais-b_2007": 6,
+  "/epreuves/banque-pt_pt_francais-b_2013": 6
+ },
+ "mcp": {
+  "mcp_outil": {},
+  "mcp_client": {}
+ },
+ "portes_agents": {
+  "fiches .md": 117,
+  "/robots.txt": 119,
+  "/sitemap.xml": 6,
+  "/mcp GET": 1,
+  "/mcp POST": 2764,
+  "/llms.txt": 1
+ },
+ "http": {
+  "2xx": 12418,
+  "4xx": 3430,
+  "3xx": 2116
+ },
+ "temps_ms": {
+  "p50": 36,
+  "p95": 493
+ }
+}

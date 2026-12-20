@@ -1,0 +1,140 @@
+{
+ "jour": "2026-12-19",
+ "requetes": 58997,
+ "familles": {
+  "ia_entrainement": {
+   "libelle": "IA : collecte pour entraînement",
+   "requetes": 25596,
+   "ip": 129
+  },
+  "moteurs": {
+   "libelle": "Moteurs de recherche",
+   "requetes": 12986,
+   "ip": 966
+  },
+  "ia_recherche": {
+   "libelle": "IA : index de moteur de réponse",
+   "requetes": 11016,
+   "ip": 135
+  },
+  "navigateurs": {
+   "libelle": "Navigateurs",
+   "requetes": 6151,
+   "ip": 1991
+  },
+  "seo": {
+   "libelle": "Outils SEO",
+   "requetes": 2890,
+   "ip": 224
+  },
+  "robots": {
+   "libelle": "Autres robots",
+   "requetes": 313,
+   "ip": 18
+  },
+  "scripts": {
+   "libelle": "Scripts et clients HTTP",
+   "requetes": 25,
+   "ip": 9
+  },
+  "apercus": {
+   "libelle": "Aperçus de liens",
+   "requetes": 20,
+   "ip": 16
+  }
+ },
+ "humains": {
+  "visiteurs": 19,
+  "pages_chargees": 63,
+  "visiteurs_plafond": 1749,
+  "pages_chargees_plafond": 1846,
+  "telechargements": 0,
+  "appareils": {
+   "mobile": 7,
+   "ordinateur": 12
+  },
+  "pages": {
+   "/epreuves": 31,
+   "/": 8,
+   "/epreuves/x-ens_pc_chimie_2011": 2,
+   "/epreuves/x_pc_physique-a_2012": 2,
+   "/epreuves/x-ens_pc_physique-b_2020": 2,
+   "/epreuves/ens_psi_physique-u_2021": 2,
+   "/epreuves/x-ens_psi_physique-psi_2021": 2,
+   "/epreuves/dnb_professionnelle_francais-25-profrdme1_2025": 2,
+   "/methode": 2,
+   "/contribuer": 2,
+   "/epreuves/centrale-supelec_mpi_espagnol_2026": 1,
+   "/epreuves/mines-ponts_pc_informatique-commune_2026": 1,
+   "/epreuves/x-ens_mp_informatique-a_2026": 1,
+   "/epreuves/agregation_physique_composition-de-chimie_2025": 1,
+   "/epreuves/x_m-prime_deuxieme-composition-de-mathematiques_1991": 1,
+   "/epreuves/agregation_physique_composition-de-physique_2026": 1,
+   "/epreuves/ens-paris-saclay_economie-gestion-option-1_analyse-monetaire-et-politique-economique_2022": 1,
+   "/epreuves/ens_pc_physique-c_2020": 1
+  }
+ },
+ "agents": {
+  "ia_entrainement|meta-externalagent": 21945,
+  "ia_recherche|meta-webindexer": 11008,
+  "moteurs|GoogleOther": 10037,
+  "ia_entrainement|GPTBot": 3651,
+  "moteurs|Googlebot": 1858,
+  "seo|AhrefsBot": 1283,
+  "seo|MJ12bot": 1245,
+  "moteurs|Applebot": 944,
+  "robots|ShapBot": 298,
+  "seo|SemrushBot": 191,
+  "seo|DotBot": 171,
+  "moteurs|bingbot": 138,
+  "apercus|facebookexternalhit/1.1": 20,
+  "ia_recherche|OAI-SearchBot": 8,
+  "scripts|python-requests/2.34.2": 8,
+  "robots|Prefetch": 7,
+  "scripts|curl/8.5.0": 7,
+  "robots|EntreprisePageBot": 6,
+  "moteurs|Qwantbot": 6,
+  "scripts|(vide)": 5,
+  "scripts|Mozilla/5.0": 3,
+  "scripts|python-httpx/0.28.1": 2,
+  "moteurs|DuckDuckBot": 2,
+  "robots|NetAPI/1.1": 2,
+  "moteurs|Googlebot-Image": 1
+ },
+ "pages_ia": {
+  "/epreuves": 15769,
+  "/": 110,
+  "/methode": 45,
+  "/contribuer": 41,
+  "/epreuves/insp_orient-externe_composition-afrique_2025": 14,
+  "/epreuves/bel_al_etude-de-texte-francais-lyon_2023": 14,
+  "/epreuves/bel_al_arabe-commentaire-et-traduction_2020": 13,
+  "/epreuves/bel_bl_francais-oral-12-juin_2024": 13,
+  "/epreuves/ens-paris-saclay_cycle-master-mathematiques_francais-et-culture-generale_2022": 13,
+  "/epreuves/insp_orient-externe_questions-a-reponses-courtes-hebreu_2026": 13,
+  "/epreuves/agro-veto_tb_methodes-de-calcul-et-raisonnement_2019": 13,
+  "/epreuves/agro-veto_but_analyse-et-synthese-productions-vegetales_2024": 13,
+  "/epreuves/agro-veto_but_anglais_2024": 13,
+  "/epreuves/bel_bl_espagnol-oral-17-juin-sujet-1_2024": 12,
+  "/epreuves/bac-general_premiere_francais-epreuve-anticipee-ecrite_2023": 12
+ },
+ "mcp": {
+  "mcp_outil": {},
+  "mcp_client": {}
+ },
+ "portes_agents": {
+  "/robots.txt": 271,
+  "fiches .md": 3934,
+  "/mcp GET": 1,
+  "/sitemap.xml": 10
+ },
+ "http": {
+  "2xx": 50977,
+  "3xx": 6696,
+  "4xx": 1324
+ },
+ "temps_ms": {
+  "p50": 36,
+  "p95": 567
+ }
+}

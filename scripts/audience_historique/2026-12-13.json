@@ -1,0 +1,142 @@
+{
+ "jour": "2026-12-13",
+ "requetes": 8937,
+ "familles": {
+  "navigateurs": {
+   "libelle": "Navigateurs",
+   "requetes": 5470,
+   "ip": 1456
+  },
+  "seo": {
+   "libelle": "Outils SEO",
+   "requetes": 1934,
+   "ip": 93
+  },
+  "moteurs": {
+   "libelle": "Moteurs de recherche",
+   "requetes": 1180,
+   "ip": 972
+  },
+  "ia_recherche": {
+   "libelle": "IA : index de moteur de réponse",
+   "requetes": 267,
+   "ip": 75
+  },
+  "ia_entrainement": {
+   "libelle": "IA : collecte pour entraînement",
+   "requetes": 34,
+   "ip": 32
+  },
+  "robots": {
+   "libelle": "Autres robots",
+   "requetes": 30,
+   "ip": 10
+  },
+  "apercus": {
+   "libelle": "Aperçus de liens",
+   "requetes": 13,
+   "ip": 11
+  },
+  "scripts": {
+   "libelle": "Scripts et clients HTTP",
+   "requetes": 9,
+   "ip": 4
+  }
+ },
+ "humains": {
+  "visiteurs": 16,
+  "pages_chargees": 139,
+  "visiteurs_plafond": 1230,
+  "pages_chargees_plafond": 1449,
+  "telechargements": 0,
+  "appareils": {
+   "ordinateur": 13,
+   "mobile": 3
+  },
+  "pages": {
+   "/epreuves": 103,
+   "/": 11,
+   "/epreuves/centrale-supelec_tsi_anglais_2026": 1,
+   "/epreuves/centrale-supelec_mp_anglais_2026": 1,
+   "/epreuves/ens-psl_cnel-lettres_musicologie_2026": 1,
+   "/epreuves/agro-veto_bcpst_maths_2026": 1,
+   "/epreuves/centrale-supelec_psi_russe_2026": 1,
+   "/epreuves/centrale-supelec_pc_chimie_2026": 1,
+   "/epreuves/x-ens_mp_allemand_2026": 1,
+   "/epreuves/agro-veto_apprentissage_analyse-et-synthese-agroalimentaire_2026": 1,
+   "/mentions-legales": 1,
+   "/epreuves/ens-de-lyon_series-la-lv-sh-a-l_epreuve-de-specialite-version-grecque-ecrit_2019": 1,
+   "/epreuves/bce_ece_contraction-de-texte-hec_2019": 1,
+   "/epreuves/centrale-supelec_mp_allemand_2026": 1,
+   "/epreuves/bac-general_premiere_francais-epreuve-anticipee-ecrite_2026": 1,
+   "/epreuves/bts_cim_e51-bts-cim-juin-e51-corrige-2019_2019": 1,
+   "/epreuves/bel_al_version-latine-lyon_2019": 1,
+   "/epreuves/mines-ponts_mp_chimie_2026": 1,
+   "/epreuves/ats_ats_anglais_2026": 1,
+   "/confidentialite": 1
+  }
+ },
+ "agents": {
+  "seo|MJ12bot": 1470,
+  "moteurs|Applebot": 1010,
+  "ia_recherche|meta-webindexer": 259,
+  "seo|SemrushBot": 248,
+  "seo|DotBot": 187,
+  "moteurs|bingbot": 160,
+  "ia_entrainement|meta-externalagent": 33,
+  "seo|AhrefsBot": 29,
+  "apercus|facebookexternalhit/1.1": 13,
+  "robots|HatchFeed/1.0": 12,
+  "moteurs|Qwantbot": 7,
+  "robots|BoehmBot": 7,
+  "ia_recherche|OAI-SearchBot": 6,
+  "scripts|(vide)": 4,
+  "robots|GrapescaleBot": 4,
+  "moteurs|Googlebot": 3,
+  "scripts|python-requests/2.32.5": 3,
+  "robots|BacklinkIndexBot": 2,
+  "scripts|python-httpx/0.28.1": 2,
+  "robots|PressBackBot": 2,
+  "robots|HaloBot": 2,
+  "ia_recherche|PerplexityBot": 2,
+  "robots|visionheight.com/scan": 1,
+  "ia_entrainement|GPTBot": 1
+ },
+ "pages_ia": {
+  "/epreuves": 49,
+  "/": 18,
+  "/methode": 15,
+  "/contribuer": 12,
+  "/epreuves/ccinp_psi_physique-chimie_2026": 6,
+  "/epreuves/ccinp_psi_physique-chimie_2024": 6,
+  "/epreuves/ens_bcpst_maths_2026": 5,
+  "/epreuves/mines-ponts_psi_physique-1_2026": 5,
+  "/epreuves/ens_bcpst_allemand_2026": 5,
+  "/epreuves/ens_bcpst_sciences-de-la-terre_2026": 5,
+  "/epreuves/ens_bcpst_anglais_2026": 5,
+  "/epreuves/ens_bcpst_chimie_2026": 5,
+  "/epreuves/capes_maths_epreuve-disciplinaire-appliquee-bac-5_2025": 3,
+  "/epreuves/banque-pt_pt_informatique-et-modelisation_2026": 3,
+  "/epreuves/centrale-supelec_tsi_sciences-industrielles_2026": 3
+ },
+ "mcp": {
+  "mcp_outil": {},
+  "mcp_client": {}
+ },
+ "portes_agents": {
+  "/robots.txt": 130,
+  "/llms.txt": 1,
+  "fiches .md": 79,
+  "/sitemap.xml": 3,
+  "/mcp GET": 3
+ },
+ "http": {
+  "2xx": 5418,
+  "3xx": 1987,
+  "4xx": 1532
+ },
+ "temps_ms": {
+  "p50": 47,
+  "p95": 864
+ }
+}

@@ -1,0 +1,141 @@
+{
+ "jour": "2026-12-14",
+ "requetes": 6797,
+ "familles": {
+  "navigateurs": {
+   "libelle": "Navigateurs",
+   "requetes": 2713,
+   "ip": 1590
+  },
+  "seo": {
+   "libelle": "Outils SEO",
+   "requetes": 2340,
+   "ip": 221
+  },
+  "moteurs": {
+   "libelle": "Moteurs de recherche",
+   "requetes": 1201,
+   "ip": 986
+  },
+  "ia_entrainement": {
+   "libelle": "IA : collecte pour entraînement",
+   "requetes": 253,
+   "ip": 105
+  },
+  "ia_recherche": {
+   "libelle": "IA : index de moteur de réponse",
+   "requetes": 244,
+   "ip": 56
+  },
+  "robots": {
+   "libelle": "Autres robots",
+   "requetes": 25,
+   "ip": 6
+  },
+  "scripts": {
+   "libelle": "Scripts et clients HTTP",
+   "requetes": 14,
+   "ip": 4
+  },
+  "apercus": {
+   "libelle": "Aperçus de liens",
+   "requetes": 7,
+   "ip": 6
+  }
+ },
+ "humains": {
+  "visiteurs": 18,
+  "pages_chargees": 266,
+  "visiteurs_plafond": 1408,
+  "pages_chargees_plafond": 1723,
+  "telechargements": 1,
+  "appareils": {
+   "mobile": 3,
+   "ordinateur": 15
+  },
+  "pages": {
+   "/epreuves": 207,
+   "/": 6,
+   "/epreuves/ens-rennes_d1_droit-public_2013": 2,
+   "/epreuves/ccinp_tpc_anglais_2026": 2,
+   "/epreuves/x-ens_mp_allemand_2026": 2,
+   "/epreuves/mines-ponts_mp_chimie_2026": 2,
+   "/epreuves/centrale-supelec_mp_allemand_2026": 2,
+   "/epreuves/agregation_chimie_composition-de-chimie_2026": 2,
+   "/epreuves/agro-veto_apprentissage_analyse-et-synthese-agroalimentaire_2026": 2,
+   "/epreuves/ats_ats_anglais_2026": 2,
+   "/epreuves/bac-general_premiere_francais-epreuve-anticipee-ecrite_2026": 2,
+   "/epreuves/bac-technologique_premiere_francais-epreuve-anticipee-ecrite_2026": 2,
+   "/mentions-legales": 2,
+   "/confidentialite": 2,
+   "/methode": 2,
+   "/contribuer": 2,
+   "/epreuves/x-ens_psi_sciences-industrielles_2025": 2,
+   "/epreuves/x_pc_physique-a_2020": 2,
+   "/epreuves/mines-ponts_pc_maths-1_2021": 2,
+   "/epreuves/mines-ponts_pc_maths-1_2019": 2
+  }
+ },
+ "agents": {
+  "seo|AhrefsBot": 1178,
+  "moteurs|Applebot": 1031,
+  "seo|MJ12bot": 778,
+  "ia_entrainement|meta-externalagent": 252,
+  "ia_recherche|meta-webindexer": 239,
+  "seo|SemrushBot": 191,
+  "seo|DotBot": 190,
+  "moteurs|bingbot": 145,
+  "robots|DomainMetaDataBot": 17,
+  "moteurs|Qwantbot": 11,
+  "scripts|python-requests/2.34.2": 8,
+  "moteurs|DuckDuckBot": 7,
+  "apercus|facebookexternalhit/1.1": 7,
+  "moteurs|Googlebot": 6,
+  "ia_recherche|OAI-SearchBot": 5,
+  "scripts|(vide)": 3,
+  "robots|robots": 3,
+  "robots|TrustFirm-bot": 3,
+  "scripts|Python-urllib/3.11": 3,
+  "seo|SemrushBot-BA": 2,
+  "robots|Mozilla/5.0": 2,
+  "moteurs|Googlebot-Image": 1,
+  "seo|SEMrushBot": 1,
+  "ia_entrainement|GPTBot": 1
+ },
+ "pages_ia": {
+  "/epreuves": 76,
+  "/": 19,
+  "/contribuer": 17,
+  "/methode": 17,
+  "/epreuves/agro-veto_tb_anglais_2016": 12,
+  "/epreuves/agregation_chimie_composition-de-physique_2025": 11,
+  "/epreuves/agro-veto_tb_anglais_2025": 11,
+  "/epreuves/agro-veto_tb_anglais_2022": 11,
+  "/epreuves/agro-veto_tb_anglais_2023": 11,
+  "/epreuves/agro-veto_tb_anglais_2020": 11,
+  "/epreuves/agro-veto_tb_anglais_2021": 11,
+  "/epreuves/agro-veto_tb_anglais_2019": 11,
+  "/epreuves/agro-veto_tb_anglais_2015": 11,
+  "/epreuves/agro-veto_tb_anglais_2018": 11,
+  "/epreuves/agro-veto_tb_anglais_2017": 11
+ },
+ "mcp": {
+  "mcp_outil": {},
+  "mcp_client": {}
+ },
+ "portes_agents": {
+  "fiches .md": 186,
+  "/robots.txt": 101,
+  "/sitemap.xml": 9,
+  "/sitemap_index.xml": 4
+ },
+ "http": {
+  "2xx": 6499,
+  "3xx": 268,
+  "4xx": 30
+ },
+ "temps_ms": {
+  "p50": 115,
+  "p95": 969
+ }
+}

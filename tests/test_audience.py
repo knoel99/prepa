@@ -2,6 +2,7 @@
 
 import importlib.util
 import ipaddress
+import json
 import sys
 from pathlib import Path
 
@@ -47,9 +48,12 @@ def test_agreger_distingue_navigateurs_reels_et_robots_deguises():
         _ligne("/mcp", "node"),
         _ligne("/epreuves/x.md", "GPTBot/1.4"),
         _ligne("/epreuves/x", CHROME, jour="2026-12-18"),  # hors du jour demandé
+        _ligne("/api/catalog/documents/a/sujet.pdf", CHROME),
+        _ligne("/api/catalog/documents/b/sujet.pdf", CHROME, ip="203.0.113.2"),
     ]
     r = audience.agreger(lignes, PLAGES, "2026-12-19")
-    assert r["requetes"] == 5
+    assert r["requetes"] == 7
+    assert r["humains"]["telechargements"] == 1  # le robot déguisé ne compte pas
     assert r["humains"]["visiteurs"] == 1
     assert r["humains"]["pages"] == {"/epreuves/x": 1}
     assert r["humains"]["visiteurs_plafond"] == 2
@@ -88,3 +92,26 @@ def test_agreger_compte_les_appels_mcp_sans_les_compter_comme_requetes():
     assert {"famille": "mcp_outil", "agent": "lire_corrige", "requetes": 2}.items() <= next(
         a for a in tables["agents"] if a["agent"] == "lire_corrige"
     ).items()
+
+
+def test_jours_a_collecter_comble_le_trou_dans_la_retention():
+    assert audience.jours_a_collecter(None, "2026-12-20", recul=3) == [
+        "2026-12-18",
+        "2026-12-19",
+        "2026-12-20",
+    ]
+    tables = {"jours": [{"jour": "2026-12-19"}]}
+    assert audience.jours_a_collecter(tables, "2026-12-20") == ["2026-12-20"]
+    assert audience.jours_a_collecter(tables, "2026-12-19") == []
+
+
+def test_tableau_en_un_fichier(tmp_path):
+    r = audience.agreger([_ligne("/epreuves/x", CHROME)], PLAGES, "2026-12-19")
+    (tmp_path / "j.json").write_text(json.dumps(r))
+    sortie = tmp_path / "tableau.json"
+    for _ in range(2):  # la seconde passe repart du fichier et remplace le jour
+        audience.main(
+            ["tableau", str(tmp_path / "j.json"), "--base", str(sortie), "--sortie", str(sortie)]
+        )
+    tables = json.loads(sortie.read_text())
+    assert set(tables) == set(audience.TABLES) and len(tables["jours"]) == 1
