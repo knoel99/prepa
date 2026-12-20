@@ -1,0 +1,73 @@
+"""Tests hors ligne du classement et de l'agrégation de scripts/audience.py."""
+
+import importlib.util
+import ipaddress
+import sys
+from pathlib import Path
+
+_SPEC = importlib.util.spec_from_file_location(
+    "audience", Path(__file__).parents[1] / "scripts" / "audience.py"
+)
+audience = importlib.util.module_from_spec(_SPEC)
+sys.modules["audience"] = audience
+_SPEC.loader.exec_module(audience)
+
+CHROME = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/159.0.0.0 Safari/537.36"
+)
+PLAGES = [(ipaddress.ip_network("192.0.2.0/24"), "chatgpt-user")]
+
+
+def _ligne(chemin, ua, ip="203.0.113.1", code="200", jour="2026-12-19"):
+    return {
+        "timestamp": f"{jour}T10:00:00Z",
+        "labels": [
+            {"name": "path", "value": chemin},
+            {"name": "method", "value": "GET"},
+            {"name": "statusCode", "value": code},
+        ],
+        "message": f'clientIP="{ip}" responseTimeMS=40 userAgent="{ua}"',
+    }
+
+
+def test_classer():
+    gptbot = "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.4)"
+    assert audience.classer(gptbot, "1.1.1.1", PLAGES) == ("ia_entrainement", "GPTBot")
+    assert audience.classer("Claude-User/1.0", "1.1.1.1", PLAGES)[0] == "ia_utilisateur"
+    assert audience.classer(CHROME, "192.0.2.7", PLAGES) == ("ia_navigateur", "chatgpt-user")
+    assert audience.classer(CHROME, "198.51.100.1", PLAGES) == ("navigateurs", "navigateur")
+    assert audience.classer("", "1.1.1.1", PLAGES)[0] == "scripts"
+
+
+def test_agreger_distingue_navigateurs_reels_et_robots_deguises():
+    lignes = [
+        _ligne("/epreuves/x", CHROME),  # vrai navigateur : HTML puis préchargement
+        _ligne("/epreuves/y?_rsc=abc", CHROME),
+        _ligne("/epreuves/z", CHROME, ip="203.0.113.2"),  # HTML seul : robot déguisé
+        _ligne("/mcp", "node"),
+        _ligne("/epreuves/x.md", "GPTBot/1.4"),
+        _ligne("/epreuves/x", CHROME, jour="2026-12-18"),  # hors du jour demandé
+    ]
+    r = audience.agreger(lignes, PLAGES, "2026-12-19")
+    assert r["requetes"] == 5
+    assert r["humains"]["visiteurs"] == 1
+    assert r["humains"]["pages"] == {"/epreuves/x": 1}
+    assert r["humains"]["visiteurs_plafond"] == 2
+    assert r["portes_agents"] == {"/mcp GET": 1, "fiches .md": 1}
+    assert r["temps_ms"] == {"p50": 40, "p95": 40}
+    assert "203.0.113" not in str(r)  # aucune IP en sortie
+
+
+def test_construire_tableau_remplace_un_jour_refait():
+    r = audience.agreger(
+        [_ligne("/epreuves/x", CHROME), _ligne("/x?_rsc=1", CHROME)], PLAGES, "2026-12-19"
+    )
+    base = audience.construire_tableau([r])
+    assert base["jours"][0]["visiteurs"] == 1 and base["jours"][0]["navigateurs"] == 2
+    r2 = dict(r, jour="2026-12-20")
+    tables = audience.construire_tableau([r2, r], base)
+    assert [x["jour"] for x in tables["jours"]] == ["2026-12-19", "2026-12-20"]
+    assert tables["pages"] == [
+        {"jour": "2026-12-19", "page": "/epreuves/x", "vues": 1},
+        {"jour": "2026-12-20", "page": "/epreuves/x", "vues": 1},
+    ]
