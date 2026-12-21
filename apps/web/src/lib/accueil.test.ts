@@ -14,6 +14,7 @@ import {
   LEAD_METHODE,
   LEGENDE_SORTIE,
   LIBELLE_CONTRIBUER,
+  LIBELLE_DON,
   LIBELLE_LECTURE,
   LIBELLE_SOUTENIR,
   LIBELLE_SPECIMEN_REPLI,
@@ -67,6 +68,7 @@ function textesAccueil(): string {
     CHAPO_ACCUEIL,
     LIBELLE_LECTURE,
     LIBELLE_CONTRIBUER,
+    LIBELLE_DON,
     LIBELLE_SOUTENIR,
     PLACEHOLDER_RECHERCHE,
     ...LIENS_NAV.map((lien) => lien.libelle),
@@ -214,6 +216,7 @@ describe("liens de l'accueil", () => {
     assert.equal(LIBELLE_SOUTENIR, "Soutenir");
     assert.equal(HREF_CONTRIBUER, "/contribuer");
     assert.equal(LIBELLE_CONTRIBUER, "Contribuer");
+    assert.equal(LIBELLE_DON, "Faire un don");
     assert.deepEqual(
       LIENS_NAV.map((lien) => [lien.href, lien.libelle]),
       [

@@ -66,14 +66,6 @@ export function IconeMenu({ ouvert = false, taille = 18 }: { ouvert?: boolean; t
   );
 }
 
-export function IconePlus({ taille = 13 }: { taille?: number }) {
-  return (
-    <Icone taille={taille} epaisseur={taille > 13 ? 1.8 : 2.4}>
-      <path d="M12 5v14M5 12h14" />
-    </Icone>
-  );
-}
-
 /** Carré plus : « Contribuer » du menu latéral. */
 export function IconeAjout() {
   return (
@@ -95,6 +87,14 @@ export function IconeLivre() {
 }
 
 /** Main ouverte avec une pièce : « Soutenir » (dons). */
+export function IconeCoeur({ taille = 13 }: { taille?: number }) {
+  return (
+    <svg width={taille} height={taille} viewBox="0 0 24 24" fill="#ef4f6b" aria-hidden="true" focusable="false">
+      <path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.2 0 3.7 1.2 5.3 3 1.6-1.8 3.1-3 5.3-3 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21Z" />
+    </svg>
+  );
+}
+
 export function IconeStatistiques() {
   return (
     <Icone taille={20}>
