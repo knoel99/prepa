@@ -37,8 +37,11 @@ export const LIENS_NAV = [
   { href: HREF_METHODE, libelle: "Méthode", section: "methode" },
 ] as const satisfies readonly { href: string; libelle: string; section: SectionRail }[];
 
-/** Bouton plein du bandeau (à la façon d'un « Déposer une annonce »). */
+/** Lien vers /contribuer : menu latéral et pied de page. */
 export const LIBELLE_CONTRIBUER = "Contribuer";
+
+/** Bouton plein du bandeau (à la façon d'un « Déposer une annonce »), vers /soutenir. */
+export const LIBELLE_DON = "Faire un don";
 
 /** Lien de don : pied de page et menu latéral, seulement si un lien est configuré. */
 export const LIBELLE_SOUTENIR = "Soutenir";

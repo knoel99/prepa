@@ -12,6 +12,7 @@ import {
   HREF_STATISTIQUES,
   IDS_RECHERCHE_BANDEAU,
   LIBELLE_CONTRIBUER,
+  LIBELLE_DON,
   LIBELLE_SOUTENIR,
   LIENS_NAV,
   PLACEHOLDER_RECHERCHE,
@@ -22,7 +23,7 @@ import { hrefFiltres, toutSupprimer } from "@/lib/filtres";
 import { MARQUE } from "@/lib/marque";
 import { ariaCourant, type SectionRail } from "@/lib/sectionRail";
 
-import { IconeAjout, IconeDon, IconeLivre, IconeLoupe, IconeMenu, IconePlus, IconeStatistiques } from "./Icones";
+import { IconeAjout, IconeCoeur, IconeDon, IconeLivre, IconeLoupe, IconeMenu, IconeStatistiques } from "./Icones";
 import { SelecteurTheme } from "./SelecteurTheme";
 
 type ProprietesRecherche = { id: string; idChamp: string };
@@ -141,9 +142,9 @@ export function BarreNavigation({ soutenir, familles }: { soutenir: boolean; fam
             </LienBarre>
           ))}
         </nav>
-        <LienBarre href={HREF_CONTRIBUER} section="contribuer" chemin={chemin} className="capsule entete__cta">
-          <IconePlus />
-          {LIBELLE_CONTRIBUER}
+        <LienBarre href={HREF_SOUTENIR} section="soutenir" chemin={chemin} className="capsule entete__cta">
+          {LIBELLE_DON}
+          <IconeCoeur />
         </LienBarre>
       </div>
       <div className="entete__barre">

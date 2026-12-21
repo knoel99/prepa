@@ -802,10 +802,10 @@ const parcours = {
     await page.goto(`${WEB}/`, { waitUntil: "networkidle" });
     const tuiles = page.locator("a.tuile");
     verifier("accueil", "les concours sont dépliés à l’arrivée", await tuiles.first().isVisible());
-    // Ordre des rubriques : Par concours, Épreuves récentes, puis Catégories en dernier.
+    // Ordre des rubriques : Récemment ajoutées (#529), Par concours, Épreuves récentes, puis Catégories en dernier.
     const rubriques = await page.locator(".accueil > section.accueil__bloc h2").allInnerTexts();
-    verifier("accueil", "rubriques : Par concours, Épreuves récentes, Catégories",
-      rubriques.join(" | ") === "Par concours | Épreuves récentes | Catégories", rubriques.join(" | "));
+    verifier("accueil", "rubriques : Récemment ajoutées, Par concours, Épreuves récentes, Catégories",
+      rubriques.join(" | ") === "Récemment ajoutées | Par concours | Épreuves récentes | Catégories", rubriques.join(" | "));
     const rangees = await page.locator("#concours .tuiles__liste").evaluateAll((uls) => uls.map((ul) => ({
       flux: getComputedStyle(ul).gridAutoFlow, aimant: getComputedStyle(ul).scrollSnapType, defile: getComputedStyle(ul).overflowX,
     })));
@@ -868,9 +868,9 @@ const parcours = {
       nombres.every((liste) => liste.every((n, i) => !i || liste[i - 1] >= n)) && groupes.flat().every((d) => !/vue/.test(d)),
       JSON.stringify(groupes));
     const banniere = page.getByRole("banner");
-    const contribuer = banniere.getByRole("link", { name: "Contribuer", exact: true });
-    verifier("accueil", "bandeau : bouton Contribuer → /contribuer, sans Connexion ni Soutenir",
-      (await contribuer.getAttribute("href")) === "/contribuer" && (await contribuer.getAttribute("class"))?.includes("entete__cta") &&
+    const don = banniere.getByRole("link", { name: "Faire un don", exact: true });
+    verifier("accueil", "bandeau : bouton Faire un don → /soutenir, sans Connexion ni Soutenir",
+      (await don.getAttribute("href")) === "/soutenir" && (await don.getAttribute("class"))?.includes("entete__cta") &&
       (await banniere.getByRole("link", { name: /Connexion|Compte|Soutenir/ }).count()) === 0);
     // « Soutenir » suit le lien de don de l'instance (VERIFY_LIEN_DON, absent par défaut).
     // Pied de page : une colonne par famille, intitulé → famille, puis ses concours.
@@ -885,8 +885,8 @@ const parcours = {
         c.concours.length > 0 && c.concours.every((h) => h.startsWith(`${c.famille}&concours=`))),
       colonnes.map((c) => `${c.famille} (${c.concours.length})`).join(" "));
     const basDePage = await page.locator("footer").getByRole("navigation", { name: "Pied de page" }).getByRole("link").allInnerTexts();
-    verifier("accueil", "pied : Contribuer, Méthode, Mentions légales, Confidentialité (+ Soutenir si don), sans thème",
-      basDePage.join("|") === ["Contribuer", "Méthode", "Mentions légales", "Confidentialité", ...(DON ? ["Soutenir"] : [])].join("|") &&
+    verifier("accueil", "pied : Contribuer, Méthode, Statistiques, Mentions légales, Confidentialité (+ Soutenir si don), sans thème",
+      basDePage.join("|") === ["Contribuer", "Méthode", "Statistiques", "Mentions légales", "Confidentialité", ...(DON ? ["Soutenir"] : [])].join("|") &&
       (await page.locator("footer").getByRole("group", { name: "Thème d'affichage" }).count()) === 0, basDePage.join(" | "));
     verifier("accueil", DON ? "lien de don : Soutenir dans le pied de page" : "sans lien de don, pas de Soutenir dans le pied de page",
       (await page.locator("footer").getByRole("link", { name: "Soutenir" }).count()) === (DON ? 1 : 0) &&
