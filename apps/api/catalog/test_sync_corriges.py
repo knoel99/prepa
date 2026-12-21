@@ -16,6 +16,8 @@ from catalog.sync_corriges import (
     cle_corrige,
     creer_corriges_absents,
     etags_corriges,
+    etags_metas,
+    rafraichir_contributions,
     rafraichir_corriges,
 )
 from catalog.sync_r2 import ListeInutilisable, lire_objets
@@ -62,6 +64,60 @@ class FauxClient:
     def get_object(self, *, Bucket, Key):  # noqa: N803 (signature boto3)
         self.lectures.append(Key)
         return {"Body": io.BytesIO(self.objets[Key][1].encode("utf-8"))}
+
+
+JOURNAL = [
+    {"phase": "redaction", "modele": "gpt-6.2-astra"},
+    {"phase": "relecture_corrige", "modele": "claude-sonnet-5-5"},
+]
+
+
+class RafraichirContributionsTests(TestCase):
+    """La ✓✓ du catalogue suit le journal publié que la fiche affiche en signatures."""
+
+    def setUp(self):
+        self.ep = ExamContext.objects.create(slug=SLUG, **EPREUVE)
+        self.guide = GeneratedCopy.objects.create(
+            epreuve=self.ep,
+            provider="claude-code",
+            model="",
+            nature=NatureCopie.CORRIGE_GUIDE,
+            contenu=ANCIEN,
+            meta={"epreuve": EPREUVE, "slug": SLUG, "contributions": JOURNAL[:1]},
+        )
+
+    def _passer(self, client, **options):
+        return rafraichir_contributions(
+            client, "seau", etags_metas(lire_objets(client, "seau", "corriges")), **options
+        )
+
+    def test_recopie_le_journal_publie_une_seule_fois(self):
+        import json
+
+        from catalog.instantane import construire_instantane, queryset_instantane
+
+        publie = json.dumps({"contributions": JOURNAL})
+        client = FauxClient({f"corriges/{SLUG}/meta.json": ("m1", publie)})
+        bilan = self._passer(client)
+        self.guide.refresh_from_db()
+        self.assertEqual(self.guide.meta["contributions"], JOURNAL)
+        self.assertEqual(self.guide.meta["r2_meta_etag"], "m1")
+        self.assertEqual(len(bilan.mis_a_jour), 1)
+        fiches = construire_instantane(queryset_instantane(), self.guide.created_at)["fiches"]
+        self.assertTrue(fiches[0]["corrige_relu"])
+        # Même ETag : rien n'est relu.
+        client.lectures.clear()
+        self.assertEqual(self._passer(client).lus, [])
+        self.assertEqual(client.lectures, [])
+
+    def test_dry_run_et_meta_illisible_n_ecrivent_rien(self):
+        cle = f"corriges/{SLUG}/meta.json"
+        self._passer(FauxClient({cle: ("m1", '{"contributions": []}')}), dry_run=True)
+        bilan = self._passer(FauxClient({cle: ("m2", "pas du json")}))
+        self.guide.refresh_from_db()
+        self.assertEqual(self.guide.meta["contributions"], JOURNAL[:1])
+        self.assertNotIn("r2_meta_etag", self.guide.meta)
+        self.assertEqual(len(bilan.erreurs), 1)
 
 
 class RafraichirCorrigesTests(TestCase):

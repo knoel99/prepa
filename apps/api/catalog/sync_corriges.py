@@ -19,6 +19,12 @@ module, republier un corrigé sur R2 ne changeait pas ce que le site affiche.
 Une clé absente de R2 ne retire rien. Une lecture en erreur laisse la ligne telle
 quelle. La revue (``analyse``) ne part pas sur R2 : elle n'est pas touchée.
 
+**Journal des interventions** (``rafraichir_contributions``). La fiche lit ses signatures
+dans ``corriges/<slug>/meta.json`` sur R2 (``catalog.historique``), mais l'instantané
+calcule ✓✓ (``corrige_relu``) sur ``meta["contributions"]`` en base. Quand l'ETag de ce
+``meta.json`` change, son journal est recopié dans la méta des lignes du corrigé
+(ETag retenu sous ``r2_meta_etag``) : les deux affichages lisent alors le même journal.
+
 **Création des corrigés absents** (``creer_corriges_absents``). Une clé
 ``corriges/<slug>/{brut,guide}.md`` sans ligne en base (le corrigé a été publié sur R2
 mais ``ingest_catalog`` n'a jamais tourné contre la base de prod) donne une ligne
@@ -49,6 +55,7 @@ touchée : idempotent. ``dry_run`` décrit ce qui serait créé sans rien lire n
 
 from __future__ import annotations
 
+import json
 import logging
 from collections import defaultdict
 from dataclasses import dataclass, field
@@ -96,6 +103,56 @@ def etags_corriges(objets: dict[str, tuple[str, str]]) -> dict[str, str]:
         for cle, (etag, _modifie) in objets.items()
         if cle.startswith(PREFIXE) and cle.endswith(("/brut.md", "/guide.md"))
     }
+
+
+def etags_metas(objets: dict[str, tuple[str, str]]) -> dict[str, str]:
+    """``{clé: etag}`` des ``corriges/<slug>/meta.json``, tirés de l'inventaire déjà lu."""
+    return {
+        cle: etag
+        for cle, (etag, _modifie) in objets.items()
+        if cle.startswith(PREFIXE) and cle.endswith("/meta.json")
+    }
+
+
+def rafraichir_contributions(
+    client, bucket: str, etags: dict[str, str], *, dry_run: bool = False
+) -> Bilan:
+    """Recopie le journal publié (``contributions`` du ``meta.json`` R2) dans la méta en base."""
+    bilan = Bilan()
+    par_cle: dict[str, list[GeneratedCopy]] = defaultdict(list)
+    lignes = (
+        GeneratedCopy.objects.filter(nature__in=list(_FICHIER))
+        .select_related("epreuve")
+        .defer("contenu", "analyse")
+        .iterator(chunk_size=64)
+    )
+    for ligne in lignes:
+        cle = cle_corrige(ligne)
+        cle_meta = cle and cle.rsplit("/", 1)[0] + "/meta.json"
+        meta = ligne.meta if isinstance(ligne.meta, dict) else {}
+        if cle_meta in etags and meta.get("r2_meta_etag") != etags[cle_meta]:
+            par_cle[cle_meta].append(ligne)
+    for cle in sorted(par_cle):
+        try:
+            journal = json.loads(_lire(client, bucket, cle)).get("contributions")
+        except Exception as exc:  # une lecture ratée ne bloque pas les autres
+            bilan.erreurs.append(f"{cle} : {type(exc).__name__}")
+            continue
+        bilan.lus.append(cle)
+        for ligne in par_cle[cle]:
+            meta = dict(ligne.meta) if isinstance(ligne.meta, dict) else {}
+            # Pas de journal publié : on garde celui de la base.
+            change = isinstance(journal, list) and meta.get("contributions") != journal
+            if change:
+                meta["contributions"] = journal
+                bilan.mis_a_jour.append((ligne.epreuve.slug, ligne.nature, cle))
+            else:
+                bilan.etags_seuls += 1
+            if not dry_run:
+                meta["r2_meta_etag"] = etags[cle]
+                ligne.meta = meta
+                ligne.save(update_fields=["meta"])
+    return bilan
 
 
 def cle_corrige(ligne: GeneratedCopy) -> str | None:

@@ -29,6 +29,8 @@ from catalog.sync_corriges import (
     creer_corriges_absents,
     decrire_creation,
     etags_corriges,
+    etags_metas,
+    rafraichir_contributions,
     rafraichir_corriges,
 )
 from catalog.sync_corriges import decrire as decrire_corriges
@@ -103,6 +105,12 @@ class Command(BaseCommand):
         dry_run = options["dry_run"]
         fiches_ok = self._fiches(client, bucket, meta, dry_run)
         self._corriges(client, bucket, etags_corriges(meta), dry_run)
+        # Après la création : une ligne toute neuve reçoit aussi son journal (✓✓ du catalogue).
+        journal = rafraichir_contributions(client, bucket, etags_metas(meta), dry_run=dry_run)
+        for slug, nature, cle in journal.mis_a_jour:
+            self.stdout.write(f"journal des interventions mis à jour : {slug} [{nature}] {cle}")
+        for erreur in journal.erreurs:
+            self.stdout.write(f"journal illisible : {erreur}")
         # Après les corrigés : une fiche créée pour un corrigé reçoit sa présence R2.
         if fiches_ok and not dry_run:
             aligner_presence(frozenset(meta))
