@@ -247,26 +247,35 @@ const parcours = {
     await champ.fill("maths");
     await Promise.all([page.waitForURL(/\/epreuves\?q=maths/), champ.press("Enter")]);
     verifier("catalogue", "recherche sans JS → /epreuves?q=maths", page.url().includes("/epreuves?q=maths"), page.url());
-    verifier("catalogue", "sans JS, les fiches trouvées sont des cartes-liens", (await cartes(page).count()) > 0, `${await cartes(page).count()} cartes`);
+    const pucesSessions = await page.locator(".tuiles-sessions a.puce-epreuve").count();
+    verifier("catalogue", "sans JS, vue Sessions par défaut : les fiches trouvées sont des puces-liens",
+      pucesSessions > 0 && (await cartes(page).count()) === 0, `${pucesSessions} puces`);
+    const ordreVues = await page.getByRole("navigation", { name: "Affichage des résultats" }).getByRole("link").allInnerTexts();
+    verifier("catalogue", "bascule Sessions | Grille | Liste, Sessions courante",
+      ordreVues.join("|") === "Sessions|Grille|Liste" &&
+      (await page.getByRole("navigation", { name: "Affichage des résultats" }).locator('[aria-current="page"]').innerText()) === "Sessions",
+      ordreVues.join(" | "));
     verifier("catalogue", "une seule recherche : celle du bandeau, aucune dans la page",
       (await page.locator("main").getByRole("search").count()) === 0);
     await page.screenshot({ path: join(preuves, "catalogue-sans-js.png"), fullPage: true });
     await Promise.all([
-      page.waitForURL((url) => url.searchParams.get("affichage") === "sessions"),
-      page.getByRole("link", { name: "Sessions", exact: true }).click(),
+      page.waitForURL((url) => url.searchParams.get("affichage") === "grille"),
+      page.getByRole("link", { name: "Grille", exact: true }).click(),
     ]);
     await champ.fill("informatique");
     await Promise.all([page.waitForURL((url) => url.searchParams.get("q") === "informatique"), champ.press("Enter")]);
-    verifier("catalogue", "sans JS, la recherche du bandeau garde la vue Sessions",
-      new URL(page.url()).searchParams.get("affichage") === "sessions" && await page.locator(".tuiles-sessions").isVisible(), page.url());
-    // L'ancienne galerie mène à la vue Sessions (redirection permanente).
-    const ancienne = await page.goto(`${WEB}/epreuves?q=informatique&affichage=galerie`);
-    verifier("catalogue", "?affichage=galerie → ?affichage=sessions (308)",
-      new URL(page.url()).searchParams.get("affichage") === "sessions" && ancienne?.request().redirectedFrom()?.url().includes("affichage=galerie") &&
-      await page.locator(".tuiles-sessions").isVisible(), page.url());
+    verifier("catalogue", "sans JS, la recherche du bandeau garde la vue Grille",
+      new URL(page.url()).searchParams.get("affichage") === "grille" && (await cartes(page).count()) > 0, page.url());
+    // Les anciennes adresses de la vue Sessions mènent à l'adresse nue (redirection permanente).
+    for (const ancienne of ["galerie", "sessions"]) {
+      const reponse = await page.goto(`${WEB}/epreuves?q=informatique&affichage=${ancienne}`);
+      verifier("catalogue", `?affichage=${ancienne} → adresse sans affichage, vue Sessions (308)`,
+        !new URL(page.url()).searchParams.has("affichage") && reponse?.request().redirectedFrom()?.url().includes(`affichage=${ancienne}`) &&
+        await page.locator(".tuiles-sessions").isVisible(), page.url());
+    }
 
     // Vue Sessions : une tuile par concours · filière · session, épreuves en puces sans rien répéter.
-    await page.goto(`${WEB}/epreuves?famille=ingenieurs&affichage=sessions`);
+    await page.goto(`${WEB}/epreuves?famille=ingenieurs`);
     const tuiles = await page.locator(".tuile-session").evaluateAll((sections) => sections.map((s) => ({
       entete: s.querySelector(".tuile-session__titre").textContent.trim(),
       concours: s.querySelector(".tuile-session__titre").firstChild.textContent.trim(),
@@ -285,23 +294,23 @@ const parcours = {
     const cibleSlug = await puce.getAttribute("data-slug");
     await Promise.all([page.waitForURL((url) => url.pathname === `/epreuves/${cibleSlug}`), puce.click()]);
     verifier("catalogue", "vue Sessions : un clic sur une puce ouvre la fiche", true, page.url());
-    await page.goto(`${WEB}/epreuves?famille=ingenieurs&concours=CCINP&affichage=sessions`);
+    await page.goto(`${WEB}/epreuves?famille=ingenieurs&concours=CCINP`);
     verifier("catalogue", "vue Sessions filtrée sur un concours : pas de logo de banque",
       (await page.locator(".tuile-session").count()) > 0 && (await page.locator(".tuiles-sessions .logo-banque").count()) === 0);
 
     // Recherche multi-mots, accents et tirets repliés.
-    await page.goto(`${WEB}/epreuves?q=${encodeURIComponent("centrale physique")}`);
+    await page.goto(`${WEB}/epreuves?affichage=grille&q=${encodeURIComponent("centrale physique")}`);
     const metas = await page.locator(".carte-epreuve__banque-nom").allInnerTexts();
     const titres = await page.locator(".carte-epreuve__titre").allInnerTexts();
     verifier("catalogue", "« centrale physique » : des épreuves de physique de Centrale-Supélec, et elles seules",
       metas.length > 0 && metas.every((m) => m === "Centrale-Supélec") && titres.every((t) => /physique/i.test(t)),
       `${metas.length} cartes : ${titres.slice(0, 3).join(", ")}`);
-    await page.goto(`${WEB}/epreuves?q=${encodeURIComponent("CENTRALE-SUPÉLEC Physique")}`);
+    await page.goto(`${WEB}/epreuves?affichage=grille&q=${encodeURIComponent("CENTRALE-SUPÉLEC Physique")}`);
     verifier("catalogue", "casse, accents et tirets ignorés : même nombre de résultats",
       (await cartes(page).count()) === metas.length, String(await cartes(page).count()));
 
     // Liste plate : chaque épreuve une seule fois, sans groupes ; pages disjointes.
-    await page.goto(`${WEB}/epreuves`);
+    await page.goto(`${WEB}/epreuves?affichage=grille`);
     const page1 = await slugsDe(page);
     verifier("catalogue", "liste plate sans doublon de slug ni groupe par famille",
       page1.length > 0 && new Set(page1).size === page1.length && (await page.locator(".catalogue__groupe, .catalogue__table").count()) === 0,
@@ -313,7 +322,7 @@ const parcours = {
     const page2 = await slugsDe(page);
     verifier("catalogue", "pagination numérotée : page 2 courante, aucune fiche de la page 1",
       (await pages.locator('[aria-current="page"]').innerText()) === "2" && page2.length > 0 && page2.every((s) => !page1.includes(s)));
-    await page.goto(`${WEB}/epreuves?sort=anciennes`);
+    await page.goto(`${WEB}/epreuves?sort=anciennes&affichage=grille`);
     const anciennes = await anneesDe(page);
     verifier("catalogue", "sans JS, ?sort=anciennes : sessions croissantes", anciennes.length > 0 && anciennes.every((a, i) => !i || anciennes[i - 1] <= a), anciennes.slice(0, 5).join(" "));
     await Promise.all([
@@ -339,7 +348,7 @@ const parcours = {
       const lu = await titreH1(chemin);
       verifier("catalogue", `titre descriptif ${chemin} → « ${attendu} »`, lu === attendu, lu);
     }
-    await page.goto(`${WEB}/epreuves`);
+    await page.goto(`${WEB}/epreuves?affichage=grille`);
     const ordre = await page.evaluate(() => {
       const y = (sel) => document.querySelector(sel)?.getBoundingClientRect().top ?? NaN;
       return [y(".tri-catalogue"), y("main h1"), y(".resultats-catalogue__nombre"), y(".cartes-epreuves")];
@@ -350,7 +359,7 @@ const parcours = {
     const textesCartes = await cartes(page).allInnerTexts();
     verifier("catalogue", "aucune carte ne contient « Sujet et rapport », « Corrigé disponible » ni « Nouveau »",
       textesCartes.length > 0 && textesCartes.every((t) => !/Sujet et rapport|Corrigé disponible|Nouveau/.test(t)), `${textesCartes.length} cartes`);
-    await page.goto(`${WEB}/epreuves?famille=ingenieurs&concours=CCINP`);
+    await page.goto(`${WEB}/epreuves?famille=ingenieurs&concours=CCINP&affichage=grille`);
     verifier("catalogue", "liste filtrée sur un concours : pas de logo de banque dans les cartes",
       (await cartes(page).count()) > 0 && (await page.locator(".cartes-epreuves .carte-epreuve__banque, .cartes-epreuves .logo-banque").count()) === 0,
       `${await cartes(page).count()} cartes`);
@@ -360,7 +369,7 @@ const parcours = {
     const appels = [];
     const avecJs = await navigateur.newPage();
     avecJs.on("request", (r) => appels.push(new URL(r.url()).pathname));
-    await avecJs.goto(`${WEB}/epreuves?q=maths`, { waitUntil: "networkidle" });
+    await avecJs.goto(`${WEB}/epreuves?q=maths&affichage=grille`, { waitUntil: "networkidle" });
     const bandeauJs = avecJs.getByRole("search", { name: "Rechercher une épreuve" }).locator('input[name="q"]').first();
     verifier("catalogue", "le champ du bandeau est prérempli avec la recherche", (await bandeauJs.inputValue()) === "maths");
     await Promise.all([
@@ -375,8 +384,8 @@ const parcours = {
       (await avecJs.locator(".tri-catalogue > summary").innerText()).includes("Tri : Concours") &&
       !(await avecJs.locator(".tri-catalogue").evaluate((d) => d.open)), avecJs.url());
     const affichages = await avecJs.getByRole("navigation", { name: "Affichage des résultats" }).getByRole("link").allInnerTexts();
-    verifier("catalogue", "plus de « Trier par » en select ; bascule Grille | Liste | Sessions visible dans la page",
-      (await avecJs.locator("main select").count()) === 0 && affichages.join("|") === "Grille|Liste|Sessions", affichages.join(" | "));
+    verifier("catalogue", "plus de « Trier par » en select ; bascule Sessions | Grille | Liste visible dans la page",
+      (await avecJs.locator("main select").count()) === 0 && affichages.join("|") === "Sessions|Grille|Liste", affichages.join(" | "));
     // Un clic hors du menu de tri le referme.
     await avecJs.locator(".tri-catalogue > summary").click();
     const triOuvert = await avecJs.locator(".tri-catalogue").evaluate((d) => d.open);
@@ -405,7 +414,7 @@ const parcours = {
     // La page défile dans le document : le retour arrière retrouve la position.
     const retour = await navigateur.newPage({ viewport: { width: 1280, height: 700 } });
     retour.on("request", (r) => appels.push(new URL(r.url()).pathname));
-    await retour.goto(`${WEB}/epreuves`, { waitUntil: "networkidle" });
+    await retour.goto(`${WEB}/epreuves?affichage=grille`, { waitUntil: "networkidle" });
     // Au bureau, les cartes remplissent la largeur en grille : plusieurs par rangée, sans vide à droite.
     // On mesure les cartes elles-mêmes : la liste (<ul> en grille) fait toujours toute la largeur.
     const grille = await retour.evaluate(() => {
@@ -432,7 +441,7 @@ const parcours = {
       verifier("catalogue", `${chemin} : listes de cartes en carrousel défilant, aucune en grille`,
         listes.length > 0 && listes.every((l) => l.carrousel && l.flux.includes("column") && l.defile === "auto"), JSON.stringify(listes));
     }
-    await retour.goto(`${WEB}/epreuves`, { waitUntil: "networkidle" });
+    await retour.goto(`${WEB}/epreuves?affichage=grille`, { waitUntil: "networkidle" });
     const categories = await retour.evaluate(() => {
       const ul = document.querySelector(".entete__categories ul");
       return { liens: ul.querySelectorAll("a").length, tient: ul.scrollWidth <= ul.clientWidth, hauteur: ul.getBoundingClientRect().height };
@@ -477,10 +486,10 @@ const parcours = {
     const tel = await navigateur.newContext({ viewport: { width: 320, height: 750 }, colorScheme: "dark" });
     const mobile = await tel.newPage();
     mobile.on("request", (r) => appels.push(new URL(r.url()).pathname));
-    await mobile.goto(`${WEB}/epreuves?annee=2026`, { waitUntil: "networkidle" });
+    await mobile.goto(`${WEB}/epreuves?annee=2026&affichage=grille`, { waitUntil: "networkidle" });
     await mobile.screenshot({ path: join(preuves, "catalogue-liste-mobile.png") });
     const suivant = mobile.getByRole("link", { name: "Page suivante" });
-    // Grille | Liste | Sessions se règle aussi dans le panneau des filtres (réglage « Affichage »).
+    // Sessions | Grille | Liste se règle aussi dans le panneau des filtres (réglage « Affichage »).
     const choisirAffichage = async (libelle) => {
       await mobile.getByRole("button", { name: /^Filtres/ }).click();
       const dialogue = mobile.getByRole("dialog");
@@ -499,13 +508,13 @@ const parcours = {
     await mobile.screenshot({ path: join(preuves, "catalogue-sessions-mobile.png") });
     await suivant.click();
     await mobile.waitForURL((url) => url.searchParams.get("page") === "2");
-    verifier("catalogue", "pagination des tuiles : l’année et la vue Sessions restent actives", new URL(mobile.url()).searchParams.get("annee") === "2026" && new URL(mobile.url()).searchParams.get("affichage") === "sessions");
+    verifier("catalogue", "pagination des tuiles : l’année et la vue Sessions restent actives", new URL(mobile.url()).searchParams.get("annee") === "2026" && !new URL(mobile.url()).searchParams.has("affichage"));
     await choisirAffichage("Grille");
-    await mobile.waitForURL((url) => !url.searchParams.has("affichage"));
+    await mobile.waitForURL((url) => url.searchParams.get("affichage") === "grille");
     verifier("catalogue", "Affichage : Grille (panneau) : l’année est conservée", new URL(mobile.url()).searchParams.get("annee") === "2026");
 
     // Panneau Filtres : brouillon, compte en direct (route /epreuves/compte), puis application.
-    await mobile.goto(`${WEB}/epreuves?famille=ingenieurs&q=demo&affichage=sessions`, { waitUntil: "networkidle" });
+    await mobile.goto(`${WEB}/epreuves?famille=ingenieurs&q=demo`, { waitUntil: "networkidle" });
     const mathsDemo = vueSessions.getByRole("link", { name: "Maths A, Corrigé IA disponible", exact: true });
     const physiqueDemo = vueSessions.getByRole("link", { name: "Physique", exact: true });
     const legendeCoches = mobile.getByRole("list", { name: "Signification des coches" });
@@ -514,7 +523,7 @@ const parcours = {
       await physiqueDemo.isVisible() && (await physiqueDemo.locator(".coche-corrige").count()) === 0 &&
       await legendeCoches.getByText("✓✓ Corrigé relu par une autre IA", { exact: true }).isVisible());
     verifier("catalogue", "vue Sessions : les icônes décoratives distinguent les maths et la physique",
-      (await mathsDemo.locator('.puce-epreuve__icone[aria-hidden="true"]').allTextContents()).join("") === "📐" &&
+      (await mathsDemo.locator('.puce-epreuve__icone[aria-hidden="true"]').allTextContents()).join("") === "π" &&
       (await physiqueDemo.locator('.puce-epreuve__icone[aria-hidden="true"]').allTextContents()).join("") === "🔭");
     await mobile.screenshot({ path: join(preuves, "catalogue-coches-mobile.png") });
     const rapides = mobile.getByRole("group", { name: "Filtres rapides" });
@@ -548,7 +557,7 @@ const parcours = {
     await mobile.screenshot({ path: join(preuves, "catalogue-filtres-mobile.png") });
     await retirerSession.click();
     await mobile.waitForURL((url) => !url.searchParams.has("annee"));
-    verifier("catalogue", "poser et retirer un filtre conserve la vue Sessions", new URL(mobile.url()).searchParams.get("affichage") === "sessions" && await vueSessions.getByRole("link", { name: /Maths A/ }).count() > 0);
+    verifier("catalogue", "poser et retirer un filtre conserve la vue Sessions", !new URL(mobile.url()).searchParams.has("affichage") && await vueSessions.getByRole("link", { name: /Maths A/ }).count() > 0);
 
     await rapides.getByRole("button", { name: "Matière", exact: true }).click();
     const matieres = await choix.allTextContents();
@@ -594,7 +603,7 @@ const parcours = {
     await panneau.getByRole("button", { name: "Effacer", exact: true }).click();
     await panneau.getByRole("button", { name: /^Afficher \d/ }).click();
     await mobile.waitForURL((url) => !url.searchParams.has("famille") && !url.searchParams.has("format_corrige"));
-    verifier("catalogue", "Effacer conserve le texte et la vue Sessions", new URL(mobile.url()).searchParams.get("q") === "demo" && new URL(mobile.url()).searchParams.get("affichage") === "sessions");
+    verifier("catalogue", "Effacer conserve le texte et la vue Sessions", new URL(mobile.url()).searchParams.get("q") === "demo" && !new URL(mobile.url()).searchParams.has("affichage"));
     // Épreuves : la page n'envoie que celles choisies (`menusPage`) ; le panneau charge la liste à l'ouverture.
     const pageCatalogue = await (await fetch(`${WEB}/epreuves`)).text();
     // L'état de la page porte aussi `"matiere":[]` : on cherche la liste d'options du menu.
@@ -975,8 +984,8 @@ const parcours = {
         const menu = dialogue.getByRole("navigation", { name: "Menu", exact: true });
         const liens = await menu.getByRole("link").allInnerTexts();
         verifier("telephoneAccueil",
-          DON ? "menu latéral : Contribuer, Rechercher, Méthode et Soutenir (lien de don)" : "menu latéral : Contribuer, Rechercher, Méthode, sans Soutenir (pas de don)",
-          liens.join("|") === (DON ? "Contribuer|Rechercher|Méthode|Soutenir" : "Contribuer|Rechercher|Méthode"), liens.join(" | "));
+          DON ? "menu latéral : Contribuer, Rechercher, Méthode, Statistiques et Soutenir (lien de don)" : "menu latéral : Contribuer, Rechercher, Méthode, Statistiques, sans Soutenir (pas de don)",
+          liens.join("|") === (DON ? "Contribuer|Rechercher|Méthode|Statistiques|Soutenir" : "Contribuer|Rechercher|Méthode|Statistiques"), liens.join(" | "));
         await dialogue.evaluate((d) => Promise.all(d.getAnimations().map((a) => a.finished)));
         const boite = await dialogue.boundingBox();
         verifier("telephoneAccueil", "menu latéral collé à gauche, toute la hauteur", boite?.x === 0 && boite?.height === 800, JSON.stringify(boite));
@@ -1051,7 +1060,7 @@ const parcours = {
     // l'écran et le champ de recherche reste visible en haut (CSS seul).
     const iphone = await navigateur.newContext({ ...devices["iPhone 13"] });
     const tel = await iphone.newPage();
-    await tel.goto(`${WEB}/epreuves`, { waitUntil: "networkidle" });
+    await tel.goto(`${WEB}/epreuves?affichage=grille`, { waitUntil: "networkidle" });
     await tel.evaluate(() => window.scrollTo(0, 600));
     await tel.waitForFunction(() => window.scrollY >= 599);
     const { marque, champ, puces: basPuces } = await tel.evaluate(() => ({

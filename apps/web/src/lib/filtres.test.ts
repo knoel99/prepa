@@ -42,13 +42,13 @@ describe("adresse du catalogue", () => {
       sort: "anciennes",
       affichage: "galerie",
     });
-    assert.equal(etat.affichage, "sessions", "l'ancienne galerie devient la vue Sessions");
+    assert.equal(etat.affichage, undefined, "l'ancienne galerie devient la vue Sessions, par défaut");
     assert.deepEqual(etat.concours, ["X-ENS", "CCINP"]);
     assert.deepEqual(etat.formatsCorrige, ["guide"]);
     assert.equal(etat.tri, "anciennes");
     assert.equal(
       hrefFiltres(etat),
-      "/epreuves?concours=X-ENS&concours=CCINP&filiere=MP&annee=2024&annee=2023&q=suites&sujet=1&corrige=1&format_corrige=guide&sort=anciennes&affichage=sessions",
+      "/epreuves?concours=X-ENS&concours=CCINP&filiere=MP&annee=2024&annee=2023&q=suites&sujet=1&corrige=1&format_corrige=guide&sort=anciennes",
     );
   });
 
@@ -94,8 +94,8 @@ describe("filtres actifs", () => {
   });
 
   it("Effacer garde la recherche, le tri et l'affichage", () => {
-    const etat: EtatFiltres = { ...toutSupprimer(), concours: ["X-ENS"], q: "suites", tri: "concours", affichage: "sessions", corrige: true };
-    assert.deepEqual(effacerFiltres(etat), { ...toutSupprimer(), q: "suites", tri: "concours", affichage: "sessions" });
+    const etat: EtatFiltres = { ...toutSupprimer(), concours: ["X-ENS"], q: "suites", tri: "concours", affichage: "grille", corrige: true };
+    assert.deepEqual(effacerFiltres(etat), { ...toutSupprimer(), q: "suites", tri: "concours", affichage: "grille" });
   });
 
   it("changer de concours ou de filière garde la matière choisie", () => {
@@ -206,6 +206,8 @@ describe("boutons de rubrique", () => {
 
   it("lit l'affichage en liste", () => {
     assert.equal(lireFiltres({ affichage: "liste" }).affichage, "liste");
+    assert.equal(lireFiltres({ affichage: "grille" }).affichage, "grille");
+    assert.equal(lireFiltres({ affichage: "sessions" }).affichage, undefined, "Sessions est la vue par défaut");
     assert.equal(lireFiltres({ affichage: "inconnu" }).affichage, undefined);
     assert.equal(hrefFiltres({ ...toutSupprimer(), affichage: "liste" }), "/epreuves?affichage=liste");
   });

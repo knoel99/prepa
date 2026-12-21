@@ -40,7 +40,7 @@ rafraîchit les plages IP publiées par OpenAI, Perplexity et Google (`scripts/a
 `/statistiques` (lien du pied de page et du menu latéral, hors index) affiche, sur la période
 choisie, visiteurs, pages lues, téléchargements, robots d'IA, pages lues par les IA et appels MCP.
 Filtres dans l'adresse, sans JavaScript : `periode=7|30|90|tout` (30 par défaut, comptée depuis le
-dernier jour connu) ou `du=AAAA-MM-JJ&au=AAAA-MM-JJ`, et `affichage=courbes|barres` (barres simples
+dernier jour connu) ou `du=AAAA-MM-JJ&au=AAAA-MM-JJ`, et `affichage=barres|courbes` (barres par défaut ; barres simples
 pour une mesure, côte à côte pour plusieurs, empilées pour les requêtes par type). Graphiques,
 appareils, tableau et classements portent sur les mêmes jours ; les tuiles, sur le dernier.
 
@@ -51,7 +51,16 @@ colonne `visiteurs_une_page`). La page signale tout jour où les visiteurs dépa
 médiane des sept jours précédents (et au moins 50), avec les réseaux qui en pèsent au moins 10 % et
 la part des visites d'une page (`pics` de `lib/statistiques.ts`), et classe les réseaux de la période.
 Premier cas, le 20 décembre 2026 : 561 « visiteurs », dont 511 de Huawei Cloud (Hong Kong) et de
-Tencent Cloud (Chine), 514 sur une seule page : des robots qui exécutent le JavaScript. Pour
+Tencent Cloud (Chine), 514 sur une seule page : des robots qui exécutent le JavaScript.
+
+**Robots aspirateurs exclus des visiteurs.** Depuis, un navigateur dont l'adresse appartient à un
+hébergeur ou à un nuage (ensemble `HEBERGEURS` de `scripts/audience.py` : Huawei Cloud, Tencent,
+Alibaba, AWS, Google Cloud, Azure, OVH, Hetzner…) n'est plus un visiteur : il est compté dans
+`robots_hebergeurs` et retiré des pages, appareils et téléchargements. Cloudflare, Akamai et Fastly
+n'y sont pas (relais utilisés par des humains). Sans la base iptoasn, rien n'est retiré
+(`robots_hebergeurs` vide). La page sépare « Humains : réseaux des visiteurs » et « Robots
+aspirateurs : hébergeurs exclus des visiteurs », sous la répartition des appareils ; les pics ne
+citent que les réseaux humains. Pour
 recalculer un jour déjà compté (13 derniers jours), lancer le workflow à la main avec `recalculer`. La chaîne ne dépend d'aucun outil d'IA :
 
 1. **Workflow `.github/workflows/audience.yml`** (chaque nuit à 04:23 UTC, ou à la main) : lit

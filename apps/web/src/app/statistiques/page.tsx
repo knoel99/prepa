@@ -7,7 +7,7 @@ import { lireJson } from "@/lib/api";
 import { MARQUE } from "@/lib/marque";
 import { metaPage } from "@/lib/seo";
 import {
-  hrefStatistiques, lireFiltres, PERIODES, repartitionRequetes, requetesIa, syntheseAudience,
+  FILTRES_DEFAUT, hrefStatistiques, lireFiltres, PERIODES, repartitionRequetes, requetesIa, syntheseAudience,
   type Classement, type FiltresAudience, type JourAudience, type Periode, type TableauAudience,
 } from "@/lib/statistiques";
 
@@ -104,13 +104,13 @@ function Filtres({ f, bornes }: { f: FiltresAudience; bornes: { min: string; max
           <input type="date" name="au" min={bornes.min} max={bornes.max} defaultValue={f.au ?? ""}
             className="rounded border px-2 py-1" />
         </label>
-        {f.affichage !== "courbes" ? <input type="hidden" name="affichage" value={f.affichage} /> : null}
+        {f.affichage !== FILTRES_DEFAUT.affichage ? <input type="hidden" name="affichage" value={f.affichage} /> : null}
         <button type="submit" className="capsule">Appliquer les dates</button>
       </div>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <span className="font-semibold">Graphiques</span>
         <div className="selecteur" role="group" aria-label="Affichage des graphiques">
-          {(["courbes", "barres"] as const).map((a) => (
+          {(["barres", "courbes"] as const).map((a) => (
             <Link key={a} className="selecteur__option" scroll={false} href={hrefStatistiques({ ...f, affichage: a })}
               aria-current={f.affichage === a ? "page" : undefined}>
               {a === "courbes" ? "Courbes" : "Barres"}
@@ -168,7 +168,10 @@ export default async function Statistiques({ searchParams }: Props) {
               ) : null}
               <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
                 <Tuile titre="Visiteurs" valeur={nombre.format(d.visiteurs)}
-                  detail={s.veille ? `${nombre.format(s.veille.visiteurs)} la veille` : undefined} />
+                  detail={[
+                    s.veille ? `${nombre.format(s.veille.visiteurs)} la veille` : "",
+                    typeof d.robots_hebergeurs === "number" ? `${nombre.format(d.robots_hebergeurs)} robots aspirateurs exclus` : "",
+                  ].filter(Boolean).join(" · ") || undefined} />
                 <Tuile titre="Pages lues" valeur={nombre.format(d.pages_chargees)}
                   detail={`Au plus ${nombre.format(d.visiteurs_plafond)} navigateurs`} />
                 <Tuile titre="Téléchargements" valeur={nombre.format(d.telechargements)} detail="PDF et LaTeX" />
@@ -181,6 +184,10 @@ export default async function Statistiques({ searchParams }: Props) {
               </div>
               <Evolution titre="Visiteurs par jour" affichage={f.affichage} jours={s.jours} series={[
                 { libelle: "Visiteurs", couleur: COULEURS[0], valeur: (j) => j.visiteurs },
+                ...(s.jours.some((j) => typeof j.robots_hebergeurs === "number") ? [{
+                  libelle: "Robots aspirateurs (exclus)", couleur: COULEURS[1],
+                  valeur: (j: JourAudience) => (typeof j.robots_hebergeurs === "number" ? j.robots_hebergeurs : null),
+                }] : []),
               ]} />
               <Evolution titre="Pages lues par jour" affichage={f.affichage} jours={s.jours} series={[
                 { libelle: "Pages lues", couleur: COULEURS[0], valeur: (j) => j.pages_chargees },
@@ -197,6 +204,8 @@ export default async function Statistiques({ searchParams }: Props) {
                 { libelle: "Ordinateur", valeur: somme(s.jours, "ordinateur") },
                 { libelle: "Mobile", valeur: somme(s.jours, "mobile") },
               ]} />
+              <TableClassement titre="Humains : réseaux des visiteurs" colonne="Fournisseur d'accès (pays)" lignes={s.reseaux} unite="Visiteurs" />
+              <TableClassement titre="Robots aspirateurs : hébergeurs exclus des visiteurs" colonne="Hébergeur (pays)" lignes={s.hebergeurs} unite="Navigateurs" />
               <Evolution titre="Temps de réponse du site (ms)" unite="ms" affichage={f.affichage} jours={s.jours} series={[
                 { libelle: "Médiane", couleur: COULEURS[0], valeur: (j) => (j.temps_p50_ms as number | null) ?? null },
                 { libelle: "95 % des requêtes", couleur: COULEURS[1], valeur: (j) => j.temps_p95_ms },
@@ -226,9 +235,6 @@ export default async function Statistiques({ searchParams }: Props) {
               <TableClassement titre="Robots d'IA" colonne="Robot" lignes={s.agentsIa} unite="Requêtes" />
               <TableClassement titre="Pages lues par les robots d'IA" colonne="Page" lignes={s.pagesIa} unite="Requêtes" />
               <TableClassement titre="Serveur MCP" colonne="Outil ou client" lignes={s.mcp} unite="Appels" />
-          {s.reseaux.length > 0 ? (
-            <TableClassement titre="Réseaux des visiteurs" colonne="Opérateur (pays)" lignes={s.reseaux} unite="Visiteurs" />
-          ) : null}
               <details className="mt-8 text-sm leading-relaxed">
                 <summary className="lien cursor-pointer">Comment ces nombres sont comptés</summary>
                 <ul className="mt-3 flex max-w-3xl list-disc flex-col gap-2 pl-5">
@@ -240,7 +246,10 @@ export default async function Statistiques({ searchParams }: Props) {
                   <li>Les appels MCP sont les requêtes reçues par le serveur MCP public du site (/mcp).</li>
                   <li>Les réseaux sont les opérateurs (fournisseur d&apos;accès, hébergeur) d&apos;où viennent les
                     visiteurs, retrouvés chaque nuit dans une base publique, sans envoyer ni publier d&apos;adresse.
-                    Un pic est un jour où les visiteurs dépassent trois fois la médiane des sept jours précédents.</li>
+                    Les navigateurs venus d&apos;hébergeurs (Huawei Cloud, Tencent, Alibaba, Amazon, Google Cloud,
+                    OVH…) sont des robots, même s&apos;ils exécutent les scripts : ils sont retirés des visiteurs
+                    depuis le 20 décembre 2026. Un pic est un jour où les visiteurs dépassent trois fois la médiane
+                    des sept jours précédents.</li>
                 </ul>
               </details>
             </>

@@ -44,14 +44,14 @@ export type EtatFiltres = {
   formatsCorrige?: FormatCorrige[];
 };
 
-/** Présentations des résultats autres que la grille par défaut. */
-export type Affichage = "liste" | "sessions";
+/** Présentations des résultats autres que la vue Sessions par défaut. */
+export type Affichage = "grille" | "liste";
 
-/** Choix « Affichage », dans l'ordre : grille (adresse nue), liste compacte, sessions. */
+/** Choix « Affichage », dans l'ordre : sessions (adresse nue), grille de cartes, liste compacte. */
 export const AFFICHAGES = [
-  { valeur: undefined, libelle: "Grille" },
+  { valeur: undefined, libelle: "Sessions" },
+  { valeur: "grille", libelle: "Grille" },
   { valeur: "liste", libelle: "Liste" },
-  { valeur: "sessions", libelle: "Sessions" },
 ] as const satisfies readonly { valeur: Affichage | undefined; libelle: string }[];
 
 /** Rubriques du panneau des filtres ; chacune a son bouton (sauf « Épreuve », dans le panneau seulement). */
@@ -107,10 +107,9 @@ export function choixPanneau(
   });
 }
 
-/** `affichage=liste`, `affichage=sessions`, et l'ancienne valeur `galerie` qui désigne la vue Sessions. */
+/** `affichage=grille|liste` ; sans valeur (ou l'ancien `sessions`/`galerie`), la vue Sessions. */
 export function lireAffichage(valeur: string | undefined): Affichage | undefined {
-  if (valeur === "liste") return "liste";
-  return valeur === "sessions" || valeur === "galerie" ? "sessions" : undefined;
+  return valeur === "grille" || valeur === "liste" ? valeur : undefined;
 }
 
 /** Identifiants de discipline reconnus ; un inconnu ne filtrerait rien. */
