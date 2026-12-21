@@ -69,22 +69,21 @@ jobs:
 
       - name: Base des réseaux (iptoasn.com, lue hors ligne)
         run: |
-          # Sans elle, le comptage continue, sans la répartition des visiteurs par réseau.
-          curl -fsS --retry 3 -o ip2asn.tsv.gz https://iptoasn.com/data/ip2asn-combined.tsv.gz \
-            || { echo "::warning::base ip2asn indisponible"; rm -f ip2asn.tsv.gz; }
+          # Obligatoire : sans elle, les robots des hébergeurs compteraient comme visiteurs. En cas
+          # d'échec, aucun jour n'est compté ; la nuit suivante reprend les jours manquants (13 au plus).
+          curl -fsS --retry 5 --retry-all-errors -o ip2asn.tsv.gz https://iptoasn.com/data/ip2asn-combined.tsv.gz
 
       - name: Collecter les jours manquants
         env:
           RECALCULER: ${{ inputs.recalculer }}
         run: |
           hier=$(date -u -d yesterday +%F)
-          asn=(); [ -f ip2asn.tsv.gz ] && asn=(--asn ip2asn.tsv.gz)
           jours=$( { python scripts/audience.py manquants --base tableau.json --jusqu-a "$hier"
                      tr ' ' '\n' <<<"$RECALCULER" | grep -E '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' || true; } | sort -u)
           for jour in $jours; do
             echo "::group::$jour"
             python scripts/audience.py collecte --jour "$jour" --sortie "journal_$jour.jsonl"
-            python scripts/audience.py agrege "journal_$jour.jsonl" --jour "$jour" "${asn[@]}" > "resume_$jour.json"
+            python scripts/audience.py agrege "journal_$jour.jsonl" --jour "$jour" --asn ip2asn.tsv.gz > "resume_$jour.json"
             rm "journal_$jour.jsonl"  # IP et navigateurs : jamais conservés
             python scripts/audience.py tableau "resume_$jour.json" --base tableau.json --sortie tableau.json
             aws s3 cp --endpoint-url "$R2_ENDPOINT" --only-show-errors \

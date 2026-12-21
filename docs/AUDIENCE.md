@@ -57,8 +57,8 @@ Tencent Cloud (Chine), 514 sur une seule page : des robots qui exécutent le Jav
 hébergeur ou à un nuage (ensemble `HEBERGEURS` de `scripts/audience.py` : Huawei Cloud, Tencent,
 Alibaba, AWS, Google Cloud, Azure, OVH, Hetzner…) n'est plus un visiteur : il est compté dans
 `robots_hebergeurs` et retiré des pages, appareils et téléchargements. Cloudflare, Akamai et Fastly
-n'y sont pas (relais utilisés par des humains). Sans la base iptoasn, rien n'est retiré
-(`robots_hebergeurs` vide). La page sépare « Humains : réseaux des visiteurs » et « Robots
+n'y sont pas (relais utilisés par des humains). Le workflow exige la base iptoasn : s'il ne
+peut pas la télécharger, il ne compte aucun jour et la nuit suivante reprend les jours manquants. La page sépare « Humains : réseaux des visiteurs » et « Robots
 aspirateurs : hébergeurs exclus des visiteurs », sous la répartition des appareils ; les pics ne
 citent que les réseaux humains. Pour
 recalculer un jour déjà compté (13 derniers jours), lancer le workflow à la main avec `recalculer`. La chaîne ne dépend d'aucun outil d'IA :
