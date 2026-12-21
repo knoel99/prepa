@@ -42,6 +42,9 @@ async function Frais() {
           <div className="h-full rounded-full bg-[var(--color-accent)]" style={{ width: `${c.part * 100}%` }} />
         </div>
       )}
+      <p className="mt-2 text-xs text-gris">
+        Le total des dons est mis à jour toutes les heures : votre don y apparaîtra dans l&apos;heure.
+      </p>
       <table className="mt-5 w-full border-collapse text-sm tabular-nums">
         <thead><tr className="border-b text-gris">
           <th scope="col" className="py-2 text-left">Fournisseur</th>
