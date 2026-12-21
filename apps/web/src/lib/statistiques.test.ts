@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { FILTRES_DEFAUT, graduations, hrefStatistiques, lireFiltres, repartitionRequetes, requetesIa, syntheseAudience, type JourAudience, type TableauAudience } from "./statistiques.ts";
+import { FILTRES_DEFAUT, graduations, hrefStatistiques, lireFiltres, pics, repartitionRequetes, requetesIa, syntheseAudience, type JourAudience, type TableauAudience } from "./statistiques.ts";
 
 const jour = (j: string, visiteurs: number): JourAudience => ({
   jour: j, requetes: 100, visiteurs, pages_chargees: 3, visiteurs_plafond: 9, telechargements: 0,
@@ -63,6 +63,25 @@ describe("statistiques d'audience", () => {
       "/statistiques?periode=tout&affichage=barres");
     assert.equal(hrefStatistiques(lireFiltres({ du: "2026-12-01", au: "2026-12-05" })),
       "/statistiques?du=2026-12-01&au=2026-12-05");
+  });
+
+  it("repère un pic et l'explique par ses réseaux", () => {
+    const jours = [10, 12, 9, 11, 10, 300, 12].map((v, i) => jour(`2026-12-1${i}`, v));
+    jours[5] = { ...jours[5], visiteurs_une_page: 240 };
+    const reseaux = [
+      { jour: "2026-12-15", reseau: "Hébergeur A", pays: "CN", visiteurs: 150 },
+      { jour: "2026-12-15", reseau: "Hébergeur B", pays: "US", visiteurs: 60 },
+      { jour: "2026-12-15", reseau: "Fournisseur C", pays: "FR", visiteurs: 12 },
+      { jour: "2026-12-14", reseau: "Autre", pays: "FR", visiteurs: 9 },
+    ];
+    assert.deepEqual(pics(jours, reseaux), [{
+      jour: "2026-12-15", visiteurs: 300, mediane: 10,
+      reseaux: [{ reseau: "Hébergeur A", pays: "CN", part: 0.5 }, { reseau: "Hébergeur B", pays: "US", part: 0.2 }],
+      unePage: 0.8,
+    }]);
+    // Trop peu d'historique, ou trop peu de visiteurs : pas de pic.
+    assert.deepEqual(pics([jour("2026-12-01", 1), jour("2026-12-02", 400)], []), []);
+    assert.deepEqual(pics([1, 1, 1, 1, 40].map((v, i) => jour(`2026-12-0${i + 1}`, v)), []), []);
   });
 
   it("tableau vide", () => {

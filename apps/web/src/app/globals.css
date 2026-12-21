@@ -553,7 +553,7 @@ main:focus {
   }
 
   .entete__cta {
-    order: 2;
+    order: 3;
     min-height: 44px;
     margin-left: 0;
     padding: 0 1.1rem;
@@ -561,7 +561,7 @@ main:focus {
   }
 
   .entete__recherche {
-    order: 3;
+    order: 2;
     max-width: 36rem;
   }
 

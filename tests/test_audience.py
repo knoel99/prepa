@@ -155,3 +155,32 @@ def test_api_attend_la_remise_a_zero_du_quota(monkeypatch):
     monkeypatch.setattr(audience.time, "sleep", attentes.append)
     assert audience._api("logs", {}) == {"ok": 1}
     assert attentes == [7, 7]  # jamais 0 malgré Retry-After: 0
+
+
+def test_reseaux_compte_les_visiteurs_par_operateur_sans_ip():
+    reseaux = audience.Reseaux(
+        [
+            "203.0.113.0\t203.0.113.127\t64500\tFR\tEXEMPLE-AS - Hébergeur Exemple\n",
+            "198.51.100.0\t198.51.100.255\t0\tNone\tNot routed\n",
+            "2001:db8::\t2001:db8::ffff\t64501\tDE\tV6-AS\n",
+        ]
+    )
+    assert reseaux.de("203.0.113.5") == ("EXEMPLE-AS - Hébergeur Exemple", "FR")
+    assert reseaux.de("203.0.113.200") == ("inconnu", "")
+    assert reseaux.de("198.51.100.1") == ("inconnu", "")
+    assert reseaux.de("2001:db8::1") == ("V6-AS", "DE")
+    lignes = [
+        _ligne("/epreuves/x", CHROME),
+        _ligne("/epreuves/y", CHROME),
+        _ligne("/epreuves/y?_rsc=abc", CHROME),
+        _ligne("/", CHROME, ip="203.0.113.9"),
+        _ligne("/_next/static/a.js", CHROME, ip="203.0.113.9"),
+    ]
+    r = audience.agreger(lignes, PLAGES, "2026-12-19", reseaux)
+    assert r["humains"]["une_page"] == 1
+    exemple = {"reseau": "EXEMPLE-AS - Hébergeur Exemple", "pays": "FR", "visiteurs": 2}
+    assert r["humains"]["reseaux"] == [exemple]
+    assert "203.0.113" not in str(r)
+    t = audience.construire_tableau([r], {"jours": [], "pages": [], "agents": [], "pages_ia": []})
+    assert t["reseaux"] == [{"jour": "2026-12-19"} | exemple]
+    assert t["jours"][0]["visiteurs_une_page"] == 1

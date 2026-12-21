@@ -443,7 +443,7 @@ const parcours = {
     const cibleDefilement = Math.min(1500, hauteur);
     await retour.evaluate((y) => window.scrollTo(0, y), cibleDefilement);
     await retour.waitForFunction((y) => Math.abs(window.scrollY - y) < 2, cibleDefilement);
-    // Bureau : la ligne marque · Contribuer · recherche · liens reste collée en haut ; les
+    // Bureau : la ligne marque · recherche · Faire un don · liens reste collée en haut ; les
     // catégories et les puces sont parties avec la page.
     const bureau = await retour.evaluate(() => {
       const r = (sel) => document.querySelector(sel).getBoundingClientRect().toJSON();
@@ -454,9 +454,9 @@ const parcours = {
       };
     });
     const surLaLigne = (b) => b.top >= bureau.entete.top && b.bottom <= bureau.entete.bottom;
-    verifier("catalogue", "au défilement (bureau) : marque, Contribuer et recherche collés en haut sur une ligne, catégories et puces parties",
+    verifier("catalogue", "au défilement (bureau) : marque, recherche puis Faire un don collés en haut sur une ligne, catégories et puces parties",
       bureau.entete.top === 0 && surLaLigne(bureau.marque) && surLaLigne(bureau.champ) && surLaLigne(bureau.cta) &&
-      bureau.marque.right <= bureau.cta.left && bureau.cta.right <= bureau.champ.left &&
+      bureau.marque.right <= bureau.champ.left && bureau.champ.right <= bureau.cta.left &&
       bureau.categories <= 0 && bureau.puces <= 0,
       `en-tête ${bureau.entete.top}–${bureau.entete.bottom}, catégories ${bureau.categories}, puces ${bureau.puces}`);
     const fiche = await retour.evaluateHandle(() =>

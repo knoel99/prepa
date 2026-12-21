@@ -42,7 +42,17 @@ choisie, visiteurs, pages lues, téléchargements, robots d'IA, pages lues par l
 Filtres dans l'adresse, sans JavaScript : `periode=7|30|90|tout` (30 par défaut, comptée depuis le
 dernier jour connu) ou `du=AAAA-MM-JJ&au=AAAA-MM-JJ`, et `affichage=courbes|barres` (barres simples
 pour une mesure, côte à côte pour plusieurs, empilées pour les requêtes par type). Graphiques,
-appareils, tableau et classements portent sur les mêmes jours ; les tuiles, sur le dernier. La chaîne ne dépend d'aucun outil d'IA :
+appareils, tableau et classements portent sur les mêmes jours ; les tuiles, sur le dernier.
+
+**Pics expliqués d'office.** Chaque nuit, `agrege --asn` range aussi les visiteurs par opérateur de
+réseau (base publique iptoasn.com, domaine public, téléchargée par le workflow et lue hors ligne :
+aucune adresse ne sort ni n'est publiée) et compte ceux qui n'ont lu qu'une page (table `reseaux`,
+colonne `visiteurs_une_page`). La page signale tout jour où les visiteurs dépassent trois fois la
+médiane des sept jours précédents (et au moins 50), avec les réseaux qui en pèsent au moins 10 % et
+la part des visites d'une page (`pics` de `lib/statistiques.ts`), et classe les réseaux de la période.
+Premier cas, le 20 décembre 2026 : 561 « visiteurs », dont 511 de Huawei Cloud (Hong Kong) et de
+Tencent Cloud (Chine), 514 sur une seule page : des robots qui exécutent le JavaScript. Pour
+recalculer un jour déjà compté (13 derniers jours), lancer le workflow à la main avec `recalculer`. La chaîne ne dépend d'aucun outil d'IA :
 
 1. **Workflow `.github/workflows/audience.yml`** (chaque nuit à 04:23 UTC, ou à la main) : lit
    `audience/tableau.json` sur R2, liste les jours manquants jusqu'à la veille (`manquants`, au plus
