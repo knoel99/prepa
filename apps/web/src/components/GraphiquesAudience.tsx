@@ -2,13 +2,16 @@
 // Le tracé SVG s'étire sur la largeur (preserveAspectRatio="none", traits non déformés) ;
 // axes, légende et dates sont en HTML pour garder une taille de texte lisible partout.
 // Survol : une infobulle native (<title>) par jour ou par segment.
-import { graduations, type JourAudience } from "@/lib/statistiques";
+import { graduations, type Affichage, type JourAudience } from "@/lib/statistiques";
 
 const nombre = new Intl.NumberFormat("fr-FR");
 const dateCourte = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short", timeZone: "UTC" });
 const date = (jour: string) => dateCourte.format(new Date(`${jour}T00:00:00Z`));
 
 export type Serie = { libelle: string; couleur: string; valeur: (j: JourAudience) => number | null };
+
+/** Couleurs des séries, dans l'ordre (palette validée, `.viz` de globals.css). */
+export const COULEURS = ["var(--serie-1)", "var(--serie-2)", "var(--serie-3)", "var(--serie-4)"];
 
 const L = 1000; // largeur du repère
 const H = 200; // hauteur du repère
@@ -65,24 +68,38 @@ function Repere({ titre, jours, haut, legende, children }: {
   );
 }
 
-/** Courbes d'une ou plusieurs mesures par jour, même unité, un seul axe. */
-export function Courbes({ titre, jours, series, unite }: {
-  titre: string; jours: JourAudience[]; series: Serie[]; unite?: string;
+/**
+ * Une ou plusieurs mesures par jour, même unité, un seul axe : en courbes, ou en barres
+ * (simples pour une mesure, côte à côte pour plusieurs).
+ */
+export function Evolution({ titre, jours, series, unite, affichage }: {
+  titre: string; jours: JourAudience[]; series: Serie[]; unite?: string; affichage: Affichage;
 }) {
   if (jours.length === 0) return null;
   const haut = graduations(Math.max(0, ...jours.flatMap((j) => series.map((s) => s.valeur(j) ?? 0))))[4];
-  const pas = jours.length > 1 ? L / (jours.length - 1) : 0;
-  const x = (i: number) => (jours.length > 1 ? i * pas : L / 2);
+  const barres = affichage === "barres";
+  // En barres, chaque jour occupe une case ; en courbes, les points vont d'un bord à l'autre.
+  const pas = barres ? L / jours.length : jours.length > 1 ? L / (jours.length - 1) : 0;
+  const x = (i: number) => (barres ? (i + 0.5) * pas : jours.length > 1 ? i * pas : L / 2);
   const y = (v: number) => H - (v / haut) * H;
+  const largeur = (pas * 0.7) / series.length;
   return (
     <Repere titre={titre} jours={jours} haut={haut} legende={series}>
-      {series.map((s) => (
-        <polyline key={s.libelle} fill="none" stroke={s.couleur} strokeWidth={2} strokeLinejoin="round"
-          vectorEffect="non-scaling-stroke"
-          points={jours.flatMap((j, i) => { const v = s.valeur(j); return v == null ? [] : [`${x(i)},${y(v)}`]; }).join(" ")} />
-      ))}
+      {barres
+        ? jours.flatMap((j, i) => series.map((s, k) => {
+          const v = s.valeur(j);
+          return v ? (
+            <rect key={`${j.jour}-${k}`} x={x(i) - pas * 0.35 + k * largeur} y={y(v)} width={largeur} height={H - y(v)}
+              fill={s.couleur} />
+          ) : null;
+        }))
+        : series.map((s) => (
+          <polyline key={s.libelle} fill="none" stroke={s.couleur} strokeWidth={2} strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
+            points={jours.flatMap((j, i) => { const v = s.valeur(j); return v == null ? [] : [`${x(i)},${y(v)}`]; }).join(" ")} />
+        ))}
       {jours.map((j, i) => (
-        // Bande de survol d'un jour entier : plus large que le trait.
+        // Bande de survol d'un jour entier : plus large que le trait ou la barre.
         <rect key={j.jour} x={x(i) - pas / 2} y={0} width={Math.max(pas, 1)} height={H} fill="transparent">
           <title>{`${date(j.jour)} — ${series.map((s) => `${s.libelle} : ${s.valeur(j) == null ? "—" : nombre.format(s.valeur(j)!)}${unite ? ` ${unite}` : ""}`).join(" · ")}`}</title>
         </rect>
@@ -97,10 +114,9 @@ export function BarresEmpilees({ titre, jours, segments }: {
   segments: (j: JourAudience) => { libelle: string; valeur: number }[];
 }) {
   if (jours.length === 0) return null;
-  const couleurs = ["var(--serie-1)", "var(--serie-2)", "var(--serie-3)", "var(--serie-4)"];
   const haut = graduations(Math.max(0, ...jours.map((j) => segments(j).reduce((s, x) => s + x.valeur, 0))))[4];
   const largeur = L / jours.length;
-  const legende = segments(jours[0]).map((s, i) => ({ libelle: s.libelle, couleur: couleurs[i] }));
+  const legende = segments(jours[0]).map((s, i) => ({ libelle: s.libelle, couleur: COULEURS[i] }));
   return (
     <Repere titre={titre} jours={jours} haut={haut} legende={legende}>
       {jours.map((j, i) => {
@@ -110,7 +126,7 @@ export function BarresEmpilees({ titre, jours, segments }: {
           base -= h;
           return h > 0 ? (
             <rect key={`${j.jour}-${k}`} x={i * largeur + largeur * 0.15} y={base} width={largeur * 0.7}
-              height={Math.max(0, h - 1)} fill={couleurs[k]}>
+              height={Math.max(0, h - 1)} fill={COULEURS[k]}>
               <title>{`${date(j.jour)} — ${s.libelle} : ${nombre.format(s.valeur)} requêtes`}</title>
             </rect>
           ) : null;

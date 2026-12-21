@@ -31,12 +31,12 @@ export function requetesIa(jour: JourAudience): number {
 }
 
 function classer<T extends { jour: string }>(
-  lignes: T[], depuis: string, cle: (l: T) => string, valeur: (l: T) => number, max: number,
+  lignes: T[], depuis: string, jusqua: string, cle: (l: T) => string, valeur: (l: T) => number, max: number,
   libelle?: (l: T) => string,
 ): Classement {
   const totaux = new Map<string, { nom: string; libelle?: string; total: number }>();
   for (const l of lignes) {
-    if (l.jour < depuis) continue;
+    if (l.jour < depuis || l.jour > jusqua) continue;
     const nom = cle(l);
     const entree = totaux.get(nom) ?? { nom, libelle: libelle?.(l), total: 0 };
     entree.total += valeur(l);
@@ -46,24 +46,63 @@ function classer<T extends { jour: string }>(
 }
 
 /** Jours affichés (les `nbJours` derniers) et classements sur les `fenetre` derniers jours. */
-export function syntheseAudience(t: TableauAudience, nbJours = 30, fenetre = 7) {
-  const jours = [...t.jours].sort((a, b) => a.jour.localeCompare(b.jour)).slice(-nbJours);
+export const PERIODES = { "7": "7 jours", "30": "30 jours", "90": "90 jours", tout: "Tout" } as const;
+export type Periode = keyof typeof PERIODES;
+export type Affichage = "courbes" | "barres";
+/** Une période prédéfinie (comptée depuis le dernier jour connu), ou des dates `du`/`au`. */
+export type FiltresAudience = { periode: Periode | null; du: string | null; au: string | null; affichage: Affichage };
+export const FILTRES_DEFAUT: FiltresAudience = { periode: "30", du: null, au: null, affichage: "courbes" };
+
+type Parametres = Record<string, string | string[] | undefined>;
+const premier = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
+const jourValide = (v: string | undefined) =>
+  v && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v)) ? v : null;
+
+/** Filtres lus dans l'adresse ; toute valeur inconnue retombe sur le défaut. */
+export function lireFiltres(p: Parametres): FiltresAudience {
+  let du = jourValide(premier(p.du));
+  let au = jourValide(premier(p.au));
+  if (du && au && du > au) [du, au] = [au, du];
+  const brut = premier(p.periode) ?? "";
+  const periode = du || au ? null : Object.hasOwn(PERIODES, brut) ? (brut as Periode) : FILTRES_DEFAUT.periode;
+  return { periode, du, au, affichage: premier(p.affichage) === "barres" ? "barres" : "courbes" };
+}
+
+/** Adresse de la page pour ces filtres, sans les valeurs par défaut. */
+export function hrefStatistiques(f: FiltresAudience): string {
+  const q = new URLSearchParams();
+  if (f.periode && f.periode !== FILTRES_DEFAUT.periode) q.set("periode", f.periode);
+  if (!f.periode && f.du) q.set("du", f.du);
+  if (!f.periode && f.au) q.set("au", f.au);
+  if (f.affichage !== FILTRES_DEFAUT.affichage) q.set("affichage", f.affichage);
+  return q.size ? `/statistiques?${q}` : "/statistiques";
+}
+
+/** Jours retenus par les filtres ; classements et répartitions portent sur les mêmes jours. */
+export function syntheseAudience(t: TableauAudience, f: FiltresAudience = FILTRES_DEFAUT) {
+  const tous = [...t.jours].sort((a, b) => a.jour.localeCompare(b.jour));
+  const jours = f.periode === "tout" ? tous
+    : f.periode ? tous.slice(-Number(f.periode))
+    : tous.filter((j) => (!f.du || j.jour >= f.du) && (!f.au || j.jour <= f.au));
   const dernier = jours.at(-1) ?? null;
-  const depuis = jours.at(-fenetre)?.jour ?? "";
+  const depuis = jours[0]?.jour ?? "";
+  const jusqua = dernier?.jour ?? "";
   return {
     jours,
     dernier,
     veille: jours.at(-2) ?? null,
     depuis,
-    pages: classer(t.pages, depuis, (l) => l.page, (l) => l.vues, 15),
+    /** Bornes des données, pour les champs de date. */
+    bornes: { min: tous[0]?.jour ?? "", max: tous.at(-1)?.jour ?? "" },
+    pages: classer(t.pages, depuis, jusqua, (l) => l.page, (l) => l.vues, 15),
     agentsIa: classer(
       t.agents.filter((a) => (FAMILLES_IA as readonly string[]).includes(a.famille)),
-      depuis, (l) => l.agent, (l) => l.requetes, 15, (l) => l.libelle,
+      depuis, jusqua, (l) => l.agent, (l) => l.requetes, 15, (l) => l.libelle,
     ),
-    pagesIa: classer(t.pages_ia, depuis, (l) => l.page, (l) => l.requetes, 15),
+    pagesIa: classer(t.pages_ia, depuis, jusqua, (l) => l.page, (l) => l.requetes, 15),
     mcp: classer(
       t.agents.filter((a) => a.famille.startsWith("mcp_")),
-      depuis, (l) => `${l.famille}|${l.agent}`, (l) => l.requetes, 15, (l) => l.libelle,
+      depuis, jusqua, (l) => `${l.famille}|${l.agent}`, (l) => l.requetes, 15, (l) => l.libelle,
     ),
   };
 }
