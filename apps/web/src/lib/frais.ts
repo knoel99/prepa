@@ -22,7 +22,7 @@ export const FRAIS: Frais[] = [
   { date: "2026-12-02", fournisseur: "Cloudflare", poste: "Stockage des PDF (R2)", montant: 0, devise: "USD" },
 ];
 
-// shortcut: total des dons recopié à la main depuis Stripe ; le lire par l'API Stripe si les dons deviennent fréquents.
+/** Total des dons recopié à la main, affiché seulement si Stripe n'est pas lisible (`donsStripe` de `lib/don.ts`). */
 export const DONS_RECUS = 0;
 
 const centimes = (euros: number) => Math.round(euros * 100) / 100;

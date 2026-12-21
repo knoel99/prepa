@@ -3,8 +3,8 @@ import Link from "next/link";
 import { connection } from "next/server";
 
 import { HREF_CONTRIBUER } from "@/lib/accueil";
-import { DONS_BIENTOT, lienDon } from "@/lib/don";
-import { couvertureFrais, FRAIS_A_JOUR, TAUX_USD } from "@/lib/frais";
+import { DONS_BIENTOT, donsStripe, lienDon } from "@/lib/don";
+import { couvertureFrais, DONS_RECUS, FRAIS, FRAIS_A_JOUR, TAUX_USD } from "@/lib/frais";
 import { MARQUE } from "@/lib/marque";
 import { metaPage } from "@/lib/seo";
 
@@ -23,8 +23,8 @@ const date = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "UT
 const enDate = (jour: string) => new Date(`${jour}T00:00:00Z`);
 
 /** Frais d'hébergement depuis la mise en ligne et part couverte par les dons. */
-function Frais() {
-  const c = couvertureFrais();
+async function Frais() {
+  const c = couvertureFrais(FRAIS, (await donsStripe()) ?? DONS_RECUS);
   return (
     <section className="mt-10 max-w-xl" aria-labelledby="frais">
       <h2 id="frais" className="titre-section">Frais du site</h2>
