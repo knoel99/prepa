@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { lienDonValide } from "./don.ts";
+import { donsStripe, lienDonValide, sommeDons } from "./don.ts";
 
 describe("lien de don", () => {
   it("accepte un lien de paiement Stripe", () => {
@@ -28,5 +28,29 @@ describe("lien de don", () => {
     ]) {
       assert.equal(lienDonValide(brut), null, String(brut));
     }
+  });
+});
+
+describe("total des dons Stripe", () => {
+  const session = (montant: number, autre: Partial<Parameters<typeof sommeDons>[0][number]> = {}) => ({
+    amount_total: montant, currency: "eur", payment_status: "paid", payment_link: "plink_1", ...autre,
+  });
+
+  it("additionne les dons payés par le lien, en euros", () => {
+    assert.equal(sommeDons([session(1000), session(550)]), 15.5);
+  });
+
+  it("ignore les paiements hors lien, impayés ou dans une autre devise", () => {
+    assert.equal(sommeDons([
+      session(1000, { payment_link: null }),
+      session(1000, { payment_status: "unpaid" }),
+      session(1000, { currency: "usd" }),
+      session(500),
+    ]), 5);
+  });
+
+  it("sans clé, ne donne aucun total", async () => {
+    assert.equal(await donsStripe(""), null);
+    assert.equal(await donsStripe(undefined), null);
   });
 });

@@ -3,8 +3,8 @@ import Link from "next/link";
 import { connection } from "next/server";
 
 import { HREF_CONTRIBUER } from "@/lib/accueil";
-import { DONS_BIENTOT, lienDon } from "@/lib/don";
-import { couvertureFrais, FRAIS_A_JOUR, TAUX_USD } from "@/lib/frais";
+import { DONS_BIENTOT, donsStripe, lienDon } from "@/lib/don";
+import { couvertureFrais, FRAIS, FRAIS_A_JOUR, TAUX_USD } from "@/lib/frais";
 import { MARQUE } from "@/lib/marque";
 import { metaPage } from "@/lib/seo";
 
@@ -23,19 +23,25 @@ const date = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "UT
 const enDate = (jour: string) => new Date(`${jour}T00:00:00Z`);
 
 /** Frais d'hébergement depuis la mise en ligne et part couverte par les dons. */
-function Frais() {
-  const c = couvertureFrais();
+async function Frais() {
+  // Sans lecture de Stripe, « N/A » : jamais de total inventé.
+  const dons = await donsStripe();
+  const c = couvertureFrais(FRAIS, dons ?? 0);
   return (
     <section className="mt-10 max-w-xl" aria-labelledby="frais">
       <h2 id="frais" className="titre-section">Frais du site</h2>
       <p className="mt-2 text-sm">
-        {euros.format(c.dons)} de dons sur {euros.format(c.total)} de frais : {pourcent.format(c.part)} couverts.
+        {dons === null
+          ? `Dons : N/A (total momentanément indisponible) sur ${euros.format(c.total)} de frais.`
+          : `${euros.format(c.dons)} de dons sur ${euros.format(c.total)} de frais : ${pourcent.format(c.part)} couverts.`}
       </p>
-      <div className="mt-2 h-3 overflow-hidden rounded-full bg-[var(--color-surface-douce)] ring-1 ring-[var(--color-filet)]"
-        role="progressbar" aria-label="Frais couverts par les dons" aria-valuemin={0} aria-valuemax={100}
-        aria-valuenow={Math.round(c.part * 100)}>
-        <div className="h-full rounded-full bg-[var(--color-accent)]" style={{ width: `${c.part * 100}%` }} />
-      </div>
+      {dons === null ? null : (
+        <div className="mt-2 h-3 overflow-hidden rounded-full bg-[var(--color-surface-douce)] ring-1 ring-[var(--color-filet)]"
+          role="progressbar" aria-label="Frais couverts par les dons" aria-valuemin={0} aria-valuemax={100}
+          aria-valuenow={Math.round(c.part * 100)}>
+          <div className="h-full rounded-full bg-[var(--color-accent)]" style={{ width: `${c.part * 100}%` }} />
+        </div>
+      )}
       <table className="mt-5 w-full border-collapse text-sm tabular-nums">
         <thead><tr className="border-b text-gris">
           <th scope="col" className="py-2 text-left">Fournisseur</th>
