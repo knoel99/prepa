@@ -9,6 +9,7 @@ import {
   HREF_CONTRIBUER,
   HREF_METHODE,
   HREF_SOUTENIR,
+  HREF_STATISTIQUES,
   IDS_RECHERCHE_BANDEAU,
   LIBELLE_CONTRIBUER,
   LIBELLE_SOUTENIR,
@@ -21,7 +22,7 @@ import { hrefFiltres, toutSupprimer } from "@/lib/filtres";
 import { MARQUE } from "@/lib/marque";
 import { ariaCourant, type SectionRail } from "@/lib/sectionRail";
 
-import { IconeAjout, IconeDon, IconeLivre, IconeLoupe, IconeMenu, IconePlus } from "./Icones";
+import { IconeAjout, IconeDon, IconeLivre, IconeLoupe, IconeMenu, IconePlus, IconeStatistiques } from "./Icones";
 import { SelecteurTheme } from "./SelecteurTheme";
 
 type ProprietesRecherche = { id: string; idChamp: string };
@@ -214,6 +215,12 @@ export function BarreNavigation({ soutenir, familles }: { soutenir: boolean; fam
                 <LienBarre href={HREF_METHODE} section="methode" chemin={chemin} className="menu-lateral__ligne">
                   <IconeLivre />
                   Méthode
+                </LienBarre>
+              </li>
+              <li>
+                <LienBarre href={HREF_STATISTIQUES} section="statistiques" chemin={chemin} className="menu-lateral__ligne">
+                  <IconeStatistiques />
+                  Statistiques
                 </LienBarre>
               </li>
               {soutenir ? (

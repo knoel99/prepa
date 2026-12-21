@@ -95,6 +95,15 @@ export function IconeLivre() {
 }
 
 /** Main ouverte avec une pièce : « Soutenir » (dons). */
+export function IconeStatistiques() {
+  return (
+    <Icone taille={20}>
+      <path d="M4 20h16" />
+      <path d="M7 16v-5M12 16V6M17 16v-8" />
+    </Icone>
+  );
+}
+
 export function IconeDon() {
   return (
     <Icone taille={20}>

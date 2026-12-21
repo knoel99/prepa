@@ -14,6 +14,7 @@ describe("section active du rail", () => {
     assert.equal(sectionRail("/methode"), "methode");
     assert.equal(sectionRail("/contribuer"), "contribuer");
     assert.equal(sectionRail("/soutenir"), "soutenir");
+    assert.equal(sectionRail("/statistiques"), "statistiques");
     assert.equal(ariaCourant("/soutenir", "/soutenir", "soutenir"), "page");
   });
 

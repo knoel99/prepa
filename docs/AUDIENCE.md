@@ -37,9 +37,12 @@ rafraîchit les plages IP publiées par OpenAI, Perplexity et Google (`scripts/a
 
 ## Page Statistiques du site
 
-`/statistiques` (lien du pied de page, hors index) affiche les 30 derniers jours et les classements
-des 7 derniers : visiteurs, pages lues, téléchargements, robots d'IA, pages lues par les IA, appels
-MCP. La chaîne ne dépend d'aucun outil d'IA :
+`/statistiques` (lien du pied de page et du menu latéral, hors index) affiche, sur la période
+choisie, visiteurs, pages lues, téléchargements, robots d'IA, pages lues par les IA et appels MCP.
+Filtres dans l'adresse, sans JavaScript : `periode=7|30|90|tout` (30 par défaut, comptée depuis le
+dernier jour connu) ou `du=AAAA-MM-JJ&au=AAAA-MM-JJ`, et `affichage=courbes|barres` (barres simples
+pour une mesure, côte à côte pour plusieurs, empilées pour les requêtes par type). Graphiques,
+appareils, tableau et classements portent sur les mêmes jours ; les tuiles, sur le dernier. La chaîne ne dépend d'aucun outil d'IA :
 
 1. **Workflow `.github/workflows/audience.yml`** (chaque nuit à 04:23 UTC, ou à la main) : lit
    `audience/tableau.json` sur R2, liste les jours manquants jusqu'à la veille (`manquants`, au plus
