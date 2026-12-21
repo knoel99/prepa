@@ -1,7 +1,8 @@
 // Graphiques de /statistiques, rendus côté serveur sans bibliothèque ni JavaScript.
 // Le tracé SVG s'étire sur la largeur (preserveAspectRatio="none", traits non déformés) ;
 // axes, légende et dates sont en HTML pour garder une taille de texte lisible partout.
-// Survol : une infobulle native (<title>) par jour ou par segment.
+// Survol : une infobulle native (<title>) par jour ou par segment. Un clic sur le graphique
+// (case à cocher cachée dans un <label>, CSS seul) affiche les valeurs au-dessus des barres.
 import { graduations, type Affichage, type JourAudience } from "@/lib/statistiques";
 
 const nombre = new Intl.NumberFormat("fr-FR");
@@ -29,10 +30,13 @@ function Legende({ series }: { series: { libelle: string; couleur: string }[] })
   );
 }
 
+/** Valeur écrite au-dessus d'une barre ou d'un point, en % du repère. */
+type Etiquette = { cle: string; gauche: number; bas: number; valeur: number };
+
 /** Repère commun : graduations à gauche, tracé, dates aux extrémités et au milieu. */
-function Repere({ titre, jours, haut, legende, children }: {
+function Repere({ titre, jours, haut, legende, etiquettes, children }: {
   titre: string; jours: JourAudience[]; haut: number;
-  legende?: { libelle: string; couleur: string }[]; children: React.ReactNode;
+  legende?: { libelle: string; couleur: string }[]; etiquettes: Etiquette[]; children: React.ReactNode;
 }) {
   const ticks = graduations(haut);
   const milieu = jours[Math.floor((jours.length - 1) / 2)];
@@ -50,14 +54,25 @@ function Repere({ titre, jours, haut, legende, children }: {
             </span>
           ))}
         </div>
-        <svg viewBox={`0 0 ${L} ${H}`} preserveAspectRatio="none" className="h-48 min-w-0 flex-1 overflow-visible"
-          role="img" aria-label={`${titre}, du ${date(jours[0].jour)} au ${date(jours.at(-1)!.jour)}`}>
-          {ticks.map((t) => (
-            <line key={t} x1={0} x2={L} y1={H - (t / ticks[4]) * H} y2={H - (t / ticks[4]) * H}
-              stroke="var(--color-filet)" vectorEffect="non-scaling-stroke" />
-          ))}
-          {children}
-        </svg>
+        <label className="viz__trace relative min-w-0 flex-1 cursor-pointer" title="Cliquer pour afficher ou masquer les valeurs">
+          <input type="checkbox" className="viz__bascule sr-only" aria-label={`${titre} : afficher les valeurs`} />
+          <svg viewBox={`0 0 ${L} ${H}`} preserveAspectRatio="none" className="block h-48 w-full overflow-visible"
+            role="img" aria-label={`${titre}, du ${date(jours[0].jour)} au ${date(jours.at(-1)!.jour)}`}>
+            {ticks.map((t) => (
+              <line key={t} x1={0} x2={L} y1={H - (t / ticks[4]) * H} y2={H - (t / ticks[4]) * H}
+                stroke="var(--color-filet)" vectorEffect="non-scaling-stroke" />
+            ))}
+            {children}
+          </svg>
+          {/* En HTML : le SVG étiré déformerait le texte. */}
+          <span className="viz__valeurs" aria-hidden>
+            {etiquettes.map((e) => (
+              <span key={e.cle} className="viz__valeur" style={{ left: `${e.gauche}%`, bottom: `${e.bas}%` }}>
+                {nombre.format(e.valeur)}
+              </span>
+            ))}
+          </span>
+        </label>
       </div>
       <div className="ml-14 mt-1 flex justify-between text-xs text-gris" aria-hidden>
         <span>{date(jours[0].jour)}</span>
@@ -83,8 +98,13 @@ export function Evolution({ titre, jours, series, unite, affichage }: {
   const x = (i: number) => (barres ? (i + 0.5) * pas : jours.length > 1 ? i * pas : L / 2);
   const y = (v: number) => H - (v / haut) * H;
   const largeur = (pas * 0.7) / series.length;
+  const etiquettes = jours.flatMap((j, i) => series.flatMap((s, k) => {
+    const v = s.valeur(j);
+    const centre = barres ? x(i) - pas * 0.35 + (k + 0.5) * largeur : x(i);
+    return v == null ? [] : [{ cle: `${j.jour}-${k}`, gauche: (centre / L) * 100, bas: (v / haut) * 100, valeur: v }];
+  }));
   return (
-    <Repere titre={titre} jours={jours} haut={haut} legende={series}>
+    <Repere titre={titre} jours={jours} haut={haut} legende={series} etiquettes={etiquettes}>
       {barres
         ? jours.flatMap((j, i) => series.map((s, k) => {
           const v = s.valeur(j);
@@ -117,8 +137,13 @@ export function BarresEmpilees({ titre, jours, segments }: {
   const haut = graduations(Math.max(0, ...jours.map((j) => segments(j).reduce((s, x) => s + x.valeur, 0))))[4];
   const largeur = L / jours.length;
   const legende = segments(jours[0]).map((s, i) => ({ libelle: s.libelle, couleur: COULEURS[i] }));
+  // Une valeur par pile : le total du jour.
+  const etiquettes = jours.map((j, i) => {
+    const total = segments(j).reduce((t, x) => t + x.valeur, 0);
+    return { cle: j.jour, gauche: ((i + 0.5) / jours.length) * 100, bas: (total / haut) * 100, valeur: total };
+  });
   return (
-    <Repere titre={titre} jours={jours} haut={haut} legende={legende}>
+    <Repere titre={titre} jours={jours} haut={haut} legende={legende} etiquettes={etiquettes}>
       {jours.map((j, i) => {
         let base = H;
         return segments(j).map((s, k) => {

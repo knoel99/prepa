@@ -182,13 +182,17 @@ export default async function Statistiques({ searchParams }: Props) {
                 <Tuile titre="Temps de réponse (95 %)" valeur={d.temps_p95_ms == null ? "—" : `${nombre.format(d.temps_p95_ms)} ms`}
                   detail={`${nombre.format(d.http_5xx)} erreurs serveur`} />
               </div>
-              <Evolution titre="Visiteurs par jour" affichage={f.affichage} jours={s.jours} series={[
+              <p className="texte-aide mt-6 mb-0">Touchez ou cliquez un graphique pour afficher ses valeurs.</p>
+              <Evolution titre="Visiteurs humains par jour" affichage={f.affichage} jours={s.jours} series={[
                 { libelle: "Visiteurs", couleur: COULEURS[0], valeur: (j) => j.visiteurs },
-                ...(s.jours.some((j) => typeof j.robots_hebergeurs === "number") ? [{
-                  libelle: "Robots aspirateurs (exclus)", couleur: COULEURS[1],
-                  valeur: (j: JourAudience) => (typeof j.robots_hebergeurs === "number" ? j.robots_hebergeurs : null),
-                }] : []),
               ]} />
+              {/* À part, sur sa propre échelle : 500 robots écraseraient 40 humains. */}
+              {s.jours.some((j) => typeof j.robots_hebergeurs === "number") ? (
+                <Evolution titre="Robots aspirateurs par jour (exclus des visiteurs)" affichage={f.affichage} jours={s.jours} series={[{
+                  libelle: "Robots aspirateurs", couleur: COULEURS[1],
+                  valeur: (j) => (typeof j.robots_hebergeurs === "number" ? j.robots_hebergeurs : null),
+                }]} />
+              ) : null}
               <Evolution titre="Pages lues par jour" affichage={f.affichage} jours={s.jours} series={[
                 { libelle: "Pages lues", couleur: COULEURS[0], valeur: (j) => j.pages_chargees },
               ]} />

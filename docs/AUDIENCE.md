@@ -43,6 +43,8 @@ Filtres dans l'adresse, sans JavaScript : `periode=7|30|90|tout` (30 par défaut
 dernier jour connu) ou `du=AAAA-MM-JJ&au=AAAA-MM-JJ`, et `affichage=barres|courbes` (barres par défaut ; barres simples
 pour une mesure, côte à côte pour plusieurs, empilées pour les requêtes par type). Graphiques,
 appareils, tableau et classements portent sur les mêmes jours ; les tuiles, sur le dernier.
+Un clic sur un graphique affiche ses valeurs au-dessus des barres (case cachée, CSS seul).
+Visiteurs humains et robots aspirateurs ont chacun leur graphique, sur leur propre échelle.
 
 **Pics expliqués d'office.** Chaque nuit, `agrege --asn` range aussi les visiteurs par opérateur de
 réseau (base publique iptoasn.com, domaine public, téléchargée par le workflow et lue hors ligne :
