@@ -43,7 +43,7 @@ async function Frais() {
         </div>
       )}
       <p className="mt-2 text-xs text-gris">
-        Le total des dons est mis à jour toutes les heures : votre don y apparaîtra dans l&apos;heure.
+        Le total des dons est mis à jour toutes les 5 minutes : votre don y apparaîtra dans ce délai.
       </p>
       <table className="mt-5 w-full border-collapse text-sm tabular-nums">
         <thead><tr className="border-b text-gris">
