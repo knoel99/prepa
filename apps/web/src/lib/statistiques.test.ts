@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { requetesIa, syntheseAudience, type JourAudience, type TableauAudience } from "./statistiques.ts";
+import { graduations, repartitionRequetes, requetesIa, syntheseAudience, type JourAudience, type TableauAudience } from "./statistiques.ts";
 
 const jour = (j: string, visiteurs: number): JourAudience => ({
   jour: j, requetes: 100, visiteurs, pages_chargees: 3, visiteurs_plafond: 9, telechargements: 0,
@@ -42,5 +42,16 @@ describe("statistiques d'audience", () => {
     const s = syntheseAudience({ jours: [], pages: [], agents: [], pages_ia: [] });
     assert.equal(s.dernier, null);
     assert.deepEqual(s.pages, []);
+  });
+
+  it("répartit les requêtes sans compter deux fois", () => {
+    const j = { ...jour("2026-12-19", 1), navigateurs: 30 };
+    assert.deepEqual(repartitionRequetes(j).map((r) => r.valeur), [30, 10, 50, 10]);
+  });
+
+  it("gradue l'axe sur des valeurs rondes", () => {
+    assert.deepEqual(graduations(34), [0, 10, 20, 30, 40]);
+    assert.deepEqual(graduations(168058), [0, 50000, 100000, 150000, 200000]);
+    assert.deepEqual(graduations(0), [0, 1, 2, 3, 4]);
   });
 });

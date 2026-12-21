@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 
+import { BarresEmpilees, Courbes, Partage } from "@/components/GraphiquesAudience";
 import { lireJson } from "@/lib/api";
 import { MARQUE } from "@/lib/marque";
 import { metaPage } from "@/lib/seo";
-import { requetesIa, syntheseAudience, type Classement, type JourAudience, type TableauAudience } from "@/lib/statistiques";
+import { repartitionRequetes, requetesIa, syntheseAudience, type Classement, type JourAudience, type TableauAudience } from "@/lib/statistiques";
 
 export const metadata: Metadata = metaPage({
   titre: "Statistiques",
@@ -21,6 +22,9 @@ const dateLongue = new Intl.DateTimeFormat("fr-FR", { dateStyle: "full", timeZon
 const dateCourte = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short", timeZone: "UTC" });
 const enDate = (jour: string) => new Date(`${jour}T00:00:00Z`);
 
+const somme = (jours: JourAudience[], depuis: string, cle: string) =>
+  jours.filter((j) => j.jour >= depuis).reduce((t, j) => t + (Number(j[cle]) || 0), 0);
+
 async function lireTableau(): Promise<TableauAudience | null> {
   try {
     return await lireJson<TableauAudience>("audience/");
@@ -36,33 +40,6 @@ function Tuile({ titre, valeur, detail }: { titre: string; valeur: string; detai
       <p className="mt-1 text-2xl font-semibold tabular-nums">{valeur}</p>
       {detail ? <p className="mt-1 text-xs text-gris">{detail}</p> : null}
     </div>
-  );
-}
-
-function Histogramme({ jours }: { jours: JourAudience[] }) {
-  const max = Math.max(1, ...jours.map((j) => j.visiteurs));
-  const largeur = 20;
-  const hauteur = 120;
-  return (
-    <figure className="mt-3">
-      <svg viewBox={`0 0 ${jours.length * largeur} ${hauteur + 16}`} className="h-40 w-full" role="img"
-        aria-label="Visiteurs par jour" preserveAspectRatio="none">
-        {jours.map((j, i) => {
-          const h = Math.max(1, (j.visiteurs / max) * hauteur);
-          return (
-            <rect key={j.jour} x={i * largeur + 3} y={hauteur - h} width={largeur - 6} height={h}
-              fill="var(--color-accent)" rx={2}>
-              <title>{`${dateCourte.format(enDate(j.jour))} : ${j.visiteurs} visiteurs`}</title>
-            </rect>
-          );
-        })}
-      </svg>
-      <figcaption className="flex justify-between text-xs text-gris">
-        <span>{jours[0] ? dateCourte.format(enDate(jours[0].jour)) : null}</span>
-        <span>Visiteurs par jour (max. {max})</span>
-        <span>{jours.at(-1) ? dateCourte.format(enDate(jours.at(-1)!.jour)) : null}</span>
-      </figcaption>
-    </figure>
   );
 }
 
@@ -124,7 +101,21 @@ export default async function Statistiques() {
             <Tuile titre="Temps de réponse (95 %)" valeur={d.temps_p95_ms == null ? "—" : `${nombre.format(d.temps_p95_ms)} ms`}
               detail={`${nombre.format(d.http_5xx)} erreurs serveur`} />
           </div>
-          <Histogramme jours={s.jours} />
+          <Courbes titre="Visiteurs par jour" jours={s.jours} series={[
+            { libelle: "Visiteurs", couleur: "var(--serie-1)", valeur: (j) => j.visiteurs },
+          ]} />
+          <Courbes titre="Pages lues par jour" jours={s.jours} series={[
+            { libelle: "Pages lues", couleur: "var(--serie-1)", valeur: (j) => j.pages_chargees },
+          ]} />
+          <BarresEmpilees titre="Requêtes par type de visiteur" jours={s.jours} segments={repartitionRequetes} />
+          <Partage titre={`Appareils des visiteurs, depuis le ${dateCourte.format(enDate(s.depuis))}`} parts={[
+            { libelle: "Ordinateur", valeur: somme(s.jours, s.depuis, "ordinateur") },
+            { libelle: "Mobile", valeur: somme(s.jours, s.depuis, "mobile") },
+          ]} />
+          <Courbes titre="Temps de réponse du site (ms)" unite="ms" jours={s.jours} series={[
+            { libelle: "Médiane", couleur: "var(--serie-1)", valeur: (j) => (j.temps_p50_ms as number | null) ?? null },
+            { libelle: "95 % des requêtes", couleur: "var(--serie-2)", valeur: (j) => j.temps_p95_ms },
+          ]} />
           <section className="mt-8">
             <h2 className="titre-section">Jour par jour</h2>
             <div className="mt-3 overflow-x-auto" role="region" aria-label="Jour par jour" tabIndex={0}>

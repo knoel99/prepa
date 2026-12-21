@@ -67,3 +67,26 @@ export function syntheseAudience(t: TableauAudience, nbJours = 30, fenetre = 7) 
     ),
   };
 }
+
+/** Requêtes du jour par grand type de visiteur, dans l'ordre d'empilement. */
+export function repartitionRequetes(jour: JourAudience): { libelle: string; valeur: number }[] {
+  const nombre = (cle: string) => Number(jour[cle]) || 0;
+  const navigateurs = nombre("navigateurs");
+  const ia = requetesIa(jour);
+  const moteurs = nombre("moteurs");
+  return [
+    { libelle: "Navigateurs et robots déguisés", valeur: navigateurs },
+    { libelle: "Robots d'IA", valeur: ia },
+    { libelle: "Moteurs de recherche", valeur: moteurs },
+    { libelle: "Autres robots", valeur: Math.max(0, jour.requetes - navigateurs - ia - moteurs) },
+  ];
+}
+
+/** Haut d'axe « rond » (1, 2 ou 5 × 10ⁿ) au-dessus de `max`, et ses quatre graduations. */
+export function graduations(max: number): number[] {
+  const pas0 = Math.max(max, 1) / 4;
+  const puissance = 10 ** Math.floor(Math.log10(pas0));
+  // Au moins 1 : des comptes, jamais de graduation fractionnaire.
+  const pas = Math.max(1, [1, 2, 5, 10].map((m) => m * puissance).find((p) => p >= pas0)!);
+  return [0, 1, 2, 3, 4].map((i) => i * pas);
+}
