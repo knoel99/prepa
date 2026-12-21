@@ -238,18 +238,39 @@ def agreger(lignes, plages, jour: str | None = None) -> dict:
 def _api(chemin: str, params: dict) -> dict:
     cle = os.environ.get("RENDER_API_KEY", "injectee-par-le-proxy")
     url = f"https://api.render.com/v1/{chemin}?{urllib.parse.urlencode(params)}"
+    derniere = "?"
     for essai in range(12):
         try:
             requete = urllib.request.Request(url, headers={"Authorization": f"Bearer {cle}"})
             with urllib.request.urlopen(requete, timeout=60) as reponse:
-                return json.load(reponse)
+                donnees = json.load(reponse)
+                # 30 requêtes par minute : quota épuisé, on attend sa remise à zéro.
+                if reponse.headers.get("Ratelimit-Remaining") == "0":
+                    time.sleep(_secondes(reponse.headers.get("Ratelimit-Reset"), 60) + 1)
+                return donnees
         except urllib.error.HTTPError as e:
             if e.code != 429 and e.code < 500:
                 raise
-            time.sleep(int(e.headers.get("Retry-After") or min(60, 2**essai)))
-        except (urllib.error.URLError, TimeoutError):  # coupure en cours de lecture
+            derniere = f"HTTP {e.code}"
+            # Un Retry-After nul relançait aussitôt : 12 refus en quelques secondes.
+            time.sleep(
+                max(
+                    _secondes(e.headers.get("Retry-After")),
+                    _secondes(e.headers.get("Ratelimit-Reset")),
+                    min(60, 2**essai),
+                )
+            )
+        except (urllib.error.URLError, TimeoutError) as e:  # coupure en cours de lecture
+            derniere = type(e).__name__
             time.sleep(min(60, 2**essai))
-    raise SystemExit(f"API Render indisponible : {chemin}")
+    raise SystemExit(f"API Render indisponible : {chemin} ({derniere})")
+
+
+def _secondes(valeur: str | None, defaut: int = 0) -> int:
+    try:
+        return max(0, int(valeur)) if valeur else defaut
+    except ValueError:
+        return defaut
 
 
 def rafraichir_plages(dossier: Path = PLAGES_DIR) -> None:

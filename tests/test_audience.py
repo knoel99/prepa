@@ -115,3 +115,43 @@ def test_tableau_en_un_fichier(tmp_path):
         )
     tables = json.loads(sortie.read_text())
     assert set(tables) == set(audience.TABLES) and len(tables["jours"]) == 1
+
+
+def test_api_attend_la_remise_a_zero_du_quota(monkeypatch):
+    import email.message
+    import urllib.error
+
+    def entetes(**valeurs):
+        m = email.message.Message()
+        for k, v in valeurs.items():
+            m[k.replace("_", "-")] = v
+        return m
+
+    class Reponse:
+        headers = entetes(Ratelimit_Remaining="5")
+
+        def read(self, *a):
+            return b'{"ok": 1}'
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    refus = urllib.error.HTTPError(
+        "u", 429, "trop", entetes(Retry_After="0", Ratelimit_Reset="7"), None
+    )
+    appels = iter([refus, refus, Reponse()])
+
+    def ouvrir(*a, **k):
+        x = next(appels)
+        if isinstance(x, Exception):
+            raise x
+        return x
+
+    attentes = []
+    monkeypatch.setattr(audience.urllib.request, "urlopen", ouvrir)
+    monkeypatch.setattr(audience.time, "sleep", attentes.append)
+    assert audience._api("logs", {}) == {"ok": 1}
+    assert attentes == [7, 7]  # jamais 0 malgré Retry-After: 0
