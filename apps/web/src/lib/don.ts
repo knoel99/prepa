@@ -46,7 +46,7 @@ export function sommeDons(sessions: SessionStripe[]): number {
 
 /**
  * Total des dons lu dans Stripe avec la clé restreinte `STRIPE_SECRET_KEY` (lecture des
- * Checkout Sessions seulement), relu au plus une fois par heure. `null` sans clé ou si Stripe
+ * Checkout Sessions seulement), relu au plus toutes les 5 minutes. `null` sans clé ou si Stripe
  * ne répond pas : la page affiche alors « N/A », jamais un total inventé.
  */
 export async function donsStripe(cle = process.env.STRIPE_SECRET_KEY): Promise<number | null> {
@@ -60,7 +60,7 @@ export async function donsStripe(cle = process.env.STRIPE_SECRET_KEY): Promise<n
       const url = `https://api.stripe.com/v1/checkout/sessions?limit=100&status=complete&created[gte]=${depuis}${apres}`;
       const reponse = await fetch(url, {
         headers: { Authorization: `Bearer ${cle.trim()}` },
-        next: { revalidate: 3600 },
+        next: { revalidate: 300 },
         signal: AbortSignal.timeout(5000),
       });
       if (!reponse.ok) return null;
