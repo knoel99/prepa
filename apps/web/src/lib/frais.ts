@@ -22,14 +22,12 @@ export const FRAIS: Frais[] = [
   { date: "2026-12-02", fournisseur: "Cloudflare", poste: "Stockage des PDF (R2)", montant: 0, devise: "USD" },
 ];
 
-/** Total des dons recopié à la main, affiché seulement si Stripe n'est pas lisible (`donsStripe` de `lib/don.ts`). */
-export const DONS_RECUS = 0;
 
 const centimes = (euros: number) => Math.round(euros * 100) / 100;
 export const enEuros = (f: Frais) => (f.devise === "EUR" ? f.montant : f.montant / TAUX_USD.dollarsPourUnEuro);
 
 /** Total en euros, détail par fournisseur (ordre décroissant) et part couverte par les dons (0 à 1). */
-export function couvertureFrais(frais: Frais[] = FRAIS, dons: number = DONS_RECUS) {
+export function couvertureFrais(frais: Frais[] = FRAIS, dons = 0) {
   const parFournisseur = new Map<string, { fournisseur: string; euros: number; dollars: number }>();
   for (const f of frais) {
     const ligne = parFournisseur.get(f.fournisseur) ?? { fournisseur: f.fournisseur, euros: 0, dollars: 0 };

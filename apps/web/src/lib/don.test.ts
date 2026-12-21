@@ -49,7 +49,7 @@ describe("total des dons Stripe", () => {
     ]), 5);
   });
 
-  it("sans clé, rend la main au total recopié", async () => {
+  it("sans clé, ne donne aucun total", async () => {
     assert.equal(await donsStripe(""), null);
     assert.equal(await donsStripe(undefined), null);
   });

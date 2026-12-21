@@ -47,7 +47,7 @@ export function sommeDons(sessions: SessionStripe[]): number {
 /**
  * Total des dons lu dans Stripe avec la clé restreinte `STRIPE_SECRET_KEY` (lecture des
  * Checkout Sessions seulement), relu au plus une fois par heure. `null` sans clé ou si Stripe
- * ne répond pas : la page reprend alors le total recopié à la main (`DONS_RECUS`).
+ * ne répond pas : la page affiche alors « N/A », jamais un total inventé.
  */
 export async function donsStripe(cle = process.env.STRIPE_SECRET_KEY): Promise<number | null> {
   if (!cle?.trim()) return null;
