@@ -4,7 +4,7 @@ Le site ne pose aucun traceur : on compte à partir des journaux que Render gard
 (IP, chemin, navigateur ; cf. /confidentialite). Deux sous-commandes :
 
     python scripts/audience.py collecte --jour 2026-12-19 --sortie logs.jsonl
-    python scripts/audience.py agrege logs.jsonl [--jour 2026-12-19] > jour.json
+    python scripts/audience.py agrege logs.jsonl [--jour 2026-12-19] [--asn ip2asn.gz] > jour.json
     python scripts/audience.py tableau jour.json [...] [--base tableau.json] --sortie tableau.json
 
 `collecte` lit l'API Render (clé `RENDER_API_KEY`, ou injectée par le proxy de la session) ;
@@ -15,8 +15,10 @@ Doc : docs/AUDIENCE.md.
 from __future__ import annotations
 
 import argparse
+import bisect
 import collections
 import datetime as dt
+import gzip
 import ipaddress
 import json
 import os
@@ -122,6 +124,41 @@ def source_ip(ip: str, plages) -> str | None:
     return next((nom for r, nom in plages if r.version == adresse.version and adresse in r), None)
 
 
+# Réseau (système autonome) d'une adresse : base publique iptoasn.com (domaine public),
+# téléchargée puis lue hors ligne : aucune adresse ne quitte la machine.
+ASN_URL = "https://iptoasn.com/data/ip2asn-combined.tsv.gz"
+
+
+class Reseaux:
+    """Plages (début, fin, pays, nom de l'opérateur) cherchées par dichotomie."""
+
+    def __init__(self, lignes):
+        plages = {4: [], 6: []}
+        for ligne in lignes:
+            debut, fin, asn, pays, nom = ligne.rstrip("\n").split("\t")
+            if asn != "0":
+                a, b = ipaddress.ip_address(debut), ipaddress.ip_address(fin)
+                plages[a.version].append((int(a), int(b), pays, nom.strip()[:60]))
+        self.plages = {v: sorted(p) for v, p in plages.items()}
+        self.debuts = {v: [x[0] for x in p] for v, p in self.plages.items()}
+
+    @classmethod
+    def lire(cls, chemin: Path) -> Reseaux:
+        with gzip.open(chemin, "rt", encoding="utf-8") as f:
+            return cls(f)
+
+    def de(self, ip: str) -> tuple[str, str]:
+        """(opérateur, pays) d'une adresse ; (« inconnu », « ») hors de la base."""
+        try:
+            a = ipaddress.ip_address(ip)
+        except ValueError:
+            return "inconnu", ""
+        i = bisect.bisect_right(self.debuts[a.version], int(a)) - 1
+        if i >= 0 and int(a) <= self.plages[a.version][i][1]:
+            return self.plages[a.version][i][3], self.plages[a.version][i][2]
+        return "inconnu", ""
+
+
 def classer(ua: str, ip: str, plages) -> tuple[str, str]:
     """(famille, nom court de l'agent) d'une requête."""
     for cle, motif in _FAMILLES:
@@ -146,8 +183,12 @@ def _centile(valeurs: list[int], q: float) -> int | None:
     return valeurs[min(len(valeurs) - 1, int(q * len(valeurs)))]
 
 
-def agreger(lignes, plages, jour: str | None = None) -> dict:
-    """Résumé d'un jour de journaux Render (dicts de l'API /v1/logs). Aucune IP en sortie."""
+def agreger(lignes, plages, jour: str | None = None, reseaux: Reseaux | None = None) -> dict:
+    """Résumé d'un jour de journaux Render (dicts de l'API /v1/logs). Aucune IP en sortie.
+
+    Avec `reseaux`, les visiteurs sont aussi comptés par opérateur de réseau, pour
+    expliquer un pic (robots d'un même hébergeur) sans publier d'adresse.
+    """
     familles = collections.defaultdict(lambda: {"requetes": 0, "ip": set()})
     agents = collections.Counter()
     pages_ia = collections.Counter()
@@ -209,6 +250,7 @@ def agreger(lignes, plages, jour: str | None = None) -> dict:
         pages.update(pages_par[k])
         appareils["mobile" if _MOBILE.search(k[1]) else "ordinateur"] += 1
     vues = sum(pages.values())
+    operateurs = collections.Counter(reseaux.de(ip) for ip, _ in confirmes if reseaux)
     return {
         "jour": jour,
         "requetes": total,
@@ -225,6 +267,12 @@ def agreger(lignes, plages, jour: str | None = None) -> dict:
             "telechargements": sum(n for k, n in telechargements.items() if k in avec_js),
             "appareils": dict(appareils),
             "pages": dict(pages.most_common(20)),
+            # Visiteurs qui n'ont lu qu'une page : forte part = robots qui exécutent le JS.
+            "une_page": sum(1 for k in confirmes if sum(pages_par[k].values()) == 1),
+            "reseaux": [
+                {"reseau": nom, "pays": pays, "visiteurs": n}
+                for (nom, pays), n in operateurs.most_common(10)
+            ],
         },
         "agents": dict(agents.most_common(30)),
         "pages_ia": dict(pages_ia.most_common(15)),
@@ -313,7 +361,7 @@ def collecter(jour: str, sortie: Path) -> int:
     return n
 
 
-TABLES = ("jours", "pages", "agents", "pages_ia")
+TABLES = ("jours", "pages", "agents", "pages_ia", "reseaux")
 
 
 def lignes_tableau(resume: dict) -> dict[str, list[dict]]:
@@ -326,6 +374,7 @@ def lignes_tableau(resume: dict) -> dict[str, list[dict]]:
         "pages_chargees": h["pages_chargees"],
         "visiteurs_plafond": h["visiteurs_plafond"],
         "telechargements": h["telechargements"],
+        "visiteurs_une_page": h.get("une_page"),
         "mobile": h["appareils"].get("mobile", 0),
         "ordinateur": h["appareils"].get("ordinateur", 0),
         "mcp": sum(n for k, n in portes.items() if k.startswith("/mcp")),
@@ -365,6 +414,7 @@ def lignes_tableau(resume: dict) -> dict[str, list[dict]]:
         "pages": [{"jour": j, "page": p, "vues": n} for p, n in h["pages"].items()],
         "agents": agents,
         "pages_ia": [{"jour": j, "page": p, "requetes": n} for p, n in resume["pages_ia"].items()],
+        "reseaux": [{"jour": j} | r for r in h.get("reseaux", [])],
     }
 
 
@@ -398,6 +448,7 @@ def main(argv=None) -> None:
     a = sous.add_parser("agrege")
     a.add_argument("journal", type=Path)
     a.add_argument("--jour")
+    a.add_argument("--asn", type=Path, help=f"base ip2asn ({ASN_URL}) : visiteurs par réseau")
     t = sous.add_parser("tableau", help="tables du tableau de bord (JSON) depuis des résumés")
     t.add_argument("resumes", type=Path, nargs="+", help="résumés JSON produits par `agrege`")
     t.add_argument("--base", type=Path, help="tables actuelles (dossier ou .json), à compléter")
@@ -418,7 +469,11 @@ def main(argv=None) -> None:
         if args.base and args.base.suffix == ".json":
             base = json.loads(args.base.read_text()) if args.base.exists() else None
         elif args.base:
-            base = {t: json.loads((args.base / f"{t}.json").read_text()) for t in TABLES}
+            base = {
+                t: json.loads((args.base / f"{t}.json").read_text())
+                for t in TABLES
+                if (args.base / f"{t}.json").exists()
+            }
         tables = construire_tableau([json.loads(p.read_text()) for p in args.resumes], base)
         if args.sortie.suffix == ".json":
             args.sortie.write_text(json.dumps(tables, ensure_ascii=False))
@@ -429,7 +484,8 @@ def main(argv=None) -> None:
         print({nom: len(lignes) for nom, lignes in tables.items()}, file=sys.stderr)
     else:
         with args.journal.open() as f:
-            resume = agreger((json.loads(x) for x in f), charger_plages(), args.jour)
+            reseaux = Reseaux.lire(args.asn) if args.asn else None
+            resume = agreger((json.loads(x) for x in f), charger_plages(), args.jour, reseaux)
         json.dump(resume, sys.stdout, ensure_ascii=False, indent=1)
 
 

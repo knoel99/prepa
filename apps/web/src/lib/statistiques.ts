@@ -19,6 +19,8 @@ export type TableauAudience = {
   pages: { jour: string; page: string; vues: number }[];
   agents: { jour: string; famille: string; libelle: string; agent: string; requetes: number }[];
   pages_ia: { jour: string; page: string; requetes: number }[];
+  /** Visiteurs par opérateur de réseau (absent des jours comptés avant décembre 2026). */
+  reseaux?: { jour: string; reseau: string; pays: string; visiteurs: number }[];
 };
 
 export type Classement = { nom: string; libelle?: string; total: number }[];
@@ -104,7 +106,38 @@ export function syntheseAudience(t: TableauAudience, f: FiltresAudience = FILTRE
       t.agents.filter((a) => a.famille.startsWith("mcp_")),
       depuis, jusqua, (l) => `${l.famille}|${l.agent}`, (l) => l.requetes, 15, (l) => l.libelle,
     ),
+    reseaux: classer(t.reseaux ?? [], depuis, jusqua, (l) => l.reseau, (l) => l.visiteurs, 15, (l) => l.pays),
+    pics: pics(tous, t.reseaux ?? []).filter((p) => p.jour >= depuis && p.jour <= jusqua),
   };
+}
+
+export type Pic = {
+  jour: string; visiteurs: number; mediane: number;
+  /** Les trois premiers réseaux du jour, s'ils pèsent au moins 10 %, et leur part des visiteurs (0 à 1). */
+  reseaux: { reseau: string; pays: string; part: number }[];
+  /** Part des visiteurs qui n'ont lu qu'une page (null si non comptée ce jour-là). */
+  unePage: number | null;
+};
+
+const mediane = (v: number[]) => {
+  const t = [...v].sort((a, b) => a - b);
+  return t.length === 0 ? 0 : t.length % 2 ? t[(t.length - 1) / 2] : (t[t.length / 2 - 1] + t[t.length / 2]) / 2;
+};
+
+/**
+ * Jours où les visiteurs dépassent trois fois la médiane des sept jours précédents
+ * (et au moins 50), avec ce qui l'explique : réseaux d'origine et visites d'une page.
+ */
+export function pics(jours: JourAudience[], reseaux: NonNullable<TableauAudience["reseaux"]>): Pic[] {
+  return jours.flatMap((j, i) => {
+    const m = mediane(jours.slice(Math.max(0, i - 7), i).map((x) => x.visiteurs));
+    if (i < 3 || j.visiteurs < 50 || j.visiteurs < 3 * m) return [];
+    const parts = reseaux.filter((r) => r.jour === j.jour).sort((a, b) => b.visiteurs - a.visiteurs).slice(0, 3)
+      .map((r) => ({ reseau: r.reseau, pays: r.pays, part: r.visiteurs / j.visiteurs }))
+      .filter((r) => r.part >= 0.1);
+    const une = j.visiteurs_une_page;
+    return [{ jour: j.jour, visiteurs: j.visiteurs, mediane: m, reseaux: parts, unePage: typeof une === "number" ? une / j.visiteurs : null }];
+  });
 }
 
 /** Requêtes du jour par grand type de visiteur, dans l'ordre d'empilement. */

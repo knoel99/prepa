@@ -24,6 +24,7 @@ export const metadata: Metadata = metaPage({
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
 const nombre = new Intl.NumberFormat("fr-FR");
+const pourcent = new Intl.NumberFormat("fr-FR", { style: "percent", maximumFractionDigits: 0 });
 const dateLongue = new Intl.DateTimeFormat("fr-FR", { dateStyle: "full", timeZone: "UTC" });
 const dateCourte = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short", timeZone: "UTC" });
 const enDate = (jour: string) => new Date(`${jour}T00:00:00Z`);
@@ -146,6 +147,25 @@ export default async function Statistiques({ searchParams }: Props) {
               <p className="mt-4 text-sm text-gris">
                 {s.jours.length} jour{s.jours.length > 1 ? "s" : ""} ({periode}). Chiffres du dernier jour, le {dateLongue.format(enDate(d.jour))} :
               </p>
+              {s.pics.length > 0 ? (
+                <section className="mt-4 rounded-lg border p-4 text-sm leading-relaxed" aria-labelledby="pics">
+                  <h2 id="pics" className="font-semibold">Pics de fréquentation</h2>
+                  <ul className="mt-2 flex flex-col gap-2">
+                    {s.pics.map((p) => (
+                      <li key={p.jour}>
+                        <strong>{dateCourte.format(enDate(p.jour))}</strong> : {nombre.format(p.visiteurs)} visiteurs, contre{" "}
+                        {nombre.format(p.mediane)} d&apos;ordinaire.
+                        {p.reseaux.length > 0 ? ` ${p.reseaux.map((r) => `${pourcent.format(r.part)} viennent de ${r.reseau}${r.pays ? ` (${r.pays})` : ""}`).join(", ")}.` : " Réseaux d'origine non comptés ce jour-là."}
+                        {p.unePage != null ? ` ${pourcent.format(p.unePage)} n'ont lu qu'une page.` : ""}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-2 text-xs text-gris">
+                    Un pic venu de quelques hébergeurs, où chaque visiteur ne lit qu&apos;une page, est le plus
+                    souvent l&apos;œuvre de robots qui exécutent le JavaScript comme un navigateur.
+                  </p>
+                </section>
+              ) : null}
               <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
                 <Tuile titre="Visiteurs" valeur={nombre.format(d.visiteurs)}
                   detail={s.veille ? `${nombre.format(s.veille.visiteurs)} la veille` : undefined} />
@@ -206,6 +226,9 @@ export default async function Statistiques({ searchParams }: Props) {
               <TableClassement titre="Robots d'IA" colonne="Robot" lignes={s.agentsIa} unite="Requêtes" />
               <TableClassement titre="Pages lues par les robots d'IA" colonne="Page" lignes={s.pagesIa} unite="Requêtes" />
               <TableClassement titre="Serveur MCP" colonne="Outil ou client" lignes={s.mcp} unite="Appels" />
+          {s.reseaux.length > 0 ? (
+            <TableClassement titre="Réseaux des visiteurs" colonne="Opérateur (pays)" lignes={s.reseaux} unite="Visiteurs" />
+          ) : null}
               <details className="mt-8 text-sm leading-relaxed">
                 <summary className="lien cursor-pointer">Comment ces nombres sont comptés</summary>
                 <ul className="mt-3 flex max-w-3xl list-disc flex-col gap-2 pl-5">
@@ -215,6 +238,9 @@ export default async function Statistiques({ searchParams }: Props) {
                   <li>Les robots d&apos;IA sont reconnus à leur nom déclaré, puis aux plages d&apos;adresses que
                     publient OpenAI, Perplexity et Google.</li>
                   <li>Les appels MCP sont les requêtes reçues par le serveur MCP public du site (/mcp).</li>
+                  <li>Les réseaux sont les opérateurs (fournisseur d&apos;accès, hébergeur) d&apos;où viennent les
+                    visiteurs, retrouvés chaque nuit dans une base publique, sans envoyer ni publier d&apos;adresse.
+                    Un pic est un jour où les visiteurs dépassent trois fois la médiane des sept jours précédents.</li>
                 </ul>
               </details>
             </>
