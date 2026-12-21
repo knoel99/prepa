@@ -217,7 +217,7 @@ export function PanneauFiltres({
           </ul>
         )}
         {rubrique === null && (
-          // Présentation des résultats (`affichage=liste|sessions`), réglée avec les filtres comme la « Vue » d'une appli d'annonces.
+          // Présentation des résultats (`affichage=grille|liste`, Sessions par défaut), réglée avec les filtres comme la « Vue » d'une appli d'annonces.
           <fieldset className="panneau-filtres__affichage">
             <legend>Affichage</legend>
             <div className="selecteur">

@@ -53,7 +53,7 @@ function fermerMenu(event: MouseEvent<HTMLElement>) {
  *    qui porte lui-même la valeur choisie (« CCINP +1 », puce pleine) et son × de retrait,
  *    puis le bouton rond des filtres (pastille du nombre de filtres actifs) ;
  * 2. les filtres sans bouton (épreuve, recherche), retirables (×), le tri (`<details>` de
- *    liens `?sort=`, sans JS, refermé par un clic ailleurs) et l'affichage Grille | Liste | Sessions.
+ *    liens `?sort=`, sans JS, refermé par un clic ailleurs) et l'affichage Sessions | Grille | Liste.
  */
 export function FiltresCatalogue({ etat, facettes, nombre }: Props) {
   const router = useRouter();

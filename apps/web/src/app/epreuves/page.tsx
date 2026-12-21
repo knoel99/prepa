@@ -90,8 +90,8 @@ function Pagination({ etat, page, pages }: { etat: EtatFiltres; page: number; pa
 export default async function Catalogue({ searchParams }: Props) {
   const sp = await searchParams;
   const etat = lireFiltres(sp);
-  // Ancienne galerie : même adresse, vue Sessions.
-  if (premierParam(sp.affichage) === "galerie") permanentRedirect(hrefPage(etat, numeroPage(sp.page)));
+  // Anciennes adresses de la vue Sessions (`galerie`, puis `sessions`), devenue la vue par défaut.
+  if (["galerie", "sessions"].includes(premierParam(sp.affichage) ?? "")) permanentRedirect(hrefPage(etat, numeroPage(sp.page)));
   const fiches = await lireInstantane();
 
   if (!fiches || fiches.length === 0) {
@@ -108,7 +108,7 @@ export default async function Catalogue({ searchParams }: Props) {
   const gardes = [...new URLSearchParams(serialiserFiltres({ ...etat, q: "" }))];
   const total = resultats.length;
   // Vue Sessions : on pagine les tuiles ; le compteur reste le nombre d'épreuves.
-  const groupes = etat.affichage === "sessions" ? regrouperSessions(resultats) : null;
+  const groupes = !etat.affichage ? regrouperSessions(resultats) : null;
   const pageListe = paginer(resultats, numeroPage(sp.page));
   const pageSessions = groupes ? paginer(groupes, numeroPage(sp.page), TAILLE_PAGE_SESSIONS) : null;
   const { page, pages } = pageSessions ?? pageListe;

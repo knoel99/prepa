@@ -57,10 +57,11 @@ describe("statistiques d'audience", () => {
     assert.deepEqual(lireFiltres({}), FILTRES_DEFAUT);
     assert.deepEqual(lireFiltres({ periode: "constructor", affichage: "camembert", du: "2026-13-45" }), FILTRES_DEFAUT);
     assert.deepEqual(lireFiltres({ periode: "7", du: "2026-12-01" }),
-      { periode: null, du: "2026-12-01", au: null, affichage: "courbes" });
+      { periode: null, du: "2026-12-01", au: null, affichage: "barres" });
     assert.equal(hrefStatistiques(FILTRES_DEFAUT), "/statistiques");
-    assert.equal(hrefStatistiques({ ...FILTRES_DEFAUT, periode: "tout", affichage: "barres" }),
-      "/statistiques?periode=tout&affichage=barres");
+    assert.equal(hrefStatistiques({ ...FILTRES_DEFAUT, periode: "tout", affichage: "courbes" }),
+      "/statistiques?periode=tout&affichage=courbes");
+    assert.equal(lireFiltres({ affichage: "courbes" }).affichage, "courbes");
     assert.equal(hrefStatistiques(lireFiltres({ du: "2026-12-01", au: "2026-12-05" })),
       "/statistiques?du=2026-12-01&au=2026-12-05");
   });

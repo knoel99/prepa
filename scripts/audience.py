@@ -128,6 +128,25 @@ def source_ip(ip: str, plages) -> str | None:
 # téléchargée puis lue hors ligne : aucune adresse ne quitte la machine.
 ASN_URL = "https://iptoasn.com/data/ip2asn-combined.tsv.gz"
 
+# Réseaux d'hébergeurs (nuage, serveurs) : un « navigateur » qui en vient est un robot,
+# même s'il exécute le JavaScript (pic du 20 décembre 2026 : Huawei et Tencent Cloud).
+# Numéros vérifiés dans la base iptoasn. Exclus volontairement : Cloudflare (WARP), Akamai
+# (36183) et Fastly, sorties de relais privés (iCloud Private Relay) qu'empruntent des humains.
+# fmt: off
+HEBERGEURS = {
+    136907, 55990, 131444, 141180, 151610,  # Huawei Cloud
+    132203, 45090, 133478, 137876,          # Tencent Cloud
+    45102, 37963, 134963, 203513,           # Alibaba Cloud
+    16509, 14618,                           # Amazon
+    396982, 15169,                          # Google Cloud, Google
+    8075,                                   # Microsoft (Azure)
+    16276, 24940, 14061, 31898, 63949,      # OVH, Hetzner, DigitalOcean, Oracle, Linode
+    12876, 51167, 20473, 60781, 9009,       # Scaleway, Contabo, Vultr, Leaseweb, M247
+    212238,                                 # Datacamp
+    396986, 138699, 55967,                  # ByteDance, TikTok, Baidu
+}
+# fmt: on
+
 
 class Reseaux:
     """Plages (début, fin, pays, nom de l'opérateur) cherchées par dichotomie."""
@@ -138,7 +157,7 @@ class Reseaux:
             debut, fin, asn, pays, nom = ligne.rstrip("\n").split("\t")
             if asn != "0":
                 a, b = ipaddress.ip_address(debut), ipaddress.ip_address(fin)
-                plages[a.version].append((int(a), int(b), pays, nom.strip()[:60]))
+                plages[a.version].append((int(a), int(b), pays, nom.strip()[:60], int(asn)))
         self.plages = {v: sorted(p) for v, p in plages.items()}
         self.debuts = {v: [x[0] for x in p] for v, p in self.plages.items()}
 
@@ -147,16 +166,17 @@ class Reseaux:
         with gzip.open(chemin, "rt", encoding="utf-8") as f:
             return cls(f)
 
-    def de(self, ip: str) -> tuple[str, str]:
-        """(opérateur, pays) d'une adresse ; (« inconnu », « ») hors de la base."""
+    def de(self, ip: str) -> tuple[str, str, int]:
+        """(opérateur, pays, n° de réseau) d'une adresse ; (« inconnu », « », 0) hors de la base."""
         try:
             a = ipaddress.ip_address(ip)
         except ValueError:
-            return "inconnu", ""
+            return "inconnu", "", 0
         i = bisect.bisect_right(self.debuts[a.version], int(a)) - 1
         if i >= 0 and int(a) <= self.plages[a.version][i][1]:
-            return self.plages[a.version][i][3], self.plages[a.version][i][2]
-        return "inconnu", ""
+            _, _, pays, nom, asn = self.plages[a.version][i]
+            return nom, pays, asn
+        return "inconnu", "", 0
 
 
 def classer(ua: str, ip: str, plages) -> tuple[str, str]:
@@ -186,8 +206,9 @@ def _centile(valeurs: list[int], q: float) -> int | None:
 def agreger(lignes, plages, jour: str | None = None, reseaux: Reseaux | None = None) -> dict:
     """Résumé d'un jour de journaux Render (dicts de l'API /v1/logs). Aucune IP en sortie.
 
-    Avec `reseaux`, les visiteurs sont aussi comptés par opérateur de réseau, pour
-    expliquer un pic (robots d'un même hébergeur) sans publier d'adresse.
+    Avec `reseaux`, les navigateurs sont aussi comptés par opérateur de réseau, pour
+    expliquer un pic sans publier d'adresse, et ceux des hébergeurs (`HEBERGEURS`)
+    sortent des visiteurs : ce sont des robots qui exécutent le JavaScript.
     """
     familles = collections.defaultdict(lambda: {"requetes": 0, "ip": set()})
     agents = collections.Counter()
@@ -246,11 +267,14 @@ def agreger(lignes, plages, jour: str | None = None, reseaux: Reseaux | None = N
             pages_par[(ip, ua)][base] += 1
     # Un navigateur réel exécute le JS (préchargements) ; un robot déguisé en Chrome, non.
     confirmes = [k for k in pages_par if k in avec_js]
-    for k in confirmes:
+    infos = {k: reseaux.de(k[0]) for k in confirmes} if reseaux else {}
+    robots = {k for k, (_, _, asn) in infos.items() if asn in HEBERGEURS}
+    humains = [k for k in confirmes if k not in robots]
+    for k in humains:
         pages.update(pages_par[k])
         appareils["mobile" if _MOBILE.search(k[1]) else "ordinateur"] += 1
     vues = sum(pages.values())
-    operateurs = collections.Counter(reseaux.de(ip) for ip, _ in confirmes if reseaux)
+    operateurs = collections.Counter((n, p, a in HEBERGEURS) for n, p, a in infos.values())
     return {
         "jour": jour,
         "requetes": total,
@@ -259,19 +283,24 @@ def agreger(lignes, plages, jour: str | None = None, reseaux: Reseaux | None = N
             for f, v in sorted(familles.items(), key=lambda kv: -kv[1]["requetes"])
         },
         "humains": {
-            "visiteurs": len(confirmes),
+            "visiteurs": len(humains),
+            # Navigateurs venus d'hébergeurs, retirés des visiteurs (None sans base des réseaux).
+            "robots_hebergeurs": len(robots) if reseaux else None,
             "pages_chargees": vues,
             "visiteurs_plafond": len(pages_par),
             "pages_chargees_plafond": sum(sum(c.values()) for c in pages_par.values()),
             # Ceux des navigateurs confirmés : les robots déguisés aspirent les PDF par milliers.
-            "telechargements": sum(n for k, n in telechargements.items() if k in avec_js),
+            "telechargements": sum(
+                n for k, n in telechargements.items() if k in avec_js and k not in robots
+            ),
             "appareils": dict(appareils),
             "pages": dict(pages.most_common(20)),
             # Visiteurs qui n'ont lu qu'une page : forte part = robots qui exécutent le JS.
-            "une_page": sum(1 for k in confirmes if sum(pages_par[k].values()) == 1),
+            "une_page": sum(1 for k in humains if sum(pages_par[k].values()) == 1),
+            # Navigateurs qui exécutent le JavaScript, par réseau ; hébergeurs compris (marqués).
             "reseaux": [
-                {"reseau": nom, "pays": pays, "visiteurs": n}
-                for (nom, pays), n in operateurs.most_common(10)
+                {"reseau": nom, "pays": pays, "hebergeur": heb, "visiteurs": n}
+                for (nom, pays, heb), n in operateurs.most_common(10)
             ],
         },
         "agents": dict(agents.most_common(30)),
@@ -375,6 +404,7 @@ def lignes_tableau(resume: dict) -> dict[str, list[dict]]:
         "visiteurs_plafond": h["visiteurs_plafond"],
         "telechargements": h["telechargements"],
         "visiteurs_une_page": h.get("une_page"),
+        "robots_hebergeurs": h.get("robots_hebergeurs"),
         "mobile": h["appareils"].get("mobile", 0),
         "ordinateur": h["appareils"].get("ordinateur", 0),
         "mcp": sum(n for k, n in portes.items() if k.startswith("/mcp")),

@@ -3505,6 +3505,7 @@ ul.prompt-public__liste {
 
 .puce-epreuve__icone {
   flex: none;
+  font-weight: 700; /* π des maths, seul glyphe non emoji */
   line-height: 1;
 }
 

@@ -20,7 +20,7 @@ export type TableauAudience = {
   agents: { jour: string; famille: string; libelle: string; agent: string; requetes: number }[];
   pages_ia: { jour: string; page: string; requetes: number }[];
   /** Visiteurs par opérateur de réseau (absent des jours comptés avant décembre 2026). */
-  reseaux?: { jour: string; reseau: string; pays: string; visiteurs: number }[];
+  reseaux?: { jour: string; reseau: string; pays: string; hebergeur?: boolean; visiteurs: number }[];
 };
 
 export type Classement = { nom: string; libelle?: string; total: number }[];
@@ -53,7 +53,7 @@ export type Periode = keyof typeof PERIODES;
 export type Affichage = "courbes" | "barres";
 /** Une période prédéfinie (comptée depuis le dernier jour connu), ou des dates `du`/`au`. */
 export type FiltresAudience = { periode: Periode | null; du: string | null; au: string | null; affichage: Affichage };
-export const FILTRES_DEFAUT: FiltresAudience = { periode: "30", du: null, au: null, affichage: "courbes" };
+export const FILTRES_DEFAUT: FiltresAudience = { periode: "30", du: null, au: null, affichage: "barres" };
 
 type Parametres = Record<string, string | string[] | undefined>;
 const premier = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
@@ -67,7 +67,7 @@ export function lireFiltres(p: Parametres): FiltresAudience {
   if (du && au && du > au) [du, au] = [au, du];
   const brut = premier(p.periode) ?? "";
   const periode = du || au ? null : Object.hasOwn(PERIODES, brut) ? (brut as Periode) : FILTRES_DEFAUT.periode;
-  return { periode, du, au, affichage: premier(p.affichage) === "barres" ? "barres" : "courbes" };
+  return { periode, du, au, affichage: premier(p.affichage) === "courbes" ? "courbes" : "barres" };
 }
 
 /** Adresse de la page pour ces filtres, sans les valeurs par défaut. */
@@ -106,7 +106,11 @@ export function syntheseAudience(t: TableauAudience, f: FiltresAudience = FILTRE
       t.agents.filter((a) => a.famille.startsWith("mcp_")),
       depuis, jusqua, (l) => `${l.famille}|${l.agent}`, (l) => l.requetes, 15, (l) => l.libelle,
     ),
-    reseaux: classer(t.reseaux ?? [], depuis, jusqua, (l) => l.reseau, (l) => l.visiteurs, 15, (l) => l.pays),
+    /** Réseaux des visiteurs, puis ceux des hébergeurs (robots retirés des visiteurs). */
+    reseaux: classer((t.reseaux ?? []).filter((l) => !l.hebergeur), depuis, jusqua,
+      (l) => l.reseau, (l) => l.visiteurs, 15, (l) => l.pays),
+    hebergeurs: classer((t.reseaux ?? []).filter((l) => l.hebergeur), depuis, jusqua,
+      (l) => l.reseau, (l) => l.visiteurs, 15, (l) => l.pays),
     pics: pics(tous, t.reseaux ?? []).filter((p) => p.jour >= depuis && p.jour <= jusqua),
   };
 }
@@ -132,7 +136,8 @@ export function pics(jours: JourAudience[], reseaux: NonNullable<TableauAudience
   return jours.flatMap((j, i) => {
     const m = mediane(jours.slice(Math.max(0, i - 7), i).map((x) => x.visiteurs));
     if (i < 3 || j.visiteurs < 50 || j.visiteurs < 3 * m) return [];
-    const parts = reseaux.filter((r) => r.jour === j.jour).sort((a, b) => b.visiteurs - a.visiteurs).slice(0, 3)
+    // Les hébergeurs sont déjà hors des visiteurs : seuls comptent les autres réseaux.
+    const parts = reseaux.filter((r) => r.jour === j.jour && !r.hebergeur).sort((a, b) => b.visiteurs - a.visiteurs).slice(0, 3)
       .map((r) => ({ reseau: r.reseau, pays: r.pays, part: r.visiteurs / j.visiteurs }))
       .filter((r) => r.part >= 0.1);
     const une = j.visiteurs_une_page;
