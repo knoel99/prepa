@@ -27,19 +27,30 @@ VARIABLES_R2 = (
 
 
 class ErreurS3(Exception):
-    def __init__(self, code: str = "404", statut: int = 404):
+    def __init__(self, code: str = "404", statut: int = 404, message: str = ""):
         self.response = {
-            "Error": {"Code": code},
+            "Error": {"Code": code, "Message": message},
             "ResponseMetadata": {"HTTPStatusCode": statut},
         }
 
 
 class FauxS3:
-    def __init__(self) -> None:
+    def __init__(
+        self,
+        *,
+        tete_interdite: bool = False,
+        liste_interdite: bool = False,
+        message_interdit: str = "Access Denied",
+    ) -> None:
         self.objets: dict[str, dict] = {}
         self.puts: list[str] = []
+        self.tete_interdite = tete_interdite
+        self.liste_interdite = liste_interdite
+        self.message_interdit = message_interdit
 
     def head_object(self, Bucket: str, Key: str) -> dict:
+        if self.tete_interdite:
+            raise ErreurS3("AccessDenied", 403, self.message_interdit)
         objet = self.objets.get(Key)
         if objet is None:
             raise ErreurS3()
@@ -52,7 +63,7 @@ class FauxS3:
         Body: bytes,
         ContentType: str,
         Metadata: dict,
-    ) -> None:
+    ) -> dict:
         contenu = Body if isinstance(Body, bytes) else bytes(Body)
         self.objets[Key] = {
             "Body": contenu,
@@ -61,10 +72,16 @@ class FauxS3:
             "ContentLength": len(contenu),
         }
         self.puts.append(Key)
+        return {
+            "ETag": f'"etag-{Key}"',
+            "ResponseMetadata": {"HTTPStatusCode": 200},
+        }
 
     def list_objects_v2(
         self, Bucket: str, Prefix: str, ContinuationToken: str | None = None
     ) -> dict:
+        if self.liste_interdite:
+            raise ErreurS3("AccessDenied", 403, self.message_interdit)
         cles = sorted(cle for cle in self.objets if cle.startswith(Prefix))
         return {"Contents": [{"Key": cle} for cle in cles], "IsTruncated": False}
 
@@ -221,6 +238,82 @@ def test_verification_echoue_si_cle_manquante(depot: Path, monkeypatch: pytest.M
     bilan, extras = archiver.verifier(faux, "seau-test", archiver.inventorier(depot))
     assert "archive-git-annales/x-ens/sujet.pdf" in bilan.manquants
     assert not archiver.bilan_ok(bilan, extras)
+
+
+CLES_ARCHIVE = {
+    "archive-git-annales/ccinp/sujet.pdf",
+    "archive-git-annales/x-ens/sujet.pdf",
+    "archive-git-revues/revue_alpha.md",
+    "archive-git-revues/revue_beta.md",
+    "archive-git-manifest.json",
+}
+
+
+def test_head_403_avant_envoi_passe_par_put_object(
+    depot: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    faux = FauxS3(tete_interdite=True)
+    _configurer_r2(monkeypatch, faux)
+    assert archiver.main(["--archiver", "--depot", str(depot)]) == 0
+    assert set(faux.puts) == CLES_ARCHIVE
+    sortie = capsys.readouterr().out
+    assert "Vérification :" in sortie
+
+
+def test_list_403_se_replie_sur_head_object(
+    depot: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    faux = FauxS3(liste_interdite=True)
+    _configurer_r2(monkeypatch, faux)
+    assert archiver.main(["--archiver", "--depot", str(depot)]) == 0
+    assert set(faux.puts) == CLES_ARCHIVE
+    sortie = capsys.readouterr().out
+    assert "Vérification : head_object" in sortie
+
+
+def test_jeton_ecriture_seule_verifie_par_recus_put(
+    depot: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    faux = FauxS3(tete_interdite=True, liste_interdite=True)
+    _configurer_r2(monkeypatch, faux)
+    assert archiver.main(["--archiver", "--depot", str(depot)]) == 0
+    assert set(faux.puts) == CLES_ARCHIVE
+    sortie = capsys.readouterr().out
+    assert "Vérification : reçus put_object" in sortie
+
+
+def test_clienterror_journalise_sans_secret(
+    depot: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    from botocore.exceptions import ClientError
+
+    secret = "secret-test"
+    identifiant = "identifiant-test"
+    endpoint = "https://exemple.invalid"
+    message = f"Access Denied for {endpoint} key={identifiant} secret={secret} bucket=seau-test"
+
+    class FauxS3ClientError(FauxS3):
+        def put_object(self, Bucket, Key, Body, ContentType, Metadata):
+            raise ClientError(
+                {
+                    "Error": {"Code": "AccessDenied", "Message": message},
+                    "ResponseMetadata": {"HTTPStatusCode": 403},
+                },
+                "PutObject",
+            )
+
+    faux = FauxS3ClientError(tete_interdite=True, message_interdit=message)
+    _configurer_r2(monkeypatch, faux)
+    assert archiver.main(["--archiver", "--depot", str(depot)]) == 1
+    journal = capsys.readouterr().err
+    assert "put_object" in journal
+    assert "403" in journal
+    assert "AccessDenied" in journal
+    assert "Access Denied" in journal
+    assert secret not in journal
+    assert identifiant not in journal
+    assert endpoint not in journal
+    assert "exemple.invalid" not in journal
 
 
 def test_verification_echoue_si_cle_en_trop(depot: Path, monkeypatch: pytest.MonkeyPatch) -> None:
