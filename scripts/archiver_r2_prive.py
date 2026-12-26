@@ -61,6 +61,13 @@ class ConfigR2:
 
 
 @dataclass(frozen=True)
+class RecuDepot:
+    cle: str
+    statut: int
+    etag: str
+
+
+@dataclass(frozen=True)
 class Bilan:
     pdfs_attendus: int
     pdfs_presents: int
@@ -68,6 +75,7 @@ class Bilan:
     revues_presentes: int
     manifeste_present: bool
     manquants: tuple[str, ...]
+    mode_verification: str
 
 
 def empreinte(contenu: bytes) -> str:
@@ -271,42 +279,113 @@ def ouvrir_client(config: ConfigR2):
     )
 
 
-def objet_absent(erreur: BaseException) -> bool:
+def reponse_s3(erreur: BaseException) -> dict | None:
     reponse = getattr(erreur, "response", None)
-    if not isinstance(reponse, dict):
-        return False
-    code = str(reponse.get("Error", {}).get("Code", ""))
-    statut = reponse.get("ResponseMetadata", {}).get("HTTPStatusCode")
+    return reponse if isinstance(reponse, dict) else None
+
+
+def code_et_statut(erreur: BaseException) -> tuple[str, int | None]:
+    reponse = reponse_s3(erreur) or {}
+    code = str((reponse.get("Error") or {}).get("Code", ""))
+    statut = (reponse.get("ResponseMetadata") or {}).get("HTTPStatusCode")
+    return code, statut if isinstance(statut, int) else None
+
+
+def objet_absent(erreur: BaseException) -> bool:
+    code, statut = code_et_statut(erreur)
     return code in {"404", "NoSuchKey", "NotFound"} or statut == 404
+
+
+def acces_interdit(erreur: BaseException) -> bool:
+    code, statut = code_et_statut(erreur)
+    return code in {"403", "AccessDenied", "Forbidden"} or statut == 403
+
+
+def valeurs_sensibles(env: Mapping[str, str] | None = None) -> tuple[str, ...]:
+    source = os.environ if env is None else env
+    valeurs = []
+    for nom in (
+        "R2_ARCHIVES_SECRET_ACCESS_KEY",
+        "R2_ARCHIVES_ACCESS_KEY_ID",
+        "R2_ARCHIVES_ENDPOINT",
+        "R2_ENDPOINT_URL",
+        "R2_ENDPOINT",
+        "R2_ACCOUNT_ID",
+        "AWS_SECRET_ACCESS_KEY",
+        "AWS_ACCESS_KEY_ID",
+    ):
+        valeur = (source.get(nom) or "").strip()
+        if len(valeur) >= 4:
+            valeurs.append(valeur)
+    return tuple(sorted(set(valeurs), key=len, reverse=True))
+
+
+def assainir(texte: str, env: Mapping[str, str] | None = None) -> str:
+    propre = texte
+    for valeur in valeurs_sensibles(env):
+        propre = propre.replace(valeur, "[secret]")
+    propre = re.sub(r"https?://[^\s]+", "[endpoint]", propre)
+    propre = re.sub(r"\b[a-f0-9]{32}\b", "[secret]", propre)
+    return propre
+
+
+def journaliser_erreur_s3(operation: str, erreur: BaseException) -> None:
+    reponse = reponse_s3(erreur) or {}
+    details = reponse.get("Error") or {}
+    code, statut = code_et_statut(erreur)
+    message = assainir(str(details.get("Message") or ""))
+    print(
+        "erreur R2 : "
+        f"operation={operation} "
+        f"HTTPStatusCode={statut if statut is not None else ''} "
+        f"Error.Code={code} "
+        f"Error.Message={message}",
+        file=sys.stderr,
+    )
+
+
+def appeler_s3(operation: str, appel):
+    try:
+        return appel()
+    except Exception as erreur:
+        if reponse_s3(erreur) is not None and not objet_absent(erreur):
+            journaliser_erreur_s3(operation, erreur)
+        raise
 
 
 def tete_objet(client, bucket: str, cle: str) -> dict | None:
     try:
-        return client.head_object(Bucket=bucket, Key=cle)
+        return appeler_s3("head_object", lambda: client.head_object(Bucket=bucket, Key=cle))
     except Exception as erreur:
         if objet_absent(erreur):
             return None
         raise
 
 
-def objet_inchange(client, bucket: str, cle: str, octets: int, sha256: str) -> bool:
-    tete = tete_objet(client, bucket, cle)
-    if tete is None:
-        return False
-    meta = {
-        str(cle_meta).lower(): valeur for cle_meta, valeur in (tete.get("Metadata") or {}).items()
-    }
-    return tete.get("ContentLength") == octets and meta.get("sha256") == sha256
+def recu_depuis_put(cle: str, reponse: object) -> RecuDepot:
+    if not isinstance(reponse, dict):
+        raise ValueError(f"réponse put_object inattendue pour {cle}")
+    statut = (reponse.get("ResponseMetadata") or {}).get("HTTPStatusCode")
+    etag = str(reponse.get("ETag") or "").strip()
+    if statut != 200 or not etag:
+        raise ValueError(f"confirmation put_object incomplète pour {cle}")
+    return RecuDepot(cle=cle, statut=statut, etag=etag)
 
 
-def deposer(client, bucket: str, cle: str, contenu: bytes, type_contenu: str, sha256: str) -> None:
-    client.put_object(
-        Bucket=bucket,
-        Key=cle,
-        Body=contenu,
-        ContentType=type_contenu,
-        Metadata={"sha256": sha256},
+def deposer(
+    client, bucket: str, cle: str, contenu: bytes, type_contenu: str, sha256: str
+) -> RecuDepot:
+    reponse = appeler_s3(
+        "put_object",
+        lambda: client.put_object(
+            Bucket=bucket,
+            Key=cle,
+            Body=contenu,
+            ContentType=type_contenu,
+            Metadata={"sha256": sha256},
+        ),
     )
+    return recu_depuis_put(cle, reponse)
 
 
 def contenu_pdf(depot: Path, pdf: PdfArchive) -> bytes:
@@ -355,6 +434,21 @@ def manifeste_json(inventaire: Inventaire, genere_le: str) -> bytes:
     return (json.dumps(payload, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")
 
 
+def objet_inchange(client, bucket: str, cle: str, octets: int, sha256: str) -> bool:
+    try:
+        tete = tete_objet(client, bucket, cle)
+    except Exception as erreur:
+        if acces_interdit(erreur):
+            return False
+        raise
+    if tete is None:
+        return False
+    meta = {
+        str(cle_meta).lower(): valeur for cle_meta, valeur in (tete.get("Metadata") or {}).items()
+    }
+    return tete.get("ContentLength") == octets and meta.get("sha256") == sha256
+
+
 def deposer_si_besoin(
     client,
     bucket: str,
@@ -362,15 +456,16 @@ def deposer_si_besoin(
     contenu: bytes,
     type_contenu: str,
     sha256: str,
-) -> None:
+) -> RecuDepot | None:
     if objet_inchange(client, bucket, cle, len(contenu), sha256):
-        return
-    deposer(client, bucket, cle, contenu, type_contenu, sha256)
+        return None
+    return deposer(client, bucket, cle, contenu, type_contenu, sha256)
 
 
-def archiver(depot: Path, inventaire: Inventaire, client, bucket: str) -> None:
+def archiver(depot: Path, inventaire: Inventaire, client, bucket: str) -> tuple[RecuDepot, ...]:
+    recus: list[RecuDepot] = []
     for pdf in inventaire.pdfs:
-        deposer_si_besoin(
+        recu = deposer_si_besoin(
             client,
             bucket,
             pdf.cle,
@@ -378,8 +473,10 @@ def archiver(depot: Path, inventaire: Inventaire, client, bucket: str) -> None:
             "application/pdf",
             pdf.sha256,
         )
+        if recu is not None:
+            recus.append(recu)
     for revue in inventaire.revues:
-        deposer_si_besoin(
+        recu = deposer_si_besoin(
             client,
             bucket,
             revue.cle,
@@ -387,8 +484,13 @@ def archiver(depot: Path, inventaire: Inventaire, client, bucket: str) -> None:
             "text/markdown",
             revue.sha256,
         )
+        if recu is not None:
+            recus.append(recu)
     manifeste = manifeste_json(inventaire, horodatage_utc())
-    deposer(client, bucket, CLE_MANIFESTE, manifeste, "application/json", empreinte(manifeste))
+    recus.append(
+        deposer(client, bucket, CLE_MANIFESTE, manifeste, "application/json", empreinte(manifeste))
+    )
+    return tuple(recus)
 
 
 def lister_cles(client, bucket: str, prefixe: str) -> list[str]:
@@ -398,7 +500,10 @@ def lister_cles(client, bucket: str, prefixe: str) -> list[str]:
         arguments: dict[str, str] = {"Bucket": bucket, "Prefix": prefixe}
         if jeton:
             arguments["ContinuationToken"] = jeton
-        page = client.list_objects_v2(**arguments)
+        page = appeler_s3(
+            "list_objects_v2",
+            lambda args=arguments: client.list_objects_v2(**args),
+        )
         for objet in page.get("Contents") or []:
             cles.append(objet["Key"])
         if not page.get("IsTruncated"):
@@ -408,11 +513,21 @@ def lister_cles(client, bucket: str, prefixe: str) -> list[str]:
             return cles
 
 
-def verifier(client, bucket: str, inventaire: Inventaire) -> tuple[Bilan, tuple[str, ...]]:
-    cles_pdf = set(lister_cles(client, bucket, PREFIXE_CLE_PDF))
-    cles_revue = set(lister_cles(client, bucket, PREFIXE_CLE_REVUE))
-    attendus_pdf = {pdf.cle for pdf in inventaire.pdfs}
-    attendus_revue = {revue.cle for revue in inventaire.revues}
+def cles_attendues(inventaire: Inventaire) -> tuple[set[str], set[str]]:
+    return (
+        {pdf.cle for pdf in inventaire.pdfs},
+        {revue.cle for revue in inventaire.revues},
+    )
+
+
+def bilan_depuis_cles(
+    inventaire: Inventaire,
+    cles_pdf: set[str],
+    cles_revue: set[str],
+    manifeste_present: bool,
+    mode: str,
+) -> tuple[Bilan, tuple[str, ...]]:
+    attendus_pdf, attendus_revue = cles_attendues(inventaire)
     manquants = tuple(sorted((attendus_pdf - cles_pdf) | (attendus_revue - cles_revue)))
     extras = tuple(sorted((cles_pdf - attendus_pdf) | (cles_revue - attendus_revue)))
     bilan = Bilan(
@@ -420,10 +535,79 @@ def verifier(client, bucket: str, inventaire: Inventaire) -> tuple[Bilan, tuple[
         pdfs_presents=len(cles_pdf),
         revues_attendues=len(attendus_revue),
         revues_presentes=len(cles_revue),
-        manifeste_present=tete_objet(client, bucket, CLE_MANIFESTE) is not None,
+        manifeste_present=manifeste_present,
         manquants=manquants,
+        mode_verification=mode,
     )
     return bilan, extras
+
+
+def manifeste_present_par_tete(client, bucket: str) -> bool | None:
+    try:
+        return tete_objet(client, bucket, CLE_MANIFESTE) is not None
+    except Exception as erreur:
+        if acces_interdit(erreur):
+            return None
+        raise
+
+
+def verifier_par_liste(
+    client, bucket: str, inventaire: Inventaire
+) -> tuple[Bilan, tuple[str, ...]]:
+    cles_pdf = set(lister_cles(client, bucket, PREFIXE_CLE_PDF))
+    cles_revue = set(lister_cles(client, bucket, PREFIXE_CLE_REVUE))
+    manifeste = manifeste_present_par_tete(client, bucket)
+    if manifeste is None:
+        manifeste = CLE_MANIFESTE in set(lister_cles(client, bucket, CLE_MANIFESTE))
+        mode = "list_objects_v2"
+    else:
+        mode = "list_objects_v2 + head_object"
+    return bilan_depuis_cles(inventaire, cles_pdf, cles_revue, manifeste, mode)
+
+
+def verifier_par_tete(client, bucket: str, inventaire: Inventaire) -> tuple[Bilan, tuple[str, ...]]:
+    attendus_pdf, attendus_revue = cles_attendues(inventaire)
+    cles_pdf = {cle for cle in attendus_pdf if tete_objet(client, bucket, cle) is not None}
+    cles_revue = {cle for cle in attendus_revue if tete_objet(client, bucket, cle) is not None}
+    manifeste = tete_objet(client, bucket, CLE_MANIFESTE) is not None
+    return bilan_depuis_cles(inventaire, cles_pdf, cles_revue, manifeste, "head_object")
+
+
+def recu_confirme(recu: RecuDepot) -> bool:
+    return recu.statut == 200 and bool(recu.etag)
+
+
+def verifier_par_recus(
+    inventaire: Inventaire, recus: tuple[RecuDepot, ...]
+) -> tuple[Bilan, tuple[str, ...]]:
+    confirmes = {recu.cle for recu in recus if recu_confirme(recu)}
+    attendus_pdf, attendus_revue = cles_attendues(inventaire)
+    return bilan_depuis_cles(
+        inventaire,
+        attendus_pdf & confirmes,
+        attendus_revue & confirmes,
+        CLE_MANIFESTE in confirmes,
+        "reçus put_object",
+    )
+
+
+def verifier(
+    client,
+    bucket: str,
+    inventaire: Inventaire,
+    recus: tuple[RecuDepot, ...] = (),
+) -> tuple[Bilan, tuple[str, ...]]:
+    try:
+        return verifier_par_liste(client, bucket, inventaire)
+    except Exception as erreur:
+        if not acces_interdit(erreur):
+            raise
+    try:
+        return verifier_par_tete(client, bucket, inventaire)
+    except Exception as erreur:
+        if not acces_interdit(erreur):
+            raise
+    return verifier_par_recus(inventaire, recus)
 
 
 def bilan_ok(bilan: Bilan, extras: tuple[str, ...]) -> bool:
@@ -445,6 +629,7 @@ def texte_bilan(bilan: Bilan, extras: tuple[str, ...] = ()) -> str:
         f"- Revues attendues : {bilan.revues_attendues}",
         f"- Revues présentes : {bilan.revues_presentes}",
         f"- Manifeste : {'présent' if bilan.manifeste_present else 'absent'}",
+        f"- Vérification : {bilan.mode_verification}",
     ]
     if bilan.manquants:
         lignes.append("- Manquants :")
@@ -508,13 +693,14 @@ def main(argv: list[str] | None = None) -> int:
                 "inventaire incomplet : tags archive/*, PDF d'annales et revues requis"
             )
         client = ouvrir_client(config)
-        archiver(depot, inventaire, client, config.bucket)
-        bilan, extras = verifier(client, config.bucket, inventaire)
+        recus = archiver(depot, inventaire, client, config.bucket)
+        bilan, extras = verifier(client, config.bucket, inventaire, recus)
     except (OSError, ValueError) as erreur:
         print(str(erreur), file=sys.stderr)
         return 1
     except Exception as erreur:
-        print(f"erreur R2 : {type(erreur).__name__}", file=sys.stderr)
+        if reponse_s3(erreur) is None:
+            print(f"erreur R2 : {type(erreur).__name__}", file=sys.stderr)
         return 1
     publier_bilan(texte_bilan(bilan, extras))
     return 0 if bilan_ok(bilan, extras) else 1
