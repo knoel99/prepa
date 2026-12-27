@@ -21,6 +21,42 @@ export type TableauAudience = {
   pages_ia: { jour: string; page: string; requetes: number }[];
   /** Visiteurs par opérateur de réseau (absent des jours comptés avant décembre 2026). */
   reseaux?: { jour: string; reseau: string; pays: string; hebergeur?: boolean; visiteurs: number }[];
+  /** Métriques Render (CPU, RAM, HTTP) ; absent des tableaux collectés avant. */
+  hebergement?: JourHebergement[];
+};
+
+export type ServiceHebergement = "front" | "api";
+
+/** Une ligne par jour UTC et par service Render (scripts/audience.py, table `hebergement`). */
+export type JourHebergement = {
+  jour: string;
+  service: ServiceHebergement;
+  cpu_moy: number | null;
+  cpu_pic: number | null;
+  cpu_limite: number | null;
+  ram_moy_mo: number | null;
+  ram_pic_mo: number | null;
+  ram_limite_mo: number | null;
+  bande_passante_mo: number | null;
+  http_2xx: number | null;
+  http_3xx: number | null;
+  http_4xx: number | null;
+  http_5xx: number | null;
+  http_5xx_taux: number | null;
+  latence_p50_ms: number | null;
+  latence_p95_ms: number | null;
+  latence_p99_ms: number | null;
+  instances: number | null;
+  redemarrages: number | null;
+  echecs: number | null;
+  oom: number | null;
+};
+
+export const PLAN_CPU = 0.5;
+export const PLAN_RAM_MO = 512;
+export const NOMS_SERVICE: Record<ServiceHebergement, string> = {
+  front: "bellecopie-front",
+  api: "bellecopie-api",
 };
 
 export type Classement = { nom: string; libelle?: string; total: number }[];
@@ -112,7 +148,22 @@ export function syntheseAudience(t: TableauAudience, f: FiltresAudience = FILTRE
     hebergeurs: classer((t.reseaux ?? []).filter((l) => l.hebergeur), depuis, jusqua,
       (l) => l.reseau, (l) => l.visiteurs, 15, (l) => l.pays),
     pics: pics(tous, t.reseaux ?? []).filter((p) => p.jour >= depuis && p.jour <= jusqua),
+    hebergement: (t.hebergement ?? []).filter((l) => l.jour >= depuis && l.jour <= jusqua),
   };
+}
+
+/** Lignes d'un service, dans l'ordre des jours. */
+export function joursHebergement(
+  lignes: JourHebergement[] | undefined, service: ServiceHebergement,
+): JourHebergement[] {
+  return [...(lignes ?? [])].filter((l) => l.service === service)
+    .sort((a, b) => a.jour.localeCompare(b.jour));
+}
+
+/** Pic rapporté à la limite du forfait (0 à 1+). Null si l'une des deux manque. */
+export function margeForfait(pic: number | null, limite: number | null): number | null {
+  if (pic == null || limite == null || limite === 0) return null;
+  return pic / limite;
 }
 
 export type Pic = {
@@ -159,11 +210,14 @@ export function repartitionRequetes(jour: JourAudience): { libelle: string; vale
   ];
 }
 
-/** Haut d'axe « rond » (1, 2 ou 5 × 10ⁿ) au-dessus de `max`, et ses quatre graduations. */
-export function graduations(max: number): number[] {
-  const pas0 = Math.max(max, 1) / 4;
+/** Haut d'axe « rond » (1, 2 ou 5 × 10ⁿ) au-dessus de `max`, et ses quatre graduations.
+ *  `fractionnaire` : CPU en vCPU (0,08 ne doit pas disparaître sous un pas de 1). */
+export function graduations(max: number, fractionnaire = false): number[] {
+  const plancher = fractionnaire ? (max > 0 ? max : 0.1) : 1;
+  const pas0 = Math.max(max, plancher) / 4;
   const puissance = 10 ** Math.floor(Math.log10(pas0));
-  // Au moins 1 : des comptes, jamais de graduation fractionnaire.
-  const pas = Math.max(1, [1, 2, 5, 10].map((m) => m * puissance).find((p) => p >= pas0)!);
+  const pasRond = [1, 2, 5, 10].map((m) => m * puissance).find((p) => p >= pas0)!;
+  // Comptes : pas d'au moins 1. Hébergement : le pas peut être 0,05 vCPU.
+  const pas = fractionnaire ? pasRond : Math.max(1, pasRond);
   return [0, 1, 2, 3, 4].map((i) => i * pas);
 }

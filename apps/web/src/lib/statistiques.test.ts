@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { FILTRES_DEFAUT, graduations, hrefStatistiques, lireFiltres, pics, repartitionRequetes, requetesIa, syntheseAudience, type JourAudience, type TableauAudience } from "./statistiques.ts";
+import { FILTRES_DEFAUT, graduations, hrefStatistiques, joursHebergement, lireFiltres, margeForfait, pics, repartitionRequetes, requetesIa, syntheseAudience, type JourAudience, type JourHebergement, type TableauAudience } from "./statistiques.ts";
 
 const jour = (j: string, visiteurs: number): JourAudience => ({
   jour: j, requetes: 100, visiteurs, pages_chargees: 3, visiteurs_plafond: 9, telechargements: 0,
@@ -100,5 +100,50 @@ describe("statistiques d'audience", () => {
     assert.deepEqual(graduations(34), [0, 10, 20, 30, 40]);
     assert.deepEqual(graduations(168058), [0, 50000, 100000, 150000, 200000]);
     assert.deepEqual(graduations(0), [0, 1, 2, 3, 4]);
+  });
+
+  it("gradue l'axe d'hébergement sans écraser 0,08 vCPU", () => {
+    const ticks = graduations(0.08, true);
+    assert.ok(ticks[4] >= 0.08);
+    assert.ok(ticks[1] < 1);
+    assert.deepEqual(graduations(0.5, true)[4] >= 0.5, true);
+  });
+});
+
+const heb = (jour: string, service: "front" | "api", cpu_pic: number): JourHebergement => ({
+  jour, service, cpu_moy: cpu_pic / 2, cpu_pic, cpu_limite: 0.5,
+  ram_moy_mo: 300, ram_pic_mo: 400, ram_limite_mo: 512, bande_passante_mo: 10,
+  http_2xx: 90, http_3xx: 5, http_4xx: 4, http_5xx: 1, http_5xx_taux: 0.01,
+  latence_p50_ms: 100, latence_p95_ms: 200, latence_p99_ms: 300,
+  instances: 1, redemarrages: 0, echecs: 0, oom: 0,
+});
+
+describe("hébergement Render", () => {
+  it("filtre l'hébergement sur la même période que l'audience", () => {
+    const t: TableauAudience = {
+      jours: [jour("2026-12-17", 1), jour("2026-12-18", 2), jour("2026-12-19", 3)],
+      pages: [], agents: [], pages_ia: [],
+      hebergement: [
+        heb("2026-12-17", "front", 0.04), heb("2026-12-17", "api", 0.03),
+        heb("2026-12-18", "front", 0.05), heb("2026-12-19", "front", 0.08),
+        heb("2026-12-19", "api", 0.06),
+      ],
+    };
+    const s = syntheseAudience(t, { ...FILTRES_DEFAUT, periode: null, du: "2026-12-18" });
+    assert.deepEqual(s.hebergement.map((l) => `${l.jour}:${l.service}`),
+      ["2026-12-18:front", "2026-12-19:front", "2026-12-19:api"]);
+    assert.deepEqual(joursHebergement(s.hebergement, "api").map((l) => l.jour), ["2026-12-19"]);
+    assert.equal(margeForfait(0.08, 0.5), 0.16);
+    assert.equal(margeForfait(null, 0.5), null);
+  });
+
+  it("tableau sans hébergement : liste vide, audience inchangée", () => {
+    const t: TableauAudience = {
+      jours: [jour("2026-12-19", 2)], pages: [], agents: [], pages_ia: [],
+    };
+    const s = syntheseAudience(t);
+    assert.deepEqual(s.hebergement, []);
+    assert.equal(s.dernier?.visiteurs, 2);
+    assert.deepEqual(joursHebergement(undefined, "front"), []);
   });
 });

@@ -7,8 +7,10 @@ import { lireJson } from "@/lib/api";
 import { MARQUE } from "@/lib/marque";
 import { metaPage } from "@/lib/seo";
 import {
-  FILTRES_DEFAUT, hrefStatistiques, lireFiltres, PERIODES, repartitionRequetes, requetesIa, syntheseAudience,
-  type Classement, type FiltresAudience, type JourAudience, type Periode, type TableauAudience,
+  FILTRES_DEFAUT, hrefStatistiques, joursHebergement, lireFiltres, margeForfait, NOMS_SERVICE,
+  PERIODES, PLAN_CPU, PLAN_RAM_MO, repartitionRequetes, requetesIa, syntheseAudience,
+  type Classement, type FiltresAudience, type JourAudience, type JourHebergement, type Periode,
+  type ServiceHebergement, type TableauAudience,
 } from "@/lib/statistiques";
 
 export const metadata: Metadata = metaPage({
@@ -30,6 +32,21 @@ const dateCourte = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "sh
 const enDate = (jour: string) => new Date(`${jour}T00:00:00Z`);
 
 const somme = (jours: JourAudience[], cle: string) => jours.reduce((t, j) => t + (Number(j[cle]) || 0), 0);
+const decimal = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 });
+const ouTiret = (v: number | null | undefined, fmt = decimal) => (v == null ? "—" : fmt.format(v));
+
+function dernierService(lignes: JourHebergement[], service: ServiceHebergement): JourHebergement | null {
+  return joursHebergement(lignes, service).at(-1) ?? null;
+}
+
+function segmentsHttp(j: JourHebergement): { libelle: string; valeur: number }[] {
+  return [
+    { libelle: "2xx", valeur: j.http_2xx ?? 0 },
+    { libelle: "3xx", valeur: j.http_3xx ?? 0 },
+    { libelle: "4xx", valeur: j.http_4xx ?? 0 },
+    { libelle: "5xx", valeur: j.http_5xx ?? 0 },
+  ];
+}
 
 async function lireTableau(): Promise<TableauAudience | null> {
   try {
@@ -214,6 +231,7 @@ export default async function Statistiques({ searchParams }: Props) {
                 { libelle: "Médiane", couleur: COULEURS[0], valeur: (j) => (j.temps_p50_ms as number | null) ?? null },
                 { libelle: "95 % des requêtes", couleur: COULEURS[1], valeur: (j) => j.temps_p95_ms },
               ]} />
+              <Hebergement lignes={s.hebergement} affichage={f.affichage} periode={periode} />
               <section className="mt-8">
                 <h2 className="titre-section">Jour par jour</h2>
                 <div className="mt-3 overflow-x-auto" role="region" aria-label="Jour par jour" tabIndex={0}>
@@ -254,6 +272,9 @@ export default async function Statistiques({ searchParams }: Props) {
                     OVH…) sont des robots, même s&apos;ils exécutent les scripts : ils sont retirés des visiteurs
                     depuis le 20 décembre 2026. Un pic est un jour où les visiteurs dépassent trois fois la médiane
                     des sept jours précédents.</li>
+                  <li>L&apos;hébergement reprend les métriques Render des deux services (CPU, RAM, bande passante,
+                    codes HTTP, latence, redémarrages). La ligne en pointillé d&apos;un graphique CPU ou RAM
+                    est la limite du forfait.</li>
                 </ul>
               </details>
             </>
@@ -261,5 +282,121 @@ export default async function Statistiques({ searchParams }: Props) {
         </>
       )}
     </div>
+  );
+}
+
+function Hebergement({ lignes, affichage, periode }: {
+  lignes: JourHebergement[]; affichage: FiltresAudience["affichage"]; periode: string;
+}) {
+  const front = joursHebergement(lignes, "front");
+  const api = joursHebergement(lignes, "api");
+  const dFront = dernierService(lignes, "front");
+  const dApi = dernierService(lignes, "api");
+  const bande = [...front, ...api].reduce((t, j) => t + (j.bande_passante_mo ?? 0), 0);
+  const aBande = [...front, ...api].some((j) => j.bande_passante_mo != null);
+  const redemarrages = [...front, ...api].reduce((t, j) => t + (j.redemarrages ?? 0), 0);
+  const oom = [...front, ...api].reduce((t, j) => t + (j.oom ?? 0), 0);
+  const aEvenements = [...front, ...api].some((j) => j.redemarrages != null || j.oom != null);
+  return (
+    <section className="mt-10" aria-labelledby="hebergement">
+      <h2 id="hebergement" className="titre-section">Hébergement Render</h2>
+      <p className="mt-2 max-w-3xl text-sm leading-relaxed">
+        Forfait actuel : {decimal.format(PLAN_CPU)} vCPU / {PLAN_RAM_MO} Mo RAM par service
+        ({NOMS_SERVICE.front} et {NOMS_SERVICE.api}).
+      </p>
+      {lignes.length === 0 ? (
+        <p className="mt-4 texte-info">Les métriques d&apos;hébergement ne sont pas encore disponibles.</p>
+      ) : (
+        <>
+          <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <Tuile titre="CPU pic front"
+              valeur={`${ouTiret(dFront?.cpu_pic)} / ${decimal.format(dFront?.cpu_limite ?? PLAN_CPU)} vCPU`}
+              detail={margeForfait(dFront?.cpu_pic ?? null, dFront?.cpu_limite ?? PLAN_CPU) == null ? undefined
+                : `${pourcent.format(margeForfait(dFront?.cpu_pic ?? null, dFront?.cpu_limite ?? PLAN_CPU)!)} du forfait`} />
+            <Tuile titre="CPU pic API"
+              valeur={`${ouTiret(dApi?.cpu_pic)} / ${decimal.format(dApi?.cpu_limite ?? PLAN_CPU)} vCPU`}
+              detail={margeForfait(dApi?.cpu_pic ?? null, dApi?.cpu_limite ?? PLAN_CPU) == null ? undefined
+                : `${pourcent.format(margeForfait(dApi?.cpu_pic ?? null, dApi?.cpu_limite ?? PLAN_CPU)!)} du forfait`} />
+            <Tuile titre="RAM pic front"
+              valeur={`${ouTiret(dFront?.ram_pic_mo)} / ${decimal.format(dFront?.ram_limite_mo ?? PLAN_RAM_MO)} Mo`}
+              detail={margeForfait(dFront?.ram_pic_mo ?? null, dFront?.ram_limite_mo ?? PLAN_RAM_MO) == null ? undefined
+                : `${pourcent.format(margeForfait(dFront?.ram_pic_mo ?? null, dFront?.ram_limite_mo ?? PLAN_RAM_MO)!)} du forfait`} />
+            <Tuile titre="RAM pic API"
+              valeur={`${ouTiret(dApi?.ram_pic_mo)} / ${decimal.format(dApi?.ram_limite_mo ?? PLAN_RAM_MO)} Mo`}
+              detail={margeForfait(dApi?.ram_pic_mo ?? null, dApi?.ram_limite_mo ?? PLAN_RAM_MO) == null ? undefined
+                : `${pourcent.format(margeForfait(dApi?.ram_pic_mo ?? null, dApi?.ram_limite_mo ?? PLAN_RAM_MO)!)} du forfait`} />
+            <Tuile titre="Bande passante" valeur={aBande ? `${decimal.format(bande)} Mo` : "—"}
+              detail={periode ? `Cumul ${periode}, les deux services` : "Les deux services"} />
+            <Tuile titre="Erreurs 5xx"
+              valeur={dFront?.http_5xx_taux == null && dApi?.http_5xx_taux == null ? "—"
+                : `front ${dFront?.http_5xx_taux == null ? "—" : pourcent.format(dFront.http_5xx_taux)} · API ${dApi?.http_5xx_taux == null ? "—" : pourcent.format(dApi.http_5xx_taux)}`}
+              detail="Part des requêtes du dernier jour" />
+            <Tuile titre="Redémarrages / OOM"
+              valeur={aEvenements ? `${nombre.format(redemarrages)} / ${nombre.format(oom)}` : "—"}
+              detail={periode ? `Cumul ${periode}` : undefined} />
+            <Tuile titre="Instances"
+              valeur={dFront?.instances == null && dApi?.instances == null ? "—"
+                : `front ${ouTiret(dFront?.instances, nombre)} · API ${ouTiret(dApi?.instances, nombre)}`}
+              detail="Maximum du dernier jour" />
+          </div>
+          {(["front", "api"] as const).map((service) => {
+            const jours = service === "front" ? front : api;
+            const nom = NOMS_SERVICE[service];
+            const limiteCpu = jours.at(-1)?.cpu_limite ?? PLAN_CPU;
+            const limiteRam = jours.at(-1)?.ram_limite_mo ?? PLAN_RAM_MO;
+            return (
+              <div key={service}>
+                <Evolution titre={`CPU ${nom} (vCPU)`} unite="vCPU" affichage={affichage} jours={jours}
+                  fractionnaire plafond={limiteCpu} series={[
+                    { libelle: "Moyenne", couleur: COULEURS[0], valeur: (j) => j.cpu_moy },
+                    { libelle: "Pic", couleur: COULEURS[1], valeur: (j) => j.cpu_pic },
+                  ]} />
+                <Evolution titre={`RAM ${nom} (Mo)`} unite="Mo" affichage={affichage} jours={jours}
+                  fractionnaire plafond={limiteRam} series={[
+                    { libelle: "Moyenne", couleur: COULEURS[0], valeur: (j) => j.ram_moy_mo },
+                    { libelle: "Pic", couleur: COULEURS[1], valeur: (j) => j.ram_pic_mo },
+                  ]} />
+              </div>
+            );
+          })}
+          <Evolution titre="Bande passante par jour (Mo)" unite="Mo" affichage={affichage}
+            jours={front.length >= api.length ? front : api} series={[
+              { libelle: NOMS_SERVICE.front, couleur: COULEURS[0],
+                valeur: (j) => front.find((x) => x.jour === j.jour)?.bande_passante_mo ?? null },
+              { libelle: NOMS_SERVICE.api, couleur: COULEURS[1],
+                valeur: (j) => api.find((x) => x.jour === j.jour)?.bande_passante_mo ?? null },
+            ]} />
+          {front.length > 0 ? (
+            affichage === "barres"
+              ? <BarresEmpilees titre={`Requêtes HTTP ${NOMS_SERVICE.front}`} jours={front} segments={segmentsHttp} />
+              : <Evolution titre={`Requêtes HTTP ${NOMS_SERVICE.front}`} affichage="courbes" jours={front}
+                series={segmentsHttp(front[0]).map((s, i) => ({
+                  libelle: s.libelle, couleur: COULEURS[i],
+                  valeur: (j: JourHebergement) => segmentsHttp(j)[i].valeur,
+                }))} />
+          ) : null}
+          {api.length > 0 ? (
+            affichage === "barres"
+              ? <BarresEmpilees titre={`Requêtes HTTP ${NOMS_SERVICE.api}`} jours={api} segments={segmentsHttp} />
+              : <Evolution titre={`Requêtes HTTP ${NOMS_SERVICE.api}`} affichage="courbes" jours={api}
+                series={segmentsHttp(api[0]).map((s, i) => ({
+                  libelle: s.libelle, couleur: COULEURS[i],
+                  valeur: (j: JourHebergement) => segmentsHttp(j)[i].valeur,
+                }))} />
+          ) : null}
+          {(["front", "api"] as const).map((service) => {
+            const jours = service === "front" ? front : api;
+            return (
+              <Evolution key={`lat-${service}`} titre={`Latence HTTP ${NOMS_SERVICE[service]} (ms)`}
+                unite="ms" affichage={affichage} jours={jours} series={[
+                  { libelle: "p50", couleur: COULEURS[0], valeur: (j) => j.latence_p50_ms },
+                  { libelle: "p95", couleur: COULEURS[1], valeur: (j) => j.latence_p95_ms },
+                  { libelle: "p99", couleur: COULEURS[2], valeur: (j) => j.latence_p99_ms },
+                ]} />
+            );
+          })}
+        </>
+      )}
+    </section>
   );
 }

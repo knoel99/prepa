@@ -10,11 +10,13 @@ du service `bellecopie-front` (IP, chemin, navigateur, code, durée), que la pag
 python scripts/audience.py collecte --jour 2026-12-19 --sortie logs.jsonl   # API Render, ~20 min/jour (débit limité)
 python scripts/audience.py agrege logs.jsonl --jour 2026-12-19 > 2026-12-19.json
 python scripts/audience.py tableau 2026-12-19.json --base tables/ --sortie tables/
+python scripts/audience.py hebergement --jour 2026-12-19   # CPU, RAM, HTTP des deux services
 ```
 
-`collecte` lit `RENDER_API_KEY` (dans une session cloud, la clé est injectée par le proxy) et
-rafraîchit les plages IP publiées par OpenAI, Perplexity et Google (`scripts/audience_plages/`).
-`agrege` et `tableau` sont purs : le résumé ne contient ni IP ni navigateur.
+`collecte` et `hebergement` lisent `RENDER_API_KEY` (dans une session cloud, la clé est injectée
+par le proxy) ; `collecte` rafraîchit les plages IP publiées par OpenAI, Perplexity et Google
+(`scripts/audience_plages/`). `agrege` et `tableau` sont purs : le résumé ne contient ni IP ni
+navigateur. Un résumé d'audience sans hébergement n'efface pas la table `hebergement`.
 
 ## Définitions
 
@@ -35,10 +37,40 @@ rafraîchit les plages IP publiées par OpenAI, Perplexity et Google (`scripts/a
   `collecte` les lit dans les journaux applicatifs Render ; ils apparaissent dans la table `agents`
   (familles `mcp_outil` et `mcp_client`).
 
+## Hébergement Render
+
+Table `hebergement` de `audience/tableau.json` : une ligne par jour UTC et par service
+(`front` = `bellecopie-front`, `api` = `bellecopie-api`). Sert à juger si le forfait actuel
+(0,5 vCPU / 512 Mo RAM par service) peut être réduit. Les tables d'audience restent inchangées.
+Un ancien tableau sans cette table se lit comme une liste vide.
+
+`python scripts/audience.py hebergement --jour AAAA-MM-JJ` écrit les deux lignes du jour
+(stdout ou `--sortie`). `--depuis` / `--jusqu-a` couvrent une plage. `--base tableau.json`
+fusionne : un jour refait remplace ses anciennes lignes.
+
+Métriques lues (points horaires, API Render) :
+
+- **CPU** : moyenne des points `AVG`, pic des points `MAX`, limite = dernier point du jour
+  (repli 0,5). Plusieurs séries d'instances (déploiements) : à chaque instant on garde le max.
+- **RAM** : même agrégation, octets convertis en Mo (`/ 1_048_576`), limite en Mo (repli 512).
+- **Bande passante** : somme des points du jour, unité Render `mb`.
+- **HTTP** : totaux 2xx/3xx/4xx/5xx (`aggregateBy=statusCode`) et taux 5xx (0 à 1).
+- **Latence** : Render découpe les quantiles par hôte et par code HTTP. À chaque heure
+  on garde le quantile le plus élevé, puis on moyenne ces heures ; secondes × 1000.
+- **Instances** : max du jour. **Redémarrages** / **échecs** / **OOM** : événements
+  `server_restarted` et `server_failed` (OOM si les détails mentionnent oom, out of memory
+  ou memory).
+
+Si `RENDER_API_KEY` est absente et que la clé du proxy est refusée (401), la collecte
+d'audience continue : un avertissement part sur stderr et les lignes du jour ont leurs
+métriques à null (jour, service et repli du forfait conservés). Une métrique isolée en
+échec laisse seulement son champ à null. La clé n'est jamais écrite.
+
 ## Page Statistiques du site
 
 `/statistiques` (lien du pied de page et du menu latéral, hors index) affiche, sur la période
-choisie, visiteurs, pages lues, téléchargements, robots d'IA, pages lues par les IA et appels MCP.
+choisie, visiteurs, pages lues, téléchargements, robots d'IA, pages lues par les IA et appels MCP,
+puis l'hébergement Render des deux services.
 Filtres dans l'adresse, sans JavaScript : `periode=7|30|90|tout` (30 par défaut, comptée depuis le
 dernier jour connu) ou `du=AAAA-MM-JJ&au=AAAA-MM-JJ`, et `affichage=barres|courbes` (barres par défaut ; barres simples
 pour une mesure, côte à côte pour plusieurs, empilées pour les requêtes par type). Graphiques,
@@ -67,10 +99,12 @@ recalculer un jour déjà compté (13 derniers jours), lancer le workflow à la 
 
 1. **Workflow `.github/workflows/audience.yml`** (chaque nuit à 04:23 UTC, ou à la main) : lit
    `audience/tableau.json` sur R2, liste les jours manquants jusqu'à la veille (`manquants`, au plus
-   13 jours : la rétention de Render), puis pour chacun `collecte`, `agrege`, `tableau --base` et
-   renvoi sur R2. Le journal brut (IP, navigateurs) est effacé aussitôt agrégé. Sans tableau sur R2,
-   il part de l'historique versionné `scripts/audience_historique/` (résumés du 7 au 19 décembre 2026,
-   recueillis avant le workflow).
+   13 jours : la rétention de Render), puis pour chacun `collecte`, `agrege`, `tableau --base`,
+   `hebergement --base` et renvoi sur R2. Ensuite, `hebergement-manquants` complète les jours déjà
+   dans `jours` (30 derniers jours : rétention des métriques) qui n'ont pas encore les deux services,
+   sans relire les journaux. Le journal brut (IP, navigateurs) est effacé aussitôt agrégé. Sans
+   tableau sur R2, il part de l'historique versionné `scripts/audience_historique/` (résumés du 7 au
+   19 décembre 2026, recueillis avant le workflow).
 2. **API** : `GET /api/catalog/audience/` sert ce fichier (`document_views.audience`, cache 10 min) ;
    la route `documents/` ne le sert pas.
 3. **Front** : `app/statistiques/page.tsx`, synthèse pure dans `lib/statistiques.ts`.

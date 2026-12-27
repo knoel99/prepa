@@ -1,15 +1,17 @@
 """Mesure d'audience du site tirée des journaux de requêtes Render (sans cookie ni traceur).
 
 Le site ne pose aucun traceur : on compte à partir des journaux que Render garde déjà
-(IP, chemin, navigateur ; cf. /confidentialite). Deux sous-commandes :
+(IP, chemin, navigateur ; cf. /confidentialite). Sous-commandes :
 
     python scripts/audience.py collecte --jour 2026-12-19 --sortie logs.jsonl
     python scripts/audience.py agrege logs.jsonl [--jour 2026-12-19] [--asn ip2asn.gz] > jour.json
     python scripts/audience.py tableau jour.json [...] [--base tableau.json] --sortie tableau.json
+    python scripts/audience.py hebergement --jour 2026-12-19 [--sortie jour.json]
+    python scripts/audience.py hebergement --depuis 2026-12-01 --jusqu-a 2026-12-19
 
-`collecte` lit l'API Render (clé `RENDER_API_KEY`, ou injectée par le proxy de la session) ;
-`agrege` est pur et produit un résumé JSON du jour, sans IP ni navigateur.
-Doc : docs/AUDIENCE.md.
+`collecte` et `hebergement` lisent l'API Render (clé `RENDER_API_KEY`, ou injectée par le
+proxy de la session) ; `agrege` est pur et produit un résumé JSON du jour, sans IP ni
+navigateur. Doc : docs/AUDIENCE.md.
 """
 
 from __future__ import annotations
@@ -32,6 +34,15 @@ from pathlib import Path
 
 PROPRIETAIRE = "tea-cspvi9ogph6c73fsqtq0"
 SERVICE_FRONT = "srv-d971heks728c738gva70"  # bellecopie-front
+# Services dont on relève CPU, RAM et métriques d'hébergement (forfait 0,5 vCPU / 512 Mo).
+SERVICES_HEBERGEMENT = {
+    "front": ("srv-d971heks728c738gva70", "bellecopie-front"),
+    "api": ("srv-d971hbss728c738gv6e0", "bellecopie-api"),
+}
+PLAN_CPU = 0.5
+PLAN_RAM_MO = 512
+OCTETS_PAR_MO = 1_048_576
+RETENTION_METRIQUES = 30  # jours de métriques Render
 PLAGES_DIR = Path(__file__).resolve().parent / "audience_plages"
 
 # Plages IP publiées par les éditeurs d'agents (rafraîchies par `collecte`).
@@ -312,7 +323,7 @@ def agreger(lignes, plages, jour: str | None = None, reseaux: Reseaux | None = N
     }
 
 
-def _api(chemin: str, params: dict) -> dict:
+def _api(chemin: str, params: dict) -> dict | list:
     cle = os.environ.get("RENDER_API_KEY", "injectee-par-le-proxy")
     url = f"https://api.render.com/v1/{chemin}?{urllib.parse.urlencode(params)}"
     derniere = "?"
@@ -390,7 +401,339 @@ def collecter(jour: str, sortie: Path) -> int:
     return n
 
 
-TABLES = ("jours", "pages", "agents", "pages_ia", "reseaux")
+TABLES = ("jours", "pages", "agents", "pages_ia", "reseaux", "hebergement")
+
+# Champs numériques d'une ligne hebergement (hors jour / service).
+_CHAMPS_HEBERGEMENT = (
+    "cpu_moy",
+    "cpu_pic",
+    "cpu_limite",
+    "ram_moy_mo",
+    "ram_pic_mo",
+    "ram_limite_mo",
+    "bande_passante_mo",
+    "http_2xx",
+    "http_3xx",
+    "http_4xx",
+    "http_5xx",
+    "http_5xx_taux",
+    "latence_p50_ms",
+    "latence_p95_ms",
+    "latence_p99_ms",
+    "instances",
+    "redemarrages",
+    "echecs",
+    "oom",
+)
+
+
+def _instant_utc(horodatage: str) -> dt.datetime:
+    return dt.datetime.fromisoformat(horodatage.replace("Z", "+00:00")).astimezone(dt.timezone.utc)
+
+
+def _bornes_jour(jour: str) -> tuple[dt.datetime, dt.datetime]:
+    debut = dt.datetime.fromisoformat(jour).replace(tzinfo=dt.timezone.utc)
+    return debut, debut + dt.timedelta(days=1)
+
+
+def _dans_jour(horodatage: str, jour: str) -> bool:
+    """Vrai si le point appartient au jour UTC ; le minuit suivant (endTime) est exclu."""
+    debut, fin = _bornes_jour(jour)
+    instant = _instant_utc(horodatage)
+    return debut <= instant < fin
+
+
+def _etiquette(serie: dict, champ: str) -> str | None:
+    for lab in serie.get("labels") or []:
+        if isinstance(lab, dict) and lab.get("field") == champ:
+            return lab.get("value")
+    return None
+
+
+def points_du_jour(series, jour: str, fusion: str = "max") -> list[tuple[str, float]]:
+    """Aplatit les séries Render, garde le jour UTC, fusionne les instances à chaque instant.
+
+    `fusion` : `max` (CPU, RAM, instances, latence : deux instances pendant un
+    déploiement, ou plusieurs hôtes / codes HTTP) ou `somme` (bande passante, HTTP).
+    """
+    if not series:
+        return []
+    if isinstance(series, dict):
+        series = [series]
+    par_instant: dict[str, list[float]] = collections.defaultdict(list)
+    for serie in series:
+        if not isinstance(serie, dict):
+            continue
+        for point in serie.get("values") or []:
+            horodatage, valeur = point.get("timestamp"), point.get("value")
+            if horodatage is None or valeur is None or not _dans_jour(horodatage, jour):
+                continue
+            par_instant[horodatage].append(float(valeur))
+    reduire = {"somme": sum, "moyenne": lambda v: sum(v) / len(v)}.get(fusion, max)
+    return sorted((horodatage, reduire(vals)) for horodatage, vals in par_instant.items())
+
+
+def _moyenne(points: list[tuple[str, float]]) -> float | None:
+    return sum(v for _, v in points) / len(points) if points else None
+
+
+def _pic(points: list[tuple[str, float]]) -> float | None:
+    return max(v for _, v in points) if points else None
+
+
+def _somme(points: list[tuple[str, float]]) -> float | None:
+    return sum(v for _, v in points) if points else None
+
+
+def _dernier(points: list[tuple[str, float]]) -> float | None:
+    return points[-1][1] if points else None
+
+
+def _mo(octets: float | None) -> float | None:
+    return None if octets is None else octets / OCTETS_PAR_MO
+
+
+def _ms(secondes: float | None) -> float | None:
+    return None if secondes is None else secondes * 1000
+
+
+def http_du_jour(series, jour: str) -> dict[str, float] | None:
+    """Totaux 2xx/3xx/4xx/5xx du jour ; None si la série n'a pas été lue."""
+    if series is None:
+        return None
+    totaux = {"2xx": 0.0, "3xx": 0.0, "4xx": 0.0, "5xx": 0.0}
+    if isinstance(series, dict):
+        series = [series]
+    for serie in series:
+        if not isinstance(serie, dict):
+            continue
+        code = str(_etiquette(serie, "statusCode") or "")
+        famille = f"{code[:1]}xx" if code[:1] in "2345" else None
+        if not famille:
+            continue
+        for point in serie.get("values") or []:
+            horodatage, valeur = point.get("timestamp"), point.get("value")
+            if horodatage is None or valeur is None or not _dans_jour(horodatage, jour):
+                continue
+            totaux[famille] += float(valeur)
+    return totaux
+
+
+def _texte_details(details) -> str:
+    if details is None:
+        return ""
+    if isinstance(details, str):
+        return details.lower()
+    return json.dumps(details, ensure_ascii=False).lower()
+
+
+def _est_oom(evenement: dict) -> bool:
+    if evenement.get("type") != "server_failed":
+        return False
+    texte = _texte_details(evenement.get("details"))
+    return "oom" in texte or "out of memory" in texte or "memory" in texte
+
+
+def ligne_hebergement_nulle(jour: str, service: str) -> dict:
+    """Ligne sans métrique : jour, service et repli du forfait, le reste à null."""
+    ligne = {"jour": jour, "service": service} | {c: None for c in _CHAMPS_HEBERGEMENT}
+    ligne["cpu_limite"] = PLAN_CPU
+    ligne["ram_limite_mo"] = PLAN_RAM_MO
+    return ligne
+
+
+def agreger_hebergement(
+    jour: str, service: str, mesures: dict, evenements: list[dict] | None
+) -> dict:
+    """Une ligne (jour, service) à partir de séries déjà lues et des événements du jour.
+
+    Une clé absente ou à None laisse le champ correspondant à null. Les limites
+    retombent sur le forfait (0,5 vCPU / 512 Mo) si Render n'en donne pas.
+    """
+    ligne = ligne_hebergement_nulle(jour, service)
+    cpu_moy = points_du_jour(mesures.get("cpu_avg"), jour)
+    cpu_max = points_du_jour(mesures.get("cpu_max"), jour)
+    ram = points_du_jour(mesures.get("memory"), jour)
+    if mesures.get("cpu_avg") is not None:
+        ligne["cpu_moy"] = _moyenne(cpu_moy)
+    if mesures.get("cpu_max") is not None:
+        ligne["cpu_pic"] = _pic(cpu_max)
+    if mesures.get("cpu_limit") is not None:
+        limite = _dernier(points_du_jour(mesures.get("cpu_limit"), jour))
+        if limite is not None:
+            ligne["cpu_limite"] = limite
+    if mesures.get("memory") is not None:
+        ligne["ram_moy_mo"] = _mo(_moyenne(ram))
+        ligne["ram_pic_mo"] = _mo(_pic(ram))
+    if mesures.get("memory_limit") is not None:
+        limite = _dernier(points_du_jour(mesures.get("memory_limit"), jour))
+        if limite is not None:
+            ligne["ram_limite_mo"] = _mo(limite)
+    if mesures.get("bandwidth") is not None:
+        ligne["bande_passante_mo"] = _somme(points_du_jour(mesures.get("bandwidth"), jour, "somme"))
+        if ligne["bande_passante_mo"] is None:
+            ligne["bande_passante_mo"] = 0.0
+    http = http_du_jour(mesures.get("http"), jour) if mesures.get("http") is not None else None
+    if http is not None:
+        ligne["http_2xx"] = http["2xx"]
+        ligne["http_3xx"] = http["3xx"]
+        ligne["http_4xx"] = http["4xx"]
+        ligne["http_5xx"] = http["5xx"]
+        total = sum(http.values())
+        ligne["http_5xx_taux"] = (http["5xx"] / total) if total else None
+    for cle, champ in (
+        ("latence_p50", "latence_p50_ms"),
+        ("latence_p95", "latence_p95_ms"),
+        ("latence_p99", "latence_p99_ms"),
+    ):
+        if mesures.get(cle) is not None:
+            # Render découpe la latence par hôte et par code : à chaque heure on garde
+            # le quantile le plus élevé, pour ne pas diluer les pages lentes dans les 3xx.
+            ligne[champ] = _ms(_moyenne(points_du_jour(mesures.get(cle), jour, "max")))
+    if mesures.get("instances") is not None:
+        pic = _pic(points_du_jour(mesures.get("instances"), jour))
+        ligne["instances"] = pic
+    if evenements is not None:
+        du_jour = [e for e in evenements if e.get("timestamp") and _dans_jour(e["timestamp"], jour)]
+        ligne["redemarrages"] = sum(1 for e in du_jour if e.get("type") == "server_restarted")
+        ligne["echecs"] = sum(1 for e in du_jour if e.get("type") == "server_failed")
+        ligne["oom"] = sum(1 for e in du_jour if _est_oom(e))
+    return ligne
+
+
+def fusionner_hebergement(tables: dict | None, lignes: list[dict]) -> dict:
+    """Insère des lignes hebergement ; un jour refait remplace ses anciennes lignes."""
+    tables = {t: list((tables or {}).get(t) or []) for t in TABLES}
+    jours = {x["jour"] for x in lignes}
+    tables["hebergement"] = [x for x in tables["hebergement"] if x["jour"] not in jours] + list(
+        lignes
+    )
+    tables["hebergement"].sort(key=lambda x: (x["jour"], x.get("service", "")))
+    return tables
+
+
+def jours_hebergement_manquants(
+    tables: dict | None, jusqu_a: str, recul: int = RETENTION_METRIQUES
+):
+    """Jours déjà dans `jours`, dans la rétention des métriques, sans les deux services."""
+    if not tables or not tables.get("jours"):
+        return []
+    fin = dt.date.fromisoformat(jusqu_a)
+    debut = fin - dt.timedelta(days=recul - 1)
+    presents: dict[str, set[str]] = collections.defaultdict(set)
+    for ligne in tables.get("hebergement") or []:
+        presents[ligne["jour"]].add(ligne.get("service", ""))
+    manquants = []
+    for ligne in tables["jours"]:
+        jour = ligne["jour"]
+        date = dt.date.fromisoformat(jour)
+        if debut <= date <= fin and presents[jour] != {"front", "api"}:
+            manquants.append(jour)
+    return sorted(set(manquants))
+
+
+class _CleRefusee(Exception):
+    """L'API Render a répondu 401 : clé absente ou refusée."""
+
+
+def _lire_api(chemin: str, params: dict):
+    """Lit l'API ; None si l'appel échoue (hors 401, qui remonte)."""
+    try:
+        return _api(chemin, params)
+    except urllib.error.HTTPError as e:
+        if e.code == 401:
+            raise _CleRefusee from e
+        print(f"métrique {chemin} indisponible : HTTP {e.code}", file=sys.stderr)
+        return None
+    except (SystemExit, urllib.error.URLError, TimeoutError, ValueError, json.JSONDecodeError) as e:
+        print(f"métrique {chemin} indisponible : {e}", file=sys.stderr)
+        return None
+
+
+def _params_metrique(service_id: str, jour: str, **extra) -> dict:
+    debut, fin = _bornes_jour(jour)
+    return {
+        "resource": service_id,
+        "startTime": debut.isoformat(),
+        "endTime": fin.isoformat(),
+        "resolutionSeconds": 3600,
+    } | extra
+
+
+def _collecter_evenements(service_id: str, jour: str) -> list[dict] | None:
+    debut, fin = _bornes_jour(jour)
+    params: dict = {
+        "startTime": debut.isoformat(),
+        "endTime": fin.isoformat(),
+        "limit": 100,
+    }
+    evenements: list[dict] = []
+    vus: set[str] = set()
+    while True:
+        page = _lire_api(f"services/{service_id}/events", params)
+        if page is None:
+            return evenements if evenements else None
+        if not isinstance(page, list) or not page:
+            break
+        for item in page:
+            evenements.append(item.get("event") or item)
+        if len(page) < 100:
+            break
+        curseur = page[-1].get("cursor")
+        if not curseur or curseur in vus:
+            break
+        vus.add(curseur)
+        params = params | {"cursor": curseur}
+    return evenements
+
+
+def _collecter_mesures(service_id: str, jour: str) -> dict:
+    """Séries d'un service-jour ; une métrique en échec reste à None."""
+    lectures = {
+        "cpu_avg": ("metrics/cpu", {"aggregationMethod": "AVG"}),
+        "cpu_max": ("metrics/cpu", {"aggregationMethod": "MAX"}),
+        "cpu_limit": ("metrics/cpu-limit", {}),
+        "memory": ("metrics/memory", {}),
+        "memory_limit": ("metrics/memory-limit", {}),
+        "bandwidth": ("metrics/bandwidth", {}),
+        "http": ("metrics/http-requests", {"aggregateBy": "statusCode"}),
+        "latence_p50": ("metrics/http-latency", {"quantile": 0.5}),
+        "latence_p95": ("metrics/http-latency", {"quantile": 0.95}),
+        "latence_p99": ("metrics/http-latency", {"quantile": 0.99}),
+        "instances": ("metrics/instance-count", {}),
+    }
+    mesures = {}
+    for cle, (chemin, extra) in lectures.items():
+        mesures[cle] = _lire_api(chemin, _params_metrique(service_id, jour, **extra))
+    return mesures
+
+
+def collecter_hebergement(jour: str) -> list[dict]:
+    """Deux lignes (front, api) pour un jour UTC. Sans clé valide, métriques à null."""
+    lignes = []
+    try:
+        for service, (service_id, _) in SERVICES_HEBERGEMENT.items():
+            mesures = _collecter_mesures(service_id, jour)
+            evenements = _collecter_evenements(service_id, jour)
+            lignes.append(agreger_hebergement(jour, service, mesures, evenements))
+    except _CleRefusee:
+        print(
+            "RENDER_API_KEY absente ou refusée : métriques d'hébergement non collectées",
+            file=sys.stderr,
+        )
+        return [ligne_hebergement_nulle(jour, service) for service in SERVICES_HEBERGEMENT]
+    return lignes
+
+
+def _jours_demandes(jour: str | None, depuis: str | None, jusqu_a: str | None) -> list[str]:
+    if jour:
+        return [jour]
+    if not depuis or not jusqu_a:
+        raise SystemExit("hebergement : indiquer --jour, ou --depuis et --jusqu-a")
+    d0, d1 = dt.date.fromisoformat(depuis), dt.date.fromisoformat(jusqu_a)
+    if d0 > d1:
+        d0, d1 = d1, d0
+    return [(d0 + dt.timedelta(n)).isoformat() for n in range((d1 - d0).days + 1)]
 
 
 def lignes_tableau(resume: dict) -> dict[str, list[dict]]:
@@ -449,14 +792,33 @@ def lignes_tableau(resume: dict) -> dict[str, list[dict]]:
 
 
 def construire_tableau(resumes: list[dict], base: dict[str, list[dict]] | None = None) -> dict:
-    """Fusionne des résumés quotidiens dans les tables ; un jour refait remplace l'ancien."""
+    """Fusionne des résumés quotidiens dans les tables ; un jour refait remplace l'ancien.
+
+    Un résumé d'audience sans clé `hebergement` conserve les lignes d'hébergement déjà
+    présentes. Un résumé qui porte `hebergement` remplace les lignes de ce jour.
+    Un ancien tableau sans table `hebergement` est lu comme une liste vide.
+    """
     jours = {r["jour"] for r in resumes}
-    tables = {t: [x for x in (base or {}).get(t, []) if x["jour"] not in jours] for t in TABLES}
+    base = base or {}
+    tables = {
+        t: [x for x in base.get(t, []) if x["jour"] not in jours]
+        for t in TABLES
+        if t != "hebergement"
+    }
+    jours_heb = {r["jour"] for r in resumes if "hebergement" in r}
+    tables["hebergement"] = [
+        x for x in (base.get("hebergement") or []) if x["jour"] not in jours_heb
+    ]
     for resume in resumes:
         for t, lignes in lignes_tableau(resume).items():
             tables[t].extend(lignes)
+        if "hebergement" in resume:
+            tables["hebergement"].extend(resume["hebergement"])
     for t in TABLES:
-        tables[t].sort(key=lambda x: x["jour"])
+        if t == "hebergement":
+            tables[t].sort(key=lambda x: (x["jour"], x.get("service", "")))
+        else:
+            tables[t].sort(key=lambda x: x["jour"])
     return tables
 
 
@@ -486,10 +848,40 @@ def main(argv=None) -> None:
     m = sous.add_parser("manquants", help="jours à collecter pour compléter un tableau .json")
     m.add_argument("--base", type=Path, required=True)
     m.add_argument("--jusqu-a", required=True, help="dernier jour voulu (AAAA-MM-JJ)")
+    h = sous.add_parser("hebergement", help="métriques Render CPU/RAM d'un jour ou d'une plage")
+    h.add_argument("--jour", help="AAAA-MM-JJ (UTC)")
+    h.add_argument("--depuis", help="premier jour d'une plage (AAAA-MM-JJ)")
+    h.add_argument("--jusqu-a", help="dernier jour d'une plage (AAAA-MM-JJ)")
+    h.add_argument("--sortie", type=Path, help="fichier JSON (défaut : stdout)")
+    h.add_argument("--base", type=Path, help="tableau.json à compléter (fusion des lignes)")
+    hm = sous.add_parser(
+        "hebergement-manquants", help="jours d'audience sans métriques d'hébergement"
+    )
+    hm.add_argument("--base", type=Path, required=True)
+    hm.add_argument("--jusqu-a", required=True, help="dernier jour voulu (AAAA-MM-JJ)")
     args = parseur.parse_args(argv)
     if args.commande == "manquants":
         tables = json.loads(args.base.read_text()) if args.base.exists() else None
         print(*jours_a_collecter(tables, args.jusqu_a), sep="\n")
+    elif args.commande == "hebergement-manquants":
+        tables = json.loads(args.base.read_text()) if args.base.exists() else None
+        print(*jours_hebergement_manquants(tables, args.jusqu_a), sep="\n")
+    elif args.commande == "hebergement":
+        lignes = []
+        for jour in _jours_demandes(args.jour, args.depuis, args.jusqu_a):
+            lignes.extend(collecter_hebergement(jour))
+        if args.base:
+            tables = json.loads(args.base.read_text()) if args.base.exists() else {}
+            tables = fusionner_hebergement(tables, lignes)
+            cible = args.sortie or args.base
+            cible.write_text(json.dumps(tables, ensure_ascii=False))
+            print({nom: len(tables.get(nom, [])) for nom in TABLES}, file=sys.stderr)
+        else:
+            texte = json.dumps(lignes, ensure_ascii=False)
+            if args.sortie:
+                args.sortie.write_text(texte)
+            else:
+                print(texte)
     elif args.commande == "collecte":
         rafraichir_plages()
         print(collecter(args.jour, args.sortie), "requêtes", file=sys.stderr)
