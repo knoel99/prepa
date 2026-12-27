@@ -270,7 +270,22 @@ def test_agreger_hebergement_ram_multi_instances_http_et_metrique_manquante():
             ),
         ],
         "latence_p50": [_serie([("2026-12-26T00:00:00Z", 0.12), ("2026-12-26T01:00:00Z", 0.18)])],
-        "latence_p95": [_serie([("2026-12-26T00:00:00Z", 0.40)])],
+        "latence_p95": [
+            _serie(
+                [("2026-12-26T00:00:00Z", 0.003)],
+                labels=[
+                    {"field": "statusCode", "value": "301"},
+                    {"field": "host", "value": "ancien.example"},
+                ],
+            ),
+            _serie(
+                [("2026-12-26T00:00:00Z", 0.40)],
+                labels=[
+                    {"field": "statusCode", "value": "200"},
+                    {"field": "host", "value": "sujet-corriges.ai"},
+                ],
+            ),
+        ],
         "instances": [_serie([("2026-12-26T00:00:00Z", 1), ("2026-12-26T10:00:00Z", 2)])],
     }
     evenements = [

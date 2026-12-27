@@ -55,7 +55,8 @@ Métriques lues (points horaires, API Render) :
 - **RAM** : même agrégation, octets convertis en Mo (`/ 1_048_576`), limite en Mo (repli 512).
 - **Bande passante** : somme des points du jour, unité Render `mb`.
 - **HTTP** : totaux 2xx/3xx/4xx/5xx (`aggregateBy=statusCode`) et taux 5xx (0 à 1).
-- **Latence** : moyenne des quantiles horaires p50/p95/p99, secondes × 1000.
+- **Latence** : Render découpe les quantiles par hôte et par code HTTP. À chaque heure
+  on garde le quantile le plus élevé, puis on moyenne ces heures ; secondes × 1000.
 - **Instances** : max du jour. **Redémarrages** / **échecs** / **OOM** : événements
   `server_restarted` et `server_failed` (OOM si les détails mentionnent oom, out of memory
   ou memory).

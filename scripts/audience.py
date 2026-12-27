@@ -453,8 +453,8 @@ def _etiquette(serie: dict, champ: str) -> str | None:
 def points_du_jour(series, jour: str, fusion: str = "max") -> list[tuple[str, float]]:
     """Aplatit les séries Render, garde le jour UTC, fusionne les instances à chaque instant.
 
-    `fusion` : `max` (CPU, RAM, instances : deux instances pendant un déploiement),
-    `somme` (bande passante, HTTP) ou `moyenne` (latence).
+    `fusion` : `max` (CPU, RAM, instances, latence : deux instances pendant un
+    déploiement, ou plusieurs hôtes / codes HTTP) ou `somme` (bande passante, HTTP).
     """
     if not series:
         return []
@@ -587,7 +587,9 @@ def agreger_hebergement(
         ("latence_p99", "latence_p99_ms"),
     ):
         if mesures.get(cle) is not None:
-            ligne[champ] = _ms(_moyenne(points_du_jour(mesures.get(cle), jour, "moyenne")))
+            # Render découpe la latence par hôte et par code : à chaque heure on garde
+            # le quantile le plus élevé, pour ne pas diluer les pages lentes dans les 3xx.
+            ligne[champ] = _ms(_moyenne(points_du_jour(mesures.get(cle), jour, "max")))
     if mesures.get("instances") is not None:
         pic = _pic(points_du_jour(mesures.get("instances"), jour))
         ligne["instances"] = pic

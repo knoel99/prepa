@@ -334,6 +334,10 @@ function Hebergement({ lignes, affichage, periode }: {
             <Tuile titre="Redémarrages / OOM"
               valeur={aEvenements ? `${nombre.format(redemarrages)} / ${nombre.format(oom)}` : "—"}
               detail={periode ? `Cumul ${periode}` : undefined} />
+            <Tuile titre="Instances"
+              valeur={dFront?.instances == null && dApi?.instances == null ? "—"
+                : `front ${ouTiret(dFront?.instances, nombre)} · API ${ouTiret(dApi?.instances, nombre)}`}
+              detail="Maximum du dernier jour" />
           </div>
           {(["front", "api"] as const).map((service) => {
             const jours = service === "front" ? front : api;

@@ -48,7 +48,7 @@ function Repere({ titre, jours, haut, ticks, plafond, legende, etiquettes, child
     <section className="viz mt-8">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="titre-section">{titre}</h2>
-        {legende && legende.length > 1 ? <Legende series={legende} /> : null}
+        {legende && (legende.length > 1 || plafond != null) ? <Legende series={legende} /> : null}
       </div>
       <div className="mt-3 flex gap-2">
         <div className="relative w-12 shrink-0 text-right text-xs text-gris tabular-nums" aria-hidden>
@@ -117,7 +117,9 @@ export function Evolution<P extends PointJour>({ titre, jours, series, unite, af
     return v == null ? [] : [{ cle: `${j.jour}-${k}`, gauche: (centre / L) * 100, bas: (v / haut) * 100, valeur: v }];
   }));
   return (
-    <Repere titre={titre} jours={jours} haut={haut} ticks={ticks} plafond={plafond} legende={series} etiquettes={etiquettes}>
+    <Repere titre={titre} jours={jours} haut={haut} ticks={ticks} plafond={plafond}
+      legende={plafond != null ? [...series, { libelle: "Limite du forfait", couleur: "var(--color-encre)" }] : series}
+      etiquettes={etiquettes}>
       {barres
         ? jours.flatMap((j, i) => series.map((s, k) => {
           const v = s.valeur(j);
