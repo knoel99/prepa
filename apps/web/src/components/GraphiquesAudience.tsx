@@ -9,7 +9,10 @@ const nombre = new Intl.NumberFormat("fr-FR");
 const dateCourte = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short", timeZone: "UTC" });
 const date = (jour: string) => dateCourte.format(new Date(`${jour}T00:00:00Z`));
 
-export type Serie = { libelle: string; couleur: string; valeur: (j: JourAudience) => number | null };
+export type PointJour = { jour: string };
+export type Serie<P extends PointJour = JourAudience> = {
+  libelle: string; couleur: string; valeur: (j: P) => number | null;
+};
 
 /** Couleurs des séries, dans l'ordre (palette validée, `.viz` de globals.css). */
 export const COULEURS = ["var(--serie-1)", "var(--serie-2)", "var(--serie-3)", "var(--serie-4)"];
@@ -34,12 +37,13 @@ function Legende({ series }: { series: { libelle: string; couleur: string }[] })
 type Etiquette = { cle: string; gauche: number; bas: number; valeur: number };
 
 /** Repère commun : graduations à gauche, tracé, dates aux extrémités et au milieu. */
-function Repere({ titre, jours, haut, legende, etiquettes, children }: {
-  titre: string; jours: JourAudience[]; haut: number;
+function Repere({ titre, jours, haut, ticks, plafond, legende, etiquettes, children }: {
+  titre: string; jours: PointJour[]; haut: number; ticks: number[];
+  plafond?: number | null;
   legende?: { libelle: string; couleur: string }[]; etiquettes: Etiquette[]; children: React.ReactNode;
 }) {
-  const ticks = graduations(haut);
   const milieu = jours[Math.floor((jours.length - 1) / 2)];
+  const yPlafond = plafond != null && haut > 0 ? H - (plafond / haut) * H : null;
   return (
     <section className="viz mt-8">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -62,6 +66,12 @@ function Repere({ titre, jours, haut, legende, etiquettes, children }: {
               <line key={t} x1={0} x2={L} y1={H - (t / ticks[4]) * H} y2={H - (t / ticks[4]) * H}
                 stroke="var(--color-filet)" vectorEffect="non-scaling-stroke" />
             ))}
+            {yPlafond != null ? (
+              <line x1={0} x2={L} y1={yPlafond} y2={yPlafond} stroke="var(--color-encre)"
+                strokeDasharray="6 4" vectorEffect="non-scaling-stroke">
+                <title>{`Limite du forfait : ${nombre.format(plafond!)}`}</title>
+              </line>
+            ) : null}
             {children}
           </svg>
           {/* En HTML : le SVG étiré déformerait le texte. */}
@@ -87,11 +97,14 @@ function Repere({ titre, jours, haut, legende, etiquettes, children }: {
  * Une ou plusieurs mesures par jour, même unité, un seul axe : en courbes, ou en barres
  * (simples pour une mesure, côte à côte pour plusieurs).
  */
-export function Evolution({ titre, jours, series, unite, affichage }: {
-  titre: string; jours: JourAudience[]; series: Serie[]; unite?: string; affichage: Affichage;
+export function Evolution<P extends PointJour>({ titre, jours, series, unite, affichage, plafond, fractionnaire }: {
+  titre: string; jours: P[]; series: Serie<P>[]; unite?: string; affichage: Affichage;
+  plafond?: number | null; fractionnaire?: boolean;
 }) {
   if (jours.length === 0) return null;
-  const haut = graduations(Math.max(0, ...jours.flatMap((j) => series.map((s) => s.valeur(j) ?? 0))))[4];
+  const mesure = Math.max(0, plafond ?? 0, ...jours.flatMap((j) => series.map((s) => s.valeur(j) ?? 0)));
+  const ticks = graduations(mesure, fractionnaire);
+  const haut = ticks[4];
   const barres = affichage === "barres";
   // En barres, chaque jour occupe une case ; en courbes, les points vont d'un bord à l'autre.
   const pas = barres ? L / jours.length : jours.length > 1 ? L / (jours.length - 1) : 0;
@@ -104,7 +117,7 @@ export function Evolution({ titre, jours, series, unite, affichage }: {
     return v == null ? [] : [{ cle: `${j.jour}-${k}`, gauche: (centre / L) * 100, bas: (v / haut) * 100, valeur: v }];
   }));
   return (
-    <Repere titre={titre} jours={jours} haut={haut} legende={series} etiquettes={etiquettes}>
+    <Repere titre={titre} jours={jours} haut={haut} ticks={ticks} plafond={plafond} legende={series} etiquettes={etiquettes}>
       {barres
         ? jours.flatMap((j, i) => series.map((s, k) => {
           const v = s.valeur(j);
@@ -129,12 +142,13 @@ export function Evolution({ titre, jours, series, unite, affichage }: {
 }
 
 /** Barres empilées par jour (segments dans l'ordre donné, du bas vers le haut). */
-export function BarresEmpilees({ titre, jours, segments }: {
-  titre: string; jours: JourAudience[];
-  segments: (j: JourAudience) => { libelle: string; valeur: number }[];
+export function BarresEmpilees<P extends PointJour>({ titre, jours, segments }: {
+  titre: string; jours: P[];
+  segments: (j: P) => { libelle: string; valeur: number }[];
 }) {
   if (jours.length === 0) return null;
-  const haut = graduations(Math.max(0, ...jours.map((j) => segments(j).reduce((s, x) => s + x.valeur, 0))))[4];
+  const ticks = graduations(Math.max(0, ...jours.map((j) => segments(j).reduce((s, x) => s + x.valeur, 0))));
+  const haut = ticks[4];
   const largeur = L / jours.length;
   const legende = segments(jours[0]).map((s, i) => ({ libelle: s.libelle, couleur: COULEURS[i] }));
   // Une valeur par pile : le total du jour.
@@ -143,7 +157,7 @@ export function BarresEmpilees({ titre, jours, segments }: {
     return { cle: j.jour, gauche: ((i + 0.5) / jours.length) * 100, bas: (total / haut) * 100, valeur: total };
   });
   return (
-    <Repere titre={titre} jours={jours} haut={haut} legende={legende} etiquettes={etiquettes}>
+    <Repere titre={titre} jours={jours} haut={haut} ticks={ticks} legende={legende} etiquettes={etiquettes}>
       {jours.map((j, i) => {
         let base = H;
         return segments(j).map((s, k) => {

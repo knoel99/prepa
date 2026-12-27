@@ -2,8 +2,11 @@
 #
 # Chaque nuit : lit sur R2 le tableau `audience/tableau.json`, collecte dans les
 # journaux de requêtes Render les jours qui lui manquent (veille comprise, au plus
-# 13 jours : la rétention de Render), agrège chaque jour sans IP ni navigateur et
-# renvoie le tableau sur R2 après chaque jour. L'API le sert à /api/catalog/audience/.
+# 13 jours : la rétention de Render), agrège chaque jour sans IP ni navigateur,
+# relève les métriques d'hébergement (CPU, RAM, HTTP) des deux services, puis
+# complète l'hébergement des jours déjà comptés encore dans la rétention des
+# métriques (30 jours), et renvoie le tableau sur R2 après chaque jour. L'API le
+# sert à /api/catalog/audience/.
 # Le premier tableau part de l'historique versionné (scripts/audience_historique/).
 #
 # Secrets : RENDER_API_KEY (clé d'API Render, lecture des journaux) et les secrets R2
@@ -86,6 +89,20 @@ jobs:
             python scripts/audience.py agrege "journal_$jour.jsonl" --jour "$jour" --asn ip2asn.tsv.gz > "resume_$jour.json"
             rm "journal_$jour.jsonl"  # IP et navigateurs : jamais conservés
             python scripts/audience.py tableau "resume_$jour.json" --base tableau.json --sortie tableau.json
+            python scripts/audience.py hebergement --jour "$jour" --base tableau.json --sortie tableau.json
+            aws s3 cp --endpoint-url "$R2_ENDPOINT" --only-show-errors \
+              --content-type application/json tableau.json "$CIBLE"
+            echo "::endgroup::"
+          done
+
+      - name: Compléter l'hébergement des jours déjà comptés
+        run: |
+          # Métriques Render : 30 jours de rétention, sans relire les journaux.
+          hier=$(date -u -d yesterday +%F)
+          jours=$(python scripts/audience.py hebergement-manquants --base tableau.json --jusqu-a "$hier")
+          for jour in $jours; do
+            echo "::group::hébergement $jour"
+            python scripts/audience.py hebergement --jour "$jour" --base tableau.json --sortie tableau.json
             aws s3 cp --endpoint-url "$R2_ENDPOINT" --only-show-errors \
               --content-type application/json tableau.json "$CIBLE"
             echo "::endgroup::"
