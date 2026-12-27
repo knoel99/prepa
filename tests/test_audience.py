@@ -195,3 +195,239 @@ def test_reseaux_retire_les_hebergeurs_des_visiteurs_sans_publier_d_ip():
     # Sans base des réseaux : comptage d'avant, rien de retiré.
     sans = audience.agreger(lignes, PLAGES, "2026-12-19")["humains"]
     assert (sans["visiteurs"], sans["robots_hebergeurs"], sans["reseaux"]) == (3, None, [])
+
+
+def _serie(valeurs, labels=None, unit=""):
+    return {
+        "labels": labels or [{"field": "instance", "value": "a"}],
+        "unit": unit,
+        "values": [{"timestamp": t, "value": v} for t, v in valeurs],
+    }
+
+
+JOUR_H = "2026-12-26"
+
+
+def test_points_du_jour_fusionne_les_instances_et_ignore_le_minuit_suivant():
+    series = [
+        _serie(
+            [
+                ("2026-12-26T00:00:00Z", 100),
+                ("2026-12-26T01:00:00Z", 200),
+                ("2026-12-27T00:00:00Z", 999),  # endTime : hors du jour
+            ],
+            labels=[{"field": "instance", "value": "i1"}],
+        ),
+        _serie(
+            [
+                ("2026-12-26T00:00:00Z", 150),
+                ("2026-12-26T01:00:00Z", 180),
+            ],
+            labels=[{"field": "instance", "value": "i2"}],
+        ),
+        _serie([("2026-12-25T23:00:00Z", 50)]),  # veille
+    ]
+    points = audience.points_du_jour(series, JOUR_H)
+    assert points == [("2026-12-26T00:00:00Z", 150), ("2026-12-26T01:00:00Z", 200)]
+
+
+def test_agreger_hebergement_ram_multi_instances_http_et_metrique_manquante():
+    mio = audience.OCTETS_PAR_MO
+    mesures = {
+        "cpu_avg": [_serie([("2026-12-26T00:00:00Z", 0.04), ("2026-12-26T01:00:00Z", 0.08)])],
+        "cpu_max": [_serie([("2026-12-26T00:00:00Z", 0.06), ("2026-12-26T01:00:00Z", 0.09)])],
+        "cpu_limit": [_serie([("2026-12-26T00:00:00Z", 0.5), ("2026-12-26T23:00:00Z", 0.5)])],
+        "memory": [
+            _serie(
+                [("2026-12-26T00:00:00Z", 360 * mio), ("2026-12-26T01:00:00Z", 400 * mio)],
+                labels=[{"field": "instance", "value": "i1"}],
+                unit="bytes",
+            ),
+            _serie(
+                [("2026-12-26T00:00:00Z", 380 * mio), ("2026-12-26T01:00:00Z", 446 * mio)],
+                labels=[{"field": "instance", "value": "i2"}],
+                unit="bytes",
+            ),
+        ],
+        "memory_limit": [_serie([("2026-12-26T12:00:00Z", 536870900)], unit="bytes")],
+        # bandwidth volontairement absent → null
+        "http": [
+            _serie(
+                [("2026-12-26T00:00:00Z", 80), ("2026-12-26T01:00:00Z", 20)],
+                labels=[{"field": "statusCode", "value": "200"}],
+            ),
+            _serie(
+                [("2026-12-26T00:00:00Z", 5)],
+                labels=[{"field": "statusCode", "value": "301"}],
+            ),
+            _serie(
+                [("2026-12-26T00:00:00Z", 4)],
+                labels=[{"field": "statusCode", "value": "404"}],
+            ),
+            _serie(
+                [("2026-12-26T01:00:00Z", 1)],
+                labels=[{"field": "statusCode", "value": "503"}],
+            ),
+        ],
+        "latence_p50": [_serie([("2026-12-26T00:00:00Z", 0.12), ("2026-12-26T01:00:00Z", 0.18)])],
+        "latence_p95": [_serie([("2026-12-26T00:00:00Z", 0.40)])],
+        "instances": [_serie([("2026-12-26T00:00:00Z", 1), ("2026-12-26T10:00:00Z", 2)])],
+    }
+    evenements = [
+        {"timestamp": "2026-12-26T03:00:00Z", "type": "server_restarted", "details": {}},
+        {
+            "timestamp": "2026-12-26T04:00:00Z",
+            "type": "server_failed",
+            "details": {"reason": "out of memory"},
+        },
+        {"timestamp": "2026-12-26T05:00:00Z", "type": "server_failed", "details": {"exit": 1}},
+        {"timestamp": "2026-12-27T00:00:00Z", "type": "server_restarted", "details": {}},
+    ]
+    ligne = audience.agreger_hebergement(JOUR_H, "front", mesures, evenements)
+    assert ligne["jour"] == JOUR_H and ligne["service"] == "front"
+    assert ligne["cpu_moy"] == 0.06 and ligne["cpu_pic"] == 0.09
+    assert ligne["cpu_limite"] == 0.5
+    # À chaque instant on garde le max des instances, puis moyenne / pic du jour.
+    assert ligne["ram_moy_mo"] == (380 + 446) / 2
+    assert ligne["ram_pic_mo"] == 446
+    assert abs(ligne["ram_limite_mo"] - 536870900 / mio) < 1e-9
+    assert ligne["bande_passante_mo"] is None
+    assert (ligne["http_2xx"], ligne["http_3xx"], ligne["http_4xx"], ligne["http_5xx"]) == (
+        100,
+        5,
+        4,
+        1,
+    )
+    assert ligne["http_5xx_taux"] == 1 / 110
+    assert ligne["latence_p50_ms"] == 150
+    assert ligne["latence_p95_ms"] == 400
+    assert ligne["latence_p99_ms"] is None
+    assert ligne["instances"] == 2
+    assert (ligne["redemarrages"], ligne["echecs"], ligne["oom"]) == (1, 2, 1)
+
+
+def test_agreger_hebergement_repli_limites_si_series_vides():
+    ligne = audience.agreger_hebergement(JOUR_H, "api", {"cpu_limit": [], "memory_limit": []}, None)
+    assert ligne["cpu_limite"] == audience.PLAN_CPU
+    assert ligne["ram_limite_mo"] == audience.PLAN_RAM_MO
+    assert ligne["cpu_moy"] is None
+    assert ligne["redemarrages"] is None
+
+
+def test_fusionner_hebergement_remplace_un_jour_refait():
+    anciennes = [
+        {"jour": "2026-12-25", "service": "front", "cpu_pic": 0.1},
+        {"jour": "2026-12-26", "service": "front", "cpu_pic": 0.2},
+        {"jour": "2026-12-26", "service": "api", "cpu_pic": 0.3},
+    ]
+    nouvelles = [
+        {"jour": "2026-12-26", "service": "front", "cpu_pic": 0.4},
+        {"jour": "2026-12-26", "service": "api", "cpu_pic": 0.5},
+    ]
+    tables = audience.fusionner_hebergement({"jours": [], "hebergement": anciennes}, nouvelles)
+    assert [x["cpu_pic"] for x in tables["hebergement"]] == [0.1, 0.5, 0.4]
+
+
+def test_construire_tableau_conserve_hebergement_si_resume_audience_seul():
+    r = audience.agreger([_ligne("/epreuves/x", CHROME)], PLAGES, "2026-12-19")
+    base = {
+        "jours": [],
+        "pages": [],
+        "agents": [],
+        "pages_ia": [],
+        "reseaux": [],
+        "hebergement": [
+            {"jour": "2026-12-19", "service": "front", "cpu_pic": 0.08},
+            {"jour": "2026-12-18", "service": "api", "cpu_pic": 0.07},
+        ],
+    }
+    tables = audience.construire_tableau([r], base)
+    assert tables["jours"][0]["jour"] == "2026-12-19"
+    assert sorted(tables["hebergement"], key=lambda x: x["jour"]) == sorted(
+        base["hebergement"], key=lambda x: x["jour"]
+    )
+    # Un ancien tableau sans la table se charge comme une liste vide.
+    sans = audience.construire_tableau(
+        [r], {"jours": [], "pages": [], "agents": [], "pages_ia": []}
+    )
+    assert sans["hebergement"] == []
+
+
+def test_construire_tableau_remplace_hebergement_du_resume():
+    r = audience.agreger([_ligne("/epreuves/x", CHROME)], PLAGES, "2026-12-19")
+    r["hebergement"] = [{"jour": "2026-12-19", "service": "front", "cpu_pic": 0.11}]
+    base = {
+        "hebergement": [
+            {"jour": "2026-12-19", "service": "front", "cpu_pic": 0.01},
+            {"jour": "2026-12-18", "service": "api", "cpu_pic": 0.02},
+        ]
+    }
+    tables = audience.construire_tableau([r], base)
+    pics = {(x["jour"], x["service"]): x["cpu_pic"] for x in tables["hebergement"]}
+    assert pics == {("2026-12-18", "api"): 0.02, ("2026-12-19", "front"): 0.11}
+
+
+def test_collecter_hebergement_sans_cle_rend_des_lignes_nulles(monkeypatch):
+    import urllib.error
+
+    def refuse(*a, **k):
+        raise urllib.error.HTTPError("u", 401, "non", {}, None)
+
+    monkeypatch.delenv("RENDER_API_KEY", raising=False)
+    monkeypatch.setattr(audience, "_api", refuse)
+    lignes = audience.collecter_hebergement(JOUR_H)
+    assert [x["service"] for x in lignes] == ["front", "api"]
+    assert all(x["cpu_moy"] is None and x["ram_pic_mo"] is None for x in lignes)
+    assert all(x["cpu_limite"] == 0.5 and x["ram_limite_mo"] == 512 for x in lignes)
+    texte = json.dumps(lignes)
+    assert "Bearer" not in texte and "injectee" not in texte
+
+
+def test_collecter_hebergement_metrique_en_echec_laisse_le_champ_nul(monkeypatch):
+    def lire(chemin, params):
+        if chemin == "metrics/cpu" and params.get("aggregationMethod") == "AVG":
+            return [_serie([("2026-12-26T00:00:00Z", 0.07)])]
+        if chemin == "metrics/bandwidth":
+            raise audience.urllib.error.HTTPError("u", 500, "panne", {}, None)
+        if chemin.endswith("/events"):
+            return []
+        return []
+
+    monkeypatch.setattr(audience, "_api", lire)
+    monkeypatch.setattr(audience.time, "sleep", lambda *a: None)
+    lignes = audience.collecter_hebergement(JOUR_H)
+    front = next(x for x in lignes if x["service"] == "front")
+    assert front["cpu_moy"] == 0.07
+    # 500 n'est pas renvoyé par _api mocké via HTTPError 500 : _lire_api l'avale.
+    # Ici _api lève directement ; collecter passe par _lire_api.
+    assert front["bande_passante_mo"] is None
+    assert front["cpu_limite"] == 0.5
+
+
+def test_api_accepte_une_reponse_liste(monkeypatch):
+    class Reponse:
+        headers = {}
+
+        def read(self, *a):
+            return b'[{"unit": "mb", "values": []}]'
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    monkeypatch.setattr(audience.urllib.request, "urlopen", lambda *a, **k: Reponse())
+    assert audience._api("metrics/cpu", {}) == [{"unit": "mb", "values": []}]
+
+
+def test_jours_hebergement_manquants_dans_la_retention():
+    tables = {
+        "jours": [{"jour": "2026-12-01"}, {"jour": "2026-12-20"}, {"jour": "2026-12-26"}],
+        "hebergement": [
+            {"jour": "2026-12-20", "service": "front"},
+            {"jour": "2026-12-20", "service": "api"},
+        ],
+    }
+    assert audience.jours_hebergement_manquants(tables, "2026-12-26", recul=10) == ["2026-12-26"]
+    # 2026-12-01 est hors rétention de 10 jours.
