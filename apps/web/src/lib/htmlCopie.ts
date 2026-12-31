@@ -525,7 +525,8 @@ const LIGNE_FORMULE = /^([ \t]*)\$([^\$\n]+)\$$/gm;
  * - les symboles décomposés par la conversion passent par `reparerConversion` ;
  * - les formules refusées passent par `reparerFormule`.
  */
-function preparerFormules() {
+function preparerFormules(options?: { katex?: boolean }) {
+  const verifierKatex = options?.katex ?? true;
   return (arbre: Root, fichier: VFile) => {
     const source = String(fichier.value);
     visit(arbre, "element", (noeud, _index, parent) => {
@@ -548,7 +549,7 @@ function preparerFormules() {
       }
       const brut = toText(noeud, { whitespace: "pre" });
       const tex = reparerConversion(brut);
-      const repare = reparerFormule(tex, display) ?? (tex !== brut ? tex : null);
+      const repare = (verifierKatex ? reparerFormule(tex, display) : null) ?? (tex !== brut ? tex : null);
       if (repare !== null) noeud.children = [{ type: "text", value: repare }];
       return SKIP;
     });
@@ -655,15 +656,16 @@ function rendre(
     .use(remarkGfm, { singleTilde: false })
     .use(remarkMath)
     .use(remarkRehype, { allowDangerousHtml: true })
-    .use(preparerFormules);
+    .use(preparerFormules, { katex: options.katex });
   const formules = options.katex ? base.use(rehypeKatex, optionsKatex()).use(collerPonctuationMaths) : base;
+  const source = options.katex ? decouperCalculsLongs(normaliserMaths(contenu)) : normaliserMaths(contenu);
   const fichier = formules
     .use(preparerCopie, { sommaire })
     .use(figuresCorrige)
     .use(alertesCorrige, { guide: options.guide })
     .use(orienterBlocsDeTexte)
     .use(rehypeStringify)
-    .processSync(decouperCalculsLongs(normaliserMaths(contenu)));
+    .processSync(source);
   return { html: String(fichier), sommaire };
 }
 

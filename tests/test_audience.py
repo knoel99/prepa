@@ -446,3 +446,48 @@ def test_jours_hebergement_manquants_dans_la_retention():
     }
     assert audience.jours_hebergement_manquants(tables, "2026-12-26", recul=10) == ["2026-12-26"]
     # 2026-12-01 est hors rétention de 10 jours.
+
+
+def test_horodatages_render_termines_par_z(monkeypatch):
+    import datetime as dt
+
+    instant = dt.datetime(2026, 12, 29, 0, 0, tzinfo=dt.timezone(dt.timedelta(hours=2)))
+    assert audience._iso_utc(instant) == "2026-12-28T22:00:00Z"
+    params = audience._params_metrique("srv-test", "2026-12-29")
+    assert params["startTime"] == "2026-12-29T00:00:00Z"
+    assert params["endTime"] == "2026-12-30T00:00:00Z"
+    appels = []
+
+    def faux_lire(chemin, p):
+        appels.append((chemin, p))
+        return []
+
+    monkeypatch.setattr(audience, "_lire_api", faux_lire)
+    assert audience._collecter_evenements("srv-test", "2026-12-29") == []
+    assert appels[0][1]["startTime"] == "2026-12-29T00:00:00Z"
+    assert appels[0][1]["endTime"] == "2026-12-30T00:00:00Z"
+
+
+def test_jours_hebergement_manquants_detecte_lignes_nulles():
+    renseigne_front = audience.ligne_hebergement_nulle("2026-12-25", "front") | {"cpu_moy": 0.0}
+    renseigne_api = audience.ligne_hebergement_nulle("2026-12-25", "api") | {"http_2xx": 0.0}
+    partielle_nulle = {"jour": "2026-12-24", "service": "api", "cpu_moy": None}
+    tables = {
+        "jours": [
+            {"jour": "2026-12-24"},
+            {"jour": "2026-12-25"},
+            {"jour": "2026-12-26"},
+        ],
+        "hebergement": [
+            audience.ligne_hebergement_nulle("2026-12-24", "front") | {"cpu_moy": 0.05},
+            partielle_nulle,
+            renseigne_front,
+            renseigne_api,
+            audience.ligne_hebergement_nulle("2026-12-26", "front"),
+            audience.ligne_hebergement_nulle("2026-12-26", "api"),
+        ],
+    }
+    assert audience.jours_hebergement_manquants(tables, "2026-12-26", recul=10) == [
+        "2026-12-24",
+        "2026-12-26",
+    ]
