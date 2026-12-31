@@ -436,6 +436,11 @@ def _bornes_jour(jour: str) -> tuple[dt.datetime, dt.datetime]:
     return debut, debut + dt.timedelta(days=1)
 
 
+def _iso_utc(instant: dt.datetime) -> str:
+    """Horodatage UTC terminé par Z : l'API Render refuse `+00:00` sur métriques et événements."""
+    return instant.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def _dans_jour(horodatage: str, jour: str) -> bool:
     """Vrai si le point appartient au jour UTC ; le minuit suivant (endTime) est exclu."""
     debut, fin = _bornes_jour(jour)
@@ -612,6 +617,15 @@ def fusionner_hebergement(tables: dict | None, lignes: list[dict]) -> dict:
     return tables
 
 
+_CHAMPS_MESURES = tuple(c for c in _CHAMPS_HEBERGEMENT if c not in ("cpu_limite", "ram_limite_mo"))
+
+
+def _hebergement_renseigne(ligne: dict) -> bool:
+    """Faux si la ligne porte des champs de mesure mais qu'ils sont tous à None."""
+    cles = [c for c in _CHAMPS_MESURES if c in ligne]
+    return not cles or any(ligne[c] is not None for c in cles)
+
+
 def jours_hebergement_manquants(
     tables: dict | None, jusqu_a: str, recul: int = RETENTION_METRIQUES
 ):
@@ -622,7 +636,8 @@ def jours_hebergement_manquants(
     debut = fin - dt.timedelta(days=recul - 1)
     presents: dict[str, set[str]] = collections.defaultdict(set)
     for ligne in tables.get("hebergement") or []:
-        presents[ligne["jour"]].add(ligne.get("service", ""))
+        if _hebergement_renseigne(ligne):
+            presents[ligne["jour"]].add(ligne.get("service", ""))
     manquants = []
     for ligne in tables["jours"]:
         jour = ligne["jour"]
@@ -654,8 +669,8 @@ def _params_metrique(service_id: str, jour: str, **extra) -> dict:
     debut, fin = _bornes_jour(jour)
     return {
         "resource": service_id,
-        "startTime": debut.isoformat(),
-        "endTime": fin.isoformat(),
+        "startTime": _iso_utc(debut),
+        "endTime": _iso_utc(fin),
         "resolutionSeconds": 3600,
     } | extra
 
@@ -663,8 +678,8 @@ def _params_metrique(service_id: str, jour: str, **extra) -> dict:
 def _collecter_evenements(service_id: str, jour: str) -> list[dict] | None:
     debut, fin = _bornes_jour(jour)
     params: dict = {
-        "startTime": debut.isoformat(),
-        "endTime": fin.isoformat(),
+        "startTime": _iso_utc(debut),
+        "endTime": _iso_utc(fin),
         "limit": 100,
     }
     evenements: list[dict] = []

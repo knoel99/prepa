@@ -609,6 +609,31 @@ describe("rendu servi par le serveur (rendreTexte)", () => {
     assert.match(html, /<details/);
     assert.deepEqual(sommaire.map((e) => e.niveau), [2, 3]);
   });
+
+  it("n'appelle jamais katex.renderToString", async () => {
+    const { default: katex } = await import("katex");
+    const { rendreTexte } = await import("./htmlCopie.ts");
+    const original = katex.renderToString;
+    let appels = 0;
+    katex.renderToString = (() => {
+      appels += 1;
+      throw new Error("KaTeX ne doit pas tourner dans rendreTexte");
+    }) as typeof katex.renderToString;
+    try {
+      const md = [
+        "$a + b + c + d + e + f = g + h + i + j + k + l = m + n + o + p + q + r$",
+        "",
+        "Champ $E\\vec_{r}$ et $\\left(a$ puis $\\text{10 €}$ et $c /= 0$.",
+      ].join("\n");
+      const { html } = rendreTexte(md);
+      // passe() et rehype-katex avalent les exceptions : le compteur prouve l'absence d'appel.
+      assert.equal(appels, 0);
+      assert.doesNotMatch(html, /class="katex(?:-error)?"/);
+      assert.match(html, /\\neq/);
+    } finally {
+      katex.renderToString = original;
+    }
+  });
 });
 
 it("tableau des modèles en tête de corrigé rendu en <table>, lien compris", () => {

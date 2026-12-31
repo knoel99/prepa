@@ -104,7 +104,11 @@ services:
     # keepAliveTimeout 65 s : Node ferme sinon au bout de 5 s (en-tête
     # Keep-Alive: timeout=5). Le proxy Render réutilise la socket et répond 502.
     # Node 22 mesure headersTimeout à partir du premier octet, pas de l'idle.
-    startCommand: "cd apps/web && npm run start -- -H 0.0.0.0 -p $PORT --keepAliveTimeout 65000"
+    # Lancer directement Next (exec env) évite de garder un processus parent `npm`
+    # (~68 Mio de RAM sur Node 22). NODE_OPTIONS reste ici (jamais en envVars) pour
+    # ne pas brider `next build`. Attention : la commande enregistrée dans le tableau
+    # de bord Render ne se synchronise pas automatiquement depuis ce fichier.
+    startCommand: "cd apps/web && exec env MALLOC_ARENA_MAX=2 NODE_OPTIONS='--max-old-space-size=240 --max-semi-space-size=16' ./node_modules/.bin/next start -H 0.0.0.0 -p $PORT --keepAliveTimeout 65000"
     # Pas « / » : cette page SSR interroge tout le catalogue. La sonde Render
     # exige une réponse en 5 s ; au déploiement elle dépasse ce délai, Render
     # retire le front du routage et le navigateur voit un 502, alors que
@@ -118,6 +122,8 @@ services:
       - sujet-corriges.ai
       - labellecopie.fr
     envVars:
+      - key: MALLOC_ARENA_MAX          # glibc : évite la fragmentation mémoire sur 512 Mio (comme bellecopie-api)
+        value: "2"
       - key: NODE_VERSION
         value: "22"                       # aligné sur la CI (.github/workflows/web.yml)
       - key: API_ORIGIN                    # host:port du réseau privé (le code préfixe http://)
