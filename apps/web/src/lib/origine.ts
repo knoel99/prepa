@@ -16,7 +16,7 @@ export function origineApi(): string {
 // Relayés tels quels, Django prendrait l'appel pour une URL publique et remplacerait
 // l'hôte interne, absent de ALLOWED_HOSTS. Le proxy Render les reposerait de toute
 // façon sur un hairpin public ; le secret front couvre ce cas.
-const ENTETES_TRANSMIS = ["x-forwarded-for", "x-forwarded-host", "x-forwarded-proto", "forwarded"];
+export const ENTETES_TRANSMIS = ["x-forwarded-for", "x-forwarded-host", "x-forwarded-proto", "forwarded"] as const;
 
 /** En-têtes serveur Next → Django : secret front posé, en-têtes de relais du navigateur retirés. */
 export function entetesInternes(init?: HeadersInit): Headers {

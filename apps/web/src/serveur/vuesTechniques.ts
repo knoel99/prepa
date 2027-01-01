@@ -19,7 +19,7 @@ import { SITE_URL } from "../lib/marque.ts";
 import { markdownFiche } from "../lib/markdownFiche.ts";
 import { CORS_MCP, MAX_CORPS, traiterChargeMcp } from "../lib/mcp/http.ts";
 import type { SourceCatalogue } from "../lib/mcp/serveur.ts";
-import { entetesInternes, origineApi } from "../lib/origine.ts";
+import { ENTETES_TRANSMIS, entetesInternes, origineApi } from "../lib/origine.ts";
 import { LIENS_LEGAUX } from "../lib/pagesLegales.ts";
 import { facettes, filtrer, type FicheInstantane } from "../lib/recherche.ts";
 import { statutAReprendre } from "../lib/reprise.ts";
@@ -319,17 +319,28 @@ export function preparerEntetesRelais(entetesEntrants: Headers): Record<string, 
   return out;
 }
 
+const NON_RELAYES_ENTRANT = new Set<string>([
+  "host",
+  "connection",
+  "keep-alive",
+  "transfer-encoding",
+  "content-length",
+  "x-bellecopie-front",
+  ENTETE_CLIENT,
+  ...ENTETES_TRANSMIS,
+]);
+
 /** Prépare les en-têtes sortants côté Node sans instancier Web `Headers` (évite `undici`). */
-function preparerEntetesRelaisNode(req: IncomingMessage): Record<string, string> {
+export function preparerEntetesRelaisNode(req: Pick<IncomingMessage, "headers">): Record<string, string> {
   const out: Record<string, string> = {};
   for (const [k, v] of Object.entries(req.headers)) {
     const cle = k.toLowerCase();
-    if (cle === "host" || cle === "connection" || cle === "content-length" || cle === "x-bellecopie-front") continue;
+    if (NON_RELAYES_ENTRANT.has(cle)) continue;
     if (typeof v === "string") out[cle] = v;
     else if (Array.isArray(v)) out[cle] = v.join(", ");
   }
   poserSecretFront(out);
-  out[ENTETE_CLIENT] = cleClient(lecteurEntetesNode(req));
+  out[ENTETE_CLIENT] = cleClient(lecteurEntetesNode(req as IncomingMessage));
   return out;
 }
 
