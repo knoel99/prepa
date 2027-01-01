@@ -62,7 +62,15 @@ import {
 } from "../lib/promptPublic.ts";
 import { lignesCarte, type Facettes, type FicheInstantane, type GroupeSession } from "../lib/recherche.ts";
 import { COCHES_CORRIGE, emojiMatiere, etatCorrigeSession, type EtatCorrigeSession } from "../lib/sessions.ts";
-import { graduations, type Affichage, type JourAudience } from "../lib/statistiques.ts";
+import {
+  graduations,
+  resumeSerie,
+  type Affichage,
+  type ExtraitMetriques,
+  type JourAudience,
+  type PointMetrique,
+  type TypeEvenementMetrique,
+} from "../lib/statistiques.ts";
 import type { EpreuveDetail, HistoriqueCorrige } from "../lib/types.ts";
 import { iconeChevron, iconeFiltres } from "./icones.ts";
 import { echHtml, rendreTexteServeur } from "./markdownServeur.ts";
@@ -796,3 +804,187 @@ export function rendrePartage(titre: string, parts: { libelle: string; valeur: n
   );
   return `<section class="viz mt-8"><h2 class="titre-section">${echHtml(titre)}</h2><div class="mt-3 flex h-6 gap-0.5 overflow-hidden rounded" role="img" aria-label="${echHtml(aria)}">${barres}</div>${legende}</section>`;
 }
+
+// ------------------------------------------------------------ Séries temporelles (style Grafana)
+
+export type SerieTemporelle = {
+  libelle: string;
+  couleur: string;
+  tirets?: boolean;
+  aire?: boolean;
+  valeur: (p: PointMetrique) => number | null | undefined;
+};
+
+const LIBELLES_EVENEMENT: Record<TypeEvenementMetrique, { libelle: string; couleur: string }> = {
+  deploy: { libelle: "Déploiement", couleur: "var(--color-accent)" },
+  restart: { libelle: "Redémarrage", couleur: "var(--serie-4)" },
+  oom: { libelle: "OOM (mémoire saturée)", couleur: "var(--grafana-oom)" },
+};
+
+const pad2Utc = (n: number) => (n < 10 ? `0${n}` : String(n));
+
+function fmtHorodatageAxe(tsMs: number, dureeMs: number, montrerDate: boolean): string {
+  const d = new Date(tsMs);
+  if (dureeMs > 48 * 3600_000) return fmtDateCourteUtc(d);
+  const hhmm = `${pad2Utc(d.getUTCHours())}:${pad2Utc(d.getUTCMinutes())}`;
+  return montrerDate ? `${fmtDateCourteUtc(d)} ${hhmm}` : hhmm;
+}
+
+function fmtHorodatageComplet(tsMs: number): string {
+  const d = new Date(tsMs);
+  return `${fmtDateCourteUtc(d)} ${pad2Utc(d.getUTCHours())}:${pad2Utc(d.getUTCMinutes())} UTC`;
+}
+
+function echJsonScript(objet: unknown): string {
+  return JSON.stringify(objet).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
+}
+
+/**
+ * Panneau de série temporelle façon Grafana : courbes SVG + aire légère, plafond forfait,
+ * marqueurs verticaux d'événements, légende tabulaire Actuel/Moy/Pic (lisible sans JS)
+ * et données JSON numériques pour le curseur interactif synchronisé côté client.
+ */
+export function rendreSerieTemporelle(opts: {
+  titre: string;
+  groupe: string;
+  extrait: ExtraitMetriques;
+  series: SerieTemporelle[];
+  unite?: string;
+  plafond?: number | null;
+  fractionnaire?: boolean;
+  decimales?: number;
+}): string {
+  const { titre, groupe, extrait, series, unite = "", plafond, fractionnaire = false } = opts;
+  const decimales = opts.decimales ?? (fractionnaire ? 3 : 0);
+  const fmtVal = (v: number) => fmtNombreFr(v, decimales);
+
+  const seriesActives = series
+    .map((s) => {
+      const pts: [number, number][] = [];
+      for (const p of extrait.points) {
+        const v = s.valeur(p);
+        if (v != null && Number.isFinite(v)) pts.push([p.tsMs, v]);
+      }
+      return { serie: s, pts, resume: resumeSerie(extrait.points, s.valeur) };
+    })
+    .filter((item) => item.pts.length > 0 && item.resume !== null);
+
+  if (seriesActives.length === 0) return "";
+
+  let maxVal = plafond ?? 0;
+  for (const item of seriesActives) {
+    if (item.resume && item.resume.pic > maxVal) maxVal = item.resume.pic;
+  }
+  const ticks = graduations(maxVal, fractionnaire);
+  const haut = ticks[4]!;
+  const debutMs = extrait.debutMs;
+  const finMs = extrait.finMs;
+  const spanMs = Math.max(1, finMs - debutMs);
+  const seuilTrouMs = Math.max(extrait.pasMs * 3.5, 900_000);
+
+  const xDe = (tsMs: number) => (finMs === debutMs ? VIZ_L / 2 : ((tsMs - debutMs) / spanMs) * VIZ_L);
+  const yDe = (v: number) => VIZ_H - Math.max(0, Math.min(1, v / haut)) * VIZ_H;
+
+  const lignesGrille = ticks
+    .map((t) => {
+      const y = VIZ_H - (t / haut) * VIZ_H;
+      return `<line x1="0" x2="${VIZ_L}" y1="${y}" y2="${y}" stroke="var(--color-filet)" vector-effect="non-scaling-stroke"/>`;
+    })
+    .join("");
+
+  const lignePlafond =
+    plafond != null && haut > 0
+      ? `<line x1="0" x2="${VIZ_L}" y1="${yDe(plafond)}" y2="${yDe(plafond)}" stroke="var(--color-encre)" stroke-dasharray="6 4" vector-effect="non-scaling-stroke"><title>${echHtml(`Limite du forfait : ${fmtVal(plafond)}${unite ? ` ${unite}` : ""}`)}</title></line>`
+      : "";
+
+  let formes = "";
+  for (const { serie, pts } of seriesActives) {
+    // Découpe en segments continus si des points manquent (> 3,5 pas).
+    const segments: [number, number][][] = [];
+    let courant: [number, number][] = [];
+    for (const pt of pts) {
+      if (courant.length > 0 && pt[0] - courant.at(-1)![0] > seuilTrouMs) {
+        segments.push(courant);
+        courant = [];
+      }
+      courant.push(pt);
+    }
+    if (courant.length > 0) segments.push(courant);
+
+    for (const seg of segments) {
+      if (seg.length === 1) {
+        const [ts, v] = seg[0]!;
+        formes += `<circle cx="${xDe(ts).toFixed(1)}" cy="${yDe(v).toFixed(1)}" r="3" fill="${serie.couleur}"/>`;
+        continue;
+      }
+      const coords = seg.map(([ts, v]) => `${xDe(ts).toFixed(1)},${yDe(v).toFixed(1)}`);
+      if (serie.aire !== false) {
+        const x0 = xDe(seg[0]![0]).toFixed(1);
+        const x1 = xDe(seg.at(-1)![0]).toFixed(1);
+        formes += `<polygon fill="${serie.couleur}" fill-opacity="0.11" points="${x0},${VIZ_H} ${coords.join(" ")} ${x1},${VIZ_H}"/>`;
+      }
+      const dash = serie.tirets ? ` stroke-dasharray="4 3"` : "";
+      formes += `<polyline fill="none" stroke="${serie.couleur}" stroke-width="2"${dash} stroke-linejoin="round" vector-effect="non-scaling-stroke" points="${coords.join(" ")}"/>`;
+    }
+  }
+
+  const traitsEvenements = extrait.evenements
+    .map((ev) => {
+      const cfg = LIBELLES_EVENEMENT[ev.type];
+      const x = xDe(ev.tsMs).toFixed(1);
+      return `<line x1="${x}" x2="${x}" y1="0" y2="${VIZ_H}" stroke="${cfg.couleur}" stroke-width="1.5" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"><title>${echHtml(`${cfg.libelle} — ${fmtHorodatageComplet(ev.tsMs)}`)}</title></line>`;
+    })
+    .join("");
+
+  const axeGauche = ticks
+    .map(
+      (t) =>
+        `<span class="absolute right-0 -translate-y-1/2" style="top:${100 - (t / haut) * 100}%">${echHtml(fmtVal(t))}</span>`,
+    )
+    .join("");
+
+  const nbRep = 5;
+  const repX = Array.from({ length: nbRep }, (_, idx) => {
+    const ts = debutMs + (spanMs * idx) / (nbRep - 1);
+    const montrerDate = idx === 0 || idx === nbRep - 1;
+    const cls = idx === 1 || idx === 3 ? ` class="hidden sm:inline"` : "";
+    return `<span${cls}>${echHtml(fmtHorodatageAxe(ts, spanMs, montrerDate))}</span>`;
+  }).join("");
+
+  const legendeRows = seriesActives
+    .map(({ serie, resume }) => {
+      const suffixe = unite ? ` ${unite}` : "";
+      return `<tr class="grafana-legende__ligne"><th scope="row" class="grafana-legende__nom"><span aria-hidden="true" class="inline-block size-2.5 shrink-0 rounded-sm" style="background:${serie.couleur}"></span><span>${echHtml(serie.libelle)}</span></th><td>${echHtml(`${fmtVal(resume!.actuel)}${suffixe}`)}</td><td>${echHtml(`${fmtVal(resume!.moyenne)}${suffixe}`)}</td><td>${echHtml(`${fmtVal(resume!.pic)}${suffixe}`)}</td></tr>`;
+    })
+    .join("");
+
+  const payload = echJsonScript({
+    debutMs,
+    finMs,
+    unite,
+    decimales,
+    series: seriesActives.map(({ serie, pts }) => ({
+      libelle: serie.libelle,
+      couleur: serie.couleur,
+      pts,
+    })),
+    evenements: extrait.evenements.map((ev) => ({ tsMs: ev.tsMs, type: ev.type })),
+  });
+
+  const labelAria = `${titre}, du ${fmtHorodatageComplet(debutMs)} au ${fmtHorodatageComplet(finMs)}`;
+
+  return `<article class="viz grafana-panneau min-w-0 rounded-lg border p-4" data-grafana-panneau data-grafana-groupe="${echHtml(groupe)}">
+<div class="flex flex-wrap items-baseline justify-between gap-2"><h3 class="text-sm font-semibold">${echHtml(titre)}</h3>${plafond != null ? `<span class="text-xs text-gris tabular-nums">Limite : ${echHtml(`${fmtVal(plafond)}${unite ? ` ${unite}` : ""}`)}</span>` : ""}</div>
+<div class="mt-3 flex gap-2">
+<div class="relative w-11 shrink-0 text-right text-xs text-gris tabular-nums" aria-hidden="true">${axeGauche}</div>
+<div class="grafana-zone relative min-w-0 flex-1" data-grafana-zone>
+<svg viewBox="0 0 ${VIZ_L} ${VIZ_H}" preserveAspectRatio="none" class="block h-44 w-full overflow-visible" role="img" aria-label="${echHtml(labelAria)}">${lignesGrille}${lignePlafond}${formes}${traitsEvenements}<line class="grafana-curseur" data-grafana-curseur x1="0" x2="0" y1="0" y2="${VIZ_H}" stroke="var(--color-encre)" stroke-opacity="0.55" stroke-width="1" vector-effect="non-scaling-stroke" visibility="hidden"/></svg>
+<div class="grafana-bulle" data-grafana-bulle hidden></div>
+</div>
+</div>
+<div class="ml-13 mt-1 flex justify-between text-[11px] text-gris tabular-nums" aria-hidden="true">${repX}</div>
+<div class="mt-3 overflow-x-auto"><table class="grafana-legende w-full text-xs tabular-nums"><thead><tr><th scope="col">Série</th><th scope="col">Actuel</th><th scope="col">Moy.</th><th scope="col">Pic</th></tr></thead><tbody>${legendeRows}</tbody></table></div>
+<script type="application/json" data-grafana-serie>${payload}</script>
+</article>`;
+}
+

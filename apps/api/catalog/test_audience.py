@@ -35,4 +35,19 @@ class RouteAudienceTests(AvecFront, TestCase):
         with self.assertRaises(CleInvalide):
             exiger_cle_publiee("audience/tableau.json")
         with self.assertRaises(CleInvalide):
+            exiger_cle_publiee("audience/metriques.json")
+        with self.assertRaises(CleInvalide):
             exiger_cle_publiee("audience/autre.json")
+
+    def test_sert_les_metriques_hebergement(self):
+        (self.racine / "audience").mkdir()
+        (self.racine / "audience" / "metriques.json").write_text('{"version": 1, "services": {}}')
+        r = self.client.get("/api/catalog/hebergement/")
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r.json(), {"version": 1, "services": {}})
+        self.assertIn("max-age=300", r["Cache-Control"])
+        self.assertEqual(r["X-Content-Type-Options"], "nosniff")
+        self.assertEqual(r["X-Robots-Tag"], "noindex")
+
+    def test_404_sans_metriques_hebergement(self):
+        self.assertEqual(self.client.get("/api/catalog/hebergement/").status_code, 404)

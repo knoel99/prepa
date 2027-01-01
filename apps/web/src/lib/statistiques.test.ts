@@ -146,4 +146,58 @@ describe("hébergement Render", () => {
     assert.equal(s.dernier?.visiteurs, 2);
     assert.deepEqual(joursHebergement(undefined, "front"), []);
   });
+
+  it("sélectionne fin (5 min) pour ≤ 48 h, horaire (1 h) pour ≥ 7 j, et résume les séries", async () => {
+    const { extraireFenetreMetriques, hrefStatistiques: hrefS, lireFenetreMetriques, resumeSerie } = await import(
+      "./statistiques.ts"
+    );
+    assert.equal(lireFenetreMetriques({}), "24h");
+    assert.equal(lireFenetreMetriques({ fenetre: "6h" }), "6h");
+    assert.equal(lireFenetreMetriques({ fenetre: "invalide" }), "24h");
+    assert.equal(hrefS(FILTRES_DEFAUT, "24h"), "/statistiques");
+    assert.equal(hrefS(FILTRES_DEFAUT, "6h"), "/statistiques?fenetre=6h");
+    assert.equal(hrefS({ ...FILTRES_DEFAUT, periode: "7" }, "7j"), "/statistiques?periode=7&fenetre=7j");
+
+    const srv = {
+      nom: "bellecopie-front",
+      limites: { cpu: 0.5, ram_mo: 512 },
+      fin: [
+        { t: "2027-01-01T10:00:00Z", ram_mo: 200 },
+        { t: "2027-01-01T18:00:00Z", ram_mo: 220 },
+        { t: "2027-01-01T19:00:00Z", ram_mo: 260 },
+      ],
+      horaire: [
+        { t: "2026-12-20T00:00:00Z", ram_mo: 190 },
+        { t: "2026-12-30T00:00:00Z", ram_mo: 240 },
+        { t: "2027-01-01T19:00:00Z", ram_mo: 250 },
+      ],
+      evenements: [
+        { t: "2026-12-21T00:00:00Z", type: "deploy" as const },
+        { t: "2027-01-01T18:30:00Z", type: "oom" as const },
+      ],
+    };
+
+    const ex6h = extraireFenetreMetriques(srv, "6h");
+    assert.ok(ex6h);
+    assert.equal(ex6h.pasLibelle, "5 min");
+    assert.deepEqual(
+      ex6h.points.map((p) => p.ram_mo),
+      [220, 260],
+    );
+    assert.deepEqual(
+      ex6h.evenements.map((e) => e.type),
+      ["oom"],
+    );
+    const r = resumeSerie(ex6h.points, (p) => p.ram_mo);
+    assert.deepEqual(r, { actuel: 260, moyenne: 240, pic: 260, min: 220 });
+
+    const ex7j = extraireFenetreMetriques(srv, "7j");
+    assert.ok(ex7j);
+    assert.equal(ex7j.pasLibelle, "1 h");
+    assert.deepEqual(
+      ex7j.points.map((p) => p.ram_mo),
+      [240, 250],
+    );
+  });
 });
+

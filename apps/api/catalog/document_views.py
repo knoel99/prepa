@@ -29,6 +29,7 @@ from .cles import cle_plate_pdf, reecrire_cle_plate
 from .corriges import cle_figure, nom_valide, slug_valide
 from .document_store import (
     CLE_AUDIENCE,
+    CLE_METRIQUES_HEBERGEMENT,
     CleInvalide,
     DocumentIllisible,
     DocumentIntrouvable,
@@ -299,3 +300,27 @@ def audience(request):
     reponse = HttpResponse(contenu, content_type="application/json")
     reponse["Cache-Control"] = "public, max-age=600"
     return reponse
+
+
+@require_safe
+@limiter_lecture
+def hebergement(request):
+    """GET /api/catalog/hebergement/ — séries temporelles Render (docs/AUDIENCE.md).
+
+    Mesures matérielles (CPU, RAM, RSS, disque, connexions, HTTP, latence) collectées
+    toutes les heures par ``metriques-render.yml`` et déposées sous ``audience/metriques.json``.
+    """
+    try:
+        contenu = get_document_store().lire_texte(CLE_METRIQUES_HEBERGEMENT)
+    except DocumentIntrouvable:
+        return _introuvable()
+    except ImproperlyConfigured:
+        logger.warning("stockage documents non configuré")
+        return _erreur(503, "stockage non configuré")
+    except (StockageIndisponible, DocumentIllisible) as exc:
+        logger.warning("lecture métriques hébergement impossible (%s)", type(exc).__name__)
+        return _erreur(502, "stockage indisponible")
+    reponse = HttpResponse(contenu, content_type="application/json")
+    reponse["Cache-Control"] = "public, max-age=300"
+    reponse["X-Content-Type-Options"] = "nosniff"
+    return _hors_index(reponse)

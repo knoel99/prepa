@@ -236,3 +236,39 @@ describe("revalidation ETag / 304 de l'instantané", () => {
   });
 });
 
+describe("graphiques temporels Grafana (/statistiques)", () => {
+  it("rend les courbes SVG, la limite, les événements et échappe </script> dans le JSON embarqué", async () => {
+    const { rendreSerieTemporelle } = await import("./composants.ts");
+    const html = rendreSerieTemporelle({
+      titre: "Mémoire RAM (Mo) </script><script>alert(1)</script>",
+      groupe: "front",
+      unite: "Mo",
+      plafond: 512,
+      decimales: 1,
+      extrait: {
+        points: [
+          { t: "2027-01-01T18:00:00Z", tsMs: Date.parse("2027-01-01T18:00:00Z"), ram_mo: 210.5, rss_mo: 170.2 },
+          { t: "2027-01-01T18:05:00Z", tsMs: Date.parse("2027-01-01T18:05:00Z"), ram_mo: 248.3, rss_mo: 195.8 },
+        ],
+        evenements: [{ t: "2027-01-01T18:02:00Z", tsMs: Date.parse("2027-01-01T18:02:00Z"), type: "oom" }],
+        debutMs: Date.parse("2027-01-01T18:00:00Z"),
+        finMs: Date.parse("2027-01-01T18:05:00Z"),
+        pasMs: 300_000,
+        pasLibelle: "5 min",
+      },
+      series: [
+        { libelle: "Working set", couleur: "var(--serie-1)", valeur: (p) => p.ram_mo },
+        { libelle: "RSS </script>", couleur: "var(--serie-3)", aire: false, valeur: (p) => p.rss_mo },
+      ],
+    });
+    assert.match(html, /data-grafana-panneau/);
+    assert.match(html, /<polyline /);
+    assert.match(html, /<polygon /);
+    assert.match(html, /OOM \(mémoire saturée\)/);
+    assert.match(html, /Limite : 512 Mo/);
+    assert.doesNotMatch(html, /<script>alert/);
+    assert.match(html, /\\u003c\/script\\u003e/);
+  });
+});
+
+

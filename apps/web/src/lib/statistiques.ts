@@ -27,6 +27,64 @@ export type TableauAudience = {
 };
 
 export type ServiceHebergement = "front" | "api";
+export type ServiceMetrique = "front" | "api" | "db";
+
+/** Point d'une série temporelle matérielle (`scripts/metriques_render.py`). */
+export type PointMetrique = {
+  t: string;
+  cpu?: number | null;
+  cpu_pic?: number | null;
+  ram_mo?: number | null;
+  ram_pic_mo?: number | null;
+  rss_mo?: number | null;
+  http?: number | null;
+  http_5xx?: number | null;
+  p95_ms?: number | null;
+  disque_mo?: number | null;
+  connexions?: number | null;
+};
+
+export type TypeEvenementMetrique = "deploy" | "restart" | "oom";
+export type EvenementMetrique = { t: string; type: TypeEvenementMetrique };
+
+export type LimitesService = {
+  cpu?: number | null;
+  ram_mo?: number | null;
+  disque_mo?: number | null;
+  connexions?: number | null;
+};
+
+export type SerieServiceMetriques = {
+  nom: string;
+  limites: LimitesService;
+  fin: PointMetrique[];
+  horaire: PointMetrique[];
+  evenements?: EvenementMetrique[];
+};
+
+export type TableauMetriques = {
+  version: number;
+  genere_le: string;
+  services: Partial<Record<ServiceMetrique, SerieServiceMetriques>>;
+};
+
+export const FENETRES_METRIQUES = {
+  "6h": "6 h",
+  "24h": "24 h",
+  "48h": "48 h",
+  "7j": "7 jours",
+  "30j": "30 jours",
+} as const;
+export type FenetreMetriques = keyof typeof FENETRES_METRIQUES;
+export const FENETRE_METRIQUES_DEFAUT: FenetreMetriques = "24h";
+
+const DUREES_FENETRE_MS: Record<FenetreMetriques, number> = {
+  "6h": 6 * 3600_000,
+  "24h": 24 * 3600_000,
+  "48h": 48 * 3600_000,
+  "7j": 7 * 24 * 3600_000,
+  "30j": 30 * 24 * 3600_000,
+};
 
 /** Une ligne par jour UTC et par service Render (scripts/audience.py, table `hebergement`). */
 export type JourHebergement = {
@@ -107,13 +165,20 @@ export function lireFiltres(p: Parametres): FiltresAudience {
   return { periode, du, au, affichage: premier(p.affichage) === "courbes" ? "courbes" : "barres" };
 }
 
+/** Fenêtre temporelle des métriques matérielles (`?fenetre=6h|24h|48h|7j|30j`). */
+export function lireFenetreMetriques(p: Parametres): FenetreMetriques {
+  const brut = premier(p.fenetre) ?? "";
+  return Object.hasOwn(FENETRES_METRIQUES, brut) ? (brut as FenetreMetriques) : FENETRE_METRIQUES_DEFAUT;
+}
+
 /** Adresse de la page pour ces filtres, sans les valeurs par défaut. */
-export function hrefStatistiques(f: FiltresAudience): string {
+export function hrefStatistiques(f: FiltresAudience, fenetre?: FenetreMetriques): string {
   const q = new URLSearchParams();
   if (f.periode && f.periode !== FILTRES_DEFAUT.periode) q.set("periode", f.periode);
   if (!f.periode && f.du) q.set("du", f.du);
   if (!f.periode && f.au) q.set("au", f.au);
   if (f.affichage !== FILTRES_DEFAUT.affichage) q.set("affichage", f.affichage);
+  if (fenetre && fenetre !== FENETRE_METRIQUES_DEFAUT) q.set("fenetre", fenetre);
   return q.size ? `/statistiques?${q}` : "/statistiques";
 }
 
@@ -222,3 +287,77 @@ export function graduations(max: number, fractionnaire = false): number[] {
   const pas = fractionnaire ? pasRond : Math.max(1, pasRond);
   return [0, 1, 2, 3, 4].map((i) => i * pas);
 }
+
+export type ExtraitMetriques = {
+  points: (PointMetrique & { tsMs: number })[];
+  evenements: (EvenementMetrique & { tsMs: number })[];
+  debutMs: number;
+  finMs: number;
+  pasMs: number;
+  pasLibelle: "5 min" | "1 h";
+};
+
+/**
+ * Sélectionne la série adaptée à `fenetre` (`fin` 5 min pour ≤ 48 h, `horaire` 1 h au-delà)
+ * et filtre points et événements sur la plage `[dernier - durée, dernier]`.
+ */
+export function extraireFenetreMetriques(
+  service: SerieServiceMetriques | undefined,
+  fenetre: FenetreMetriques,
+): ExtraitMetriques | null {
+  if (!service) return null;
+  const veutFin = fenetre === "6h" || fenetre === "24h" || fenetre === "48h";
+  const utiliserFin = veutFin && (service.fin?.length ?? 0) > 0;
+  const source = utiliserFin ? service.fin : service.horaire ?? [];
+  if (source.length === 0) return null;
+
+  const avecTs = source
+    .map((pt) => ({ ...pt, tsMs: Date.parse(pt.t) }))
+    .filter((pt) => Number.isFinite(pt.tsMs))
+    .sort((a, b) => a.tsMs - b.tsMs);
+  if (avecTs.length === 0) return null;
+
+  const finMs = avecTs.at(-1)!.tsMs;
+  const duree = DUREES_FENETRE_MS[fenetre];
+  const seuilMs = finMs - duree;
+  const points = avecTs.filter((pt) => pt.tsMs >= seuilMs);
+  if (points.length === 0) return null;
+
+  const debutMs = Math.min(seuilMs, points[0]!.tsMs);
+  const evenements = (service.evenements ?? [])
+    .map((ev) => ({ ...ev, tsMs: Date.parse(ev.t) }))
+    .filter((ev) => Number.isFinite(ev.tsMs) && ev.tsMs >= debutMs && ev.tsMs <= finMs)
+    .sort((a, b) => a.tsMs - b.tsMs);
+
+  return {
+    points,
+    evenements,
+    debutMs: points[0]!.tsMs,
+    finMs,
+    pasMs: utiliserFin ? 300_000 : 3600_000,
+    pasLibelle: utiliserFin ? "5 min" : "1 h",
+  };
+}
+
+export type ResumeSerie = { actuel: number; moyenne: number; pic: number; min: number };
+
+/** Résumé façon Grafana (`Actuel`, `Moy.`, `Pic`, `Min`) d'une série numérique. */
+export function resumeSerie<P>(points: readonly P[], valeur: (p: P) => number | null | undefined): ResumeSerie | null {
+  let somme = 0;
+  let n = 0;
+  let pic = -Infinity;
+  let min = Infinity;
+  let actuel: number | null = null;
+  for (const pt of points) {
+    const v = valeur(pt);
+    if (v == null || !Number.isFinite(v)) continue;
+    somme += v;
+    n += 1;
+    if (v > pic) pic = v;
+    if (v < min) min = v;
+    actuel = v;
+  }
+  if (n === 0 || actuel === null) return null;
+  return { actuel, moyenne: somme / n, pic, min };
+}
+

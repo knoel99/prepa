@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from django.urls import path
 
-from .document_views import audience, document_contenu, figure_corrige
+from .document_views import audience, document_contenu, figure_corrige, hebergement
 from .prompt_vue import PromptEpreuveView
 from .views import (
     ExamContextDetailView,
@@ -30,6 +30,8 @@ urlpatterns = [
     path("documents/<path:cle>", document_contenu, name="document"),
     # Statistiques d'audience (page /statistiques du front).
     path("audience/", audience, name="audience"),
+    # Séries temporelles matérielles Render (page /statistiques du front).
+    path("hebergement/", hebergement, name="hebergement"),
     # Figures SVG des corrigés : slug et nom validés dans la vue (404 sinon).
     path(
         "figures/corriges/<str:slug>/<str:fichier>",

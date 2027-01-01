@@ -3735,6 +3735,7 @@ ul.prompt-public__liste {
   --serie-2: #f47230;
   --serie-3: #00b894;
   --serie-4: #f2a600;
+  --grafana-oom: #dc2626;
 }
 
 :root[data-theme="dark"] .viz {
@@ -3742,6 +3743,7 @@ ul.prompt-public__liste {
   --serie-2: #e76624;
   --serie-3: #00a888;
   --serie-4: #d28e05;
+  --grafana-oom: #f87171;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -3750,5 +3752,88 @@ ul.prompt-public__liste {
     --serie-2: #e76624;
     --serie-3: #00a888;
     --serie-4: #d28e05;
+    --grafana-oom: #f87171;
   }
 }
+
+.grafana-zone {
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.grafana-bulle {
+  position: absolute;
+  top: 0.25rem;
+  z-index: 10;
+  min-width: 11rem;
+  max-width: 16rem;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--color-filet);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+  color: var(--color-encre);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.14);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.grafana-bulle__heure {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  color: var(--color-encre);
+}
+
+.grafana-bulle__ligne {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.grafana-bulle__nom {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--color-gris);
+}
+
+.grafana-bulle__evenement {
+  margin-top: 0.3rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--color-filet);
+  font-weight: 600;
+}
+
+.grafana-legende {
+  border-collapse: collapse;
+}
+
+.grafana-legende thead th {
+  padding: 0.2rem 0.25rem;
+  border-bottom: 1px solid var(--color-filet);
+  color: var(--color-gris);
+  font-weight: 500;
+  text-align: right;
+}
+
+.grafana-legende thead th:first-child {
+  text-align: left;
+}
+
+.grafana-legende__ligne th,
+.grafana-legende__ligne td {
+  padding: 0.25rem 0.25rem;
+  text-align: right;
+}
+
+.grafana-legende__nom {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 400;
+  text-align: left;
+  color: var(--color-encre);
+}
+
