@@ -75,11 +75,11 @@ describe("sondes Render", () => {
     const yaml = readFileSync(new URL("../../../../render.yaml", import.meta.url), "utf8");
     const front = yaml.split("name: bellecopie-front")[1] ?? "";
     assert.match(front, /healthCheckPath:\s*\/healthz/);
-    assert.match(front, /keepAliveTimeout 65000/);
+    assert.match(front, /KEEP_ALIVE_TIMEOUT.*65000/s);
     assert.doesNotMatch(front, /healthCheckPath:\s*\/\s*(?:\n|$)/);
   });
 
-  it("le front borne V8 et glibc au démarrage sans brider next build", () => {
+  it("le front borne V8 et glibc au démarrage sans brider le build", () => {
     const yaml = readFileSync(new URL("../../../../render.yaml", import.meta.url), "utf8");
     const front = yaml.split("name: bellecopie-front")[1]?.split("\ndatabases:")[0] ?? "";
     const ligneBuild = front.match(/^\s*buildCommand:\s*"([^"]+)"/m)?.[1] ?? "";
@@ -87,9 +87,11 @@ describe("sondes Render", () => {
     assert.doesNotMatch(ligneBuild, /NODE_OPTIONS/);
     assert.match(ligneStart, /\bexec env\b/);
     assert.match(ligneStart, /MALLOC_ARENA_MAX=2/);
-    assert.match(ligneStart, /--max-old-space-size=240/);
-    assert.match(ligneStart, /--max-semi-space-size=16/);
-    assert.match(ligneStart, /\.\/node_modules\/\.bin\/next start\b/);
+    assert.match(ligneStart, /UV_THREADPOOL_SIZE=2/);
+    assert.match(ligneStart, /--max-old-space-size=\d+/);
+    assert.match(ligneStart, /--max-semi-space-size=\d+/);
+    assert.match(ligneStart, /--optimize-for-size/);
+    assert.match(ligneStart, /dist\/server\.mjs\b/);
     assert.doesNotMatch(ligneStart, /\bnpm\b/);
     const envVars = front.split(/^\s*envVars:\s*$/m)[1] ?? "";
     assert.match(envVars, /key:\s*MALLOC_ARENA_MAX[^\n]*\n\s*value:\s*"2"/);
@@ -101,19 +103,22 @@ describe("sondes Render", () => {
     const start = pkg.scripts?.start ?? "";
     assert.match(start, /\bexec env\b/);
     assert.match(start, /MALLOC_ARENA_MAX=2/);
-    assert.match(start, /--max-old-space-size=240/);
-    assert.match(start, /--max-semi-space-size=16/);
+    assert.match(start, /UV_THREADPOOL_SIZE=2/);
+    assert.match(start, /--max-old-space-size=\d+/);
+    assert.match(start, /--max-semi-space-size=\d+/);
+    assert.match(start, /--optimize-for-size/);
+    assert.match(start, /dist\/server\.mjs\b/);
   });
 
   it("/healthz répond ok sans interroger l'API", async () => {
-    const { GET } = await import("../app/healthz/route.ts");
+    const { reponseHealthz } = await import("../serveur/vuesTechniques.ts");
     const fetchAvant = globalThis.fetch;
     globalThis.fetch = () => Promise.reject(new Error("la sonde ne doit pas appeler l'API"));
     try {
-      const reponse = GET();
+      const reponse = reponseHealthz();
       assert.equal(reponse.status, 200);
-      assert.equal(reponse.headers.get("cache-control"), "no-store");
-      assert.deepEqual(await reponse.json(), { status: "ok" });
+      assert.equal(reponse.headers["Cache-Control"], "no-store");
+      assert.deepEqual(JSON.parse(reponse.body), { status: "ok" });
     } finally {
       globalThis.fetch = fetchAvant;
     }

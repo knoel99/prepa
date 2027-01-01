@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { libelleConcoursSession } from "./banques.ts";
 import { hrefModeCorrige, modeCorrige, type ModeCorrige } from "./corriges.ts";
 import { ongletActif, type Onglet } from "./onglets.ts";
@@ -6,6 +5,33 @@ import type { FicheInstantane } from "./recherche.ts";
 import { MARQUE, SITE_URL } from "./marque.ts";
 
 export { SITE_URL };
+
+export type ImageMeta = { url: string; width: number; height: number; alt: string };
+
+export type MetaPage = {
+  title: string | { absolute: string };
+  description?: string;
+  alternates?: {
+    canonical?: string;
+    types?: Record<string, string>;
+  };
+  robots?: { index: boolean; follow: boolean };
+  openGraph?: {
+    type?: "website";
+    siteName?: string;
+    locale?: string;
+    title?: string;
+    description?: string;
+    url?: string;
+    images?: ImageMeta[];
+  };
+  twitter?: {
+    card?: "summary_large_image";
+    title?: string;
+    description?: string;
+    images?: ImageMeta[];
+  };
+};
 
 export const DESCRIPTION_SITE =
   "Sujets des concours scientifiques transcrits par IA, rapports du jury et corrigés rédigés par IA, réunis par épreuve. Lecture libre, sans compte.";
@@ -168,7 +194,7 @@ export function metaPage(opts: {
   image?: { url: string; width: number; height: number; alt: string };
   /** Version Markdown de la page (`<link rel="alternate" type="text/markdown">`). */
   markdown?: string;
-}): Metadata {
+}): MetaPage {
   const url = urlAbsolue(opts.canonical);
   const titrePartage = opts.titrePartage ?? opts.titre;
   return {

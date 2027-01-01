@@ -50,7 +50,7 @@ setsid "$PY" manage.py runserver "127.0.0.1:$API_PORT" --noreload >"$ETAT/api.lo
 echo $! >"$ETAT/api.pid"
 
 cd "$RACINE/apps/web"
-setsid npx next dev -p "$WEB_PORT" >"$ETAT/web.log" 2>&1 &
+setsid node scripts/dev.mjs -p "$WEB_PORT" >"$ETAT/web.log" 2>&1 &
 echo $! >"$ETAT/web.pid"
 
 # Prêt = utilisable : la fiche de démo est servie par le front, pas seulement un port ouvert.

@@ -1,5 +1,6 @@
 // Frais du site affichés sur /soutenir, relevés sur les factures du propriétaire.
 // Hors génération des corrigés par les modèles d'IA, payée à part et non comptée ici.
+import { comparerFr } from "./formatFr.ts";
 
 /** `mois` : durée couverte par la facture (1 par défaut, facture mensuelle). */
 export type Frais = { date: string; fournisseur: string; poste: string; montant: number; devise: "EUR" | "USD"; mois?: number };
@@ -38,7 +39,7 @@ export function couvertureFrais(frais: Frais[] = FRAIS, dons = 0) {
   }
   const lignes = [...parFournisseur.values()]
     .map((l) => ({ ...l, euros: centimes(l.euros), dollars: centimes(l.dollars) }))
-    .sort((a, b) => b.euros - a.euros || a.fournisseur.localeCompare(b.fournisseur));
+    .sort((a, b) => b.euros - a.euros || comparerFr(a.fournisseur, b.fournisseur));
   const total = centimes(frais.reduce((s, f) => s + enEuros(f), 0));
   return { lignes, total, dons, part: total > 0 ? Math.min(1, dons / total) : 0 };
 }

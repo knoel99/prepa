@@ -5,7 +5,7 @@
 # ne répond pas). Nommer le service bellecopie-web dans ce fichier ferait
 # créer un second web Starter au prochain Blueprint.
 #   bellecopie-api    API Django (gunicorn)                    — reçoit le réseau privé
-#   bellecopie-front  site Next.js (SSR, next start)           — sujet-corriges.ai
+#   bellecopie-front  serveur SSR léger (Node 22, dist/server.mjs) — sujet-corriges.ai
 #   bellecopie-db     Postgres Basic déjà en place (schémas auth + catalogue)
 # Le navigateur ne parle qu'au front. Le front appelle l'API sur le réseau privé
 # (hostport interne). Free ne peut pas recevoir ce trafic : les deux services web
@@ -79,45 +79,38 @@ services:
       - key: BELLECOPIE_FRONT_SECRET       # même valeur que bellecopie-front, dashboard
         sync: false
 
-  # Front Next.js (App Router, SSR). Sert les pages et relaie /api/catalog/* vers l'API interne.
+  # Front SSR léger (Node 22 natif, esbuild + Tailwind). Sert les pages et relaie /api/catalog/documents/* vers l'API interne.
   - type: web
     name: bellecopie-front
     runtime: node
     region: frankfurt
     # Plan payant requis : sur le plan Free, Render répond à /robots.txt
-    # par Disallow: / tant que le service dort, sans réveiller Next.
+    # par Disallow: / tant que le service dort, sans réveiller le service.
     plan: starter
     # Pas de rootDir : le service Render n'a pas de Root Directory, les
     # commandes partent de la racine du dépôt (aligné sur le tableau de bord).
-    # --include=dev : garantit typescript/tailwind/eslint-config-next (devDependencies requises
-    # par `next build`) même si Render pose NODE_ENV=production au build.
+    # --include=dev : garantit esbuild/tailwindcss/katex (devDependencies requises
+    # par `npm run build`) même si Render pose NODE_ENV=production au build.
     buildCommand: "cd apps/web && npm ci --include=dev && npm run build"
     # Ne redéploie le front que si le front change. Sans ce filtre, chaque commit de
-    # données (corrigés, registre, docs : plus de 40 le 24 novembre 2026) reconstruisait
-    # et redémarrait l'instance starter : cache ISR perdu, démarrage à froid, sonde
-    # /healthz hors délai pendant la bascule. Le front lit l'API à l'exécution : un
-    # commit de données n'a pas besoin de le reconstruire.
+    # données (corrigés, registre, docs) reconstruisait et redémarrait l'instance starter.
     buildFilter:
       paths:
         - apps/web/**
         - render.yaml
-    # keepAliveTimeout 65 s : Node ferme sinon au bout de 5 s (en-tête
-    # Keep-Alive: timeout=5). Le proxy Render réutilise la socket et répond 502.
-    # Node 22 mesure headersTimeout à partir du premier octet, pas de l'idle.
-    # Lancer directement Next (exec env) évite de garder un processus parent `npm`
-    # (~68 Mio de RAM sur Node 22). NODE_OPTIONS reste ici (jamais en envVars) pour
-    # ne pas brider `next build`. Attention : la commande enregistrée dans le tableau
+    # KEEP_ALIVE_TIMEOUT=65000 : Node ferme sinon au bout de 5 s et le proxy Render
+    # renvoie des 502 sur sockets réutilisées. Lancer directement Node (exec env)
+    # évite un parent `npm`. Les bornes V8 restent ici (jamais en envVars) pour ne
+    # pas brider `npm run build`. Attention : la commande enregistrée dans le tableau
     # de bord Render ne se synchronise pas automatiquement depuis ce fichier.
-    startCommand: "cd apps/web && exec env MALLOC_ARENA_MAX=2 NODE_OPTIONS='--max-old-space-size=240 --max-semi-space-size=16' ./node_modules/.bin/next start -H 0.0.0.0 -p $PORT --keepAliveTimeout 65000"
+    startCommand: "cd apps/web && exec env MALLOC_ARENA_MAX=2 UV_THREADPOOL_SIZE=2 KEEP_ALIVE_TIMEOUT=65000 node --max-old-space-size=20 --max-semi-space-size=1 --optimize-for-size --no-turbofan --no-concurrent-recompilation dist/server.mjs -H 0.0.0.0 -p $PORT"
     # Pas « / » : cette page SSR interroge tout le catalogue. La sonde Render
-    # exige une réponse en 5 s ; au déploiement elle dépasse ce délai, Render
-    # retire le front du routage et le navigateur voit un 502, alors que
-    # /healthz de l'API est déjà 200. La sonde du front ne dépend pas de l'API.
+    # exige une réponse en 5 s ; /healthz répond sans appeler l'API.
     healthCheckPath: /healthz
     maxShutdownDelaySeconds: 45
     # Domaine canonique : sujet-corriges.ai. L'ancien (labellecopie.fr, www compris)
-    # reste attaché au service : Next le redirige en 301 vers sujet-corriges.ai
-    # (next.config.ts, apps/web/src/lib/marque.ts), sauf /api/* et /healthz.
+    # reste attaché au service : redirigé en 301 vers sujet-corriges.ai
+    # (apps/web/src/serveur/routage.ts, apps/web/src/lib/marque.ts), sauf /api/* et /healthz.
     domains:
       - sujet-corriges.ai
       - labellecopie.fr

@@ -7,9 +7,10 @@ import type { SectionRail } from "./sectionRail.ts";
 import { libelleBanque } from "./banques.ts";
 import { hrefModeCorrige, USAGE_MODE_CORRIGE } from "./corriges.ts";
 import { CHEMIN_CATALOGUE } from "./filtres.ts";
+import { comparerFr, fmtNombreFr } from "./formatFr.ts";
 import type { FicheInstantane } from "./recherche.ts";
 
-const collateurFr = new Intl.Collator("fr").compare;
+const collateurFr = comparerFr;
 
 /** Espace insécable (U+00A0). */
 const INSECABLE = " ";
@@ -56,7 +57,7 @@ export const PLACEHOLDER_RECHERCHE = "Rechercher une épreuve…";
 
 /** Le semis de démonstration (« Démo » ou slug `demo`), quelle que soit la casse. */
 export function estDemo(ep: Pick<FicheInstantane, "concours">): boolean {
-  return libelleBanque(ep.concours).toLocaleLowerCase("fr") === "démo";
+  return libelleBanque(ep.concours).toLowerCase() === "démo";
 }
 
 // ------------------------------------------------------ Accroche (§2.1)
@@ -133,9 +134,9 @@ export const TITRE_CATEGORIES = "Catégories";
 
 /** Effectifs d'une tuile : « 12 épreuves · 3 corrigées ». */
 export function detailTuile(nbEpreuves: number, nbCorrigees: number): string {
-  const morceaux = [`${nbEpreuves.toLocaleString("fr-FR")} épreuve${nbEpreuves === 1 ? "" : "s"}`];
+  const morceaux = [`${fmtNombreFr(nbEpreuves)} épreuve${nbEpreuves === 1 ? "" : "s"}`];
   if (nbCorrigees > 0) {
-    morceaux.push(`${nbCorrigees.toLocaleString("fr-FR")} corrigée${nbCorrigees === 1 ? "" : "s"}`);
+    morceaux.push(`${fmtNombreFr(nbCorrigees)} corrigée${nbCorrigees === 1 ? "" : "s"}`);
   }
   return morceaux.join(" · ");
 }

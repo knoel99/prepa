@@ -5,6 +5,7 @@
  */
 import { libelleBanque } from "./banques.ts";
 import { cheminsCatalogue, etatReferencable, hrefFiltres, toutSupprimer } from "./filtres.ts";
+import { comparerFrBaseNum } from "./formatFr.ts";
 import { MARQUE, SITE_URL } from "./marque.ts";
 import type { FicheInstantane } from "./recherche.ts";
 
@@ -41,7 +42,7 @@ export function texteLlms(fiches: readonly FicheInstantane[] | null): string {
       parBanque.set(banque, filieres);
     }
     lignes.push("", "## Concours", "");
-    const tri = new Intl.Collator("fr", { sensitivity: "base", numeric: true }).compare;
+    const tri = comparerFrBaseNum;
     for (const banque of [...parBanque.keys()].sort(tri)) {
       const filieres = parBanque.get(banque)!;
       const total = [...filieres.values()].reduce((a, b) => a + b, 0);

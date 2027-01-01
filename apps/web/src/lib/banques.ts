@@ -44,17 +44,17 @@ const LIBELLES: Readonly<Record<string, string>> = {
 /** Têtes de liste, dans l'ordre d'affichage. */
 const TETES = ["X-ENS", "Mines-Ponts", "Centrale-Supélec"] as const;
 
+import { comparerFr } from "./formatFr.ts";
+
 function cleBanque(concours: string): string {
-  return concours.trim().toLocaleLowerCase("fr");
+  return concours.trim().toLowerCase();
 }
 
-// Appelées pour chacune des ~4 000 fiches à chaque page (filtres, tri, similaires, pied de
-// page) : `toLocaleLowerCase` et `localeCompare` refaisaient à chaque appel un travail ICU qui
-// pesait le quart du temps processeur du front (profil du banc 0,5 CPU, 25 novembre 2026).
-// Les valeurs de `concours` sont en nombre fini : on garde chaque résultat.
+// Appelées pour chacune des ~7 600 fiches à chaque page (filtres, tri, similaires, pied de
+// page) : les valeurs de `concours` sont en nombre fini, on garde chaque résultat.
 const libellesVus = new Map<string, string>();
 const famillesVues = new Map<string, Famille | undefined>();
-const collateurFr = new Intl.Collator("fr").compare;
+const collateurFr = comparerFr;
 
 /** Casse affichée. X et X-ENS, quelle que soit la casse du segment, donnent « X-ENS ». */
 export function libelleBanque(concours: string): string {
@@ -195,7 +195,7 @@ const FAMILLE_DE_BANQUE: Readonly<Record<string, Famille>> = {
 
 /** Lit le paramètre d'adresse ; une valeur inconnue vaut « tous les concours ». */
 export function lireFamille(valeur: string | undefined): Famille | undefined {
-  const cle = (valeur ?? "").trim().toLocaleLowerCase("fr");
+  const cle = (valeur ?? "").trim().toLowerCase();
   return FAMILLES.find((famille) => famille.id === cle)?.id;
 }
 

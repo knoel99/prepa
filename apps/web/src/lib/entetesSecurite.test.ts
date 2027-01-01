@@ -1,21 +1,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import nextConfig from "../../next.config.ts";
+import { entetesSecuritePour } from "../serveur/routage.ts";
 
 describe("en-têtes de sécurité", () => {
-  it("publie HSTS, nosniff et la CSP anti-iframe", async () => {
-    assert.equal(nextConfig.poweredByHeader, false);
-    const headers = nextConfig.headers;
-    if (typeof headers !== "function") {
-      assert.fail("headers() manque");
-    }
-    const routes = await headers();
-    assert.deepEqual(
-      routes.map((route) => route.source),
-      ["/((?!figures/corriges/|logos/).*)", "/figures/corriges/:path*", "/logos/:path*"],
-    );
-    const poses = routes[0]?.headers ?? [];
+  it("publie HSTS, nosniff et la CSP anti-iframe", () => {
+    const poses = entetesSecuritePour("/epreuves/s_2026");
     const entetes = Object.fromEntries(poses.map((entete) => [entete.key, entete.value]));
     assert.equal(poses.length, Object.keys(entetes).length);
     assert.deepEqual(entetes, {
@@ -26,28 +16,18 @@ describe("en-têtes de sécurité", () => {
       "X-Frame-Options": "DENY",
       "Content-Security-Policy": "frame-ancestors 'none'",
     });
-    assert.equal(entetes["Content-Security-Policy"].includes("script-src"), false);
+    assert.equal(entetes["Content-Security-Policy"]!.includes("script-src"), false);
   });
 
-  it("les figures SVG des corrigés ont leur propre CSP", async () => {
-    const routes = await (nextConfig.headers as () => Promise<{ source: string; headers: { key: string; value: string }[] }[]>)();
-    const tout = new RegExp(`^${routes[0]!.source}$`);
-    assert.equal(tout.test("/figures/corriges/s_2026/a.svg"), false);
-    assert.equal(tout.test("/epreuves/s_2026"), true);
-    assert.equal(tout.test("/figures"), true);
-    // Logos des banques : même CSP sans script que les figures.
-    assert.equal(tout.test("/logos/bce.svg"), false);
-    const logos = Object.fromEntries(routes[2]!.headers.map((e) => [e.key, e.value]));
-    assert.equal(
-      logos["Content-Security-Policy"],
-      "default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src data:",
-    );
-    const entetes = Object.fromEntries(routes[1]!.headers.map((e) => [e.key, e.value]));
-    assert.equal(
-      entetes["Content-Security-Policy"],
-      "default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src data:",
-    );
-    assert.equal(entetes["X-Content-Type-Options"], "nosniff");
-    assert.equal(entetes["Strict-Transport-Security"], "max-age=31536000; includeSubDomains");
+  it("les figures SVG des corrigés et les logos ont leur propre CSP sans script", () => {
+    const cspFigure = "default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src data:";
+    for (const chemin of ["/figures/corriges/s_2026/a.svg", "/logos/bce.svg"]) {
+      const entetes = Object.fromEntries(entetesSecuritePour(chemin).map((e) => [e.key, e.value]));
+      assert.equal(entetes["Content-Security-Policy"], cspFigure, chemin);
+      assert.equal(entetes["X-Content-Type-Options"], "nosniff", chemin);
+      assert.equal(entetes["Strict-Transport-Security"], "max-age=31536000; includeSubDomains", chemin);
+    }
+    const pageFigures = Object.fromEntries(entetesSecuritePour("/figures").map((e) => [e.key, e.value]));
+    assert.equal(pageFigures["Content-Security-Policy"], "frame-ancestors 'none'");
   });
 });

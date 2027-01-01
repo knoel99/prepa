@@ -1,19 +1,16 @@
 /**
- * Couche HTTP du serveur MCP (route `/mcp`) : transport « streamable » sans
- * session, réponses JSON, CORS ouvert en lecture, débit et taille bornés.
- * Séparée de la route pour se tester sans Next.
+ * Couche HTTP du serveur MCP (route `/mcp`) : JSON-RPC 2.0 sans session,
+ * réponses JSON, CORS ouvert en lecture, débit et taille bornés.
  */
-import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
-
 import { cleClient } from "../client.ts";
 import { lireBorne } from "../lectureBornee.ts";
 import { Limiteur } from "./limite.ts";
-import { creerServeur, type SourceCatalogue } from "./serveur.ts";
+import { traiterMessageRpc, type SourceCatalogue } from "./serveur.ts";
 
 /** Taille maximale d'une requête JSON-RPC (octets). Les appels d'outils sont minuscules. */
 export const MAX_CORPS = 32 * 1024;
 
-const CORS: Record<string, string> = {
+export const CORS_MCP: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Protocol-Version, Mcp-Session-Id, Last-Event-ID",
@@ -24,7 +21,7 @@ const CORS: Record<string, string> = {
 function reponseJson(statut: number, corps: unknown, extra: Record<string, string> = {}): Response {
   return new Response(JSON.stringify(corps), {
     status: statut,
-    headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...CORS, ...extra },
+    headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...CORS_MCP, ...extra },
   });
 }
 
@@ -33,7 +30,7 @@ function erreurRpc(statut: number, code: number, message: string, extra?: Record
 }
 
 export function optionsMcp(): Response {
-  return new Response(null, { status: 204, headers: { ...CORS, "Cache-Control": "no-store" } });
+  return new Response(null, { status: 204, headers: { ...CORS_MCP, "Cache-Control": "no-store" } });
 }
 
 /** Serveur sans état : pas de flux serveur→client, donc GET et DELETE n'ont pas de sens. */
@@ -47,7 +44,7 @@ const limiteurParDefaut = new Limiteur();
 
 /** Nom venu du client, réduit à un jeton sûr pour une ligne de journal (pas d'injection de lignes). */
 function jeton(valeur: unknown): string {
-  return typeof valeur === "string" ? valeur.replace(/[^\w./\-]/g, "_").slice(0, 60) || "?" : "?";
+  return typeof valeur === "string" ? valeur.replace(/[^\w./-]/g, "_").slice(0, 60) || "?" : "?";
 }
 
 /**
@@ -66,6 +63,88 @@ export function lignesJournal(corps: unknown): string[] {
     }
     return method.startsWith("notifications/") ? [] : [`[mcp] ${jeton(method)}`];
   });
+}
+
+export type SortieMcp = {
+  statut: number;
+  corps: string | null;
+  entetes: Record<string, string>;
+};
+
+/**
+ * Cœur sans dépendance Web `Request`/`Response` : utilisable directement depuis
+ * `node:http` sans charger `undici`, et enveloppé par `traiterPost` pour les tests.
+ */
+export async function traiterChargeMcp(
+  brut: string,
+  entetes: { get(nom: string): string | null },
+  source: SourceCatalogue,
+  limiteur: Limiteur = limiteurParDefaut,
+): Promise<SortieMcp> {
+  const verdict = limiteur.verifier(cleClient(entetes));
+  if (!verdict.autorise) {
+    return {
+      statut: 429,
+      corps: JSON.stringify({ jsonrpc: "2.0", error: { code: -32000, message: "Trop de requêtes. Réessayez dans un instant." }, id: null }),
+      entetes: {
+        "Content-Type": "application/json",
+        "Cache-Control": "no-store",
+        "Retry-After": String(verdict.reessayerDansS),
+        ...CORS_MCP,
+      },
+    };
+  }
+
+  let corps: unknown;
+  try {
+    corps = JSON.parse(brut);
+  } catch {
+    return {
+      statut: 400,
+      corps: JSON.stringify({ jsonrpc: "2.0", error: { code: -32700, message: "JSON illisible." }, id: null }),
+      entetes: { "Content-Type": "application/json", "Cache-Control": "no-store", ...CORS_MCP },
+    };
+  }
+  for (const ligne of lignesJournal(corps)) console.info(ligne);
+
+  try {
+    if (Array.isArray(corps)) {
+      if (corps.length === 0) {
+        return {
+          statut: 400,
+          corps: JSON.stringify({ jsonrpc: "2.0", error: { code: -32600, message: "Lot JSON-RPC vide." }, id: null }),
+          entetes: { "Content-Type": "application/json", "Cache-Control": "no-store", ...CORS_MCP },
+        };
+      }
+      const reponses = (await Promise.all(corps.map((m) => traiterMessageRpc(m, source)))).filter(
+        (r): r is NonNullable<typeof r> => r !== null,
+      );
+      if (reponses.length === 0) {
+        return { statut: 202, corps: null, entetes: { "Cache-Control": "no-store", ...CORS_MCP } };
+      }
+      return {
+        statut: 200,
+        corps: JSON.stringify(reponses),
+        entetes: { "Content-Type": "application/json", "Cache-Control": "no-store", ...CORS_MCP },
+      };
+    }
+
+    const reponse = await traiterMessageRpc(corps, source);
+    if (reponse === null) {
+      return { statut: 202, corps: null, entetes: { "Cache-Control": "no-store", ...CORS_MCP } };
+    }
+    return {
+      statut: 200,
+      corps: JSON.stringify(reponse),
+      entetes: { "Content-Type": "application/json", "Cache-Control": "no-store", ...CORS_MCP },
+    };
+  } catch {
+    return {
+      statut: 500,
+      corps: JSON.stringify({ jsonrpc: "2.0", error: { code: -32603, message: "Erreur interne du serveur MCP." }, id: null }),
+      entetes: { "Content-Type": "application/json", "Cache-Control": "no-store", ...CORS_MCP },
+    };
+  }
 }
 
 export async function traiterPost(
@@ -87,36 +166,9 @@ export async function traiterPost(
   const octets = await lireBorne(requete.body, MAX_CORPS);
   if (!octets) return erreurRpc(413, -32000, "Requête trop volumineuse.");
   const brut = new TextDecoder().decode(octets);
-  let corps: unknown;
-  try {
-    corps = JSON.parse(brut);
-  } catch {
-    return erreurRpc(400, -32700, "JSON illisible.");
-  }
-  for (const ligne of lignesJournal(corps)) console.info(ligne);
 
-  // Un client qui oublie l'en-tête Accept reçoit quand même du JSON.
-  const entetes = new Headers(requete.headers);
-  entetes.set("Accept", "application/json, text/event-stream");
-  entetes.set("Content-Type", "application/json");
-  const adaptee = new Request(requete.url, { method: "POST", headers: entetes, body: brut });
-
-  const transport = new WebStandardStreamableHTTPServerTransport({
-    sessionIdGenerator: undefined,
-    enableJsonResponse: true,
-  });
-  const serveur = creerServeur(source);
-  try {
-    await serveur.connect(transport);
-    const reponse = await transport.handleRequest(adaptee, { parsedBody: corps });
-    const sortie = new Headers(reponse.headers);
-    for (const [cle, valeur] of Object.entries(CORS)) sortie.set(cle, valeur);
-    sortie.set("Cache-Control", "no-store");
-    return new Response(reponse.body, { status: reponse.status, headers: sortie });
-  } catch {
-    return erreurRpc(500, -32603, "Erreur interne du serveur MCP.");
-  } finally {
-    await transport.close().catch(() => undefined);
-    await serveur.close().catch(() => undefined);
-  }
+  // Le débit a déjà été décompté ci-dessus pour éviter un double comptage.
+  const sansDoubleLimite = { verifier: () => ({ autorise: true as const, reessayerDansS: 0 }) } as unknown as Limiteur;
+  const sortie = await traiterChargeMcp(brut, requete.headers, source, sansDoubleLimite);
+  return new Response(sortie.corps, { status: sortie.statut, headers: sortie.entetes });
 }

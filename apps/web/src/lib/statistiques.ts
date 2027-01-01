@@ -1,5 +1,6 @@
 // Page /statistiques : synthèse des tables d'audience servies par /api/catalog/audience/
 // (scripts/audience.py, workflow nocturne audience.yml, docs/AUDIENCE.md). Fonctions pures.
+import { comparerAscii, comparerFr } from "./formatFr.ts";
 
 export type JourAudience = {
   jour: string;
@@ -80,7 +81,7 @@ function classer<T extends { jour: string }>(
     entree.total += valeur(l);
     totaux.set(nom, entree);
   }
-  return [...totaux.values()].sort((a, b) => b.total - a.total || a.nom.localeCompare(b.nom)).slice(0, max);
+  return [...totaux.values()].sort((a, b) => b.total - a.total || comparerFr(a.nom, b.nom)).slice(0, max);
 }
 
 /** Jours affichés (les `nbJours` derniers) et classements sur les `fenetre` derniers jours. */
@@ -118,7 +119,7 @@ export function hrefStatistiques(f: FiltresAudience): string {
 
 /** Jours retenus par les filtres ; classements et répartitions portent sur les mêmes jours. */
 export function syntheseAudience(t: TableauAudience, f: FiltresAudience = FILTRES_DEFAUT) {
-  const tous = [...t.jours].sort((a, b) => a.jour.localeCompare(b.jour));
+  const tous = [...t.jours].sort((a, b) => comparerAscii(a.jour, b.jour));
   const jours = f.periode === "tout" ? tous
     : f.periode ? tous.slice(-Number(f.periode))
     : tous.filter((j) => (!f.du || j.jour >= f.du) && (!f.au || j.jour <= f.au));
@@ -157,7 +158,7 @@ export function joursHebergement(
   lignes: JourHebergement[] | undefined, service: ServiceHebergement,
 ): JourHebergement[] {
   return [...(lignes ?? [])].filter((l) => l.service === service)
-    .sort((a, b) => a.jour.localeCompare(b.jour));
+    .sort((a, b) => comparerAscii(a.jour, b.jour));
 }
 
 /** Pic rapporté à la limite du forfait (0 à 1+). Null si l'une des deux manque. */

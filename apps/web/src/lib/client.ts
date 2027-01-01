@@ -68,7 +68,9 @@ export function prefixeClient(ip: string): string {
  * plage Cloudflare (le client peut préfixer l'en-tête, et le dernier hop peut être
  * un relais). Sans hop utilisable, X-Real-IP, puis « inconnu ». IPv6 regroupée par /64.
  */
-export function cleClient(entetes: Headers): string {
+export type LecteurEntetes = { get(nom: string): string | null };
+
+export function cleClient(entetes: LecteurEntetes): string {
   const hops = (entetes.get("x-forwarded-for") ?? "")
     .split(",")
     .map((hop) => hop.trim())

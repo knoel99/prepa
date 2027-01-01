@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
 import {
@@ -65,9 +64,24 @@ describe("onglet Prompt", () => {
     assert.deepEqual(notes, ["Note finale."]);
   });
 
-  // Invariant de sécurité : le prompt s'affiche en texte, jamais en HTML injecté.
-  it("affiche le prompt sans HTML injecté ni script", () => {
-    const composant = readFileSync(new URL("../components/PromptPublic.tsx", import.meta.url), "utf8");
-    assert.doesNotMatch(composant, /dangerouslySetInnerHTML|<script/);
+  // Invariant de sécurité : le prompt s'affiche en texte échappé, jamais en HTML injecté.
+  it("affiche le prompt sans HTML injecté ni script", async () => {
+    const { rendrePromptPublic } = await import("../serveur/composants.ts");
+    const html = rendrePromptPublic(
+      "demo",
+      {
+        slug: "demo",
+        prompts: {
+          brut: "Consigne <script>alert(1)</script> & <img onerror=1>",
+          guide: "Guidé <b>gras</b>",
+        },
+        documents: DOCS,
+        production: ["1. Étape <em>1</em>."],
+        conseils: ["<svg onload=1>"],
+      },
+      "brut",
+    );
+    assert.doesNotMatch(html, /<script|<img|<svg/i);
+    assert.match(html, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
   });
 });

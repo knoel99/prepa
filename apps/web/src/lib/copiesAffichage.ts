@@ -50,9 +50,9 @@ export function libelleCorrige(
   masques: readonly string[] = [],
 ): string {
   const propre = nom.trim();
-  const bas = propre.toLocaleLowerCase("fr");
+  const bas = propre.toLowerCase();
   const masque = masques.some((valeur) => {
-    const v = valeur.trim().toLocaleLowerCase("fr");
+    const v = valeur.trim().toLowerCase();
     if (v.length < 2) return false;
     return bas === v || bas.startsWith(`${v}-`) || bas.startsWith(`${v}_`);
   });

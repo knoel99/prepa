@@ -242,8 +242,8 @@ function horsCode(contenu: string, transformer: (texte: string) => string): stri
   let sortie = "";
   for (let i = 0; i < morceaux.length; i += 3) {
     const codes: string[] = [];
-    const texte = (morceaux[i] ?? "").replace(/(`+)[^`]*?\1/g, (code) => `\u0000${codes.push(code) - 1}\u0000`);
-    sortie += transformer(texte).replace(/\u0000(\d+)\u0000/g, (_, n: string) => codes[Number(n)]!);
+    const texte = (morceaux[i] ?? "").replace(/(`+)[^`]*?\1/g, (code) => `\uE000${codes.push(code) - 1}\uE000`);
+    sortie += transformer(texte).replace(/\uE000(\d+)\uE000/g, (_, n: string) => codes[Number(n)]!);
     if (i + 1 < morceaux.length) sortie += morceaux[i + 1];
   }
   return sortie;
@@ -515,7 +515,7 @@ export function decouperCalculsLongs(contenu: string): string {
   );
 }
 
-const LIGNE_FORMULE = /^([ \t]*)\$([^\$\n]+)\$$/gm;
+const LIGNE_FORMULE = /^([ \t]*)\$([^$\n]+)\$$/gm;
 
 /**
  * Avant KaTeX :
@@ -557,9 +557,9 @@ function preparerFormules(options?: { katex?: boolean }) {
 }
 
 /** Ouvrante en fin de texte, juste avant une formule : `(`, `[`, `«`, plus une espace éventuelle. */
-const OUVRANTE_AVANT = /[(\[«][  ]?$/;
+const OUVRANTE_AVANT = /[([«][ \u00a0]?$/;
 /** Fermantes et ponctuation en tête de texte, juste après une formule : `)`, `.`, ` ;`, ` »`… */
-const FERMANTE_APRES = /^(?:[\s ]*[)\].,;:!?»])+/;
+const FERMANTE_APRES = /^(?:[\s\u00a0]*[)\].,;:!?»])+/;
 
 const estFormuleEnLigne = (noeud: ElementContent): noeud is Element =>
   noeud.type === "element" && noeud.tagName === "span" && classesDe(noeud).includes("katex");
@@ -602,7 +602,7 @@ function collerPonctuationMaths() {
         const fermante = apres?.type === "text" ? FERMANTE_APRES.exec(apres.value) : null;
         if (apres?.type === "text" && fermante) {
           apres.value = apres.value.slice(fermante[0].length);
-          colle.push({ type: "text", value: fermante[0].replace(/[\s ]+/g, " ") });
+          colle.push({ type: "text", value: fermante[0].replace(/[\s\u00a0]+/g, "\u00a0") });
         }
         enfants.push(
           colle.length > 1

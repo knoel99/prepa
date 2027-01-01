@@ -1,14 +1,10 @@
 /**
- * Serveur MCP public du catalogue : lecture seule, sans état, sans IA.
+ * Serveur MCP public du catalogue : lecture seule, sans état, sans IA, sans SDK lourd.
  *
- * Les outils ne lisent que ce que le site publie déjà, par la `SourceCatalogue`
- * injectée (en production : les appels serveur de `lib/api.ts`, qui posent le
- * secret front ; il n'apparaît jamais dans une réponse). Ce que l'API ne sert
- * pas (Markdown des sujets et des rapports) est remplacé par le lien officiel.
+ * Implémente directement le protocole JSON-RPC 2.0 MCP (initialize, ping, tools/list,
+ * tools/call) et la validation stricte des schémas (additionalProperties: false) sans
+ * charger `@modelcontextprotocol/sdk` ni `zod` en mémoire.
  */
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { z } from "zod";
-
 import { libelleBanque } from "../banques.ts";
 import { aDesCorrigesPublies, corrigesPublies, exportsCorrige, modeCorrige } from "../corriges.ts";
 import type { ModeCorrige } from "../corriges.ts";
@@ -34,17 +30,22 @@ export const VERSION_SERVEUR = "1.0.0";
 const LIMITE_DEFAUT = 20;
 const LIMITE_MAX = 50;
 
-type Resultat = { content: { type: "text"; text: string }[]; isError?: boolean };
+const INSTRUCTIONS =
+  `Catalogue public de ${MARQUE} : sujets de concours, rapports de jury et corrigés rédigés par IA (à relire). ` +
+  "Commencez par rechercher_epreuves, puis lire_epreuve, puis lire_corrige (avec « question » pour un extrait). " +
+  "Lecture seule.";
 
-function texte(valeur: string): Resultat {
+export type ResultatOutil = { content: { type: "text"; text: string }[]; isError?: boolean };
+
+function texte(valeur: string): ResultatOutil {
   return { content: [{ type: "text", text: valeur }] };
 }
 
-function json(valeur: unknown): Resultat {
+function json(valeur: unknown): ResultatOutil {
   return texte(JSON.stringify(valeur, null, 2));
 }
 
-function erreur(message: string): Resultat {
+function erreur(message: string): ResultatOutil {
   return { content: [{ type: "text", text: message }], isError: true };
 }
 
@@ -100,6 +101,13 @@ function modesDisponibles(ep: EpreuveDetail): Record<ModeCorrige, boolean> {
   return { brut: Boolean(publies.brut), guide: Boolean(publies.guide) };
 }
 
+function liensDocument(ep: EpreuveDetail, role: "sujet" | "rapport") {
+  if (role === "sujet" && ep.sujet_provenance) {
+    return { lien_officiel: null, lien_source: ep.sujet_url, provenance: ep.sujet_provenance };
+  }
+  return { lien_officiel: role === "sujet" ? ep.sujet_url : ep.rapport_url };
+}
+
 function fiche(ep: EpreuveDetail) {
   const dispo = ongletDisponible(ep);
   const modes = modesDisponibles(ep);
@@ -142,7 +150,7 @@ async function corrigeDe(
   source: SourceCatalogue,
   slug: string,
   demande: ModeCorrige | undefined,
-): Promise<{ ep: EpreuveDetail; mode: ModeCorrige | null; markdown: string } | Resultat> {
+): Promise<{ ep: EpreuveDetail; mode: ModeCorrige | null; markdown: string } | ResultatOutil> {
   const ep = await source.detail(slug);
   if (!aDesCorrigesPublies(ep.copies)) {
     return erreur(`Aucun corrigé publié pour ${slug}. Voir ${urlFiche(slug)}.`);
@@ -161,17 +169,11 @@ async function corrigeDe(
 
 const LIBELLE_MODE: Record<ModeCorrige, string> = { brut: "brut", guide: "guidé" };
 
-function estResultat(v: unknown): v is Resultat {
+function estResultat(v: unknown): v is ResultatOutil {
   return typeof v === "object" && v !== null && "content" in v;
 }
 
-/** Corps renvoyé pour un document : extrait ou entier, toujours borné. */
-function documentBorne(
-  entete: string,
-  markdown: string,
-  question: string | undefined,
-): Resultat {
-  // Le sommaire s'ajoute au texte borné : il a sa propre borne.
+function documentBorne(entete: string, markdown: string, question: string | undefined): ResultatOutil {
   const liste = () =>
     borner(
       sommaire(markdown)
@@ -187,9 +189,7 @@ function documentBorne(
   if (question) {
     const extrait = extraireQuestion(markdown, question);
     if (!extrait.ok) {
-      return erreur(
-        `Question « ${question} » introuvable. Sections disponibles :\n${liste() || "(aucun titre)"}`,
-      );
+      return erreur(`Question « ${question} » introuvable. Sections disponibles :\n${liste() || "(aucun titre)"}`);
     }
     corps = extrait.texte;
     note = `Extrait : ${extrait.titres.join(" ; ")}.`;
@@ -203,18 +203,11 @@ function documentBorne(
   return texte(`${entete}\n\n${note.trim() ? `> ${note.trim().replace(/\n/g, "\n> ")}\n\n` : ""}${b.texte}`);
 }
 
-function liensDocument(ep: EpreuveDetail, role: "sujet" | "rapport") {
-  if (role === "sujet" && ep.sujet_provenance) {
-    return { lien_officiel: null, lien_source: ep.sujet_url, provenance: ep.sujet_provenance };
-  }
-  return { lien_officiel: role === "sujet" ? ep.sujet_url : ep.rapport_url };
-}
-
 async function lireDocument(
   source: SourceCatalogue,
   slug: string,
   role: "sujet" | "rapport",
-): Promise<Resultat> {
+): Promise<ResultatOutil> {
   const ep = await source.detail(slug);
   const liens = liensDocument(ep, role);
   const aMarkdown = role === "sujet" ? ep.has_sujet_markdown : ep.has_rapport_markdown;
@@ -239,8 +232,7 @@ async function lireDocument(
   return texte(`# ${nom} — ${titreEpreuve(ep)}\n\n${reference}\n\n${b.texte}${suite}`);
 }
 
-/** Enveloppe commune : toute erreur amont devient un message sobre, sans détail interne. */
-async function proteger(travail: () => Promise<Resultat>): Promise<Resultat> {
+async function proteger(travail: () => Promise<ResultatOutil>): Promise<ResultatOutil> {
   try {
     return await travail();
   } catch (e) {
@@ -257,21 +249,34 @@ const LECTURE_SEULE = {
   openWorldHint: false,
 } as const;
 
-/**
- * Schéma d'arguments strict : une clé inconnue (« q » au lieu de « texte »)
- * est refusée avec son nom, au lieu d'être ignorée en silence. Le JSON Schema
- * publié porte `additionalProperties: false`.
- */
-function strict<T extends z.ZodRawShape>(forme: T) {
-  return z.object(forme).strict();
-}
+type PropSchema = {
+  type: "string" | "integer" | "boolean";
+  description: string;
+  minLength?: number;
+  maxLength?: number;
+  minimum?: number;
+  maximum?: number;
+  enum?: readonly string[];
+  requis?: boolean;
+  valider?: (v: unknown) => string | null;
+};
 
-const slugSchema = z
-  .string()
-  .min(1)
-  .max(SLUG_MAX)
-  .refine(slugValide, "Slug invalide.")
-  .describe("Slug de l'épreuve (champ « id » des résultats de recherche).");
+type DefinitionOutil = {
+  name: string;
+  title: string;
+  description: string;
+  champs: Record<string, PropSchema>;
+  executer: (source: SourceCatalogue, args: Record<string, unknown>) => Promise<ResultatOutil>;
+};
+
+const CHAMP_SLUG: PropSchema = {
+  type: "string",
+  minLength: 1,
+  maxLength: SLUG_MAX,
+  requis: true,
+  description: "Slug de l'épreuve (champ « id » des résultats de recherche).",
+  valider: (v) => (typeof v === "string" && slugValide(v) ? null : "Slug invalide."),
+};
 
 type Recherche = {
   texte?: string;
@@ -292,47 +297,32 @@ function etatRecherche(a: Recherche): EtatFiltres {
   };
 }
 
-/** Résultats triés (plus récentes d'abord). Catalogue muet : lève, `proteger` répond sobrement. */
 async function chercher(source: SourceCatalogue, a: Recherche): Promise<FicheInstantane[]> {
   const fiches = await source.fiches();
   if (!fiches) throw new Error("catalogue indisponible");
   return trier(filtrer(fiches, etatRecherche(a)));
 }
 
-export function creerServeur(source: SourceCatalogue): McpServer {
-  const serveur = new McpServer(
-    { name: NOM_SERVEUR, version: VERSION_SERVEUR, title: MARQUE },
-    {
-      instructions:
-        `Catalogue public de ${MARQUE} : sujets de concours, rapports de jury et corrigés rédigés par IA (à relire). ` +
-        "Commencez par rechercher_epreuves, puis lire_epreuve, puis lire_corrige (avec « question » pour un extrait). " +
-        "Lecture seule.",
+const DEFINITIONS: readonly DefinitionOutil[] = [
+  {
+    name: "rechercher_epreuves",
+    title: "Rechercher des épreuves",
+    description:
+      "Cherche des épreuves de concours par texte libre, banque (ex. X-ENS, Mines-Ponts), filière (ex. MP) et année. " +
+      `Renvoie au plus ${LIMITE_MAX} épreuves par appel, avec leur identifiant (slug).`,
+    champs: {
+      texte: { type: "string", maxLength: 200, description: "Mots-clés : matière, banque, année…" },
+      banque: { type: "string", maxLength: 60, description: "Banque d'épreuves, ex. X-ENS, Mines-Ponts, CCINP." },
+      filiere: { type: "string", maxLength: 40, description: "Filière, ex. MP, PC, PSI." },
+      annee: { type: "integer", minimum: 1990, maximum: 2100, description: "Année de la session." },
+      avec_corrige: { type: "boolean", description: "Ne garder que les épreuves qui ont un corrigé publié." },
+      limite: { type: "integer", minimum: 1, maximum: LIMITE_MAX, description: `Résultats par appel (défaut ${LIMITE_DEFAUT}).` },
+      page: { type: "integer", minimum: 1, maximum: 1000, description: "Page de résultats, à partir de 1." },
     },
-  );
-
-  serveur.registerTool(
-    "rechercher_epreuves",
-    {
-      title: "Rechercher des épreuves",
-      description:
-        "Cherche des épreuves de concours par texte libre, banque (ex. X-ENS, Mines-Ponts), filière (ex. MP) et année. " +
-        `Renvoie au plus ${LIMITE_MAX} épreuves par appel, avec leur identifiant (slug).`,
-      inputSchema: strict({
-        texte: z.string().max(200).optional().describe("Mots-clés : matière, banque, année…"),
-        banque: z.string().max(60).optional().describe("Banque d'épreuves, ex. X-ENS, Mines-Ponts, CCINP."),
-        filiere: z.string().max(40).optional().describe("Filière, ex. MP, PC, PSI."),
-        annee: z.number().int().min(1990).max(2100).optional().describe("Année de la session."),
-        avec_corrige: z.boolean().optional().describe("Ne garder que les épreuves qui ont un corrigé publié."),
-        limite: z.number().int().min(1).max(LIMITE_MAX).optional().describe(`Résultats par appel (défaut ${LIMITE_DEFAUT}).`),
-        page: z.number().int().min(1).max(1000).optional().describe("Page de résultats, à partir de 1."),
-      }),
-      annotations: { title: "Rechercher des épreuves", ...LECTURE_SEULE },
-    },
-    (a) =>
+    executer: (source, a) =>
       proteger(async () => {
-        // La page se découpe à la taille demandée : aucune fiche n'est hors d'atteinte.
-        const resultats = await chercher(source, a);
-        const page = paginer(resultats, a.page ?? 1, a.limite ?? LIMITE_DEFAUT);
+        const resultats = await chercher(source, a as Recherche);
+        const page = paginer(resultats, (a.page as number | undefined) ?? 1, (a.limite as number | undefined) ?? LIMITE_DEFAUT);
         return json({
           total: page.total,
           page: page.page,
@@ -341,106 +331,89 @@ export function creerServeur(source: SourceCatalogue): McpServer {
           epreuves: page.elements.map(resume),
         });
       }),
-  );
-
-  serveur.registerTool(
-    "lire_epreuve",
-    {
-      title: "Lire la fiche d'une épreuve",
-      description:
-        "Fiche d'une épreuve et liste des documents disponibles (sujet, rapport du jury, corrigés brut et guidé, exports PDF).",
-      inputSchema: strict({ slug: slugSchema }),
-      annotations: { title: "Lire la fiche d'une épreuve", ...LECTURE_SEULE },
+  },
+  {
+    name: "lire_epreuve",
+    title: "Lire la fiche d'une épreuve",
+    description:
+      "Fiche d'une épreuve et liste des documents disponibles (sujet, rapport du jury, corrigés brut et guidé, exports PDF).",
+    champs: { slug: CHAMP_SLUG },
+    executer: (source, a) => proteger(async () => json(fiche(await source.detail(a.slug as string)))),
+  },
+  {
+    name: "lire_corrige",
+    title: "Lire un corrigé",
+    description:
+      "Corrigé publié d'une épreuve, en Markdown. Mode « brut » (réponses complètes) ou « guide » (indications graduées, solution, méthode). " +
+      "Donnez « question » (ex. « 2a », « 3 », ou « Exercice 2 Q3 » quand la numérotation repart à 1 à chaque exercice) " +
+      "pour ne recevoir que cette question : sans elle, le texte est tronqué à " +
+      `${MAX_CARACTERES} caractères. Corrigé rédigé par IA : à vérifier.`,
+    champs: {
+      slug: CHAMP_SLUG,
+      mode: { type: "string", enum: ["brut", "guide"], description: "Défaut : brut." },
+      question: {
+        type: "string",
+        minLength: 1,
+        maxLength: 80,
+        description:
+          "Numéro de question (ex. « 2a »), qualifié par l'exercice si la numérotation repart à 1 (« Exercice 2 Q3 », « Exercice 2 > Question 3 »), ou section d'un corrigé de dissertation (« Problématique », « Partie I »).",
+      },
     },
-    ({ slug }) => proteger(async () => json(fiche(await source.detail(slug)))),
-  );
-
-  serveur.registerTool(
-    "lire_corrige",
-    {
-      title: "Lire un corrigé",
-      description:
-        "Corrigé publié d'une épreuve, en Markdown. Mode « brut » (réponses complètes) ou « guide » (indications graduées, solution, méthode). " +
-        "Donnez « question » (ex. « 2a », « 3 », ou « Exercice 2 Q3 » quand la numérotation repart à 1 à chaque exercice) " +
-        "pour ne recevoir que cette question : sans elle, le texte est tronqué à " +
-        `${MAX_CARACTERES} caractères. Corrigé rédigé par IA : à vérifier.`,
-      inputSchema: strict({
-        slug: slugSchema,
-        mode: z.enum(["brut", "guide"]).optional().describe("Défaut : brut."),
-        question: z.string().min(1).max(80).optional().describe("Numéro de question (ex. « 2a »), qualifié par l'exercice si la numérotation repart à 1 (« Exercice 2 Q3 », « Exercice 2 > Question 3 »), ou section d'un corrigé de dissertation (« Problématique », « Partie I »)."),
-      }),
-      annotations: { title: "Lire un corrigé", ...LECTURE_SEULE },
-    },
-    ({ slug, mode, question }) =>
+    executer: (source, a) =>
       proteger(async () => {
-        const c = await corrigeDe(source, slug, mode);
+        const slug = a.slug as string;
+        const c = await corrigeDe(source, slug, a.mode as ModeCorrige | undefined);
         if (estResultat(c)) return c;
         const titre = titreEpreuve(c.ep);
         return documentBorne(
           `# Corrigé ${LIBELLE_MODE[c.mode!]} — ${titre}\n\nSource : ${urlFiche(slug)} (corrigé rédigé par IA, à relire)`,
           c.markdown,
-          question,
+          a.question as string | undefined,
         );
       }),
-  );
-
-  serveur.registerTool(
-    "lire_sujet",
-    {
-      title: "Lire le sujet",
-      description:
-        "Lien officiel du sujet (banque d'origine) et, quand le site le sert, son texte en Markdown.",
-      inputSchema: strict({ slug: slugSchema }),
-      annotations: { title: "Lire le sujet", ...LECTURE_SEULE },
+  },
+  {
+    name: "lire_sujet",
+    title: "Lire le sujet",
+    description: "Lien officiel du sujet (banque d'origine) et, quand le site le sert, son texte en Markdown.",
+    champs: { slug: CHAMP_SLUG },
+    executer: (source, a) => proteger(() => lireDocument(source, a.slug as string, "sujet")),
+  },
+  {
+    name: "lire_rapport_jury",
+    title: "Lire le rapport du jury",
+    description: "Lien officiel du rapport du jury et, quand le site le sert, son texte en Markdown.",
+    champs: { slug: CHAMP_SLUG },
+    executer: (source, a) => proteger(() => lireDocument(source, a.slug as string, "rapport")),
+  },
+  {
+    name: "search",
+    title: "Rechercher",
+    description: "Recherche des épreuves du catalogue par texte libre. Renvoie une liste de résultats {id, title, url}.",
+    champs: {
+      query: { type: "string", minLength: 1, maxLength: 200, requis: true, description: "Texte de recherche." },
     },
-    ({ slug }) => proteger(() => lireDocument(source, slug, "sujet")),
-  );
-
-  serveur.registerTool(
-    "lire_rapport_jury",
-    {
-      title: "Lire le rapport du jury",
-      description:
-        "Lien officiel du rapport du jury et, quand le site le sert, son texte en Markdown.",
-      inputSchema: strict({ slug: slugSchema }),
-      annotations: { title: "Lire le rapport du jury", ...LECTURE_SEULE },
-    },
-    ({ slug }) => proteger(() => lireDocument(source, slug, "rapport")),
-  );
-
-  // Format attendu par les connecteurs ChatGPT : search(query) -> results, fetch(id) -> document.
-  serveur.registerTool(
-    "search",
-    {
-      title: "Rechercher",
-      description:
-        "Recherche des épreuves du catalogue par texte libre. Renvoie une liste de résultats {id, title, url}.",
-      inputSchema: strict({ query: z.string().min(1).max(200).describe("Texte de recherche.") }),
-      annotations: { title: "Rechercher", ...LECTURE_SEULE },
-    },
-    ({ query }) =>
+    executer: (source, a) =>
       proteger(async () => {
-        const resultats = await chercher(source, { texte: query });
+        const resultats = await chercher(source, { texte: a.query as string });
         const results = resultats.slice(0, LIMITE_DEFAUT).map((ep) => {
           const r = resume(ep);
           return { id: r.id, title: r.titre, url: r.url };
         });
         return texte(JSON.stringify({ results }));
       }),
-  );
-
-  serveur.registerTool(
-    "fetch",
-    {
-      title: "Récupérer une épreuve",
-      description:
-        "Récupère une épreuve par son id (slug ou adresse de fiche) : fiche et corrigé publié (tronqué si long ; lire_corrige permet de choisir une question).",
-      inputSchema: strict({ id: z.string().min(1).max(300).describe("Identifiant renvoyé par search.") }),
-      annotations: { title: "Récupérer une épreuve", ...LECTURE_SEULE },
+  },
+  {
+    name: "fetch",
+    title: "Récupérer une épreuve",
+    description:
+      "Récupère une épreuve par son id (slug ou adresse de fiche) : fiche et corrigé publié (tronqué si long ; lire_corrige permet de choisir une question).",
+    champs: {
+      id: { type: "string", minLength: 1, maxLength: 300, requis: true, description: "Identifiant renvoyé par search." },
     },
-    ({ id }) =>
+    executer: (source, a) =>
       proteger(async () => {
-        const slug = slugDepuisId(id);
+        const slug = slugDepuisId(a.id as string);
         if (!slug) return erreur("Identifiant invalide : donnez le slug d'une épreuve ou l'adresse de sa fiche.");
         const ep = await source.detail(slug);
         const base = fiche(ep);
@@ -466,7 +439,160 @@ export function creerServeur(source: SourceCatalogue): McpServer {
           }),
         );
       }),
-  );
+  },
+];
 
-  return serveur;
+const OUTILS_PAR_NOM = new Map(DEFINITIONS.map((d) => [d.name, d]));
+
+function jsonSchemaDe(champs: Record<string, PropSchema>) {
+  const properties: Record<string, Record<string, unknown>> = {};
+  const required: string[] = [];
+  for (const [nom, spec] of Object.entries(champs)) {
+    const prop: Record<string, unknown> = { type: spec.type, description: spec.description };
+    if (spec.minLength !== undefined) prop.minLength = spec.minLength;
+    if (spec.maxLength !== undefined) prop.maxLength = spec.maxLength;
+    if (spec.minimum !== undefined) prop.minimum = spec.minimum;
+    if (spec.maximum !== undefined) prop.maximum = spec.maximum;
+    if (spec.enum !== undefined) prop.enum = [...spec.enum];
+    properties[nom] = prop;
+    if (spec.requis) required.push(nom);
+  }
+  return {
+    type: "object",
+    properties,
+    ...(required.length ? { required } : {}),
+    additionalProperties: false,
+  };
+}
+
+const LISTE_OUTILS = DEFINITIONS.map((d) => ({
+  name: d.name,
+  title: d.title,
+  description: d.description,
+  inputSchema: jsonSchemaDe(d.champs),
+  annotations: { title: d.title, ...LECTURE_SEULE },
+}));
+
+function validerArguments(champs: Record<string, PropSchema>, brut: unknown): { ok: true; args: Record<string, unknown> } | { ok: false; message: string } {
+  if (brut === undefined || brut === null) {
+    brut = {};
+  }
+  if (typeof brut !== "object" || Array.isArray(brut)) {
+    return { ok: false, message: "Les arguments doivent être un objet JSON." };
+  }
+  const entree = brut as Record<string, unknown>;
+  for (const cle of Object.keys(entree)) {
+    if (!(cle in champs)) {
+      return { ok: false, message: `Paramètre inconnu : "${cle}".` };
+    }
+  }
+  const propres: Record<string, unknown> = {};
+  for (const [nom, spec] of Object.entries(champs)) {
+    const val = entree[nom];
+    if (val === undefined) {
+      if (spec.requis) return { ok: false, message: `Paramètre requis manquant : "${nom}".` };
+      continue;
+    }
+    if (spec.type === "string") {
+      if (typeof val !== "string") return { ok: false, message: `Paramètre "${nom}" : chaîne attendue.` };
+      if (spec.minLength !== undefined && val.length < spec.minLength) {
+        return { ok: false, message: `Paramètre "${nom}" trop court (min ${spec.minLength}).` };
+      }
+      if (spec.maxLength !== undefined && val.length > spec.maxLength) {
+        return { ok: false, message: `Paramètre "${nom}" trop long (max ${spec.maxLength}).` };
+      }
+      if (spec.enum && !spec.enum.includes(val)) {
+        return { ok: false, message: `Paramètre "${nom}" invalide (attendu : ${spec.enum.join(", ")}).` };
+      }
+    } else if (spec.type === "integer") {
+      if (typeof val !== "number" || !Number.isInteger(val)) {
+        return { ok: false, message: `Paramètre "${nom}" : entier attendu.` };
+      }
+      if (spec.minimum !== undefined && val < spec.minimum) {
+        return { ok: false, message: `Paramètre "${nom}" trop petit (min ${spec.minimum}).` };
+      }
+      if (spec.maximum !== undefined && val > spec.maximum) {
+        return { ok: false, message: `Paramètre "${nom}" trop grand (max ${spec.maximum}).` };
+      }
+    } else if (spec.type === "boolean") {
+      if (typeof val !== "boolean") return { ok: false, message: `Paramètre "${nom}" : booléen attendu.` };
+    }
+    if (spec.valider) {
+      const msg = spec.valider(val);
+      if (msg) return { ok: false, message: `Paramètre "${nom}" : ${msg}` };
+    }
+    propres[nom] = val;
+  }
+  return { ok: true, args: propres };
+}
+
+export type ReponseRpc =
+  | { jsonrpc: "2.0"; id: string | number | null; result: unknown }
+  | { jsonrpc: "2.0"; id: string | number | null; error: { code: number; message: string } };
+
+/** Traite un message JSON-RPC 2.0 unique. Renvoie `null` pour une notification. */
+export async function traiterMessageRpc(
+  message: unknown,
+  source: SourceCatalogue,
+): Promise<ReponseRpc | null> {
+  if (!message || typeof message !== "object" || Array.isArray(message)) {
+    return { jsonrpc: "2.0", id: null, error: { code: -32600, message: "Requête JSON-RPC invalide." } };
+  }
+  const m = message as { jsonrpc?: unknown; id?: unknown; method?: unknown; params?: unknown };
+  const id = typeof m.id === "string" || typeof m.id === "number" || m.id === null ? m.id : undefined;
+  if (m.jsonrpc !== "2.0" || typeof m.method !== "string") {
+    return { jsonrpc: "2.0", id: id ?? null, error: { code: -32600, message: "Requête JSON-RPC invalide." } };
+  }
+  // Notification (pas d'id) : aucune réponse JSON-RPC attendue.
+  if (id === undefined) {
+    return null;
+  }
+
+  switch (m.method) {
+    case "initialize": {
+      const params = (m.params && typeof m.params === "object" ? m.params : {}) as { protocolVersion?: unknown };
+      const protocolVersion = typeof params.protocolVersion === "string" ? params.protocolVersion : "2025-06-18";
+      return {
+        jsonrpc: "2.0",
+        id,
+        result: {
+          protocolVersion,
+          capabilities: { tools: {} },
+          serverInfo: { name: NOM_SERVEUR, version: VERSION_SERVEUR, title: MARQUE },
+          instructions: INSTRUCTIONS,
+        },
+      };
+    }
+    case "ping":
+      return { jsonrpc: "2.0", id, result: {} };
+    case "tools/list":
+      return { jsonrpc: "2.0", id, result: { tools: LISTE_OUTILS } };
+    case "tools/call": {
+      const params = (m.params && typeof m.params === "object" ? m.params : {}) as {
+        name?: unknown;
+        arguments?: unknown;
+      };
+      if (typeof params.name !== "string") {
+        return { jsonrpc: "2.0", id, error: { code: -32602, message: "Nom d'outil manquant." } };
+      }
+      const def = OUTILS_PAR_NOM.get(params.name);
+      if (!def) {
+        return { jsonrpc: "2.0", id, error: { code: -32602, message: `Outil inconnu : "${params.name}".` } };
+      }
+      const validation = validerArguments(def.champs, params.arguments);
+      if (!validation.ok) {
+        return { jsonrpc: "2.0", id, error: { code: -32602, message: validation.message } };
+      }
+      const res = await def.executer(source, validation.args);
+      return { jsonrpc: "2.0", id, result: res };
+    }
+    default:
+      return { jsonrpc: "2.0", id, error: { code: -32601, message: `Méthode inconnue : ${m.method}` } };
+  }
+}
+
+export function creerServeur(source: SourceCatalogue) {
+  return {
+    traiter: (message: unknown) => traiterMessageRpc(message, source),
+  };
 }

@@ -3,13 +3,14 @@
  * lecture, écriture, filtres actifs. Le filtrage lui-même est dans `recherche.ts`.
  */
 import { familleBanque, libelleBanque, libelleFamille, lireFamille, type Famille } from "./banques.ts";
+import { comparerAscii, comparerFrBaseNum, fmtListeFr } from "./formatFr.ts";
 import { libelleDiscipline, libelleOption, normaliser, type Facettes, type OptionFacette } from "./recherche.ts";
 
 /** Le catalogue vit sur `/epreuves` ; l'accueil est la page d'arrivée. */
 export const CHEMIN_CATALOGUE = "/epreuves";
 
 export type CleFiltre = "concours" | "filiere" | "discipline" | "matiere" | "annee";
-export const comparerLibellesFiltres = new Intl.Collator("fr", { sensitivity: "base", numeric: true }).compare;
+export const comparerLibellesFiltres = comparerFrBaseNum;
 export const FORMATS_CORRIGE = ["brut", "guide"] as const;
 export type FormatCorrige = (typeof FORMATS_CORRIGE)[number];
 export const LIBELLES_FORMAT_CORRIGE = { brut: "Corrigé brut", guide: "Corrigé guidé" } as const;
@@ -190,7 +191,7 @@ export function tagsActifs(etat: EtatFiltres, menus?: Pick<Facettes, "filiere" |
   for (const t of distinctes(etat.matiere, (v) => (menus ? libelleOption(menus.matiere, v) : v))) {
     tags.push({ cle: "matiere", ...t });
   }
-  for (const valeur of [...etat.annees].sort((a, b) => b.localeCompare(a))) {
+  for (const valeur of [...etat.annees].sort((a, b) => comparerAscii(b, a))) {
     tags.push({ cle: "annee", valeur, libelle: valeur });
   }
   if (etat.q) tags.push({ cle: "q", valeur: etat.q, libelle: `Recherche : ${etat.q}` });
@@ -203,8 +204,6 @@ export function tagsActifs(etat: EtatFiltres, menus?: Pick<Facettes, "filiere" |
   return tags;
 }
 
-const liste = new Intl.ListFormat("fr", { type: "conjunction" });
-
 /**
  * Titre de la page de résultats, qui décrit la recherche comme une page d'annonces :
  * « Annales : tous les concours », « Annales Ingénieurs : toutes les sessions »,
@@ -215,15 +214,15 @@ export function titreRecherche(etat: EtatFiltres, menus?: Pick<Facettes, "filier
   const valeurs = (cle: TagFiltre["cle"]) => tags.filter((t) => t.cle === cle).map((t) => t.libelle);
   const concours = valeurs("concours");
   const objet = [
-    concours.length ? liste.format(concours) : etat.famille ? libelleFamille(etat.famille) : "",
-    liste.format(valeurs("filiere")),
-    liste.format(valeurs("discipline")),
-    liste.format(valeurs("matiere")),
+    concours.length ? fmtListeFr(concours) : etat.famille ? libelleFamille(etat.famille) : "",
+    fmtListeFr(valeurs("filiere")),
+    fmtListeFr(valeurs("discipline")),
+    fmtListeFr(valeurs("matiere")),
     etat.q ? `« ${etat.q} »` : "",
   ].filter(Boolean);
   const annees = valeurs("annee");
   const debut = ["Annales", etat.corrige ? "corrigées" : "", ...objet].filter(Boolean).join(" ");
-  if (annees.length) return `${debut} : ${annees.length > 1 ? "sessions" : "session"} ${liste.format(annees)}`;
+  if (annees.length) return `${debut} : ${annees.length > 1 ? "sessions" : "session"} ${fmtListeFr(annees)}`;
   return `${debut} : ${objet.length ? "toutes les sessions" : "tous les concours"}`;
 }
 
