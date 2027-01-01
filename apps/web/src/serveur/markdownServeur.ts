@@ -32,7 +32,12 @@ const CLASSES: Record<string, string> = {
   hr: "my-10 border-filet",
 };
 
+const RE_HTML_SPECIAL = /[&<>"]/;
+const RE_AUTOLIEN = /<((?:https?:\/\/|mailto:)[^>\s]+)>/y;
+const RE_URL_NUE = /https?:\/\/[^\s<>"'`]+/y;
+
 export function echHtml(s: string): string {
+  if (!RE_HTML_SPECIAL.test(s)) return s;
   return s
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -56,13 +61,19 @@ const MARQUEUR_ALERTE = /^\s*\[!(INDICATION|METHODE|PIEGE|JURY)\][ \t]*(?:\r?\n)
 
 /** Extrait le texte brut visible d'un segment Markdown inline (pour les ancres `id` des titres). */
 function texteInlineBrut(src: string): string {
-  let out = "";
+  const morceaux: string[] = [];
+  let debut = 0;
   let i = 0;
+  const vider = (fin: number) => {
+    if (fin > debut) morceaux.push(src.slice(debut, fin));
+  };
   while (i < src.length) {
     const c = src[i]!;
     if (c === "\\" && i + 1 < src.length && /[\\`*_{}[\]()#+\-.!~|$<>]/.test(src[i + 1]!)) {
-      out += src[i + 1];
+      vider(i);
+      morceaux.push(src[i + 1]!);
       i += 2;
+      debut = i;
       continue;
     }
     if (c === "`") {
@@ -70,8 +81,10 @@ function texteInlineBrut(src: string): string {
       while (src[i + n] === "`") n += 1;
       const fin = src.indexOf("`".repeat(n), i + n);
       if (fin !== -1) {
-        out += src.slice(i + n, fin).trim();
+        vider(i);
+        morceaux.push(src.slice(i + n, fin).trim());
         i = fin + n;
+        debut = i;
         continue;
       }
     }
@@ -80,8 +93,10 @@ function texteInlineBrut(src: string): string {
       const delim = dbl ? "$$" : "$";
       const fin = trouverFinMath(src, i + delim.length, dbl);
       if (fin !== -1) {
-        out += reparerConversion(src.slice(i + delim.length, fin));
+        vider(i);
+        morceaux.push(reparerConversion(src.slice(i + delim.length, fin)));
         i = fin + delim.length;
+        debut = i;
         continue;
       }
     }
@@ -89,8 +104,10 @@ function texteInlineBrut(src: string): string {
       const img = c === "!";
       const parsed = lireLienOuImage(src, i);
       if (parsed) {
-        out += img ? parsed.texte : texteInlineBrut(parsed.texte);
+        vider(i);
+        morceaux.push(img ? parsed.texte : texteInlineBrut(parsed.texte));
         i = parsed.fin;
+        debut = i;
         continue;
       }
     }
@@ -99,24 +116,29 @@ function texteInlineBrut(src: string): string {
         const delim = src.slice(i, i + 2);
         const fin = src.indexOf(delim, i + 2);
         if (fin !== -1 && fin > i + 2) {
-          out += texteInlineBrut(src.slice(i + 2, fin));
+          vider(i);
+          morceaux.push(texteInlineBrut(src.slice(i + 2, fin)));
           i = fin + 2;
+          debut = i;
           continue;
         }
       }
       if (c !== "~") {
         const fin = src.indexOf(c, i + 1);
         if (fin !== -1 && fin > i + 1 && (c !== "_" || !estInterieurMot(src, i, fin))) {
-          out += texteInlineBrut(src.slice(i + 1, fin));
+          vider(i);
+          morceaux.push(texteInlineBrut(src.slice(i + 1, fin)));
           i = fin + 1;
+          debut = i;
           continue;
         }
       }
     }
-    out += c;
     i += 1;
   }
-  return out;
+  if (debut === 0) return src;
+  vider(src.length);
+  return morceaux.join("");
 }
 
 function estInterieurMot(s: string, debut: number, fin: number): boolean {
@@ -186,10 +208,15 @@ function lireLienOuImage(src: string, debut: number): { texte: string; url: stri
   return { texte, url: brutUrl, fin: j, img };
 }
 
-/** Rend les éléments inline Markdown en HTML sûr. */
+/** Rend les éléments inline Markdown en HTML sûr, par tranches pour limiter les allocations V8. */
 function rendreInline(src: string): string {
-  let out = "";
+  const morceaux: string[] = [];
+  let debut = 0;
   let i = 0;
+  const vider = (fin: number) => {
+    if (fin > debut) morceaux.push(echHtml(src.slice(debut, fin)));
+  };
+
   while (i < src.length) {
     const c = src[i]!;
 
@@ -197,26 +224,34 @@ function rendreInline(src: string): string {
     if (c === "\\" && i + 1 < src.length) {
       const suiv = src[i + 1]!;
       if (/[\\`*_{}[\]()#+\-.!~|$<>]/.test(suiv)) {
-        out += echHtml(suiv);
+        vider(i);
+        morceaux.push(echHtml(suiv));
         i += 2;
+        debut = i;
         continue;
       }
       if (suiv === "\n") {
-        out += "<br>";
+        vider(i);
+        morceaux.push("<br>");
         i += 2;
+        debut = i;
         continue;
       }
     }
 
     // Fin de ligne avec 2+ espaces -> <br>
     if (c === " " && src[i + 1] === " ") {
-      let j = i;
+      let j = i + 2;
       while (src[j] === " ") j += 1;
       if (src[j] === "\n") {
-        out += "<br>";
+        vider(i);
+        morceaux.push("<br>");
         i = j + 1;
+        debut = i;
         continue;
       }
+      i = j;
+      continue;
     }
 
     // Code inline
@@ -229,8 +264,10 @@ function rendreInline(src: string): string {
         if (code.length >= 2 && code.startsWith(" ") && code.endsWith(" ") && code.trim().length > 0) {
           code = code.slice(1, -1);
         }
-        out += `<code>${echHtml(code)}</code>`;
+        vider(i);
+        morceaux.push(`<code>${echHtml(code)}</code>`);
         i = fin + n;
+        debut = i;
         continue;
       }
     }
@@ -244,8 +281,10 @@ function rendreInline(src: string): string {
         const brut = src.slice(i + delim.length, fin);
         const tex = reparerConversion(brut);
         const cls = dbl ? "language-math math-display" : "language-math math-inline";
-        out += `<code class="${cls}">${echHtml(tex)}</code>`;
+        vider(i);
+        morceaux.push(`<code class="${cls}">${echHtml(tex)}</code>`);
         i = fin + delim.length;
+        debut = i;
         continue;
       }
     }
@@ -255,25 +294,30 @@ function rendreInline(src: string): string {
       const parsed = lireLienOuImage(src, i);
       if (parsed) {
         const sure = urlSure(parsed.url);
+        vider(i);
         if (parsed.img) {
-          out += `<img src="${echHtml(sure)}" alt="${echHtml(parsed.texte)}">`;
+          morceaux.push(`<img src="${echHtml(sure)}" alt="${echHtml(parsed.texte)}">`);
         } else {
-          out += `<a href="${echHtml(sure)}">${rendreInline(parsed.texte)}</a>`;
+          morceaux.push(`<a href="${echHtml(sure)}">${rendreInline(parsed.texte)}</a>`);
         }
         i = parsed.fin;
+        debut = i;
         continue;
       }
     }
 
     // Autolien `<https://...>` ou `<mailto:...>`
     if (c === "<") {
-      const mAuto = /^<((?:https?:\/\/|mailto:)[^>\s]+)>/.exec(src.slice(i));
+      RE_AUTOLIEN.lastIndex = i;
+      const mAuto = RE_AUTOLIEN.exec(src);
       if (mAuto) {
         const url = mAuto[1]!;
         const sure = urlSure(url);
         const etiquette = url.startsWith("mailto:") ? url.slice(7) : url;
-        out += `<a href="${echHtml(sure)}">${echHtml(etiquette)}</a>`;
+        vider(i);
+        morceaux.push(`<a href="${echHtml(sure)}">${echHtml(etiquette)}</a>`);
         i += mAuto[0].length;
+        debut = i;
         continue;
       }
     }
@@ -282,7 +326,8 @@ function rendreInline(src: string): string {
     if (c === "h" && (src.startsWith("https://", i) || src.startsWith("http://", i))) {
       const prev = i > 0 ? src[i - 1]! : " ";
       if (!/[A-Za-z0-9]/.test(prev)) {
-        const mUrl = /^https?:\/\/[^\s<>"'`]+/.exec(src.slice(i));
+        RE_URL_NUE.lastIndex = i;
+        const mUrl = RE_URL_NUE.exec(src);
         if (mUrl) {
           let url = mUrl[0]!;
           while (/[.,;:!?)]$/.test(url)) {
@@ -290,8 +335,10 @@ function rendreInline(src: string): string {
             url = url.slice(0, -1);
           }
           const sure = urlSure(url);
-          out += `<a href="${echHtml(sure)}">${echHtml(url)}</a>`;
+          vider(i);
+          morceaux.push(`<a href="${echHtml(sure)}">${echHtml(url)}</a>`);
           i += url.length;
+          debut = i;
           continue;
         }
       }
@@ -302,8 +349,10 @@ function rendreInline(src: string): string {
       const delim = src.slice(i, i + 2);
       const fin = trouverFermetureEmphase(src, i + 2, delim);
       if (fin !== -1 && (c !== "_" || !estInterieurMot(src, i, fin + 1))) {
-        out += `<strong class="font-semibold">${rendreInline(src.slice(i + 2, fin))}</strong>`;
+        vider(i);
+        morceaux.push(`<strong class="font-semibold">${rendreInline(src.slice(i + 2, fin))}</strong>`);
         i = fin + 2;
+        debut = i;
         continue;
       }
     }
@@ -312,8 +361,10 @@ function rendreInline(src: string): string {
     if (c === "~" && src[i + 1] === "~") {
       const fin = src.indexOf("~~", i + 2);
       if (fin !== -1 && fin > i + 2) {
-        out += `<del>${rendreInline(src.slice(i + 2, fin))}</del>`;
+        vider(i);
+        morceaux.push(`<del>${rendreInline(src.slice(i + 2, fin))}</del>`);
         i = fin + 2;
+        debut = i;
         continue;
       }
     }
@@ -322,16 +373,20 @@ function rendreInline(src: string): string {
     if (c === "*" || c === "_") {
       const fin = trouverFermetureEmphase(src, i + 1, c);
       if (fin !== -1 && (c !== "_" || !estInterieurMot(src, i, fin))) {
-        out += `<em>${rendreInline(src.slice(i + 1, fin))}</em>`;
+        vider(i);
+        morceaux.push(`<em>${rendreInline(src.slice(i + 1, fin))}</em>`);
         i = fin + 1;
+        debut = i;
         continue;
       }
     }
 
-    out += echHtml(c);
     i += 1;
   }
-  return out;
+
+  if (debut === 0) return echHtml(src);
+  vider(src.length);
+  return morceaux.join("");
 }
 
 function trouverFermetureEmphase(src: string, depart: number, delim: string): number {
@@ -376,26 +431,30 @@ function decouperCellulesTableau(ligne: string): string[] {
   if (s.startsWith("|")) s = s.slice(1);
   if (s.endsWith("|") && !s.endsWith("\\|")) s = s.slice(0, -1);
   const cellules: string[] = [];
-  let courant = "";
+  const morceaux: string[] = [];
+  let debut = 0;
   let dansCode = false;
   let dansMath = false;
   for (let i = 0; i < s.length; i += 1) {
     const c = s[i]!;
     if (c === "\\" && s[i + 1] === "|") {
-      courant += "|";
+      if (i > debut) morceaux.push(s.slice(debut, i));
+      morceaux.push("|");
       i += 1;
+      debut = i + 1;
       continue;
     }
     if (c === "`") dansCode = !dansCode;
     else if (c === "$" && !dansCode) dansMath = !dansMath;
     if (c === "|" && !dansCode && !dansMath) {
-      cellules.push(courant.trim());
-      courant = "";
-      continue;
+      if (i > debut) morceaux.push(s.slice(debut, i));
+      cellules.push(morceaux.join("").trim());
+      morceaux.length = 0;
+      debut = i + 1;
     }
-    courant += c;
   }
-  cellules.push(courant.trim());
+  if (s.length > debut) morceaux.push(s.slice(debut));
+  cellules.push(morceaux.join("").trim());
   return cellules;
 }
 

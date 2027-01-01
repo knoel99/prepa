@@ -32,8 +32,8 @@ export class ApiException extends Error {
 // suite au lieu d'attendre deux délais de 3 s chacune (`lib/disjoncteur.ts`).
 const disjoncteur = creerDisjoncteur({ noter: (message) => console.warn(`[disjoncteur] ${message}`) });
 
-// Cache LRU borné : au plus 16 entrées et 512 Kio en RAM, TTL 60 s.
-const cacheLectures = new CacheLru<unknown>(16, 512 * 1024);
+// Cache LRU borné : au plus 16 entrées et 256 Kio en RAM, TTL 60 s (n'épingle pas les gros documents).
+const cacheLectures = new CacheLru<unknown>(16, 256 * 1024);
 
 function pause(ms: number): Promise<void> {
   return new Promise((resoudre) => setTimeout(resoudre, ms));
@@ -93,18 +93,15 @@ function leverEchec(rep: ReponseHttp): never {
 
 /** JSON de `/api/catalog/<chemin>` (secret front posé, cache LRU 60 s sauf `horsCache`). */
 export async function lireJson<T>(chemin: string, delaiMs?: number, horsCache = false): Promise<T> {
+  let poidsEstime = 512;
   const charger = async (): Promise<T> => {
     const rep = await appeler(chemin, "application/json", delaiMs);
     if (rep.status < 200 || rep.status >= 300) leverEchec(rep);
+    poidsEstime = Math.max(512, rep.corps.length * 4);
     return JSON.parse(rep.corps.toString("utf8")) as T;
   };
   if (horsCache) return charger();
-  return cacheLectures.obtenir(
-    `json:${chemin}`,
-    DUREE_CACHE_MS,
-    charger,
-    (v) => Math.max(512, JSON.stringify(v).length * 2),
-  ) as Promise<T>;
+  return cacheLectures.obtenir(`json:${chemin}`, DUREE_CACHE_MS, charger, () => poidsEstime) as Promise<T>;
 }
 
 type ResultatInstantaneHttp =

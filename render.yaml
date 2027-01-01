@@ -99,11 +99,12 @@ services:
         - apps/web/**
         - render.yaml
     # KEEP_ALIVE_TIMEOUT=65000 : Node ferme sinon au bout de 5 s et le proxy Render
-    # renvoie des 502 sur sockets réutilisées. Lancer directement Node (exec env)
-    # évite un parent `npm`. Les bornes V8 restent ici (jamais en envVars) pour ne
-    # pas brider `npm run build`. Attention : la commande enregistrée dans le tableau
-    # de bord Render ne se synchronise pas automatiquement depuis ce fichier.
-    startCommand: "cd apps/web && exec env MALLOC_ARENA_MAX=2 UV_THREADPOOL_SIZE=2 KEEP_ALIVE_TIMEOUT=65000 node --max-old-space-size=20 --max-semi-space-size=1 --optimize-for-size --no-turbofan --no-concurrent-recompilation dist/server.mjs -H 0.0.0.0 -p $PORT"
+    # renvoie des 502 sur sockets réutilisées. `exec sh apps/web/start.sh` remplace
+    # le shell par `node` (0 processus parent) et garde les bornes V8 dans Git
+    # (80 Mio Old Space / 2 Mio semi-space, jamais en envVars pour ne pas brider le build).
+    # Attention : la commande enregistrée dans le tableau de bord Render doit pointer
+    # vers `exec sh apps/web/start.sh` une première fois pour suivre ce fichier.
+    startCommand: "exec sh apps/web/start.sh"
     # Pas « / » : cette page SSR interroge tout le catalogue. La sonde Render
     # exige une réponse en 5 s ; /healthz répond sans appeler l'API.
     healthCheckPath: /healthz

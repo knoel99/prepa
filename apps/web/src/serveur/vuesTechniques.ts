@@ -91,15 +91,29 @@ function locXml(chemin: string): string {
   return new URL(chemin, SITE_URL).href.replace(/&/g, "&amp;");
 }
 
+function attendreDrain(flux: NodeJS.WritableStream, res: ServerResponse): Promise<void> {
+  return new Promise((resoudre) => {
+    const fini = () => {
+      flux.off("drain", fini);
+      flux.off("error", fini);
+      res.off("close", fini);
+      resoudre();
+    };
+    flux.once("drain", fini);
+    flux.once("error", fini);
+    res.once("close", fini);
+  });
+}
+
 /**
- * Écrit `/sitemap.xml` en flux par lots de 256 URL pour ne jamais allouer une
- * chaîne XML de plusieurs mégaoctets dans le tas V8.
+ * Écrit `/sitemap.xml` en flux par lots de 256 URL avec contre-pression (`drain`),
+ * pour ne jamais accumuler plusieurs mégaoctets de tampons XML dans le tas V8.
  */
-export function ecrireSitemapXml(
+export async function ecrireSitemapXml(
   req: IncomingMessage,
   res: ServerResponse,
   fiches: FicheInstantane[],
-): void {
+): Promise<void> {
   const gzip = accepteGzip(req);
   res.setHeader("Content-Type", "application/xml; charset=utf-8");
   res.setHeader("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400");
@@ -116,27 +130,36 @@ export function ecrireSitemapXml(
 
   let tampon = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
   let compte = 0;
-  const vider = () => {
-    if (tampon) {
-      sortie.write(tampon);
-      tampon = "";
-      compte = 0;
-    }
+  const vider = async (): Promise<boolean> => {
+    if (!tampon) return !res.destroyed;
+    if (res.destroyed) return false;
+    const ok = sortie.write(tampon);
+    tampon = "";
+    compte = 0;
+    if (!ok) await attendreDrain(sortie, res);
+    return !res.destroyed;
   };
-  const ajouter = (url: string, freq: string, prio: string) => {
+  const ajouter = async (url: string, freq: string, prio: string): Promise<boolean> => {
     tampon += `<url><loc>${url}</loc><changefreq>${freq}</changefreq><priority>${prio}</priority></url>\n`;
     compte += 1;
-    if (compte >= 256) vider();
+    if (compte >= 256) return vider();
+    return !res.destroyed;
   };
 
-  for (const p of PAGES_FIXES_SITEMAP) ajouter(p.url, p.freq, p.prio);
-  for (const c of cheminsCatalogue(fiches)) ajouter(locXml(c), "weekly", "0.6");
+  for (const p of PAGES_FIXES_SITEMAP) {
+    if (!(await ajouter(p.url, p.freq, p.prio))) return;
+  }
+  for (const c of cheminsCatalogue(fiches)) {
+    if (!(await ajouter(locXml(c), "weekly", "0.6"))) return;
+  }
   for (const f of fiches) {
-    for (const c of cheminsSitemap(f)) ajouter(locXml(c), "monthly", "0.7");
+    for (const c of cheminsSitemap(f)) {
+      if (!(await ajouter(locXml(c), "monthly", "0.7"))) return;
+    }
   }
   tampon += "</urlset>\n";
-  vider();
-  sortie.end();
+  await vider();
+  if (!res.destroyed) sortie.end();
 }
 
 // ------------------------------------------------------------ /llms.txt

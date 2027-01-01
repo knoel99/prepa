@@ -151,7 +151,10 @@ export function lireEpreuves(texte: string): Epreuve[] {
   });
 }
 
-let versionEnMemoire: { blob: string; lecture: Promise<Epreuve[] | null> } | undefined;
+const DUREE_REGISTRE_MS = 5 * 60_000;
+let versionEnMemoire:
+  | { blob: string; expireA: number; lecture: Promise<Epreuve[] | null>; minuterie?: ReturnType<typeof setTimeout> }
+  | undefined;
 
 export type LecteurUrl = (url: string) => Promise<Buffer | null>;
 
@@ -170,12 +173,25 @@ export async function chargerEpreuves(
 ): Promise<Epreuve[] | null> {
   if (!/^\d{4}-\d{2}-\d{2}\.tsv$/.test(fichier) || (blob && !/^[0-9a-f]{40}$/.test(blob))) return null;
   if (!blob) return telechargerEpreuves(fichier, undefined, lire);
-  if (versionEnMemoire?.blob === blob) return versionEnMemoire.lecture;
+  const maintenant = Date.now();
+  if (versionEnMemoire?.blob === blob && maintenant < versionEnMemoire.expireA) return versionEnMemoire.lecture;
 
-  const version = { blob, lecture: telechargerEpreuves(fichier, blob, lire) };
+  if (versionEnMemoire?.minuterie) clearTimeout(versionEnMemoire.minuterie);
+  const version: NonNullable<typeof versionEnMemoire> = {
+    blob,
+    expireA: maintenant + DUREE_REGISTRE_MS,
+    lecture: telechargerEpreuves(fichier, blob, lire),
+  };
+  version.minuterie = setTimeout(() => {
+    if (versionEnMemoire === version) versionEnMemoire = undefined;
+  }, DUREE_REGISTRE_MS);
+  version.minuterie.unref?.();
   versionEnMemoire = version;
   const epreuves = await version.lecture;
-  if (!epreuves && versionEnMemoire === version) versionEnMemoire = undefined;
+  if (!epreuves && versionEnMemoire === version) {
+    clearTimeout(version.minuterie);
+    versionEnMemoire = undefined;
+  }
   return epreuves;
 }
 

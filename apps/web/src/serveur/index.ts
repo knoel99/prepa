@@ -216,7 +216,7 @@ export function creerServeurHttp(racineWeb = trouverRacineWeb()): http.Server {
     }
     if (pathnameBrut === "/sitemap.xml") {
       const fiches = (await lireInstantane()) ?? [];
-      ecrireSitemapXml(req, res, fiches);
+      await ecrireSitemapXml(req, res, fiches);
       return;
     }
     if (pathnameBrut === "/llms.txt") {
