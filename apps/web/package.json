@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "build": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build.mjs",
-    "start": "exec env MALLOC_ARENA_MAX=2 UV_THREADPOOL_SIZE=2 KEEP_ALIVE_TIMEOUT=65000 node --max-old-space-size=20 --max-semi-space-size=1 --optimize-for-size --no-turbofan --no-concurrent-recompilation dist/server.mjs",
+    "start": "exec env MALLOC_ARENA_MAX=2 UV_THREADPOOL_SIZE=2 KEEP_ALIVE_TIMEOUT=65000 node --max-old-space-size=80 --max-semi-space-size=2 --optimize-for-size --no-turbofan --no-concurrent-recompilation dist/server.mjs",
     "lint": "eslint . && tsc --noEmit",
     "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"src/**/*.test.ts\""
   },

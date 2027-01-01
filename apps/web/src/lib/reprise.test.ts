@@ -74,8 +74,9 @@ describe("sondes Render", () => {
   it("le front n'utilise plus l'accueil comme sonde", () => {
     const yaml = readFileSync(new URL("../../../../render.yaml", import.meta.url), "utf8");
     const front = yaml.split("name: bellecopie-front")[1] ?? "";
+    const startSh = readFileSync(new URL("../../start.sh", import.meta.url), "utf8");
     assert.match(front, /healthCheckPath:\s*\/healthz/);
-    assert.match(front, /KEEP_ALIVE_TIMEOUT.*65000/s);
+    assert.match(startSh, /KEEP_ALIVE_TIMEOUT=65000/);
     assert.doesNotMatch(front, /healthCheckPath:\s*\/\s*(?:\n|$)/);
   });
 
@@ -85,14 +86,21 @@ describe("sondes Render", () => {
     const ligneBuild = front.match(/^\s*buildCommand:\s*"([^"]+)"/m)?.[1] ?? "";
     const ligneStart = front.match(/^\s*startCommand:\s*"([^"]+)"/m)?.[1] ?? "";
     assert.doesNotMatch(ligneBuild, /NODE_OPTIONS/);
-    assert.match(ligneStart, /\bexec env\b/);
-    assert.match(ligneStart, /MALLOC_ARENA_MAX=2/);
-    assert.match(ligneStart, /UV_THREADPOOL_SIZE=2/);
-    assert.match(ligneStart, /--max-old-space-size=\d+/);
-    assert.match(ligneStart, /--max-semi-space-size=\d+/);
-    assert.match(ligneStart, /--optimize-for-size/);
-    assert.match(ligneStart, /dist\/server\.mjs\b/);
+    assert.equal(ligneStart, "exec sh apps/web/start.sh");
     assert.doesNotMatch(ligneStart, /\bnpm\b/);
+
+    const startSh = readFileSync(new URL("../../start.sh", import.meta.url), "utf8");
+    assert.match(startSh, /\bexec env\b/);
+    assert.match(startSh, /MALLOC_ARENA_MAX=2/);
+    assert.match(startSh, /UV_THREADPOOL_SIZE=2/);
+    assert.match(startSh, /KEEP_ALIVE_TIMEOUT=65000/);
+    const mOldSh = startSh.match(/--max-old-space-size=(\d+)/);
+    assert.ok(mOldSh && Number(mOldSh[1]) >= 64, "plafond Old Space trop bas (< 64 Mio) : risque OOM sur gros corrigés");
+    assert.match(startSh, /--max-semi-space-size=\d+/);
+    assert.match(startSh, /--optimize-for-size/);
+    assert.match(startSh, /dist\/server\.mjs\b/);
+    assert.doesNotMatch(startSh, /\bnpm\b/);
+
     const envVars = front.split(/^\s*envVars:\s*$/m)[1] ?? "";
     assert.match(envVars, /key:\s*MALLOC_ARENA_MAX[^\n]*\n\s*value:\s*"2"/);
     assert.doesNotMatch(envVars, /key:\s*NODE_OPTIONS/);
@@ -104,7 +112,8 @@ describe("sondes Render", () => {
     assert.match(start, /\bexec env\b/);
     assert.match(start, /MALLOC_ARENA_MAX=2/);
     assert.match(start, /UV_THREADPOOL_SIZE=2/);
-    assert.match(start, /--max-old-space-size=\d+/);
+    const mOldPkg = start.match(/--max-old-space-size=(\d+)/);
+    assert.ok(mOldPkg && Number(mOldPkg[1]) >= 64);
     assert.match(start, /--max-semi-space-size=\d+/);
     assert.match(start, /--optimize-for-size/);
     assert.match(start, /dist\/server\.mjs\b/);

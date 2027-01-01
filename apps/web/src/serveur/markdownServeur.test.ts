@@ -271,4 +271,27 @@ describe("graphiques temporels Grafana (/statistiques)", () => {
   });
 });
 
-
+describe("parseur Markdown serveur — gros document (~200 Ko) et cas limites inline", () => {
+  it("rend un document de ~200 Ko avec liens, échappements et fins de ligne sans dérive", () => {
+    const bloc = [
+      "## Partie histoire — <non-balise> & « guillemets »",
+      "",
+      "Paragraphe dense avec *italique*, **gras**, `code`, $\\int_0^1 x^2\\,dx$, un lien https://sujet-corriges.ai/epreuves et deux espaces  ",
+      "suivis d'un retour à la ligne, puis   plusieurs espaces sans saut et un \\*astérisque\\* échappé.",
+      "",
+      "| A | B |",
+      "|---|---|",
+      "| x \\| y | $a < b$ |",
+      "",
+    ].join("\n");
+    const gros = Array.from({ length: 650 }, () => bloc).join("\n");
+    assert.ok(gros.length > 180_000);
+    const html = rendreTexteServeur(gros, { guide: false });
+    assert.match(html, /&lt;non-balise&gt; &amp; « guillemets »/);
+    assert.match(html, /<a href="https:\/\/sujet-corriges\.ai\/epreuves">https:\/\/sujet-corriges\.ai\/epreuves<\/a>/);
+    assert.match(html, /espaces<br>suivis/);
+    assert.match(html, /puis {3}plusieurs espaces/);
+    assert.match(html, /<td>x \| y<\/td>/);
+    assert.match(html, /<td><code class="language-math math-inline">a &lt; b<\/code><\/td>/);
+  });
+});
