@@ -20,12 +20,30 @@ function dansLeNavigateur(): boolean {
   return typeof globalThis.window !== "undefined";
 }
 
-export function poserSecretFront(entetes: Headers): void {
-  if (dansLeNavigateur()) {
-    entetes.delete(NOM_ENTETE_FRONT);
+function estHeaders(entetes: Headers | Record<string, string>): entetes is Headers {
+  return (
+    typeof (entetes as Headers).set === "function" &&
+    typeof (entetes as Headers).delete === "function" &&
+    typeof (entetes as Headers).get === "function"
+  );
+}
+
+export function poserSecretFront(entetes: Headers | Record<string, string>): void {
+  if (estHeaders(entetes)) {
+    if (dansLeNavigateur()) {
+      entetes.delete(NOM_ENTETE_FRONT);
+      return;
+    }
+    const secret = secretFront();
+    if (secret) entetes.set(NOM_ENTETE_FRONT, secret);
+    else entetes.delete(NOM_ENTETE_FRONT);
     return;
   }
+  const cible = NOM_ENTETE_FRONT.toLowerCase();
+  for (const cle of Object.keys(entetes)) {
+    if (cle.toLowerCase() === cible) delete entetes[cle];
+  }
+  if (dansLeNavigateur()) return;
   const secret = secretFront();
-  if (secret) entetes.set(NOM_ENTETE_FRONT, secret);
-  else entetes.delete(NOM_ENTETE_FRONT);
+  if (secret) entetes[NOM_ENTETE_FRONT] = secret;
 }

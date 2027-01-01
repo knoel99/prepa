@@ -1,50 +1,9 @@
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
-import { createRequire } from "node:module";
-import path from "node:path";
 import { describe, it } from "node:test";
-import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { origineApi } from "./origine.ts";
-
-// Le runner Node ne résout pas `@/` ni `next/server` sans suffixe.
-const WEB = fileURLToPath(new URL("../..", import.meta.url));
-const SRC = path.join(WEB, "src");
-const NEXT = path.join(WEB, "node_modules", "next");
-
-type Contexte = { parentURL?: string };
-type Resolution = { url: string };
-type Suivant = (specifier: string, context: Contexte) => Resolution;
-
-const { registerHooks } = createRequire(import.meta.url)("node:module") as {
-  registerHooks: (hooks: {
-    resolve: (specifier: string, context: Contexte, next: Suivant) => Resolution;
-  }) => void;
-};
-
-function resoudre(specifier: string): string | undefined {
-  if (specifier.startsWith("@/")) {
-    const base = path.join(SRC, specifier.slice(2));
-    for (const ext of [".ts", ".tsx", ".js"]) {
-      const candidat = `${base}${ext}`;
-      if (existsSync(candidat)) return pathToFileURL(candidat).href;
-    }
-  }
-  if (specifier === "next/headers" || specifier === "next/server") {
-    return pathToFileURL(path.join(NEXT, `${specifier.slice("next/".length)}.js`)).href;
-  }
-  return undefined;
-}
-
-registerHooks({
-  resolve(specifier, context, next) {
-    const url = resoudre(specifier);
-    return next(url ?? specifier, context);
-  },
-});
-
-const { NextRequest } = await import("next/server");
-const { proxy } = await import("../proxy.ts");
+import { verifierAccesApi } from "../serveur/routage.ts";
+import { relayerDocumentWeb } from "../serveur/vuesTechniques.ts";
 
 const REPLI_LOCAL = "http://127.0.0.1:8000";
 const HOSTPORT = "bellecopie-api:10000";
@@ -92,8 +51,6 @@ describe("origine API", () => {
   });
 });
 
-const { GET: relaisGet, HEAD: relaisHead } = await import("../app/api/catalog/documents/[...cle]/route.ts");
-
 type Appel = { url: string; init: RequestInit };
 
 /** Lance la route de relais avec un `fetch` simulé ; rend l'appel amont et la réponse. */
@@ -110,7 +67,7 @@ async function relayer(
   }) as typeof fetch;
   try {
     const requete = new Request(url, init);
-    const reponse = await (init.method === "HEAD" ? relaisHead : relaisGet)(requete);
+    const reponse = await relayerDocumentWeb(requete);
     assert.ok(appel, "la route doit appeler Django");
     return { appel, reponse };
   } finally {
@@ -191,16 +148,18 @@ describe("relais des documents", () => {
 
 describe("proxy serveur", () => {
   it("ne laisse passer les documents qu'en lecture", () => {
-    const vue = "https://front.exemple/api/catalog/documents/a.pdf";
+    const chemin = "/api/catalog/documents/a.pdf";
     for (const method of ["POST", "PUT", "PATCH", "DELETE", "OPTIONS"]) {
-      const reponse = proxy(new NextRequest(vue, { method }));
-      assert.equal(reponse.status, 405, method);
-      assert.equal(reponse.headers.get("allow"), "GET, HEAD", method);
+      const decision = verifierAccesApi(chemin, method);
+      assert.equal(decision?.action, "refuser", method);
+      if (decision?.action === "refuser") {
+        assert.equal(decision.status, 405, method);
+        assert.equal(decision.allow, "GET, HEAD", method);
+      }
     }
     for (const method of ["GET", "HEAD"]) {
-      const reponse = proxy(new NextRequest(vue, { method }));
-      assert.equal(reponse.headers.get("x-middleware-next"), "1", method);
-      assert.equal(reponse.headers.get("x-middleware-rewrite"), null, method);
+      const decision = verifierAccesApi(chemin, method);
+      assert.deepEqual(decision, { action: "relayer" }, method);
     }
   });
 
@@ -215,9 +174,11 @@ describe("proxy serveur", () => {
       "/api/catalog/instantane/",
       "/api/catalog/documents",
     ]) {
-      const reponse = proxy(new NextRequest(`https://front.exemple${chemin}`));
-      assert.equal(reponse.status, 404, chemin);
-      assert.equal(reponse.headers.get("x-middleware-rewrite"), null, chemin);
+      const decision = verifierAccesApi(chemin, "GET");
+      assert.equal(decision?.action, "refuser", chemin);
+      if (decision?.action === "refuser") {
+        assert.equal(decision.status, 404, chemin);
+      }
     }
   });
 });

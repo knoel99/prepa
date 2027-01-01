@@ -134,8 +134,7 @@ describe("slash du proxy /api", { timeout: 180_000 }, () => {
     front = spawn(
       process.execPath,
       [
-        path.join(RACINE_WEB, "node_modules/next/dist/bin/next"),
-        "dev",
+        path.join(RACINE_WEB, "scripts/dev.mjs"),
         "--hostname",
         "127.0.0.1",
         "--port",
@@ -147,7 +146,6 @@ describe("slash du proxy /api", { timeout: 180_000 }, () => {
           ...process.env,
           API_ORIGIN: `http://127.0.0.1:${portAmont}`,
           BELLECOPIE_FRONT_SECRET: SECRET,
-          NEXT_TELEMETRY_DISABLED: "1",
         },
         stdio: ["ignore", "pipe", "pipe"],
       },

@@ -411,7 +411,8 @@ dev: check-node venv copy-env check-backend-deps api-migrate api-annales api-dem
 stop:
 	@echo "🛑 Arrêt des services (ports 8000 et 3000)..."
 	@(pkill -f "manage.py runserver" 2>/dev/null || true; \
-	  pkill -f "next dev" 2>/dev/null || true; \
+	  pkill -f "dist/server.mjs" 2>/dev/null || true; \
+	  pkill -f "scripts/dev.mjs" 2>/dev/null || true; \
 	  pkill -f "npm run dev" 2>/dev/null || true; \
 	  fuser -k 8000/tcp 2>/dev/null || true; \
 	  fuser -k 3000/tcp 2>/dev/null || true) >/dev/null 2>&1 &
@@ -432,6 +433,6 @@ clean:
 
 .PHONY: clean-all
 clean-all: clean
-	rm -rf $(WEB_DIR)/node_modules $(WEB_DIR)/.next
+	rm -rf $(WEB_DIR)/node_modules $(WEB_DIR)/dist $(WEB_DIR)/.next
 	rm -rf $(API_DIR)/staticfiles $(API_DIR)/db.sqlite3
 	@echo "✓ Nettoyage complet (node, builds, db locale) effectué"

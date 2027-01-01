@@ -277,5 +277,5 @@ export function sigleDe(concours: string): string {
   const mots = libelle.split(/[\s-]+/).filter(Boolean);
   const initiales =
     mots.length > 1 ? mots.map((mot) => mot[0]).join("") : libelle;
-  return initiales.slice(0, 4).toLocaleUpperCase("fr");
+  return initiales.slice(0, 4).toUpperCase();
 }

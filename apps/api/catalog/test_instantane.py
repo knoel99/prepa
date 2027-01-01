@@ -285,6 +285,39 @@ class InstantaneVueTests(AvecFront, TestCase):
     def test_protege(self):
         self.assertEqual(Client().get(self.URL).status_code, 403)
 
+    def test_etag_et_304(self):
+        premiere = self.client.get(self.URL)
+        self.assertEqual(premiere.status_code, 200)
+        etag = premiere["ETag"]
+        self.assertTrue(etag.startswith('"v1-') and etag.endswith('"'))
+
+        # Même contenu : 304 Not Modified, corps vide, y compris avec l'ETag faible de gzip.
+        revalidation = self.client.get(self.URL, HTTP_IF_NONE_MATCH=etag)
+        self.assertEqual(revalidation.status_code, 304)
+        self.assertEqual(revalidation.content, b"")
+        self.assertEqual(revalidation["ETag"], etag)
+        self.assertEqual(revalidation["Cache-Control"], "public, max-age=60")
+
+        compresse = self.client.get(self.URL, HTTP_ACCEPT_ENCODING="gzip")
+        self.assertEqual(compresse.status_code, 200)
+        revalidation_faible = self.client.get(
+            self.URL, HTTP_IF_NONE_MATCH=compresse["ETag"], HTTP_ACCEPT_ENCODING="gzip"
+        )
+        self.assertEqual(revalidation_faible.status_code, 304)
+
+        # Ajout d'une épreuve : l'ETag change et la vue renvoie 200.
+        ExamContext.objects.create(
+            concours="CCINP",
+            filiere="mp",
+            matiere="physique",
+            annee=2026,
+            slug="ccinp_mp_physique_2026",
+            presence={},
+        )
+        nouvelle = self.client.get(self.URL, HTTP_IF_NONE_MATCH=etag)
+        self.assertEqual(nouvelle.status_code, 200)
+        self.assertNotEqual(nouvelle["ETag"], etag)
+
 
 class DetailLibellesTests(AvecFront, TestCase):
     def test_libelles_dans_le_detail(self):

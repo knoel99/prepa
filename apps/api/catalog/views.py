@@ -10,16 +10,15 @@ réussis portent un ``Cache-Control`` public court ; le middleware ajoute
 from __future__ import annotations
 
 from config.limitation import limiter_lecture
-from django.http import Http404, HttpResponse
+from django.http import Http404, HttpResponse, HttpResponseNotModified
 from django.utils.cache import patch_cache_control
 from rest_framework import generics
-from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from bellecopie.corpus.index import RAPPORTS_MP_REATTRIBUES
 
 from .fiches import epreuve_par_slug, queryset_fiche
-from .instantane import lire_instantane
+from .instantane import etag_correspond, lire_instantane, serialiser_instantane
 from .markdown_fiche import lire_markdown
 from .models import ExamContext
 from .serializers import ExamContextDetailSerializer
@@ -30,11 +29,11 @@ MAX_AGE_PUBLIC = 60
 
 
 class _CachePublicMixin:
-    """``Cache-Control`` public court sur les GET réussis (proxy Next + navigateurs)."""
+    """``Cache-Control`` public court sur les GET réussis (proxy front + navigateurs)."""
 
     def finalize_response(self, request, response, *args, **kwargs):
         response = super().finalize_response(request, response, *args, **kwargs)
-        if request.method == "GET" and response.status_code == 200:
+        if request.method == "GET" and response.status_code in (200, 304):
             patch_cache_control(response, public=True, max_age=MAX_AGE_PUBLIC)
         return response
 
@@ -43,7 +42,14 @@ class InstantaneCatalogueView(_CachePublicMixin, APIView):
     """Instantané JSON de tout le catalogue (contrat dans ``catalog.instantane``)."""
 
     def get(self, request):
-        return Response(lire_instantane())
+        corps, etag = serialiser_instantane(lire_instantane())
+        if etag_correspond(request.headers.get("If-None-Match", ""), etag):
+            reponse = HttpResponseNotModified()
+            reponse["ETag"] = etag
+            return reponse
+        reponse = HttpResponse(corps, content_type="application/json")
+        reponse["ETag"] = etag
+        return reponse
 
 
 class ExamContextDetailView(_CachePublicMixin, generics.RetrieveAPIView):

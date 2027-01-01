@@ -1,9 +1,6 @@
-<!-- BEGIN:nextjs-agent-rules -->
+# Consignes front (`apps/web`)
 
-## This is NOT the Next.js you know
-
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
+- **Architecture légère** : serveur HTTP SSR natif Node 22 (`src/serveur/index.ts`, bundlé dans `dist/server.mjs` par `esbuild`) + CSS Tailwind v4 (`src/styles/app.css`) + îlots client TypeScript vanille (`src/client/app.ts` et chunk différé `src/client/katex-client.ts`). Aucune dépendance lourde au runtime serveur (pas de Next.js, React, `unified`, `katex`, `@vercel/og`, `@modelcontextprotocol/sdk` ni `undici` dans `dist/server.mjs`).
+- **Empreinte mémoire** : l'instantané est lu en streaming avec `ETag` / `304` et compacté (`src/serveur/compactInstantane.ts`). Le cache API est un LRU borné (`src/serveur/httpClient.ts`). `sitemap.xml` est streamé par lots.
+- **Préfixe d'assets** : conserver `/_next/static/` pour les fichiers de build afin de ne pas rompre la mesure d'audience (`scripts/audience.py`).
+- **Qualité** : `npm run lint` (ESLint + `tsc --noEmit`), `npm test`, `npm run build`.

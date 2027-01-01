@@ -17,6 +17,8 @@ copie IA publiée ou une variante).
 
 from __future__ import annotations
 
+import hashlib
+import json
 from collections.abc import Iterable
 from datetime import UTC, datetime
 
@@ -139,3 +141,38 @@ def lire_instantane() -> dict:
     # Une fiche jamais alignée relit l'inventaire du store, une fois pour tout l'instantané.
     cles = cles_publiees() if any(e.presence is None for e in epreuves) else frozenset()
     return construire_instantane(epreuves, datetime.now(UTC), cles)
+
+
+def serialiser_instantane(donnees: dict) -> tuple[bytes, str]:
+    """Sérialise l'instantané en JSON compact et calcule un ETag stable hors ``genere_le``."""
+    version = donnees["version"]
+    fiches_json = json.dumps(donnees["fiches"], separators=(",", ":"), ensure_ascii=False).encode(
+        "utf-8"
+    )
+    empreinte = hashlib.sha256(fiches_json).hexdigest()[:16]
+    etag = f'"v{version}-{empreinte}"'
+    entete = json.dumps(
+        {"version": version, "genere_le": donnees["genere_le"]},
+        separators=(",", ":"),
+        ensure_ascii=False,
+    ).encode("utf-8")
+    # Enveloppe JSON valide sans re-sérialiser ``fiches``.
+    corps = entete[:-1] + b',"fiches":' + fiches_json + b"}"
+    return corps, etag
+
+
+def _nu(tag: str) -> str:
+    propre = tag.strip()
+    return propre[2:] if propre.startswith("W/") else propre
+
+
+def etag_correspond(if_none_match: str, etag: str) -> bool:
+    """Comparaison faible RFC 9110 (accepte ``W/`` ajouté par GZipMiddleware)."""
+    if not if_none_match:
+        return False
+    cible = _nu(etag)
+    for candidat in if_none_match.split(","):
+        propre = candidat.strip()
+        if propre == "*" or _nu(propre) == cible:
+            return True
+    return False

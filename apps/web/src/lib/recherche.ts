@@ -8,6 +8,7 @@
 
 import { comparerBanques, familleBanque, FAMILLES, libelleBanque, type Famille } from "./banques.ts";
 import type { EtatFiltres, Tri } from "./filtres.ts";
+import { comparerAscii, comparerFrBaseNum } from "./formatFr.ts";
 
 /** Ligne de l'instantané, contrat v1 (`apps/api/catalog/instantane.py`). */
 export type FicheInstantane = {
@@ -52,9 +53,7 @@ export const TAILLE_PAGE_SESSIONS = 12;
  * lettre ni chiffre (tiret, apostrophe, tiret long) devient une espace.
  */
 // Mémoire bornée de `normaliser` : les mêmes concours, filières et matières reviennent pour
-// chacune des ~4 000 fiches à chaque page ; la décomposition Unicode et les expressions
-// régulières pesaient, avec le ramasse-miettes qu'elles entraînent, une bonne part du temps
-// processeur du front. Vidée au-delà de 50 000 entrées (recherches libres des visiteurs).
+// chacune des fiches ; normalisés séparément, ils tiennent en quelques centaines d'entrées.
 const normalisees = new Map<string, string>();
 
 export function normaliser(valeur: string): string {
@@ -63,10 +62,10 @@ export function normaliser(valeur: string): string {
   const resultat = valeur
     .normalize("NFD")
     .replace(/\p{M}/gu, "")
-    .toLocaleLowerCase("fr")
+    .toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
-  if (normalisees.size >= 50_000) normalisees.clear();
+  if (normalisees.size >= 4_000) normalisees.clear();
   normalisees.set(valeur, resultat);
   return resultat;
 }
@@ -76,24 +75,32 @@ export function motsRecherche(q: string): string[] {
   return normaliser(q).split(" ").filter(Boolean);
 }
 
-const textesFiches = new WeakMap<FicheInstantane, string>();
-
-/** Texte cherché d'une fiche : concours, filière, matière et année (gardé par fiche de l'instantané). */
-function texteFiche(f: FicheInstantane): string {
-  const vu = textesFiches.get(f);
-  if (vu !== undefined) return vu;
-  const texte = ` ${normaliser(
-    [libelleBanque(f.concours), f.concours, f.filiere, f.filiere_libelle, f.matiere, f.matiere_libelle, f.annee].join(" "),
-  )}`;
-  textesFiches.set(f, texte);
-  return texte;
+function champContientMot(champ: string, mot: string): boolean {
+  const n = normaliser(champ);
+  if (!n) return false;
+  return n.startsWith(mot) || n.includes(` ${mot}`);
 }
 
 /** Vrai si chaque mot commence un mot de la fiche (« centrale physique », « phys 2024 »). */
 export function correspond(f: FicheInstantane, mots: readonly string[]): boolean {
   if (mots.length === 0) return true;
-  const texte = texteFiche(f);
-  return mots.every((mot) => texte.includes(` ${mot}`));
+  const annee = String(f.annee);
+  const banque = libelleBanque(f.concours);
+  for (const mot of mots) {
+    if (
+      annee.startsWith(mot) ||
+      champContientMot(banque, mot) ||
+      (banque !== f.concours && champContientMot(f.concours, mot)) ||
+      champContientMot(f.filiere_libelle, mot) ||
+      (f.filiere !== f.filiere_libelle && champContientMot(f.filiere, mot)) ||
+      champContientMot(f.matiere_libelle, mot) ||
+      (f.matiere !== f.matiere_libelle && champContientMot(f.matiere, mot))
+    ) {
+      continue;
+    }
+    return false;
+  }
+  return true;
 }
 
 /**
@@ -312,7 +319,7 @@ export type Facettes = {
   annee: OptionFacette[];
 };
 
-const collateur = new Intl.Collator("fr", { sensitivity: "base", numeric: true }).compare;
+const collateur = comparerFrBaseNum;
 
 /** Slug d'URL (« maths-a ») de préférence au libellé (« Maths A ») pour une même matière. */
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -391,8 +398,7 @@ function parConcours(a: FicheInstantane, b: FicheInstantane): number {
   return comparerBanques(libelleBanque(a.concours), libelleBanque(b.concours));
 }
 
-// Même ordre que `localeCompare` sans argument, sans recréer un collateur ICU à chaque appel.
-const collateurSlug = new Intl.Collator().compare;
+const collateurSlug = comparerAscii;
 
 function suite(a: FicheInstantane, b: FicheInstantane): number {
   return (
@@ -651,7 +657,7 @@ export function recentes(fiches: readonly FicheInstantane[], nombre = 8): FicheI
  */
 export function ajoutees(fiches: readonly FicheInstantane[], nombre = 8): FicheInstantane[] {
   return [...fiches]
-    .sort((a, b) => (b.ajoute_le ?? "").localeCompare(a.ajoute_le ?? "") || b.annee - a.annee)
+    .sort((a, b) => comparerAscii(b.ajoute_le ?? "", a.ajoute_le ?? "") || b.annee - a.annee)
     .slice(0, nombre);
 }
 
