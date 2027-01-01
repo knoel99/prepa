@@ -12,6 +12,7 @@ import { readFileSync } from "node:fs";
 import http, { type IncomingMessage, type ServerResponse } from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { getHeapStatistics } from "node:v8";
 import { gzipSync } from "node:zlib";
 
 import { FAMILLES } from "../lib/banques.ts";
@@ -386,7 +387,8 @@ if (estPointEntree) {
   const serveur = creerServeurHttp();
   serveur.listen(port, host, () => {
     const aff = host === "0.0.0.0" ? "localhost" : host;
-    console.log(`▲ Sujets et corrigés.ai prêt — Local: http://${aff}:${port}`);
+    const limiteMo = Math.round(getHeapStatistics().heap_size_limit / 1_048_576);
+    console.log(`▲ Sujets et corrigés.ai prêt — Local: http://${aff}:${port} (tas V8 ≤ ${limiteMo} Mio)`);
   });
   const arreter = () => {
     serveur.close(() => process.exit(0));

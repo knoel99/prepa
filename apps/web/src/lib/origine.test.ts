@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 
 import { origineApi } from "./origine.ts";
 import { verifierAccesApi } from "../serveur/routage.ts";
-import { relayerDocumentWeb } from "../serveur/vuesTechniques.ts";
+import { preparerEntetesRelaisNode, relayerDocumentWeb } from "../serveur/vuesTechniques.ts";
 
 const REPLI_LOCAL = "http://127.0.0.1:8000";
 const HOSTPORT = "bellecopie-api:10000";
@@ -134,6 +134,38 @@ describe("relais des documents", () => {
       assert.equal(entetes.get("forwarded"), null);
       assert.equal(entetes.get("x-bellecopie-client"), "203.0.113.8");
     });
+  });
+
+  it("retire host et x-forwarded-* dans preparerEntetesRelaisNode (évite HTTP 400 DisallowedHost)", () => {
+    const nom = "BELLECOPIE_" + "FRONT_SECRET";
+    const avant = process.env[nom];
+    process.env[nom] = "secret-node";
+    try {
+      const out = preparerEntetesRelaisNode({
+        headers: {
+          host: "sujet-corriges.ai",
+          "x-forwarded-host": "sujet-corriges.ai",
+          "x-forwarded-for": "203.0.113.42, 10.0.0.1",
+          "x-forwarded-proto": "https",
+          forwarded: "for=203.0.113.42;proto=https;host=sujet-corriges.ai",
+          "x-bellecopie-front": "forge",
+          "x-bellecopie-client": "6.6.6.6",
+          accept: "application/pdf",
+        },
+      });
+      assert.equal(out.host, undefined);
+      assert.equal(out["x-forwarded-host"], undefined);
+      assert.equal(out["x-forwarded-for"], undefined);
+      assert.equal(out["x-forwarded-proto"], undefined);
+      assert.equal(out.forwarded, undefined);
+      assert.equal(out["x-bellecopie-front"], undefined);
+      assert.equal(out["X-Bellecopie-Front"], "secret-node");
+      assert.equal(out["x-bellecopie-client"], "10.0.0.1");
+      assert.equal(out.accept, "application/pdf");
+    } finally {
+      if (avant === undefined) delete process.env[nom];
+      else process.env[nom] = avant;
+    }
   });
 
   it("appelle le repli local quand API_ORIGIN est absente, et HEAD rend un corps vide", async () => {
