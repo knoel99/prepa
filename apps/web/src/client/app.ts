@@ -608,6 +608,176 @@ function initFiltresCatalogue(): void {
   });
 }
 
+// ------------------------------------------------------------ Curseur synchronisé (/statistiques)
+
+type SerieGrafanaClient = {
+  libelle: string;
+  couleur: string;
+  pts: [number, number][];
+};
+
+type DonneesGrafanaClient = {
+  debutMs: number;
+  finMs: number;
+  unite: string;
+  decimales: number;
+  series: SerieGrafanaClient[];
+  evenements: { tsMs: number; type: "deploy" | "restart" | "oom" }[];
+};
+
+type PanneauGrafana = {
+  groupe: string;
+  zone: HTMLElement;
+  curseur: SVGLineElement;
+  bulle: HTMLElement;
+  donnees: DonneesGrafanaClient;
+};
+
+const LIBELLES_EV_CLIENT: Record<"deploy" | "restart" | "oom", string> = {
+  deploy: "Déploiement",
+  restart: "Redémarrage",
+  oom: "OOM (mémoire saturée)",
+};
+
+function pointLePlusProche(pts: [number, number][], cibleMs: number): [number, number] | null {
+  if (pts.length === 0) return null;
+  let lo = 0;
+  let hi = pts.length - 1;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (pts[mid]![0] < cibleMs) lo = mid + 1;
+    else hi = mid;
+  }
+  const droite = pts[lo]!;
+  if (lo === 0) return droite;
+  const gauche = pts[lo - 1]!;
+  return Math.abs(cibleMs - gauche[0]) <= Math.abs(droite[0] - cibleMs) ? gauche : droite;
+}
+
+function fmtUtcBulle(tsMs: number): string {
+  const d = new Date(tsMs);
+  const mois = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+  const p2 = (n: number) => (n < 10 ? `0${n}` : String(n));
+  return `${d.getUTCDate()} ${mois[d.getUTCMonth()]} ${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())} UTC`;
+}
+
+function creerEl<K extends keyof HTMLElementTagNameMap>(
+  tag: K,
+  attrs: Record<string, string>,
+  ...enfants: (Node | string)[]
+): HTMLElementTagNameMap[K] {
+  const noeud = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) noeud.setAttribute(k, v);
+  for (const e of enfants) noeud.append(e);
+  return noeud;
+}
+
+function initGraphiquesTemporels(): void {
+  const noeuds = document.querySelectorAll<HTMLElement>("[data-grafana-panneau]");
+  if (noeuds.length === 0) return;
+
+  const parGroupe = new Map<string, PanneauGrafana[]>();
+  for (const noeud of noeuds) {
+    const script = noeud.querySelector<HTMLScriptElement>("script[data-grafana-serie]");
+    const zone = noeud.querySelector<HTMLElement>("[data-grafana-zone]");
+    const curseur = noeud.querySelector<SVGLineElement>("[data-grafana-curseur]");
+    const bulle = noeud.querySelector<HTMLElement>("[data-grafana-bulle]");
+    if (!script?.textContent || !zone || !curseur || !bulle) continue;
+    let donnees: DonneesGrafanaClient;
+    try {
+      donnees = JSON.parse(script.textContent) as DonneesGrafanaClient;
+    } catch {
+      continue;
+    }
+    const groupe = noeud.dataset.grafanaGroupe || "defaut";
+    const panneau: PanneauGrafana = { groupe, zone, curseur, bulle, donnees };
+    const liste = parGroupe.get(groupe) ?? [];
+    liste.push(panneau);
+    parGroupe.set(groupe, liste);
+  }
+
+  const afficherInstant = (panneau: PanneauGrafana, cibleMs: number, avecBulle: boolean): void => {
+    const { debutMs, finMs, unite, decimales, series, evenements } = panneau.donnees;
+    const span = Math.max(1, finMs - debutMs);
+    const ratio = Math.max(0, Math.min(1, (cibleMs - debutMs) / span));
+    const xSvg = (ratio * 1000).toFixed(1);
+    panneau.curseur.setAttribute("x1", xSvg);
+    panneau.curseur.setAttribute("x2", xSvg);
+    panneau.curseur.setAttribute("visibility", "visible");
+
+    if (!avecBulle) {
+      panneau.bulle.hidden = true;
+      return;
+    }
+
+    let tsAffiche = cibleMs;
+    const lignes: { libelle: string; couleur: string; texte: string }[] = [];
+    for (const s of series) {
+      const proche = pointLePlusProche(s.pts, cibleMs);
+      if (!proche) continue;
+      tsAffiche = proche[0];
+      const val = proche[1].toLocaleString("fr-FR", { maximumFractionDigits: decimales });
+      lignes.push({ libelle: s.libelle, couleur: s.couleur, texte: unite ? `${val} ${unite}` : val });
+    }
+    if (lignes.length === 0) {
+      panneau.bulle.hidden = true;
+      return;
+    }
+
+    panneau.bulle.replaceChildren();
+    panneau.bulle.appendChild(creerEl("div", { class: "grafana-bulle__heure" }, fmtUtcBulle(tsAffiche)));
+    for (const l of lignes) {
+      const pastille = creerEl("span", {
+        class: "inline-block size-2 shrink-0 rounded-sm",
+        "aria-hidden": "true",
+      });
+      pastille.style.background = l.couleur;
+      const nom = creerEl("span", { class: "grafana-bulle__nom" }, pastille, l.libelle);
+      panneau.bulle.appendChild(creerEl("div", { class: "grafana-bulle__ligne" }, nom, creerEl("strong", {}, l.texte)));
+    }
+    const tolMs = Math.max(600_000, span * 0.025);
+    const evProche = evenements.find((e) => Math.abs(e.tsMs - tsAffiche) <= tolMs);
+    if (evProche) {
+      panneau.bulle.appendChild(
+        creerEl("div", { class: "grafana-bulle__evenement" }, `${LIBELLES_EV_CLIENT[evProche.type]} (${fmtUtcBulle(evProche.tsMs)})`),
+      );
+    }
+
+    // Place la bulle à droite du curseur sur la moitié gauche, et à gauche sinon.
+    if (ratio > 0.55) {
+      panneau.bulle.style.left = "";
+      panneau.bulle.style.right = `${Math.max(4, (1 - ratio) * 100 + 2)}%`;
+    } else {
+      panneau.bulle.style.right = "";
+      panneau.bulle.style.left = `${Math.max(4, ratio * 100 + 2)}%`;
+    }
+    panneau.bulle.hidden = false;
+  };
+
+  for (const [, liste] of parGroupe) {
+    const masquerGroupe = () => {
+      for (const p of liste) {
+        p.curseur.setAttribute("visibility", "hidden");
+        p.bulle.hidden = true;
+      }
+    };
+    for (const panneau of liste) {
+      const surDeplacement = (clientX: number) => {
+        const rect = panneau.zone.getBoundingClientRect();
+        if (rect.width <= 0) return;
+        const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+        const cibleMs = panneau.donnees.debutMs + ratio * (panneau.donnees.finMs - panneau.donnees.debutMs);
+        for (const autre of liste) {
+          afficherInstant(autre, cibleMs, autre === panneau);
+        }
+      };
+      panneau.zone.addEventListener("pointermove", (e) => surDeplacement(e.clientX));
+      panneau.zone.addEventListener("pointerdown", (e) => surDeplacement(e.clientX));
+      panneau.zone.addEventListener("pointerleave", masquerGroupe);
+    }
+  }
+}
+
 // ------------------------------------------------------------ Initialisation
 
 function demarrer(): void {
@@ -616,6 +786,7 @@ function demarrer(): void {
   initMenusDetails();
   initActionsCopiePartage();
   initFiltresCatalogue();
+  initGraphiquesTemporels();
 
   // Chargement différé : KaTeX n'est importé que sur les pages contenant un document à formules.
   if (document.querySelector("[data-copie-viewer]")) {

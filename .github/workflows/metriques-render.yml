@@ -1,0 +1,85 @@
+# Métriques matérielles Render (CPU, RAM, RSS, disque, connexions, HTTP, latence)
+# collectées toutes les heures en pas de 5 min (48 h) et 1 h (90 jours) pour les
+# graphiques temporels de la page /statistiques (docs/AUDIENCE.md).
+#
+# Écrit un objet R2 distinct (`audience/metriques.json`) pour ne jamais entrer en
+# conflit avec le workflow nocturne `audience.yml` (`audience/tableau.json`).
+# La clé `RENDER_API_KEY` reste confinée aux secrets GitHub Actions.
+name: Métriques matérielles Render
+
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+    inputs:
+      rattrapage:
+        description: "Recharger 48 h (5 min) et 30 jours (1 h) depuis Render"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: metriques-render
+  cancel-in-progress: true
+
+jobs:
+  collecter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT_URL || secrets.R2_ENDPOINT || format('https://{0}.r2.cloudflarestorage.com', secrets.R2_ACCOUNT_ID) }}
+      CIBLE: s3://${{ secrets.R2_BUCKET || secrets.R2_BUCKET_NAME }}/audience/metriques.json
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Vérifier les secrets (sans les afficher)
+        run: |
+          [ -n "$RENDER_API_KEY" ] || { echo "::error::secret RENDER_API_KEY absent"; exit 1; }
+          [ -n "$AWS_ACCESS_KEY_ID" ] && [ -n "$AWS_SECRET_ACCESS_KEY" ] || { echo "::error::secrets R2 absents"; exit 1; }
+
+      - name: Lire les métriques actuelles sur R2
+        id: lire
+        run: |
+          # Seul un objet absent (404) déclenche une initialisation complète ; toute autre
+          # erreur arrête le job pour ne jamais écraser l'historique existant sur R2.
+          if sortie=$(aws s3 cp --endpoint-url "$R2_ENDPOINT" --only-show-errors "$CIBLE" metriques.json 2>&1); then
+            echo "Métriques lues sur R2."
+            echo "initialisation=false" >> "$GITHUB_OUTPUT"
+          elif grep -q "(404)" <<<"$sortie"; then
+            echo "Aucun fichier metriques.json sur R2 : rattrapage initial (48 h fin + 30 j horaire)."
+            echo "initialisation=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "$sortie"; exit 1
+          fi
+
+      - name: Collecter et publier sur R2
+        env:
+          RATTRAPAGE: ${{ inputs.rattrapage }}
+          INITIALISATION: ${{ steps.lire.outputs.initialisation }}
+        run: |
+          heures_fin=6
+          heures_horaire=48
+          if [ "$RATTRAPAGE" = "true" ] || [ "$INITIALISATION" = "true" ]; then
+            heures_fin=48
+            heures_horaire=720
+          fi
+          python scripts/metriques_render.py \
+            --base metriques.json \
+            --sortie metriques.json \
+            --heures-fin "$heures_fin" \
+            --heures-horaire "$heures_horaire"
+          aws s3 cp --endpoint-url "$R2_ENDPOINT" --only-show-errors \
+            --content-type application/json metriques.json "$CIBLE"

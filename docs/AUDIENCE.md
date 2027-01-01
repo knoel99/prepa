@@ -105,12 +105,23 @@ recalculer un jour déjà compté (13 derniers jours), lancer le workflow à la 
    sans relire les journaux. Le journal brut (IP, navigateurs) est effacé aussitôt agrégé. Sans
    tableau sur R2, il part de l'historique versionné `scripts/audience_historique/` (résumés du 7 au
    19 décembre 2026, recueillis avant le workflow).
-2. **API** : `GET /api/catalog/audience/` sert ce fichier (`document_views.audience`, cache 10 min) ;
-   la route `documents/` ne le sert pas.
-3. **Front** : `app/statistiques/page.tsx`, synthèse pure dans `lib/statistiques.ts`.
+2. **Workflow `.github/workflows/metriques-render.yml`** (chaque heure à :07, ou à la main) : appelle
+   `scripts/metriques_render.py` sur les trois services (`bellecopie-front`, `bellecopie-api`,
+   `bellecopie-db`) avec fenêtre glissante de chevauchement (6 h au pas de 5 min, 48 h au pas d'1 h ;
+   rattrapage 48 h / 30 j à la première exécution ou à la demande), fusionne et purge (rétention 48 h
+   en 5 min, 90 jours en 1 h et événements), puis dépose `audience/metriques.json` sur R2 (objet
+   séparé de `tableau.json`, zéro identifiant interne Render ni détail textuel brut d'événement).
+3. **API** : `GET /api/catalog/audience/` sert `tableau.json` (cache 10 min) et
+   `GET /api/catalog/hebergement/` sert `metriques.json` (cache 5 min, `noindex`, secret front requis) ;
+   la route `documents/` ne sert aucun des deux.
+4. **Front** : [`apps/web/src/serveur/vuesContenu.ts`](../apps/web/src/serveur/vuesContenu.ts), synthèse
+   pure dans `apps/web/src/lib/statistiques.ts` (fenêtres `?fenetre=6h|24h|48h|7j|30j` et curseur
+   synchronisé côté navigateur).
 
-Secrets du dépôt : `RENDER_API_KEY` (clé d'API Render du propriétaire, lecture des journaux) et les
-secrets R2 de `publication-r2.yml`. Un jour très chargé (170 000 requêtes) prend près d'une heure
-de collecte : l'API Render limite le débit.
+Secrets du dépôt : `RENDER_API_KEY` (clé d'API Render du propriétaire, confinée aux secrets GitHub
+Actions, jamais exposée sur les serveurs de production) et les secrets R2 de `publication-r2.yml`.
+Un jour très chargé (170 000 requêtes) prend près d'une heure de collecte nocturne : l'API Render
+limite le débit ; le workflow horaire de métriques matérielles ne lit pas les journaux et s'exécute
+en une vingtaine de secondes.
 
 L'artefact « Audience Sujets et corrigés.ai » de claude.ai (type Data) a précédé cette page.

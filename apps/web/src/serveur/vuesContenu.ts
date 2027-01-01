@@ -52,9 +52,13 @@ import { EDITEUR, HEBERGEURS } from "../lib/pagesLegales.ts";
 import type { FicheInstantane } from "../lib/recherche.ts";
 import { metaPage, SITE_URL } from "../lib/seo.ts";
 import {
+  extraireFenetreMetriques,
+  FENETRE_METRIQUES_DEFAUT,
+  FENETRES_METRIQUES,
   FILTRES_DEFAUT,
   hrefStatistiques,
   joursHebergement,
+  lireFenetreMetriques,
   lireFiltres as lireFiltresStats,
   margeForfait,
   NOMS_SERVICE,
@@ -65,12 +69,14 @@ import {
   requetesIa,
   syntheseAudience,
   type Classement,
+  type FenetreMetriques,
   type FiltresAudience,
   type JourAudience,
   type JourHebergement,
   type Periode,
   type ServiceHebergement,
   type TableauAudience,
+  type TableauMetriques,
 } from "../lib/statistiques.ts";
 import {
   COULEURS_VIZ,
@@ -78,6 +84,7 @@ import {
   rendreEvolution,
   rendrePartage,
   rendrePastille,
+  rendreSerieTemporelle,
   rendreSpecimenCorrige,
   type SpecimenPrecalcule,
 } from "./composants.ts";
@@ -339,9 +346,7 @@ function rendreHebergement(lignes: JourHebergement[], affichage: FiltresAudience
   const oom = [...front, ...api].reduce((t, j) => t + (j.oom ?? 0), 0);
   const aEvenements = [...front, ...api].some((j) => j.redemarrages != null || j.oom != null);
 
-  if (lignes.length === 0) {
-    return `<section class="mt-10" aria-labelledby="hebergement"><h2 id="hebergement" class="titre-section">Hébergement Render</h2><p class="mt-2 max-w-3xl text-sm leading-relaxed">Forfait actuel : ${echHtml(fmtDecimal.format(PLAN_CPU))} vCPU / ${PLAN_RAM_MO} Mo RAM par service (${echHtml(NOMS_SERVICE.front)} et ${echHtml(NOMS_SERVICE.api)}).</p><p class="mt-4 texte-info">Les métriques d'hébergement ne sont pas encore disponibles.</p></section>`;
-  }
+  if (lignes.length === 0) return "";
 
   const mCpuF = margeForfait(dFront?.cpu_pic ?? null, dFront?.cpu_limite ?? PLAN_CPU);
   const mCpuA = margeForfait(dApi?.cpu_pic ?? null, dApi?.cpu_limite ?? PLAN_CPU);
@@ -444,41 +449,230 @@ function rendreHebergement(lignes: JourHebergement[], affichage: FiltresAudience
     )
     .join("");
 
-  return `<section class="mt-10" aria-labelledby="hebergement"><h2 id="hebergement" class="titre-section">Hébergement Render</h2><p class="mt-2 max-w-3xl text-sm leading-relaxed">Forfait actuel : ${echHtml(fmtDecimal.format(PLAN_CPU))} vCPU / ${PLAN_RAM_MO} Mo RAM par service (${echHtml(NOMS_SERVICE.front)} et ${echHtml(NOMS_SERVICE.api)}).</p><div class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">${tuiles}</div>${graphesCpuRam}${grapheBande}${grapheHttp(front, NOMS_SERVICE.front)}${grapheHttp(api, NOMS_SERVICE.api)}${graphesLatence}</section>`;
+  const quotidienHtml =
+    lignes.length > 0
+      ? `<div class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">${tuiles}</div>${graphesCpuRam}${grapheBande}${grapheHttp(front, NOMS_SERVICE.front)}${grapheHttp(api, NOMS_SERVICE.api)}${graphesLatence}`
+      : "";
+
+  return quotidienHtml;
+}
+
+function rendreMetriquesTemporelles(
+  metriques: TableauMetriques,
+  f: FiltresAudience,
+  fenetre: FenetreMetriques,
+): string {
+  const liensFenetre = (Object.keys(FENETRES_METRIQUES) as FenetreMetriques[])
+    .map(
+      (cle) =>
+        `<a class="selecteur__option" href="${echHtml(`${hrefStatistiques(f, cle)}#hebergement`)}"${fenetre === cle ? ` aria-current="page"` : ""}>${echHtml(FENETRES_METRIQUES[cle])}</a>`,
+    )
+    .join("");
+
+  const sections: string[] = [];
+  let pasAffiche: string | null = null;
+
+  for (const cle of ["front", "api"] as const) {
+    const srv = metriques.services?.[cle];
+    const extrait = extraireFenetreMetriques(srv, fenetre);
+    if (!srv || !extrait) continue;
+    pasAffiche ??= extrait.pasLibelle;
+    const estHoraire = extrait.pasLibelle === "1 h";
+    const limCpu = srv.limites?.cpu ?? PLAN_CPU;
+    const limRam = srv.limites?.ram_mo ?? PLAN_RAM_MO;
+
+    const panneaux = [
+      rendreSerieTemporelle({
+        titre: "Mémoire RAM (Mo)",
+        groupe: cle,
+        extrait,
+        unite: "Mo",
+        plafond: limRam,
+        decimales: 1,
+        series: [
+          { libelle: "Working set", couleur: COULEURS_VIZ[0]!, valeur: (p) => p.ram_mo },
+          { libelle: "RSS anonyme", couleur: COULEURS_VIZ[2]!, aire: false, valeur: (p) => p.rss_mo },
+          ...(estHoraire
+            ? [{ libelle: "Pic horaire", couleur: COULEURS_VIZ[1]!, tirets: true, aire: false, valeur: (p: { ram_pic_mo?: number | null }) => p.ram_pic_mo }]
+            : []),
+        ],
+      }),
+      rendreSerieTemporelle({
+        titre: "Processeur CPU (vCPU)",
+        groupe: cle,
+        extrait,
+        unite: "vCPU",
+        plafond: limCpu,
+        fractionnaire: true,
+        decimales: 3,
+        series: [
+          { libelle: "Moyenne", couleur: COULEURS_VIZ[0]!, valeur: (p) => p.cpu },
+          ...(estHoraire
+            ? [{ libelle: "Pic horaire", couleur: COULEURS_VIZ[1]!, tirets: true, aire: false, valeur: (p: { cpu_pic?: number | null }) => p.cpu_pic }]
+            : []),
+        ],
+      }),
+      rendreSerieTemporelle({
+        titre: `Requêtes HTTP (par ${extrait.pasLibelle})`,
+        groupe: cle,
+        extrait,
+        decimales: 0,
+        series: [
+          { libelle: "Requêtes", couleur: COULEURS_VIZ[0]!, valeur: (p) => p.http },
+          { libelle: "Erreurs 5xx", couleur: "var(--grafana-oom)", aire: false, valeur: (p) => p.http_5xx },
+        ],
+      }),
+      rendreSerieTemporelle({
+        titre: "Latence HTTP p95 (ms)",
+        groupe: cle,
+        extrait,
+        unite: "ms",
+        decimales: 1,
+        series: [{ libelle: "p95", couleur: COULEURS_VIZ[1]!, valeur: (p) => p.p95_ms }],
+      }),
+    ].filter(Boolean);
+
+    if (panneaux.length > 0) {
+      sections.push(
+        `<div class="mt-6"><h3 class="text-base font-semibold">${echHtml(srv.nom || NOMS_SERVICE[cle])} <span class="ml-1 text-xs font-normal text-gris">(${echHtml(fmtDecimal.format(limCpu))} vCPU · ${echHtml(fmtNombre.format(Math.round(limRam)))} Mo)</span></h3><div class="mt-3 grid gap-4 lg:grid-cols-2">${panneaux.join("")}</div></div>`,
+      );
+    }
+  }
+
+  const db = metriques.services?.db;
+  const extraitDb = extraireFenetreMetriques(db, fenetre);
+  if (db && extraitDb) {
+    pasAffiche ??= extraitDb.pasLibelle;
+    const limCpu = db.limites?.cpu ?? 0.1;
+    const limRam = db.limites?.ram_mo ?? 256;
+    const limDisque = db.limites?.disque_mo ?? 1024;
+    const limConn = db.limites?.connexions ?? 100;
+    const panneauxDb = [
+      rendreSerieTemporelle({
+        titre: "Mémoire RAM (Mo)",
+        groupe: "db",
+        extrait: extraitDb,
+        unite: "Mo",
+        plafond: limRam,
+        decimales: 1,
+        series: [{ libelle: "RAM", couleur: COULEURS_VIZ[0]!, valeur: (p) => p.ram_mo }],
+      }),
+      rendreSerieTemporelle({
+        titre: "Processeur CPU (vCPU)",
+        groupe: "db",
+        extrait: extraitDb,
+        unite: "vCPU",
+        plafond: limCpu,
+        fractionnaire: true,
+        decimales: 3,
+        series: [
+          { libelle: "Moyenne", couleur: COULEURS_VIZ[0]!, valeur: (p) => p.cpu },
+          ...(extraitDb.pasLibelle === "1 h"
+            ? [{ libelle: "Pic horaire", couleur: COULEURS_VIZ[1]!, tirets: true, aire: false, valeur: (p: { cpu_pic?: number | null }) => p.cpu_pic }]
+            : []),
+        ],
+      }),
+      rendreSerieTemporelle({
+        titre: "Stockage disque (Mo)",
+        groupe: "db",
+        extrait: extraitDb,
+        unite: "Mo",
+        plafond: limDisque,
+        decimales: 1,
+        series: [{ libelle: "Utilisé", couleur: COULEURS_VIZ[2]!, valeur: (p) => p.disque_mo }],
+      }),
+      rendreSerieTemporelle({
+        titre: "Connexions actives",
+        groupe: "db",
+        extrait: extraitDb,
+        plafond: limConn,
+        decimales: 0,
+        series: [{ libelle: "Connexions", couleur: COULEURS_VIZ[3]!, valeur: (p) => p.connexions }],
+      }),
+    ].filter(Boolean);
+
+    if (panneauxDb.length > 0) {
+      sections.push(
+        `<div class="mt-6"><h3 class="text-base font-semibold">${echHtml(db.nom || "bellecopie-db")} <span class="ml-1 text-xs font-normal text-gris">(PostgreSQL · ${echHtml(fmtDecimal.format(limCpu))} vCPU · ${echHtml(fmtNombre.format(Math.round(limRam)))} Mo · ${echHtml(fmtNombre.format(Math.round(limDisque)))} Mo disque)</span></h3><div class="mt-3 grid gap-4 lg:grid-cols-2">${panneauxDb.join("")}</div></div>`,
+      );
+    }
+  }
+
+  if (sections.length === 0) return "";
+
+  const dateGen = metriques.genere_le ? new Date(metriques.genere_le) : null;
+  const horodate =
+    dateGen && !Number.isNaN(dateGen.getTime())
+      ? `${fmtDateCourte.format(dateGen)} ${String(dateGen.getUTCHours()).padStart(2, "0")}:${String(dateGen.getUTCMinutes()).padStart(2, "0")} UTC`
+      : "";
+
+  return `<div class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border p-3 text-sm">
+<div class="flex flex-wrap items-center gap-x-3 gap-y-2"><span class="font-semibold">Fenêtre</span><div class="selecteur max-w-full flex-wrap" role="group" aria-label="Fenêtre des métriques matérielles">${liensFenetre}</div></div>
+<p class="m-0 text-xs text-gris">${pasAffiche ? `Pas de ${echHtml(pasAffiche)}` : ""}${horodate ? ` · Relevé du ${echHtml(horodate)} (mis à jour chaque heure)` : ""}</p>
+</div>
+<p class="mt-2 text-xs text-gris">Survolez un graphique pour lire les valeurs synchronisées à un instant précis. Traits verticaux : <span class="font-medium" style="color:var(--color-accent)">déploiement</span>, <span class="font-medium" style="color:var(--serie-4)">redémarrage</span>, <span class="font-medium" style="color:var(--grafana-oom)">OOM</span>.</p>
+${sections.join("")}`;
+}
+
+function rendreSectionHebergement(
+  lignesQuotidiennes: JourHebergement[],
+  metriques: TableauMetriques | null,
+  f: FiltresAudience,
+  fenetre: FenetreMetriques,
+  periode: string,
+): string {
+  const tempsReel = metriques ? rendreMetriquesTemporelles(metriques, f, fenetre) : "";
+  const quotidien = rendreHebergement(lignesQuotidiennes, f.affichage, periode);
+
+  if (!tempsReel && !quotidien) {
+    return `<section class="mt-10" aria-labelledby="hebergement"><h2 id="hebergement" class="titre-section">Hébergement Render</h2><p class="mt-2 max-w-3xl text-sm leading-relaxed">Forfait actuel : ${echHtml(fmtDecimal.format(PLAN_CPU))} vCPU / ${PLAN_RAM_MO} Mo RAM par service (${echHtml(NOMS_SERVICE.front)} et ${echHtml(NOMS_SERVICE.api)}).</p><p class="mt-4 texte-info">Les métriques d'hébergement ne sont pas encore disponibles.</p></section>`;
+  }
+
+  if (tempsReel) {
+    const blocQuotidien = quotidien
+      ? `<details class="mt-6 rounded-lg border p-4"><summary class="lien cursor-pointer text-sm font-medium">Agrégats quotidiens (bande passante et cumuls par jour)</summary><div class="mt-4">${quotidien}</div></details>`
+      : "";
+    return `<section class="mt-10" aria-labelledby="hebergement"><h2 id="hebergement" class="titre-section">Hébergement Render</h2>${tempsReel}${blocQuotidien}</section>`;
+  }
+
+  return `<section class="mt-10" aria-labelledby="hebergement"><h2 id="hebergement" class="titre-section">Hébergement Render</h2><p class="mt-2 max-w-3xl text-sm leading-relaxed">Forfait actuel : ${echHtml(fmtDecimal.format(PLAN_CPU))} vCPU / ${PLAN_RAM_MO} Mo RAM par service (${echHtml(NOMS_SERVICE.front)} et ${echHtml(NOMS_SERVICE.api)}).</p>${quotidien}</section>`;
 }
 
 export async function vueStatistiques(sp: Record<string, string | string[] | undefined>): Promise<ResultatPage> {
   const f = lireFiltresStats(sp);
-  let tableau: TableauAudience | null = null;
-  try {
-    tableau = await lireJson<TableauAudience>("audience/");
-  } catch {
-    tableau = null;
-  }
+  const fenetre = lireFenetreMetriques(sp);
+  const [tableau, metriques] = await Promise.all([
+    lireJson<TableauAudience>("audience/").catch(() => null),
+    lireJson<TableauMetriques>("hebergement/").catch(() => null),
+  ]);
   const s = tableau ? syntheseAudience(tableau, f) : null;
   const d = s?.dernier;
   const periode = s && d ? `du ${fmtDateCourte.format(enDate(s.depuis))} au ${fmtDateCourte.format(enDate(d.jour))}` : "";
 
   let contenu: string;
   if (!s) {
-    contenu = `<p class="mt-6 texte-info">Les statistiques ne sont pas encore disponibles.</p>`;
+    const blocHeb = metriques ? rendreSectionHebergement([], metriques, f, fenetre, "") : "";
+    contenu = blocHeb
+      ? `${blocHeb}<p class="mt-6 texte-info">Les statistiques d'audience ne sont pas encore disponibles.</p>`
+      : `<p class="mt-6 texte-info">Les statistiques ne sont pas encore disponibles.</p>`;
   } else {
     const liensPeriode = (Object.keys(PERIODES) as Periode[])
       .map(
         (p) =>
-          `<a class="selecteur__option" href="${echHtml(hrefStatistiques({ ...f, periode: p }))}"${f.periode === p ? ` aria-current="page"` : ""}>${echHtml(PERIODES[p])}</a>`,
+          `<a class="selecteur__option" href="${echHtml(hrefStatistiques({ ...f, periode: p }, fenetre))}"${f.periode === p ? ` aria-current="page"` : ""}>${echHtml(PERIODES[p])}</a>`,
       )
       .join("");
     const liensAff = (["barres", "courbes"] as const)
       .map(
         (a) =>
-          `<a class="selecteur__option" href="${echHtml(hrefStatistiques({ ...f, affichage: a }))}"${f.affichage === a ? ` aria-current="page"` : ""}>${a === "courbes" ? "Courbes" : "Barres"}</a>`,
+          `<a class="selecteur__option" href="${echHtml(hrefStatistiques({ ...f, affichage: a }, fenetre))}"${f.affichage === a ? ` aria-current="page"` : ""}>${a === "courbes" ? "Courbes" : "Barres"}</a>`,
       )
       .join("");
-    const form = `<form method="get" action="/statistiques" class="mt-6 flex flex-col gap-3 rounded-lg border p-4 text-sm"><div class="flex flex-wrap items-center gap-x-4 gap-y-2"><span class="font-semibold">Période</span><div class="selecteur" role="group" aria-label="Période">${liensPeriode}</div></div><div class="flex flex-wrap items-end gap-3"><label class="flex flex-col gap-1"><span class="text-gris">Du</span><input type="date" name="du" min="${echHtml(s.bornes.min)}" max="${echHtml(s.bornes.max)}" value="${echHtml(f.du ?? "")}" class="rounded border px-2 py-1"></label><label class="flex flex-col gap-1"><span class="text-gris">Au</span><input type="date" name="au" min="${echHtml(s.bornes.min)}" max="${echHtml(s.bornes.max)}" value="${echHtml(f.au ?? "")}" class="rounded border px-2 py-1"></label>${f.affichage !== FILTRES_DEFAUT.affichage ? `<input type="hidden" name="affichage" value="${echHtml(f.affichage)}">` : ""}<button type="submit" class="capsule">Appliquer les dates</button></div><div class="flex flex-wrap items-center gap-x-4 gap-y-2"><span class="font-semibold">Graphiques</span><div class="selecteur" role="group" aria-label="Affichage des graphiques">${liensAff}</div></div></form>`;
+    const form = `<form method="get" action="/statistiques" class="mt-6 flex flex-col gap-3 rounded-lg border p-4 text-sm"><div class="flex flex-wrap items-center gap-x-4 gap-y-2"><span class="font-semibold">Période</span><div class="selecteur" role="group" aria-label="Période">${liensPeriode}</div></div><div class="flex flex-wrap items-end gap-3"><label class="flex flex-col gap-1"><span class="text-gris">Du</span><input type="date" name="du" min="${echHtml(s.bornes.min)}" max="${echHtml(s.bornes.max)}" value="${echHtml(f.du ?? "")}" class="rounded border px-2 py-1"></label><label class="flex flex-col gap-1"><span class="text-gris">Au</span><input type="date" name="au" min="${echHtml(s.bornes.min)}" max="${echHtml(s.bornes.max)}" value="${echHtml(f.au ?? "")}" class="rounded border px-2 py-1"></label>${f.affichage !== FILTRES_DEFAUT.affichage ? `<input type="hidden" name="affichage" value="${echHtml(f.affichage)}">` : ""}${fenetre !== FENETRE_METRIQUES_DEFAUT ? `<input type="hidden" name="fenetre" value="${echHtml(fenetre)}">` : ""}<button type="submit" class="capsule">Appliquer les dates</button></div><div class="flex flex-wrap items-center gap-x-4 gap-y-2"><span class="font-semibold">Graphiques</span><div class="selecteur" role="group" aria-label="Affichage des graphiques">${liensAff}</div></div></form>`;
 
     if (!d) {
-      contenu = `${form}<p class="mt-6 texte-info">Aucun jour compté sur ces dates.</p>`;
+      const blocHeb = metriques ? rendreSectionHebergement([], metriques, f, fenetre, "") : "";
+      contenu = `${form}<p class="mt-6 texte-info">Aucun jour compté sur ces dates.</p>${blocHeb}`;
     } else {
       const blocPics =
         s.pics.length > 0
@@ -560,7 +754,7 @@ export async function vueStatistiques(sp: Record<string, string | string[] | und
         )
         .join("")}</tbody></table></div></section>`;
 
-      contenu = `${form}<p class="mt-4 text-sm text-gris">${s.jours.length} jour${s.jours.length > 1 ? "s" : ""} (${echHtml(periode)}). Chiffres du dernier jour, le ${echHtml(fmtDateComplete.format(enDate(d.jour)))} :</p>${blocPics}${tuiles}<p class="texte-aide mt-6 mb-0">Touchez ou cliquez un graphique pour afficher ses valeurs.</p>${grapheVisiteurs}${grapheRobots}${graphePages}${grapheRepart}${grapheAppareils}${rendreTableClassement("Humains : réseaux des visiteurs", "Fournisseur d'accès (pays)", s.reseaux, "Visiteurs")}${rendreTableClassement("Robots aspirateurs : hébergeurs exclus des visiteurs", "Hébergeur (pays)", s.hebergeurs, "Navigateurs")}${grapheTemps}${rendreHebergement(s.hebergement, f.affichage, periode)}${tableJours}<p class="mt-8 text-sm text-gris">Classements ${echHtml(periode)}</p>${rendreTableClassement("Pages les plus lues", "Page", s.pages, "Vues")}${rendreTableClassement("Robots d'IA", "Robot", s.agentsIa, "Requêtes")}${rendreTableClassement("Pages lues par les robots d'IA", "Page", s.pagesIa, "Requêtes")}${rendreTableClassement("Serveur MCP", "Outil ou client", s.mcp, "Appels")}<details class="mt-8 text-sm leading-relaxed"><summary class="lien cursor-pointer">Comment ces nombres sont comptés</summary><ul class="mt-3 flex max-w-3xl list-disc flex-col gap-2 pl-5"><li>Un visiteur est un navigateur (adresse et logiciel) qui charge une page et exécute ses scripts. Les robots qui se font passer pour un navigateur ne chargent que le HTML : ils ne comptent que dans le plafond « au plus N navigateurs ».</li><li>Les robots d'IA sont reconnus à leur nom déclaré, puis aux plages d'adresses que publient OpenAI, Perplexity et Google.</li><li>Les appels MCP sont les requêtes reçues par le serveur MCP public du site (/mcp).</li><li>Les réseaux sont les opérateurs (fournisseur d'accès, hébergeur) d'où viennent les visiteurs, retrouvés chaque nuit dans une base publique, sans envoyer ni publier d'adresse. Les navigateurs venus d'hébergeurs (Huawei Cloud, Tencent, Alibaba, Amazon, Google Cloud, OVH…) sont des robots, même s'ils exécutent les scripts : ils sont retirés des visiteurs depuis le 20 décembre 2026. Un pic est un jour où les visiteurs dépassent trois fois la médiane des sept jours précédents.</li><li>L'hébergement reprend les métriques Render des deux services (CPU, RAM, bande passante, codes HTTP, latence, redémarrages). La ligne en pointillé d'un graphique CPU ou RAM est la limite du forfait.</li></ul></details>`;
+      contenu = `${form}<p class="mt-4 text-sm text-gris">${s.jours.length} jour${s.jours.length > 1 ? "s" : ""} (${echHtml(periode)}). Chiffres du dernier jour, le ${echHtml(fmtDateComplete.format(enDate(d.jour)))} :</p>${blocPics}${tuiles}<p class="texte-aide mt-6 mb-0">Touchez ou cliquez un graphique pour afficher ses valeurs.</p>${grapheVisiteurs}${grapheRobots}${graphePages}${grapheRepart}${grapheAppareils}${rendreTableClassement("Humains : réseaux des visiteurs", "Fournisseur d'accès (pays)", s.reseaux, "Visiteurs")}${rendreTableClassement("Robots aspirateurs : hébergeurs exclus des visiteurs", "Hébergeur (pays)", s.hebergeurs, "Navigateurs")}${grapheTemps}${rendreSectionHebergement(s.hebergement, metriques, f, fenetre, periode)}${tableJours}<p class="mt-8 text-sm text-gris">Classements ${echHtml(periode)}</p>${rendreTableClassement("Pages les plus lues", "Page", s.pages, "Vues")}${rendreTableClassement("Robots d'IA", "Robot", s.agentsIa, "Requêtes")}${rendreTableClassement("Pages lues par les robots d'IA", "Page", s.pagesIa, "Requêtes")}${rendreTableClassement("Serveur MCP", "Outil ou client", s.mcp, "Appels")}<details class="mt-8 text-sm leading-relaxed"><summary class="lien cursor-pointer">Comment ces nombres sont comptés</summary><ul class="mt-3 flex max-w-3xl list-disc flex-col gap-2 pl-5"><li>Un visiteur est un navigateur (adresse et logiciel) qui charge une page et exécute ses scripts. Les robots qui se font passer pour un navigateur ne chargent que le HTML : ils ne comptent que dans le plafond « au plus N navigateurs ».</li><li>Les robots d'IA sont reconnus à leur nom déclaré, puis aux plages d'adresses que publient OpenAI, Perplexity et Google.</li><li>Les appels MCP sont les requêtes reçues par le serveur MCP public du site (/mcp).</li><li>Les réseaux sont les opérateurs (fournisseur d'accès, hébergeur) d'où viennent les visiteurs, retrouvés chaque nuit dans une base publique, sans envoyer ni publier d'adresse. Les navigateurs venus d'hébergeurs (Huawei Cloud, Tencent, Alibaba, Amazon, Google Cloud, OVH…) sont des robots, même s'ils exécutent les scripts : ils sont retirés des visiteurs depuis le 20 décembre 2026. Un pic est un jour où les visiteurs dépassent trois fois la médiane des sept jours précédents.</li><li>L'hébergement reprend les métriques Render des trois services (front, API, base PostgreSQL), relevées toutes les heures en pas de 5 minutes sur 48 heures et en pas d'une heure sur 90 jours, sans identifiant interne ni détail brut. La ligne en pointillé est la limite du forfait.</li></ul></details>`;
     }
   }
 
